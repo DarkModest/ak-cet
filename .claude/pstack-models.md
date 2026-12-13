@@ -4,7 +4,7 @@ Per-role model overrides for pstack skills. Each pstack SKILL.md names its defau
 
 This project's sheet. In this repository it replaces the user's pstack-models.md; ignore that sheet's lines.
 
-pi models: opus=inherit-parent, fable=inherit-parent, sonnet=inherit-parent, haiku=inherit-parent
+pi models: opus=magpie/auto/deepseek-v4.1-flash, fable=magpie/auto/deepseek-v4.1-flash, sonnet=magpie/auto/deepseek-v4.1-flash, haiku=magpie/auto/deepseek-v4.1-flash
 
 feature, refactoring: sonnet
 bug-fix: opus
