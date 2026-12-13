@@ -2,11 +2,11 @@ TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
 Warning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the "-XX:+UseParallelGC" property.
 (Use the -nowarning option to disable this warning.)
 Running breadth-first search Model-Checking with fp 0 and seed 6140227112403033105 with 1 worker on 16 cores with 3890MB heap and 64MB offheap memory [pid: 32536] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
-Parsing file C:\git-repo\ak-cet4.worktrees\feat-timer-topbar\.agents\skills\verify-exam-engine\model\ExamReducer.tla
-Parsing file C:\Users\Dark_Modest\AppData\Local\Temp\statechart-fbieLJ\statechart-UYbG05\tmp-verdict-1\Integers.tla
-Parsing file C:\Users\Dark_Modest\AppData\Local\Temp\statechart-fbieLJ\statechart-UYbG05\tmp-verdict-1\Sequences.tla
-Parsing file C:\Users\Dark_Modest\AppData\Local\Temp\statechart-fbieLJ\statechart-UYbG05\tmp-verdict-1\FiniteSets.tla
-Parsing file C:\Users\Dark_Modest\AppData\Local\Temp\statechart-fbieLJ\statechart-UYbG05\tmp-verdict-1\Naturals.tla
+Parsing file <repo>\.agents\skills\verify-exam-engine\model\ExamReducer.tla
+Parsing file <tmp>\Integers.tla
+Parsing file <tmp>\Sequences.tla
+Parsing file <tmp>\FiniteSets.tla
+Parsing file <tmp>\Naturals.tla
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Sequences

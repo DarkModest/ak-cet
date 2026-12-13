@@ -7,7 +7,7 @@ import 'package:cet4_core/cet4_core.dart';
 import 'corpus.dart';
 import 'exam_prompt.dart';
 import 'grading_metrics.dart';
-import 'magpie_client.dart';
+import 'gateway_client.dart';
 import 'prompt_variants.dart';
 import 'reply_fixtures.dart';
 import 'reply_shape.dart';
@@ -22,6 +22,10 @@ import 'report.dart';
 /// corpus answer to every judge, parses the reply with the shipped parser, and
 /// writes `rows.jsonl`, `summary.json` and the Markdown tables. Replies are
 /// cached by prompt, so an interrupted run resumes for free.
+///
+/// `run` needs an OpenAI-compatible gateway: set AK_CET4_EVAL_GATEWAY (or
+/// OPENAI_BASE_URL) and AK_CET4_EVAL_GATEWAY_KEY (or OPENAI_API_KEY). The
+/// offline `reply-fixtures` and `--dry` modes need no gateway.
 Future<void> main(List<String> argv) async {
   final _Args args = _Args.parse(argv);
   switch (args.mode) {
@@ -87,16 +91,24 @@ Future<void> _runEval(_Args args) async {
   final int maxTokens = int.tryParse(args.flag('max-tokens') ?? '') ?? 12000;
   final List<String> variantList =
       (args.flag('variants') ?? GradingPromptVariants.all.join(',')).split(',');
-  // A judge is written `provider/model@effort`, so one grid can mix a reasoning
-  // model with a non-reasoning one without a second flag.
+  final bool dry = args.flag('dry') == 'true';
+  final String? judgeFlag = args.flag('judges');
+  if (!dry && (judgeFlag == null || judgeFlag.trim().isEmpty)) {
+    stderr.writeln(
+      'missing --judges: pass a comma-separated list of model names your '
+      'gateway expects, optionally with @effort, for example '
+      '"gpt-4.1-mini@low,deepseek-chat@off"',
+    );
+    exitCode = 64;
+    return;
+  }
+  // A judge is written `model@effort`; the model name is whatever the
+  // configured OpenAI-compatible gateway accepts.
   final Map<String, String> judgeEfforts = <String, String>{};
   final List<String> judgeModels = <String>[
-    for (final String spec in (args.flag('judges') ??
-            'raccoon/sn-deepseek-v4-1-flash-1017@off,a6/gpt-6.1-sol@low')
-        .split(','))
-      _judgeModel(spec, judgeEfforts),
+    for (final String spec in (judgeFlag ?? '').split(','))
+      if (spec.trim().isNotEmpty) _judgeModel(spec.trim(), judgeEfforts),
   ];
-  final bool dry = args.flag('dry') == 'true';
 
   for (final String variant in variantList) {
     if (!GradingPromptVariants.all.contains(variant)) {
@@ -133,9 +145,18 @@ Future<void> _runEval(_Args args) async {
   final File rowsFile = File('${outDir.path}/rows.jsonl');
   final File cacheFile = File('${outDir.path}/replies.cache.jsonl');
   final Map<String, EvalRow> existing = _loadRows(rowsFile);
-  final Map<String, MagpieJudge> judges = <String, MagpieJudge>{
+  final Uri gateway;
+  try {
+    gateway = GatewayJudge.gatewayUri();
+    GatewayJudge.gatewayKey();
+  } on StateError catch (error) {
+    stderr.writeln(error.message);
+    exitCode = 64;
+    return;
+  }
+  final Map<String, GatewayJudge> judges = <String, GatewayJudge>{
     for (final String model in judgeModels)
-      model: MagpieJudge(
+      model: GatewayJudge(
         model: model,
         cacheFile: cacheFile,
         maxTokens: maxTokens,
@@ -270,7 +291,7 @@ Future<void> _runEval(_Args args) async {
       'max_tokens': maxTokens,
       'temperature': 0.2,
       'papers': papersPath,
-      'gateway': MagpieJudge.gatewayUri().toString(),
+      'gateway': gateway.toString(),
       'band_order': <String>[for (final CalibrationBand b in CalibrationBand.values) b.key],
       'bands': <String, String>{
         for (final CalibrationBand b in CalibrationBand.values)

@@ -8,7 +8,7 @@
   "provenance": "current",
   "deliveryReceiptId": "0c3f2cc5-5e33-4b8f-a693-e382e206c9e3",
   "artifact": {
-    "path": "F:\\git-repo\\ak-cet4.worktrees\\chore\\pstack-archify-verification\\docs\\architecture\\ak-cet4-feature-map.html",
+    "path": "<repo>\\docs\\architecture\\ak-cet4-feature-map.html",
     "sha256": "122c40b148fabfea57d3fb20ef5301916d976be0eb46396b3edcc191cde04d3a",
     "bytes": 1016742
   },
@@ -18,7 +18,7 @@
   },
   "chrome": {
     "status": "available",
-    "executable": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+    "executable": "<browser>"
   },
   "diagnostics": [],
   "containment": {

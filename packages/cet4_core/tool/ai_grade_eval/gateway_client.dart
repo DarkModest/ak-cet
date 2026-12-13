@@ -32,13 +32,13 @@ final class JudgeReply {
   };
 }
 
-/// One model behind the local magpie gateway, with an on-disk reply cache.
+/// One model behind an OpenAI-compatible gateway, with an on-disk reply cache.
 ///
 /// Every call is keyed by model, limits and the full prompt, so an interrupted
 /// or repeated run never pays twice for the same reply. The cache is a JSONL
 /// file the caller owns and can delete.
-final class MagpieJudge {
-  MagpieJudge({
+final class GatewayJudge {
+  GatewayJudge({
     required this.model,
     required this.cacheFile,
     this.maxTokens = 3000,
@@ -60,51 +60,78 @@ final class MagpieJudge {
   static const String _userAgent = 'ak-cet4-grade-eval/1';
   static const int _attempts = 3;
 
-  Uri get _endpoint =>
-      gatewayUri().resolve('/v1/chat/completions');
+  Uri get _endpoint => chatCompletionsUri(gatewayUri());
 
-  static Uri gatewayUri() {
-    final String raw =
-        Platform.environment['AK_CET4_EVAL_GATEWAY'] ?? 'http://127.0.0.1:3425';
-    return Uri.parse(raw);
-  }
+  static const List<String> _endpointVariables = <String>[
+    'AK_CET4_EVAL_GATEWAY',
+    'OPENAI_BASE_URL',
+  ];
+  static const List<String> _keyVariables = <String>[
+    'AK_CET4_EVAL_GATEWAY_KEY',
+    'OPENAI_API_KEY',
+  ];
 
-  /// The gateway key, from the environment or the local magpie caller keys.
-  static String gatewayKey() {
-    final String fromEnv =
-        Platform.environment['AK_CET4_EVAL_GATEWAY_KEY'] ?? '';
-    if (fromEnv.trim().isNotEmpty) {
-      return fromEnv.trim();
-    }
-    final String configDir =
-        Platform.environment['MAGPIE_CONFIG_DIR'] ?? _defaultConfigDir();
-    final File keys = File('$configDir/caller-keys.json');
-    if (!keys.existsSync()) {
+  /// Base URL of the OpenAI-compatible gateway.
+  ///
+  /// There is deliberately no localhost default: a machine without either
+  /// variable fails here instead of silently calling something local.
+  static Uri gatewayUri() => resolveGatewayUri(Platform.environment);
+
+  static Uri resolveGatewayUri(Map<String, String> environment) {
+    final String? raw = _firstNonEmpty(environment, _endpointVariables);
+    if (raw == null) {
       throw StateError(
-        'no gateway key: set AK_CET4_EVAL_GATEWAY_KEY or provide '
-        '${keys.path}',
+        'no eval gateway configured. Set AK_CET4_EVAL_GATEWAY (or '
+        'OPENAI_BASE_URL) to an OpenAI-compatible base URL, and set '
+        'AK_CET4_EVAL_GATEWAY_KEY (or OPENAI_API_KEY) for its key.',
       );
     }
-    final Object? decoded = jsonDecode(keys.readAsStringSync());
-    if (decoded is! List<Object?> || decoded.isEmpty) {
-      throw StateError('${keys.path} has no caller key');
+    final Uri? uri = Uri.tryParse(raw);
+    if (uri == null ||
+        (uri.scheme != 'http' && uri.scheme != 'https') ||
+        uri.host.isEmpty) {
+      throw StateError(
+        'invalid eval gateway "$raw": set AK_CET4_EVAL_GATEWAY or '
+        'OPENAI_BASE_URL to an http(s) base URL',
+      );
     }
-    final Object? first = decoded.first;
-    if (first is! Map<String, Object?> || first['secret'] is! String) {
-      throw StateError('${keys.path} has no caller key secret');
-    }
-    return first['secret']! as String;
+    return uri;
   }
 
-  static String _defaultConfigDir() {
-    final String home =
-        Platform.environment['HOME'] ??
-        Platform.environment['USERPROFILE'] ??
-        '';
-    if (home.isEmpty) {
-      throw StateError('no HOME or USERPROFILE to find the magpie config');
+  /// The gateway key, from the environment.
+  static String gatewayKey() => resolveGatewayKey(Platform.environment);
+
+  static String resolveGatewayKey(Map<String, String> environment) {
+    final String? key = _firstNonEmpty(environment, _keyVariables);
+    if (key == null) {
+      throw StateError(
+        'no eval gateway key: set AK_CET4_EVAL_GATEWAY_KEY or OPENAI_API_KEY',
+      );
     }
-    return '$home/.config/magpie';
+    return key;
+  }
+
+  /// `[base]/v1/chat/completions`, keeping a base path that already ends in
+  /// `/v1`.
+  static Uri chatCompletionsUri(Uri base) {
+    final String path = base.path.replaceFirst(RegExp(r'/+$'), '');
+    final String suffix = path.endsWith('/v1')
+        ? '/chat/completions'
+        : '/v1/chat/completions';
+    return base.replace(path: '$path$suffix');
+  }
+
+  static String? _firstNonEmpty(
+    Map<String, String> environment,
+    List<String> names,
+  ) {
+    for (final String name in names) {
+      final String value = environment[name]?.trim() ?? '';
+      if (value.isNotEmpty) {
+        return value;
+      }
+    }
+    return null;
   }
 
   Future<JudgeReply> ask(String prompt) async {

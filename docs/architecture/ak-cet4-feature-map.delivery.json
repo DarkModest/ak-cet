@@ -4,8 +4,8 @@
   "status": "current",
   "command": "deliver",
   "type": "tree",
-  "input": "F:\\git-repo\\ak-cet4.worktrees\\chore\\pstack-archify-verification\\docs\\architecture\\ak-cet4-feature-map.tree.json",
-  "output": "F:\\git-repo\\ak-cet4.worktrees\\chore\\pstack-archify-verification\\docs\\architecture\\ak-cet4-feature-map.html",
+  "input": "<repo>\\docs\\architecture\\ak-cet4-feature-map.tree.json",
+  "output": "<repo>\\docs\\architecture\\ak-cet4-feature-map.html",
   "specification": {
     "sha256": "1adc790677a0e2c81514e466d3a56840964aa6578804ff69b509729b31c555b5",
     "bytes": 12934

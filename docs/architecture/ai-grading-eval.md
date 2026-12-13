@@ -89,14 +89,15 @@ tokens spent on report prose.
 ## Harness
 
 `packages/cet4_core/tool/ai_grade_eval/` builds the real prompt per item, calls
-each judge through the local magpie gateway, parses the reply with the shipped
+each judge through an OpenAI-compatible gateway that serves
+`POST /v1/chat/completions`, parses the reply with the shipped
 `AiGradeParser`, and writes `rows.jsonl`, `summary.json` and `tables.md`.
 
 ```bash
 cd packages/cet4_core
 dart run tool/ai_grade_eval/run_eval.dart reply-fixtures   # parser fuzz table
 dart run tool/ai_grade_eval/run_eval.dart run --limit 60 --concurrency 16 \
-  --judges 'a6/gpt-6.1-sol@low,a6/deepseek-v4.1-flash-1017@low'
+  --judges '<model>@<effort>,<model>@<effort>'
 ```
 
 Decisions that make the number mean what it says:
@@ -353,15 +354,21 @@ smallest of the three.
 
 ## Reproducing
 
-The harness needs a running magpie gateway (`http://127.0.0.1:3425` by default,
-override with `AK_CET4_EVAL_GATEWAY`) and a gateway key from
-`~/.config/magpie/caller-keys.json` (or `AK_CET4_EVAL_GATEWAY_KEY`). Runs write
+The harness needs an OpenAI-compatible gateway that serves
+`POST /v1/chat/completions`. Set `AK_CET4_EVAL_GATEWAY` (or `OPENAI_BASE_URL`)
+to its base URL and `AK_CET4_EVAL_GATEWAY_KEY` (or `OPENAI_API_KEY`) to its key.
+Both are required; the harness has no localhost default. Pass the gateway's own
+model names to `--judges`, one per judge, optionally suffixed with `@effort`;
+the harness does not assume any provider aliases. Runs write
 under `.cache/ai-grade-eval/`, which is git-ignored; the corpus, fixtures, harness
 and this report are the committed artifacts.
 
 ```bash
 cd packages/cet4_core
 dart run tool/ai_grade_eval/run_eval.dart reply-fixtures
+dart run tool/ai_grade_eval/run_eval.dart run \
+          --judges '<model>@<effort>,<model>@<effort>' \
+          --limit 60 --concurrency 16
 dart test test/ai_grade_calibration_corpus_test.dart \
           test/ai_grade_prompt_variants_test.dart \
           test/grading_metrics_test.dart
