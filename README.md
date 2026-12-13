@@ -101,7 +101,7 @@ flutter analyze
 flutter test --timeout 45s
 ```
 
-当前仓库测试覆盖 `50` 项 `cet4_core` 核心单元测试、`64` 项 `ak_cet4` Flutter 测试与 `18` 项 Python 语料管线测试。若需重新生成 README 截图，可在 `apps/ak_cet4` 设置 `AK_CET4_SCREENSHOT_DIR` 后运行 `flutter test --timeout 45s tool/capture_readme_screenshots_test.dart`。
+当前仓库测试覆盖 `126` 项 `cet4_core` 核心单元测试、`88` 项 `ak_cet4` Flutter 测试与 `18` 项 Python 语料管线测试。若需重新生成 README 截图，可在 `apps/ak_cet4` 设置 `AK_CET4_SCREENSHOT_DIR` 后运行 `flutter test --timeout 45s tool/capture_readme_screenshots_test.dart`。
 
 ### Windows 端到端隔离验证（`verify.ps1`）
 
@@ -114,7 +114,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File $Verify drive -RunId $Ru
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File $Verify cleanup -RunId $RunId
 ```
 
-该脚本验证 `70` 份真实打包试卷的选卷、Strict Mock 开考、写作输入、返回重进恢复以及 Drift SQLite Schema v2 六表落盘快照。
+该脚本验证 `70` 份真实打包试卷的选卷、Strict Mock 开考、写作输入、返回重进恢复以及 Drift SQLite Schema v4 六表落盘快照。
 
 ### B 站音频拉取与播放验证
 
@@ -127,13 +127,18 @@ flutter test tool/verify_bili_playback.dart
 
 ### TLC 状态机形式化验证
 
-`ExamReducer` 状态机的 TLA+ 规格位于 [.agents/skills/verify-exam-engine/model/ExamReducer.tla](.agents/skills/verify-exam-engine/model/ExamReducer.tla) 与 [ExamReducer.cfg](.agents/skills/verify-exam-engine/model/ExamReducer.cfg)。在受限配置下，TLC 已穷举校验 `304,568` 个生成状态与 `52,452` 个去重状态（搜索深度 `14`），8 项状态不变量全部通过，完整输出收据保存在 [tlc.out](.agents/skills/verify-exam-engine/receipts/tlc.out)。本地需安装 Java 11 及以上版本与 `tla2tools.jar`。
+`ExamReducer` 状态机的 TLA+ 规格位于 [.agents/skills/verify-exam-engine/model/ExamReducer.tla](.agents/skills/verify-exam-engine/model/ExamReducer.tla) 与 [ExamReducer.cfg](.agents/skills/verify-exam-engine/model/ExamReducer.cfg)。在受限配置下，TLC 已穷举校验 `1,925,128` 个生成状态与 `280,788` 个去重状态（搜索深度 `16`），8 项状态不变量全部通过，完整输出收据保存在 [tlc.out](.agents/skills/verify-exam-engine/receipts/tlc.out)。本地需安装 Java 11 及以上版本与 `tla2tools.jar`。
 
 ```bash
 java -XX:+UseParallelGC -cp <path-to-tla2tools.jar> tlc2.TLC -config .agents/skills/verify-exam-engine/model/ExamReducer.cfg .agents/skills/verify-exam-engine/model/ExamReducer.tla
 cd packages/cet4_core
 dart test test/engine_test.dart
 ```
+
+### 架构决策与审查记录
+
+- **[docs/architecture/adr/](docs/architecture/adr/)** 按 ADR 记录了核心与壳层分离、`ExamReducer` 状态机、AI 回填评分、710 分制合成、Drift Schema v4 持久化、语料管线与 B 站音频拉取这些承重决策及其后果。
+- **[docs/architecture/defect-backlog.md](docs/architecture/defect-backlog.md)** 是 2026-12-13 全仓正确性审查（三组并行审查加一名独立复核者）的按严重度排序缺陷与回归测试清单。
 
 ### 发布与 CI 工作流
 

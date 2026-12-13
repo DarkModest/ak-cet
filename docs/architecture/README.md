@@ -1,5 +1,16 @@
 # Architecture artifacts
 
+- `adr/` — architecture decision records for the load-bearing choices, each
+  confirmed against the code by the 2026-12-13 correctness review.
+  - `0001-pure-dart-core-ports.md` — why the domain core has no Flutter import.
+  - `0002-exam-reducer-state-machine.md` — one reducer, TLA+ model, TLC receipt.
+  - `0003-ai-paste-back-grading.md` — subjective scores come only from a pasted reply.
+  - `0004-scorecard-composes-710.md` — objective grading and 710 composition are separate.
+  - `0005-drift-schema-v4-persistence.md` — one SQLite store at schema v4.
+  - `0006-corpus-pipeline.md` — canonical `papers/`, strict validation, mirrored assets.
+  - `0007-bilibili-audio-fetch.md` — tier fallback and ranged resume.
+- `defect-backlog.md` — prioritised defects and regression tests from the
+  2026-12-13 review, with the findings the reconciler rejected left out.
 - `ai-grading-eval.md` — calibration corpus, judge grid, per-band score error, and the prompt comparison behind the AI grading contract.
 - `ak-cet4-feature-map.tree.json` — Archify tree specification for the repository feature map.
 - `ak-cet4-feature-map.html` — generated interactive feature map (Archify 3.3.4, showcase profile).
