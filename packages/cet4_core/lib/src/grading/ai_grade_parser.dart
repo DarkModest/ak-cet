@@ -64,11 +64,12 @@ final class AiGradeRejected extends AiGradeParseResult {
 ///
 /// The assistant is not trusted to format anything else exactly: prose before
 /// the block, after it, or between several blocks is ignored. Only a fenced
-/// block whose JSON names [AiGradeContract.schema] is read, and the first such
-/// block wins. A section outside the attempt's scope is ignored, so a
-/// write-only practice run accepts a block that also carries a translation
-/// score. `notes` is informational and is dropped rather than rejected when it
-/// is not a string.
+/// block whose JSON names [AiGradeContract.schema] is read, and the block
+/// nearest the end of the reply wins, so a revised block supersedes an earlier
+/// one. A section outside the attempt's scope is ignored, so a write-only
+/// practice run accepts a block that also carries a translation score. `notes`
+/// is informational and is dropped rather than rejected when it is not a
+/// string.
 abstract final class AiGradeParser {
   static final RegExp _fence = RegExp(r'```[^\n`]*\n([\s\S]*?)```');
 
