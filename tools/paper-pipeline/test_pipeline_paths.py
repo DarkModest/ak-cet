@@ -66,11 +66,12 @@ class PipelinePathsTests(unittest.TestCase):
             ]
             for path in repo_paths:
                 self.assertTrue(path.is_relative_to(expected_root), f"{path} not under {expected_root}")
+                # Only the path relative to the checkout can reveal a hardcoded
+                # user or machine token. The absolute form always contains the
+                # checkout root, which itself may live under a user profile.
                 rel_lower = str(path.relative_to(expected_root)).lower()
-                self.assertNotIn(BANNED_REPO_TOKEN.lower(), rel_lower)
-                path_lower = str(path).lower()
-                for token in (*BANNED_USER_TOKENS, ".gemini"):
-                    self.assertNotIn(token.lower(), path_lower)
+                for token in (*BANNED_USER_TOKENS, BANNED_REPO_TOKEN, ".gemini"):
+                    self.assertNotIn(token.lower(), rel_lower)
 
             soffice_lower = str(convert_docs.DEFAULT_SOFFICE).lower()
             for token in (*BANNED_USER_TOKENS, ".gemini", BANNED_REPO_TOKEN):
