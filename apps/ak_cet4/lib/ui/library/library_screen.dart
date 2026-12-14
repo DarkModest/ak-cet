@@ -1587,8 +1587,13 @@ class _SelectedPaperPanelState extends State<_SelectedPaperPanel> {
     ReadingSubType.match,
     ReadingSubType.careful,
   };
-  bool _countUpTimer = true;
-  bool _instantReveal = false;
+  bool? _countUpTimerOverride;
+  bool? _instantRevealOverride;
+
+  bool get _countUpTimer =>
+      _countUpTimerOverride ?? widget.controller.prefs.showTimerInPractice;
+  bool get _instantReveal =>
+      _instantRevealOverride ?? widget.controller.prefs.instantRevealInPractice;
 
   bool get _hasListening => widget.summary.listeningSource is! NoListening;
 
@@ -1601,8 +1606,6 @@ class _SelectedPaperPanelState extends State<_SelectedPaperPanel> {
       SectionKind.reading,
       SectionKind.translation,
     };
-    _countUpTimer = widget.controller.prefs.showTimerInPractice;
-    _instantReveal = widget.controller.prefs.instantRevealInPractice;
   }
 
   @override
@@ -1770,7 +1773,7 @@ class _SelectedPaperPanelState extends State<_SelectedPaperPanel> {
                   title: Text(s.countUpTimerLabel),
                   value: _countUpTimer,
                   onChanged: (bool value) =>
-                      setState(() => _countUpTimer = value),
+                      setState(() => _countUpTimerOverride = value),
                 ),
                 SwitchListTile(
                   dense: true,
@@ -1778,7 +1781,7 @@ class _SelectedPaperPanelState extends State<_SelectedPaperPanel> {
                   title: Text(s.instantAnswerRevealLabel),
                   value: _instantReveal,
                   onChanged: (bool value) =>
-                      setState(() => _instantReveal = value),
+                      setState(() => _instantRevealOverride = value),
                 ),
                 const SizedBox(height: 12),
                 OutlinedButton.icon(

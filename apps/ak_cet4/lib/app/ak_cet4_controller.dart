@@ -178,6 +178,12 @@ final class AkCet4Controller extends ChangeNotifier {
       return;
     }
     final int epoch = ++_sessionEpoch;
+    ++_audioFetchEpoch;
+    _completeActiveFetch();
+    _isFetchingAudio = false;
+    _audioFetchEvent = null;
+    unawaited(_audioFetchSub?.cancel());
+    _audioFetchSub = null;
     _isLoading = true;
     _errorMessage = null;
     notifyListeners();
@@ -357,6 +363,12 @@ final class AkCet4Controller extends ChangeNotifier {
     final ExamController? prev = _examController;
     final ExamState? state = prev?.state;
     final PaperId? activeId = state?.paper?.summary.id;
+    final StreamSubscription<ExamState>? prevStateSub = _examStateSub;
+    final StreamSubscription<ExamEvent>? prevEventSub = _examEventSub;
+    final StreamSubscription<AudioFetchEvent>? prevFetchSub = _audioFetchSub;
+    _examStateSub = null;
+    _examEventSub = null;
+    _audioFetchSub = null;
     _tickerTimer?.cancel();
     _tickerTimer = null;
     _examController = null;
@@ -364,24 +376,28 @@ final class AkCet4Controller extends ChangeNotifier {
     _completeActiveFetch();
     notifyListeners();
 
+    // Tear down only the controller and subscriptions captured above. A new
+    // exam may start while a persist or pause await is in flight, and must not
+    // lose its own controller or subscriptions to this cleanup.
+    unawaited(prevStateSub?.cancel());
+    unawaited(prevEventSub?.cancel());
+    unawaited(prevFetchSub?.cancel());
+    prev?.dispose();
+
     if (state != null &&
         (state.phase is RunningPhase || state.phase is PausedVeilPhase)) {
       await _persistSnapshot(state);
     }
-    await audioEngine.pause();
-    await _audioFetchSub?.cancel();
-    _audioFetchSub = null;
-    await _examStateSub?.cancel();
-    _examStateSub = null;
-    await _examEventSub?.cancel();
-    _examEventSub = null;
-    prev?.dispose();
-    _examListeningKeys.clear();
-    _examReadingKeys.clear();
-    _clearAiGrade();
     if (_disposed || exitEpoch != _sessionEpoch) {
       return;
     }
+    await audioEngine.pause();
+    if (_disposed || exitEpoch != _sessionEpoch) {
+      return;
+    }
+    _examListeningKeys.clear();
+    _examReadingKeys.clear();
+    _clearAiGrade();
     if (activeId != null && state?.phase is! GradedPhase) {
       final ActiveSessionSnapshot? resumed = await storage.loadActiveSession(
         activeId,
@@ -390,6 +406,15 @@ final class AkCet4Controller extends ChangeNotifier {
         return;
       }
       _pendingResume = resumed;
+      notifyListeners();
+    } else {
+      final ActiveSessionSnapshot? latest = await _findLatestActiveSnapshot(
+        _papers,
+      );
+      if (_disposed || exitEpoch != _sessionEpoch) {
+        return;
+      }
+      _pendingResume = latest;
       notifyListeners();
     }
   }
@@ -552,6 +577,16 @@ final class AkCet4Controller extends ChangeNotifier {
 
   Future<void> loadLocalAudioFile(String filePath) async {
     if (_disposed) {
+      return;
+    }
+    // A local file is an explicit user choice: invalidate any in-flight Bili
+    // prefetch so its late completion cannot replace this file.
+    final int localEpoch = ++_audioFetchEpoch;
+    _completeActiveFetch();
+    _isFetchingAudio = false;
+    unawaited(_audioFetchSub?.cancel());
+    _audioFetchSub = null;
+    if (_disposed || localEpoch != _audioFetchEpoch) {
       return;
     }
     _audioFetchEvent = AudioFetchCompleted(localPath: filePath);
@@ -920,8 +955,7 @@ final class AkCet4Controller extends ChangeNotifier {
     PaperId paperId,
   ) async {
     try {
-      await storage.saveAttempt(record);
-      await storage.clearActiveSession(paperId);
+      await storage.saveAttemptAndClearActiveSession(record, paperId);
     } catch (error) {
       if (!_disposed) {
         _errorMessage = strings.failedToSaveAttempt(error);

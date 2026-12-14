@@ -37,10 +37,70 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
   static const String _audioCacheFolderName = 'ak_cet4_audio';
 
   static const List<int> _mixinKeyEncTab = <int>[
-    46, 47, 18, 2, 53, 8, 23, 32, 15, 50, 10, 31, 58, 3, 45, 35,
-    27, 43, 5, 49, 33, 9, 42, 19, 29, 28, 14, 39, 12, 38, 41, 13,
-    37, 48, 7, 16, 24, 55, 40, 61, 26, 17, 0, 1, 60, 51, 30, 4,
-    22, 25, 54, 21, 56, 59, 6, 63, 57, 62, 11, 36, 20, 34, 44, 52,
+    46,
+    47,
+    18,
+    2,
+    53,
+    8,
+    23,
+    32,
+    15,
+    50,
+    10,
+    31,
+    58,
+    3,
+    45,
+    35,
+    27,
+    43,
+    5,
+    49,
+    33,
+    9,
+    42,
+    19,
+    29,
+    28,
+    14,
+    39,
+    12,
+    38,
+    41,
+    13,
+    37,
+    48,
+    7,
+    16,
+    24,
+    55,
+    40,
+    61,
+    26,
+    17,
+    0,
+    1,
+    60,
+    51,
+    30,
+    4,
+    22,
+    25,
+    54,
+    21,
+    56,
+    59,
+    6,
+    63,
+    57,
+    62,
+    11,
+    36,
+    20,
+    34,
+    44,
+    52,
   ];
 
   static final RegExp _wbiFilterRe = RegExp(r"[!'()*]");
@@ -75,8 +135,9 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
       }
     }
     final String mixinFull = mixinBuf.toString();
-    final String mixinKey =
-        mixinFull.length >= 32 ? mixinFull.substring(0, 32) : mixinFull;
+    final String mixinKey = mixinFull.length >= 32
+        ? mixinFull.substring(0, 32)
+        : mixinFull;
     final int wts =
         wtsOverride ?? (DateTime.now().millisecondsSinceEpoch ~/ 1000);
     final Map<String, String> signed = <String, String>{
@@ -177,11 +238,8 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
               referer: referer,
               cookie: cookie,
             ),
-            () => _resolveTier3MobileHtml(
-              bvid: bvid,
-              page: page,
-              cookie: cookie,
-            ),
+            () =>
+                _resolveTier3MobileHtml(bvid: bvid, page: page, cookie: cookie),
           ];
 
       final List<String> tierLabels = <String>[
@@ -268,9 +326,7 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
     try {
       final Response<dynamic> spiRes = await _dio.get<dynamic>(
         'https://api.bilibili.com/x/frontend/finger/spi',
-        options: Options(
-          headers: _desktopHeaders(referer: referer),
-        ),
+        options: Options(headers: _desktopHeaders(referer: referer)),
       );
       final Map<String, dynamic>? root = _asJsonMap(spiRes.data);
       final Map<String, dynamic>? data = _asJsonMap(root?['data']);
@@ -566,6 +622,20 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
     }
 
     final bool isAppend = status == 206 && offset > 0;
+    if (isAppend) {
+      final int? rangeStart = _contentRangeStart(
+        response.headers.value(HttpHeaders.contentRangeHeader),
+      );
+      if (rangeStart != offset) {
+        if (partFile.existsSync()) {
+          partFile.deleteSync();
+        }
+        throw StateError(
+          'Content-Range start ${rangeStart ?? 'missing'} does not match '
+          'requested offset $offset',
+        );
+      }
+    }
     if (!isAppend) {
       offset = 0;
     }
@@ -648,13 +718,26 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
     );
   }
 
+  static int? _contentRangeStart(String? contentRange) {
+    if (contentRange == null) {
+      return null;
+    }
+    final RegExpMatch? match = RegExp(
+      r'^bytes\s+(\d+)-\d+/\d+$',
+      caseSensitive: false,
+    ).firstMatch(contentRange.trim());
+    return match == null ? null : int.tryParse(match.group(1)!);
+  }
+
   static int? _resolveTotalBytes({
     required Headers headers,
     required int offset,
     required bool isPartial,
   }) {
     if (isPartial) {
-      final String? contentRange = headers.value(HttpHeaders.contentRangeHeader);
+      final String? contentRange = headers.value(
+        HttpHeaders.contentRangeHeader,
+      );
       if (contentRange != null) {
         final int slashIndex = contentRange.lastIndexOf('/');
         if (slashIndex >= 0 && slashIndex + 1 < contentRange.length) {
@@ -717,7 +800,9 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
           .toList();
       audioStreams.sort(
         (Map<String, dynamic> a, Map<String, dynamic> b) =>
-            (_asInt(a['bandwidth']) ?? 0).compareTo(_asInt(b['bandwidth']) ?? 0),
+            (_asInt(a['bandwidth']) ?? 0).compareTo(
+              _asInt(b['bandwidth']) ?? 0,
+            ),
       );
       for (final Map<String, dynamic> stream in audioStreams) {
         addUrl(stream['baseUrl']);

@@ -11,10 +11,7 @@ import '../exam/option_badge.dart';
 enum _ReviewFilter { all, wrongOnly, flaggedOnly }
 
 class ResultsScreen extends StatefulWidget {
-  const ResultsScreen({
-    super.key,
-    required this.controller,
-  });
+  const ResultsScreen({super.key, required this.controller});
 
   final AkCet4Controller controller;
 
@@ -50,8 +47,9 @@ class _ResultsScreenState extends State<ResultsScreen> {
     if (existing != null) {
       return existing;
     }
-    final TextEditingController created =
-        TextEditingController(text: initialText);
+    final TextEditingController created = TextEditingController(
+      text: initialText,
+    );
     _keyControllers[num.value] = created;
     return created;
   }
@@ -79,10 +77,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                   children: <Widget>[
                     Text(
                       s.noGradedResults,
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: tokens.textPrimary,
-                      ),
+                      style: TextStyle(fontSize: 16, color: tokens.textPrimary),
                     ),
                     const SizedBox(height: 12),
                     FilledButton(
@@ -102,9 +97,16 @@ class _ResultsScreenState extends State<ResultsScreen> {
         final SectionScorecard scorecard = view.scorecard;
 
         final List<_EditableKeyTarget> missingKeyTargets =
-            _collectMissingKeyTargets(paper, result.hasAudio, s);
-        final bool showUserKeys =
-            _showUserKeysOverride ?? missingKeyTargets.isNotEmpty;
+            _collectMissingKeyTargets(
+              paper,
+              result.hasAudio,
+              s,
+              controller.activeUserKeys,
+            );
+        if (missingKeyTargets.isNotEmpty && _showUserKeysOverride == null) {
+          _showUserKeysOverride = true;
+        }
+        final bool showUserKeys = _showUserKeysOverride ?? false;
 
         return Scaffold(
           backgroundColor: tokens.bgPage,
@@ -273,9 +275,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
       ExportCancelled() => s.exportCancelled,
       ExportFailed(:final String message) => s.exportFailed(message),
     };
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _handleCopyPrompt(
@@ -287,11 +288,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
     if (!context.mounted) {
       return;
     }
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(s.aiPromptCopied),
-      ),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(s.aiPromptCopied)));
   }
 
   /// The score card.
@@ -359,7 +357,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
               ),
             ],
           ),
-          if (scope.showsTotal710 && scorecard.total710Text == null) ...<Widget>[
+          if (scope.showsTotal710 &&
+              scorecard.total710Text == null) ...<Widget>[
             const SizedBox(height: 12),
             Container(
               padding: const EdgeInsets.all(10),
@@ -427,10 +426,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
               ),
               child: Text(
                 s.noObjectiveKeysWarning,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: tokens.statusError,
-                ),
+                style: TextStyle(fontSize: 12, color: tokens.statusError),
               ),
             ),
           ],
@@ -442,8 +438,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
               final int cols = width >= 720
                   ? 4
                   : width >= 420
-                      ? 2
-                      : 1;
+                  ? 2
+                  : 1;
               final double itemWidth = (width - spacing * (cols - 1)) / cols;
               return Wrap(
                 spacing: spacing,
@@ -482,8 +478,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
     final String tierLabel = total >= 500
         ? s.tierStrong
         : total >= 425
-            ? s.tierPassing
-            : s.tierBelow;
+        ? s.tierPassing
+        : s.tierBelow;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -535,9 +531,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
               _buildTag(
                 label: tierLabel,
                 fg: totalColor,
-                bg: total >= 425
-                    ? tokens.statusPassBg
-                    : tokens.statusErrorBg,
+                bg: total >= 425 ? tokens.statusPassBg : tokens.statusErrorBg,
               ),
             ],
           ),
@@ -563,11 +557,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
           ),
         ),
         const SizedBox(height: 4),
-        _buildTag(
-          label: scope.label,
-          fg: tokens.accent,
-          bg: tokens.accentTint,
-        ),
+        _buildTag(label: scope.label, fg: tokens.accent, bg: tokens.accentTint),
       ],
     );
   }
@@ -600,7 +590,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
         value = score.points710Ratio!;
         // A subjective tile names no hit count: its points came from the AI's
         // 15-point score, which its own card shows in full.
-        detail = score.section == SectionKind.writing ||
+        detail =
+            score.section == SectionKind.writing ||
                 score.section == SectionKind.translation
             ? ''
             : s.correctCountDetail(score.correct, score.graded);
@@ -628,10 +619,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(
-            label,
-            style: TextStyle(fontSize: 11, color: tokens.textMuted),
-          ),
+          Text(label, style: TextStyle(fontSize: 11, color: tokens.textMuted)),
           Text(
             value,
             style: AkCet4Theme.tabularStyle(
@@ -703,8 +691,9 @@ class _ResultsScreenState extends State<ResultsScreen> {
     AppStrings s,
   ) {
     final List<_EditableKeyTarget> allTargets = _collectAllKeyTargets(paper, s);
-    final List<_EditableKeyTarget> displayTargets =
-        missingTargets.isNotEmpty ? missingTargets : allTargets;
+    final List<_EditableKeyTarget> displayTargets = missingTargets.isNotEmpty
+        ? missingTargets
+        : allTargets;
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -782,8 +771,10 @@ class _ResultsScreenState extends State<ResultsScreen> {
   ) {
     final String currentVal =
         controller.activeUserKeys[target.num] ?? target.builtInKey;
-    final TextEditingController textController =
-        _controllerForKey(target.num, currentVal);
+    final TextEditingController textController = _controllerForKey(
+      target.num,
+      currentVal,
+    );
 
     return Container(
       width: 136,
@@ -982,8 +973,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
               Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton.icon(
-                  onPressed: () =>
-                      setState(() => _showAiReply = !_showAiReply),
+                  onPressed: () => setState(() => _showAiReply = !_showAiReply),
                   icon: Icon(
                     _showAiReply
                         ? Icons.visibility_off_outlined
@@ -1008,10 +998,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
     );
   }
 
-  Future<void> _applyAiGrade(
-    AkCet4Controller controller,
-    AppStrings s,
-  ) async {
+  Future<void> _applyAiGrade(AkCet4Controller controller, AppStrings s) async {
     setState(() {
       _applyingAiGrade = true;
       _aiGradeError = null;
@@ -1025,8 +1012,11 @@ class _ResultsScreenState extends State<ResultsScreen> {
     setState(() {
       _applyingAiGrade = false;
       _aiGradeError = switch (result) {
-        AiGradeRejected(:final AiGradeRejection reason,
-            :final String field, :final String detail) =>
+        AiGradeRejected(
+          :final AiGradeRejection reason,
+          :final String field,
+          :final String detail,
+        ) =>
           s.aiGradeRejected(reason, field, detail),
         AiGradeAccepted() => null,
       };
@@ -1153,9 +1143,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                 final Widget draftBox = _buildComparisonPane(
                   tokens,
                   label: s.yourResponseLabel,
-                  text: draft.trim().isEmpty
-                      ? s.noResponsePlaceholder
-                      : draft,
+                  text: draft.trim().isEmpty ? s.noResponsePlaceholder : draft,
                 );
                 final Widget refBox = _buildComparisonPane(
                   tokens,
@@ -1431,21 +1419,22 @@ class _ResultsScreenState extends State<ResultsScreen> {
     final Color statusFg = detail.isCorrect == true
         ? tokens.statusPass
         : detail.isCorrect == false
-            ? tokens.statusError
-            : tokens.textSecondary;
+        ? tokens.statusError
+        : tokens.textSecondary;
     final Color statusBg = detail.isCorrect == true
         ? tokens.statusPassBg
         : detail.isCorrect == false
-            ? tokens.statusErrorBg
-            : tokens.bgSubtle;
+        ? tokens.statusErrorBg
+        : tokens.bgSubtle;
     final String statusText = detail.isCorrect == true
         ? s.statusCorrect
         : detail.isCorrect == false
-            ? s.statusWrong
-            : s.statusNoKey;
+        ? s.statusWrong
+        : s.statusNoKey;
     final String userStr = detail.userAnswer.isEmpty ? '—' : detail.userAnswer;
-    final String keyStr =
-        detail.correctAnswer.isEmpty ? '?' : detail.correctAnswer;
+    final String keyStr = detail.correctAnswer.isEmpty
+        ? '?'
+        : detail.correctAnswer;
 
     return Container(
       decoration: BoxDecoration(
@@ -1591,7 +1580,11 @@ class _ResultsScreenState extends State<ResultsScreen> {
           stmt != null && stmt.stem.isNotEmpty
               ? stmt.stem
               : s.matchingStatementUnavailable,
-          style: TextStyle(fontSize: 13, height: 1.5, color: tokens.textPrimary),
+          style: TextStyle(
+            fontSize: 13,
+            height: 1.5,
+            color: tokens.textPrimary,
+          ),
         );
       case ReadingSubType.cloze:
         final ClozeSection? cloze = paper.cloze;
@@ -1670,10 +1663,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                 Expanded(
                   child: Text(
                     q.options[i],
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: tokens.textSecondary,
-                    ),
+                    style: TextStyle(fontSize: 12, color: tokens.textSecondary),
                   ),
                 ),
               ],
@@ -1696,11 +1686,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
       ),
       child: Text(
         label,
-        style: TextStyle(
-          fontSize: 11,
-          fontWeight: FontWeight.w600,
-          color: fg,
-        ),
+        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: fg),
       ),
     );
   }
@@ -1709,9 +1695,14 @@ class _ResultsScreenState extends State<ResultsScreen> {
     ExamPaper paper,
     bool hasAudio,
     AppStrings s,
+    Map<QuestionNum, String> userKeys,
   ) {
     return _collectAllKeyTargets(paper, s, includeListening: hasAudio)
-        .where((_EditableKeyTarget t) => t.builtInKey.trim().isEmpty)
+        .where(
+          (_EditableKeyTarget t) =>
+              t.builtInKey.trim().isEmpty &&
+              (userKeys[t.num] ?? '').trim().isEmpty,
+        )
         .toList();
   }
 

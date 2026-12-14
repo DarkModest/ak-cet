@@ -34,11 +34,11 @@ final class DriftAppStoragePort implements AppStoragePort {
 
   @override
   Future<ActiveSessionSnapshot?> loadActiveSession(PaperId paperId) async {
-    final ActiveSession? row = await (database.select(database.activeSessions)
-          ..where(
-            ($ActiveSessionsTable t) => t.paperId.equals(paperId.value),
-          ))
-        .getSingleOrNull();
+    final ActiveSession? row =
+        await (database.select(database.activeSessions)..where(
+              ($ActiveSessionsTable t) => t.paperId.equals(paperId.value),
+            ))
+            .getSingleOrNull();
     if (row == null) {
       return null;
     }
@@ -50,8 +50,9 @@ final class DriftAppStoragePort implements AppStoragePort {
         SectionKind.values,
         SectionKind.writing,
       ),
-      activeQuestion:
-          row.activeQuestion == null ? null : QuestionNum(row.activeQuestion!),
+      activeQuestion: row.activeQuestion == null
+          ? null
+          : QuestionNum(row.activeQuestion!),
       activeReadingSubType: _decodeEnumOrDefault(
         row.activeReadingSubType,
         ReadingSubType.values,
@@ -74,44 +75,48 @@ final class DriftAppStoragePort implements AppStoragePort {
 
   @override
   Future<void> saveActiveSession(ActiveSessionSnapshot snapshot) async {
-    await database.into(database.activeSessions).insertOnConflictUpdate(
-      ActiveSessionsCompanion.insert(
-        paperId: snapshot.paperId.value,
-        modeJson: _encodeSessionMode(snapshot.mode),
-        currentSection: snapshot.currentSection.name,
-        activeQuestion: Value<int?>(snapshot.activeQuestion?.value),
-        activeReadingSubType: snapshot.activeReadingSubType.name,
-        activeCarefulPassage: snapshot.activeCarefulPassage,
-        sectionOrderJson: _encodeSectionOrder(snapshot.sectionOrder),
-        sectionElapsedJson: _encodeSectionElapsed(snapshot.sectionElapsed),
-        sectionSubmittedJson: _encodeSectionSubmitted(
-          snapshot.sectionSubmitted,
-        ),
-        writingDraft: snapshot.writingDraft,
-        translationDraft: snapshot.translationDraft,
-        listeningAnswersJson: _encodeQuestionAnswers(snapshot.listeningAnswers),
-        readingAnswersJson: _encodeQuestionAnswers(snapshot.readingAnswers),
-        eliminationsJson: _encodeEliminations(snapshot.eliminations),
-        flaggedQuestionsJson: _encodeQuestionSet(snapshot.flaggedQuestions),
-        revealedQuestionsJson: _encodeQuestionSet(snapshot.revealedQuestions),
-        savedAt: snapshot.savedAt.microsecondsSinceEpoch,
-      ),
-    );
+    await database
+        .into(database.activeSessions)
+        .insertOnConflictUpdate(
+          ActiveSessionsCompanion.insert(
+            paperId: snapshot.paperId.value,
+            modeJson: _encodeSessionMode(snapshot.mode),
+            currentSection: snapshot.currentSection.name,
+            activeQuestion: Value<int?>(snapshot.activeQuestion?.value),
+            activeReadingSubType: snapshot.activeReadingSubType.name,
+            activeCarefulPassage: snapshot.activeCarefulPassage,
+            sectionOrderJson: _encodeSectionOrder(snapshot.sectionOrder),
+            sectionElapsedJson: _encodeSectionElapsed(snapshot.sectionElapsed),
+            sectionSubmittedJson: _encodeSectionSubmitted(
+              snapshot.sectionSubmitted,
+            ),
+            writingDraft: snapshot.writingDraft,
+            translationDraft: snapshot.translationDraft,
+            listeningAnswersJson: _encodeQuestionAnswers(
+              snapshot.listeningAnswers,
+            ),
+            readingAnswersJson: _encodeQuestionAnswers(snapshot.readingAnswers),
+            eliminationsJson: _encodeEliminations(snapshot.eliminations),
+            flaggedQuestionsJson: _encodeQuestionSet(snapshot.flaggedQuestions),
+            revealedQuestionsJson: _encodeQuestionSet(
+              snapshot.revealedQuestions,
+            ),
+            savedAt: snapshot.savedAt.microsecondsSinceEpoch,
+          ),
+        );
   }
 
   @override
   Future<void> clearActiveSession(PaperId paperId) async {
-    await (database.delete(database.activeSessions)
-          ..where(
-            ($ActiveSessionsTable t) => t.paperId.equals(paperId.value),
-          ))
-        .go();
+    await (database.delete(
+      database.activeSessions,
+    )..where(($ActiveSessionsTable t) => t.paperId.equals(paperId.value))).go();
   }
 
   @override
   Future<List<AttemptRecord>> listAttempts({PaperId? paperId}) async {
-    final SimpleSelectStatement<$AttemptsTable, Attempt> query =
-        database.select(database.attempts);
+    final SimpleSelectStatement<$AttemptsTable, Attempt> query = database
+        .select(database.attempts);
     if (paperId != null) {
       query.where(($AttemptsTable t) => t.paperId.equals(paperId.value));
     }
@@ -142,34 +147,51 @@ final class DriftAppStoragePort implements AppStoragePort {
 
   @override
   Future<void> saveAttempt(AttemptRecord attempt) async {
-    await database.into(database.attempts).insertOnConflictUpdate(
-      AttemptsCompanion.insert(
-        id: attempt.id,
-        paperId: attempt.paperId.value,
-        paperTitle: attempt.paperTitle,
-        submittedAt: attempt.submittedAt.microsecondsSinceEpoch,
-        modeJson: _encodeSessionMode(attempt.mode),
-        resultJson: _encodeGradingResult(attempt.result),
-        totalElapsedMs: attempt.totalElapsed.value,
-        sectionElapsedJson: Value<String>(
-          _encodeSectionElapsed(attempt.sectionElapsed),
-        ),
-        writingDraft: attempt.writingDraft,
-        translationDraft: attempt.translationDraft,
-        listeningAnswersJson: _encodeQuestionAnswers(attempt.listeningAnswers),
-        readingAnswersJson: _encodeQuestionAnswers(attempt.readingAnswers),
-        aiGradeJson: Value<String?>(
-          attempt.aiGrade == null ? null : jsonEncode(attempt.aiGrade!.toJson()),
-        ),
-        aiReply: Value<String?>(attempt.aiReply),
-      ),
-    );
+    await database
+        .into(database.attempts)
+        .insertOnConflictUpdate(
+          AttemptsCompanion.insert(
+            id: attempt.id,
+            paperId: attempt.paperId.value,
+            paperTitle: attempt.paperTitle,
+            submittedAt: attempt.submittedAt.microsecondsSinceEpoch,
+            modeJson: _encodeSessionMode(attempt.mode),
+            resultJson: _encodeGradingResult(attempt.result),
+            totalElapsedMs: attempt.totalElapsed.value,
+            sectionElapsedJson: Value<String>(
+              _encodeSectionElapsed(attempt.sectionElapsed),
+            ),
+            writingDraft: attempt.writingDraft,
+            translationDraft: attempt.translationDraft,
+            listeningAnswersJson: _encodeQuestionAnswers(
+              attempt.listeningAnswers,
+            ),
+            readingAnswersJson: _encodeQuestionAnswers(attempt.readingAnswers),
+            aiGradeJson: Value<String?>(
+              attempt.aiGrade == null
+                  ? null
+                  : jsonEncode(attempt.aiGrade!.toJson()),
+            ),
+            aiReply: Value<String?>(attempt.aiReply),
+          ),
+        );
+  }
+
+  @override
+  Future<void> saveAttemptAndClearActiveSession(
+    AttemptRecord attempt,
+    PaperId paperId,
+  ) async {
+    await database.transaction(() async {
+      await saveAttempt(attempt);
+      await clearActiveSession(paperId);
+    });
   }
 
   @override
   Future<List<MistakeEntry>> listMistakes({PaperId? paperId}) async {
-    final SimpleSelectStatement<$MistakesTable, Mistake> query =
-        database.select(database.mistakes);
+    final SimpleSelectStatement<$MistakesTable, Mistake> query = database
+        .select(database.mistakes);
     if (paperId != null) {
       query.where(($MistakesTable t) => t.paperId.equals(paperId.value));
     }
@@ -177,8 +199,8 @@ final class DriftAppStoragePort implements AppStoragePort {
       ($MistakesTable t) => OrderingTerm.desc(t.recordedAt),
     ]);
     final List<Mistake> rows = await query.get();
-    final Map<String, SectionKind> sectionByName =
-        SectionKind.values.asNameMap();
+    final Map<String, SectionKind> sectionByName = SectionKind.values
+        .asNameMap();
     final List<MistakeEntry> entries = <MistakeEntry>[];
     for (final Mistake row in rows) {
       final SectionKind? section = sectionByName[row.section];
@@ -204,19 +226,21 @@ final class DriftAppStoragePort implements AppStoragePort {
 
   @override
   Future<void> upsertMistake(MistakeEntry entry) async {
-    await database.into(database.mistakes).insertOnConflictUpdate(
-      MistakesCompanion.insert(
-        id: entry.id,
-        paperId: entry.paperId.value,
-        section: entry.section.name,
-        questionNum: entry.questionNum.value,
-        userAnswer: Value<String?>(entry.userAnswer),
-        correctAnswer: entry.correctAnswer,
-        recordedAt: entry.recordedAt.microsecondsSinceEpoch,
-        wrongCount: entry.wrongCount,
-        mastered: entry.mastered,
-      ),
-    );
+    await database
+        .into(database.mistakes)
+        .insertOnConflictUpdate(
+          MistakesCompanion.insert(
+            id: entry.id,
+            paperId: entry.paperId.value,
+            section: entry.section.name,
+            questionNum: entry.questionNum.value,
+            userAnswer: Value<String?>(entry.userAnswer),
+            correctAnswer: entry.correctAnswer,
+            recordedAt: entry.recordedAt.microsecondsSinceEpoch,
+            wrongCount: entry.wrongCount,
+            mastered: entry.mastered,
+          ),
+        );
   }
 
   @override
@@ -228,9 +252,10 @@ final class DriftAppStoragePort implements AppStoragePort {
 
   @override
   Future<UserPreferences> loadPreferences() async {
-    final Preference? row = await (database.select(database.preferences)
-          ..where(($PreferencesTable t) => t.id.equals(_preferencesRowId)))
-        .getSingleOrNull();
+    final Preference? row =
+        await (database.select(database.preferences)
+              ..where(($PreferencesTable t) => t.id.equals(_preferencesRowId)))
+            .getSingleOrNull();
     if (row == null) {
       return const UserPreferences();
     }
@@ -246,24 +271,26 @@ final class DriftAppStoragePort implements AppStoragePort {
 
   @override
   Future<void> savePreferences(UserPreferences prefs) async {
-    await database.into(database.preferences).insertOnConflictUpdate(
-      PreferencesCompanion.insert(
-        id: const Value<int>(_preferencesRowId),
-        darkMode: prefs.darkMode,
-        fontScale: prefs.fontScale,
-        defaultPlaybackSpeed: prefs.defaultPlaybackSpeed,
-        showTimerInPractice: prefs.showTimerInPractice,
-        instantRevealInPractice: prefs.instantRevealInPractice,
-        language: Value<String>(prefs.language.code),
-      ),
-    );
+    await database
+        .into(database.preferences)
+        .insertOnConflictUpdate(
+          PreferencesCompanion.insert(
+            id: const Value<int>(_preferencesRowId),
+            darkMode: prefs.darkMode,
+            fontScale: prefs.fontScale,
+            defaultPlaybackSpeed: prefs.defaultPlaybackSpeed,
+            showTimerInPractice: prefs.showTimerInPractice,
+            instantRevealInPractice: prefs.instantRevealInPractice,
+            language: Value<String>(prefs.language.code),
+          ),
+        );
   }
 
   @override
   Future<Map<QuestionNum, String>> loadUserKeys(PaperId paperId) async {
-    final List<UserKey> rows = await (database.select(database.userKeys)
-          ..where(($UserKeysTable t) => t.paperId.equals(paperId.value)))
-        .get();
+    final List<UserKey> rows = await (database.select(
+      database.userKeys,
+    )..where(($UserKeysTable t) => t.paperId.equals(paperId.value))).get();
     if (rows.isEmpty) {
       return const <QuestionNum, String>{};
     }
@@ -280,33 +307,30 @@ final class DriftAppStoragePort implements AppStoragePort {
     Map<QuestionNum, String> keys,
   ) async {
     await database.transaction(() async {
-      await (database.delete(database.userKeys)
-            ..where(($UserKeysTable t) => t.paperId.equals(paperId.value)))
-          .go();
+      await (database.delete(
+        database.userKeys,
+      )..where(($UserKeysTable t) => t.paperId.equals(paperId.value))).go();
       if (keys.isEmpty) {
         return;
       }
       await database.batch((Batch batch) {
-        batch.insertAll(
-          database.userKeys,
-          <UserKeysCompanion>[
-            for (final MapEntry<QuestionNum, String> entry in keys.entries)
-              UserKeysCompanion.insert(
-                paperId: paperId.value,
-                questionNum: entry.key.value,
-                answerKey: entry.value,
-              ),
-          ],
-        );
+        batch.insertAll(database.userKeys, <UserKeysCompanion>[
+          for (final MapEntry<QuestionNum, String> entry in keys.entries)
+            UserKeysCompanion.insert(
+              paperId: paperId.value,
+              questionNum: entry.key.value,
+              answerKey: entry.value,
+            ),
+        ]);
       });
     });
   }
 
   Future<AudioCacheEntry?> loadAudioCache(String bvid, int page) async {
     final String key = _audioCacheKey(bvid, page);
-    final AudioCacheData? row = await (database.select(database.audioCache)
-          ..where(($AudioCacheTable t) => t.cacheKey.equals(key)))
-        .getSingleOrNull();
+    final AudioCacheData? row = await (database.select(
+      database.audioCache,
+    )..where(($AudioCacheTable t) => t.cacheKey.equals(key))).getSingleOrNull();
     if (row == null) {
       return null;
     }
@@ -330,17 +354,19 @@ final class DriftAppStoragePort implements AppStoragePort {
   }) async {
     final String key = _audioCacheKey(bvid, page);
     final DateTime now = DateTime.now();
-    await database.into(database.audioCache).insertOnConflictUpdate(
-      AudioCacheCompanion.insert(
-        cacheKey: key,
-        bvid: bvid,
-        page: page,
-        localPath: localPath,
-        byteLength: byteLength,
-        tierUsed: tierUsed,
-        updatedAt: now.microsecondsSinceEpoch,
-      ),
-    );
+    await database
+        .into(database.audioCache)
+        .insertOnConflictUpdate(
+          AudioCacheCompanion.insert(
+            cacheKey: key,
+            bvid: bvid,
+            page: page,
+            localPath: localPath,
+            byteLength: byteLength,
+            tierUsed: tierUsed,
+            updatedAt: now.microsecondsSinceEpoch,
+          ),
+        );
     return AudioCacheEntry(
       cacheKey: key,
       bvid: bvid,
@@ -406,9 +432,7 @@ String _encodeSessionMode(SessionMode mode) {
     case PracticeMode():
       return jsonEncode(<String, Object?>{
         'kind': 'practice',
-        'sections': <String>[
-          for (final SectionKind s in mode.sections) s.name,
-        ],
+        'sections': <String>[for (final SectionKind s in mode.sections) s.name],
         'readingSubTypes': <String>[
           for (final ReadingSubType r in mode.readingSubTypes) r.name,
         ],
@@ -442,9 +466,7 @@ SessionMode _decodeSessionMode(String raw) {
 }
 
 String _encodeSectionOrder(List<SectionKind> order) {
-  return jsonEncode(<String>[
-    for (final SectionKind s in order) s.name,
-  ]);
+  return jsonEncode(<String>[for (final SectionKind s in order) s.name]);
 }
 
 List<SectionKind> _decodeSectionOrder(String raw) {
@@ -545,21 +567,17 @@ String _encodeEliminations(Map<QuestionNum, Set<String>> eliminations) {
 
 Map<QuestionNum, Set<String>> _decodeEliminations(String raw) {
   final Map<String, Object?> map = _decodeJsonMap(raw);
-  return Map<QuestionNum, Set<String>>.unmodifiable(
-    <QuestionNum, Set<String>>{
-      for (final MapEntry<String, Object?> entry in map.entries)
-        QuestionNum(int.parse(entry.key)): Set<String>.unmodifiable(<String>{
-          for (final Object? option in entry.value as List<Object?>)
-            option as String,
-        }),
-    },
-  );
+  return Map<QuestionNum, Set<String>>.unmodifiable(<QuestionNum, Set<String>>{
+    for (final MapEntry<String, Object?> entry in map.entries)
+      QuestionNum(int.parse(entry.key)): Set<String>.unmodifiable(<String>{
+        for (final Object? option in entry.value as List<Object?>)
+          option as String,
+      }),
+  });
 }
 
 String _encodeQuestionSet(Set<QuestionNum> questions) {
-  return jsonEncode(<int>[
-    for (final QuestionNum q in questions) q.value,
-  ]);
+  return jsonEncode(<int>[for (final QuestionNum q in questions) q.value]);
 }
 
 Set<QuestionNum> _decodeQuestionSet(String raw) {

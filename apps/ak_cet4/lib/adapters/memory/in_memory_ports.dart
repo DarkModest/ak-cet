@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:cet4_core/cet4_core.dart';
 
-final class InMemoryAppStoragePort implements AppStoragePort {
+class InMemoryAppStoragePort implements AppStoragePort {
   InMemoryAppStoragePort({
     UserPreferences initialPreferences = const UserPreferences(),
   }) : _prefs = initialPreferences;
@@ -47,6 +47,15 @@ final class InMemoryAppStoragePort implements AppStoragePort {
   Future<void> saveAttempt(AttemptRecord attempt) async {
     _attempts.removeWhere((AttemptRecord a) => a.id == attempt.id);
     _attempts.add(attempt);
+  }
+
+  @override
+  Future<void> saveAttemptAndClearActiveSession(
+    AttemptRecord attempt,
+    PaperId paperId,
+  ) async {
+    await saveAttempt(attempt);
+    await clearActiveSession(paperId);
   }
 
   @override
@@ -142,16 +151,15 @@ final class InMemoryBiliAudioFetcherPort implements BiliAudioFetcherPort {
     yield const AudioFetchProgress(receivedBytes: 512, totalBytes: 1024);
     yield const AudioFetchProgress(receivedBytes: 1024, totalBytes: 1024);
     final String path =
-        _cachedPaths[_cacheKey(bvid, page)] ?? 'memory://audio/$bvid/p$page.m4a';
+        _cachedPaths[_cacheKey(bvid, page)] ??
+        'memory://audio/$bvid/p$page.m4a';
     _cachedPaths[_cacheKey(bvid, page)] = path;
     yield AudioFetchCompleted(localPath: path);
   }
 }
 
 final class InMemoryAudioEnginePort implements AudioEnginePort {
-  InMemoryAudioEnginePort({
-    this.defaultDuration = const Millis(1500000),
-  });
+  InMemoryAudioEnginePort({this.defaultDuration = const Millis(1500000)});
 
   final Millis defaultDuration;
   final StreamController<AudioPlaybackState> _stateController =
@@ -217,8 +225,9 @@ final class InMemoryAudioEnginePort implements AudioEnginePort {
   @override
   Future<void> seek(Millis position) async {
     final int maxMs = _state.duration.value;
-    final int clamped =
-        maxMs > 0 ? position.value.clamp(0, maxMs) : position.value.clamp(0, 0);
+    final int clamped = maxMs > 0
+        ? position.value.clamp(0, maxMs)
+        : position.value.clamp(0, 0);
     emitState(
       AudioPlaybackState(
         status: _state.status,

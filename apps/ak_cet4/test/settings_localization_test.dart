@@ -191,8 +191,9 @@ Future<void> _captureBoundaryPng(
   File outputFile,
 ) async {
   final Uint8List? pngBytes = await tester.runAsync<Uint8List>(() async {
-    final RenderRepaintBoundary boundary = boundaryKey.currentContext!
-        .findRenderObject()! as RenderRepaintBoundary;
+    final RenderRepaintBoundary boundary =
+        boundaryKey.currentContext!.findRenderObject()!
+            as RenderRepaintBoundary;
     final ui.Image image = await boundary.toImage(pixelRatio: 1.5);
     final ByteData? byteData = await image.toByteData(
       format: ui.ImageByteFormat.png,
@@ -243,7 +244,10 @@ void main() {
         .firstOrNull;
     expect(versionLine, isNotNull);
     final String rawVersion = versionLine!.substring('version:'.length).trim();
-    expect(rawVersion, startsWith('${AppVersion.semver}+${AppVersion.buildNumber}'));
+    expect(
+      rawVersion,
+      startsWith('${AppVersion.semver}+${AppVersion.buildNumber}'),
+    );
     expect(AppVersion.label, 'v1.0.0');
   });
 
@@ -440,6 +444,44 @@ void main() {
   );
 
   testWidgets(
+    'an open practice builder follows later timer and reveal setting changes',
+    (WidgetTester tester) async {
+      final _Harness harness = await _createHarness(tester: tester);
+      addTearDown(harness.controller.dispose);
+
+      await tester.pumpWidget(AkCet4App(controller: harness.controller));
+      await tester.pumpAndSettle();
+      await _selectPaperFromDropdowns(
+        tester,
+        yearField: 'YEAR',
+        year: '2025',
+        monthField: 'MONTH',
+        monthLabel: '06月',
+        setField: 'NO.',
+        setLabel: 'Set 1 (第1套)',
+      );
+      expect(find.text('Start Practice'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Settings'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Show Timer in Practice').last);
+      await tester.tap(find.text('Instant Answer Reveal').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Done'));
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.text('Start Practice'));
+      await tester.tap(find.text('Start Practice'));
+      await tester.pumpAndSettle();
+
+      final PracticeMode mode =
+          harness.controller.examState!.mode as PracticeMode;
+      expect(mode.countUpTimer, isFalse);
+      expect(mode.instantReveal, isTrue);
+    },
+  );
+
+  testWidgets(
     'Mobile 390x844 layout renders Chinese UI without RenderFlex overflow',
     (WidgetTester tester) async {
       final List<FlutterErrorDetails> errors = <FlutterErrorDetails>[];
@@ -574,7 +616,8 @@ void main() {
 
     await tester.runAsync(() async {
       await Directory(outDirPath).create(recursive: true);
-      final String systemRoot = Platform.environment['SystemRoot'] ?? r'C:\Windows';
+      final String systemRoot =
+          Platform.environment['SystemRoot'] ?? r'C:\Windows';
       await _loadFontIfExists(
         'Microsoft YaHei',
         p.join(systemRoot, 'Fonts', 'msyh.ttc'),
@@ -588,8 +631,8 @@ void main() {
       final String? sdkDir = (flutterRoot != null && flutterRoot.isNotEmpty)
           ? flutterRoot
           : (localAppData != null && localAppData.isNotEmpty)
-              ? p.join(localAppData, 'flutter_sdk', 'flutter')
-              : null;
+          ? p.join(localAppData, 'flutter_sdk', 'flutter')
+          : null;
       if (sdkDir != null) {
         await _loadFontIfExists(
           'MaterialIcons',
@@ -679,7 +722,9 @@ void main() {
     );
     await tester.ensureVisible(find.text('开始严格模考'));
     await tester.tap(find.text('开始严格模考'));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
     await tester.pumpAndSettle();
     await _captureBoundaryPng(
       tester,

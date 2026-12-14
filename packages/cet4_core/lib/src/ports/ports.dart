@@ -20,6 +20,12 @@ abstract interface class AppStoragePort {
 
   Future<void> saveAttempt(AttemptRecord attempt);
 
+  /// Commits the attempt and clears its live snapshot atomically.
+  Future<void> saveAttemptAndClearActiveSession(
+    AttemptRecord attempt,
+    PaperId paperId,
+  );
+
   Future<List<MistakeEntry>> listMistakes({PaperId? paperId});
 
   Future<void> upsertMistake(MistakeEntry entry);
