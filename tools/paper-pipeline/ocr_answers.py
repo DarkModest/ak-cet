@@ -201,11 +201,29 @@ def _init_worker() -> None:
     _WORKER_OCR = RapidOCR()
 
 
-def _is_valid_cache(cache_path: Path, pdf_path: Path, pages: int) -> bool:
-    """Return True when cached OCR output exists, is newer than PDF, and has last page marker."""
+def _cache_meta_path(cache_path: Path) -> Path:
+    return cache_path.with_name(cache_path.name + ".meta.json")
+
+
+def _is_valid_cache(
+    cache_path: Path,
+    pdf_path: Path,
+    pages: int,
+    dpi: int,
+) -> bool:
+    """Return True when cached OCR output matches the PDF, page count, and DPI."""
     if not cache_path.is_file() or cache_path.stat().st_size == 0:
         return False
     if cache_path.stat().st_mtime < pdf_path.stat().st_mtime:
+        return False
+    meta_path = _cache_meta_path(cache_path)
+    if not meta_path.is_file():
+        return False
+    try:
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    if int(meta.get("dpi", 0)) != int(dpi):
         return False
     text = cache_path.read_text(encoding="utf-8", errors="ignore")
     return f"=== OCR PAGE {pages} ===" in text
@@ -237,6 +255,10 @@ def _ocr_single_pdf(task: tuple[str, str, str, str, int, str]) -> OcrRecord:
         tmp_path = out_path.with_name(out_path.name + ".tmp")
         tmp_path.write_text(full_text, encoding="utf-8")
         tmp_path.replace(out_path)
+        meta_path = _cache_meta_path(out_path)
+        meta_tmp = meta_path.with_name(meta_path.name + ".tmp")
+        meta_tmp.write_text(json.dumps({"dpi": dpi}), encoding="utf-8")
+        meta_tmp.replace(meta_path)
         elapsed = round(time.perf_counter() - t0, 3)
 
         return OcrRecord(
@@ -320,7 +342,7 @@ def run_ocr_pipeline(
             continue
 
         out_path = ocr_dir / f"{a.session}__{a.pdf_stem}.ocr.txt"
-        if not force and _is_valid_cache(out_path, pdf_path, a.pages):
+        if not force and _is_valid_cache(out_path, pdf_path, a.pages, dpi):
             cached_text = out_path.read_text(encoding="utf-8", errors="ignore")
             records.append(
                 OcrRecord(

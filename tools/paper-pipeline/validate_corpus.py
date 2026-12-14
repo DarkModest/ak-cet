@@ -119,8 +119,114 @@ def parse_keys_section(body: str) -> dict[int, str]:
     return keys
 
 
+def _validate_reading(
+    res: ValidationResult,
+    sections: dict[str, str],
+    keys_body: str,
+) -> None:
+    """Validate the reading sections that the paper will actually serve."""
+    cloze = sections.get("READING:Cloze", "")
+    if "_" in cloze or "＿" in cloze:
+        res.errors.append("Cloze passage contains residual underline characters")
+    blank_sequence = [int(m) for m in re.findall(r"\[(\d{2})\]", cloze)]
+    blank_sequence = [n for n in blank_sequence if 26 <= n <= 35]
+    blanks = set(blank_sequence)
+    res.cloze_blanks_count = len(blanks)
+    if len(blank_sequence) != 10 or len(blanks) != 10:
+        missing_b = [n for n in range(26, 36) if n not in blanks]
+        duplicated = sorted({n for n in blank_sequence if blank_sequence.count(n) > 1})
+        res.errors.append(
+            f"Cloze blanks must be 26-35 exactly once; missing={missing_b}, duplicated={duplicated}"
+        )
+
+    bank_body = sections.get("READING:ClozeBank", "")
+    bank_items: dict[str, str] = {}
+    for ln in bank_body.splitlines():
+        bm = re.match(r"^([A-O])\)\s*([A-Za-z][A-Za-z'’\-]*)$", ln.strip())
+        if bm:
+            bank_items[bm.group(1)] = bm.group(2)
+    res.cloze_bank_count = len(bank_items)
+    expected_bank = [chr(c) for c in range(ord("A"), ord("O") + 1)]
+    missing_bank = [c for c in expected_bank if c not in bank_items]
+    if missing_bank:
+        res.errors.append(f"ClozeBank missing letters: {missing_bank}")
+
+    mp_body = sections.get("READING:Match:Passages", "")
+    mp_letters: list[str] = []
+    for ln in mp_body.splitlines():
+        pm = re.match(r"^([A-P])\)\s*\S", ln.strip())
+        if pm:
+            mp_letters.append(pm.group(1))
+    res.match_passages_count = len(mp_letters)
+    if len(mp_letters) < 9:
+        res.errors.append(f"Match:Passages too few paragraphs ({len(mp_letters)})")
+    elif mp_letters != [chr(ord("A") + i) for i in range(len(mp_letters))]:
+        res.errors.append(f"Match:Passages non-contiguous letters: {mp_letters}")
+
+    ms_body = sections.get("READING:Match:Statements", "")
+    ms_nums = {
+        int(m.group(1))
+        for ln in ms_body.splitlines()
+        if (m := re.match(r"^(3[6-9]|4[0-5])\.\s*\S", ln.strip()))
+    }
+    res.match_statements_count = len(ms_nums)
+    if len(ms_nums) != 10:
+        res.errors.append(
+            f"Match:Statements missing: {[n for n in range(36, 46) if n not in ms_nums]}"
+        )
+
+    c_qs: dict[int, set[str]] = {}
+    for idx, qrange in ((1, range(46, 51)), (2, range(51, 56))):
+        sec_name = f"READING:Careful:Passage {idx}"
+        c_body = sections.get(sec_name, "")
+        if not c_body:
+            res.errors.append(f"Missing {sec_name}")
+            continue
+        parsed_c = parse_questions_section(c_body)
+        c_qs.update(parsed_c)
+        first_q_line = next(
+            (
+                i
+                for i, l in enumerate(c_body.splitlines())
+                if re.match(r"^\d{2}\.\s", l.strip())
+            ),
+            0,
+        )
+        prose = "\n".join(c_body.splitlines()[:first_q_line]).strip()
+        if len(prose) < 150:
+            res.errors.append(f"{sec_name} prose too short ({len(prose)} chars)")
+        missing_cq = [q for q in qrange if q not in parsed_c]
+        bad_opts_cq = [
+            q for q in qrange if q in parsed_c and parsed_c[q] != {"A", "B", "C", "D"}
+        ]
+        if missing_cq:
+            res.errors.append(f"{sec_name} missing Qs: {missing_cq}")
+        if bad_opts_cq:
+            res.errors.append(f"{sec_name} incomplete A-D options for Qs: {bad_opts_cq}")
+    res.careful_q_count = len(c_qs)
+
+    r_keys = parse_keys_section(keys_body)
+    res.r_keys_count = len(r_keys)
+    bad_rk: list[int] = []
+    for q in range(26, 36):
+        if r_keys.get(q) not in set(expected_bank):
+            bad_rk.append(q)
+    for q in range(36, 46):
+        if not r_keys.get(q) or r_keys[q] not in set(mp_letters):
+            bad_rk.append(q)
+    for q in range(46, 56):
+        if r_keys.get(q) not in {"A", "B", "C", "D"}:
+            bad_rk.append(q)
+    if bad_rk:
+        res.errors.append(f"KEYS:Reading missing/invalid Qs: {bad_rk}")
+
+
 def validate_paper_file(
-    txt_path: Path, all_index_by_id: dict[str, dict[str, object]]
+    txt_path: Path,
+    all_index_by_id: dict[str, dict[str, object]],
+    *,
+    index_entry: dict[str, object] | None = None,
+    shared_source_sections: dict[str, str] | None = None,
 ) -> ValidationResult:
     text = txt_path.read_text(encoding="utf-8")
     sections = parse_sections(text)
@@ -141,6 +247,15 @@ def validate_paper_file(
         has_ref_writing=bool(sections.get("REFERENCE:Writing", "").strip()),
         has_ref_translation=bool(sections.get("REFERENCE:Translation", "").strip()),
     )
+
+    if index_entry is not None:
+        for field in ("id", "title", "session", "set", "listening_mode"):
+            indexed = str(index_entry.get(field, "")).strip()
+            meta_value = str(meta.get(field, "")).strip()
+            if indexed != meta_value:
+                res.errors.append(
+                    f"Index/META mismatch for {field}: index={indexed!r}, meta={meta_value!r}"
+                )
 
     # 1. META & legacy check
     for req in REQUIRED_META_FIELDS:
@@ -195,89 +310,12 @@ def validate_paper_file(
             if h in sections and sections[h].strip():
                 res.errors.append(f"Unexpected {h} when listening_mode={l_mode}")
 
-    # 4. READING
-    if not shared_reading:
-        cloze = sections.get("READING:Cloze", "")
-        if "_" in cloze or "＿" in cloze:
-            res.errors.append("Cloze passage contains residual underline characters")
-        blanks = {int(m) for m in re.findall(r"\[(\d{2})\]", cloze) if 26 <= int(m) <= 35}
-        res.cloze_blanks_count = len(blanks)
-        if len(blanks) != 10:
-            missing_b = [n for n in range(26, 36) if n not in blanks]
-            res.errors.append(f"Cloze missing blanks: {missing_b}")
-
-        bank_body = sections.get("READING:ClozeBank", "")
-        bank_items: dict[str, str] = {}
-        for ln in bank_body.splitlines():
-            bm = re.match(r"^([A-O])\)\s*([A-Za-z][A-Za-z'’\-]*)$", ln.strip())
-            if bm:
-                bank_items[bm.group(1)] = bm.group(2)
-        res.cloze_bank_count = len(bank_items)
-        expected_bank = [chr(c) for c in range(ord("A"), ord("O") + 1)]
-        missing_bank = [c for c in expected_bank if c not in bank_items]
-        if missing_bank:
-            res.errors.append(f"ClozeBank missing letters: {missing_bank}")
-
-        mp_body = sections.get("READING:Match:Passages", "")
-        mp_letters: list[str] = []
-        for ln in mp_body.splitlines():
-            pm = re.match(r"^([A-P])\)\s*\S", ln.strip())
-            if pm:
-                mp_letters.append(pm.group(1))
-        res.match_passages_count = len(mp_letters)
-        if len(mp_letters) < 9:
-            res.errors.append(f"Match:Passages too few paragraphs ({len(mp_letters)})")
-        elif mp_letters != [chr(ord("A") + i) for i in range(len(mp_letters))]:
-            res.errors.append(f"Match:Passages non-contiguous letters: {mp_letters}")
-
-        ms_body = sections.get("READING:Match:Statements", "")
-        ms_nums = {
-            int(m.group(1))
-            for ln in ms_body.splitlines()
-            if (m := re.match(r"^(3[6-9]|4[0-5])\.\s*\S", ln.strip()))
-        }
-        res.match_statements_count = len(ms_nums)
-        if len(ms_nums) != 10:
-            res.errors.append(f"Match:Statements missing: {[n for n in range(36, 46) if n not in ms_nums]}")
-
-        c_qs: dict[int, set[str]] = {}
-        for idx, qrange in ((1, range(46, 51)), (2, range(51, 56))):
-            sec_name = f"READING:Careful:Passage {idx}"
-            c_body = sections.get(sec_name, "")
-            if not c_body:
-                res.errors.append(f"Missing {sec_name}")
-                continue
-            parsed_c = parse_questions_section(c_body)
-            c_qs.update(parsed_c)
-            first_q_line = next(
-                (i for i, l in enumerate(c_body.splitlines()) if re.match(r"^\d{2}\.\s", l.strip())),
-                0,
-            )
-            prose = "\n".join(c_body.splitlines()[:first_q_line]).strip()
-            if len(prose) < 150:
-                res.errors.append(f"{sec_name} prose too short ({len(prose)} chars)")
-            missing_cq = [q for q in qrange if q not in parsed_c]
-            bad_opts_cq = [q for q in qrange if q in parsed_c and parsed_c[q] != {"A", "B", "C", "D"}]
-            if missing_cq:
-                res.errors.append(f"{sec_name} missing Qs: {missing_cq}")
-            if bad_opts_cq:
-                res.errors.append(f"{sec_name} incomplete A-D options for Qs: {bad_opts_cq}")
-        res.careful_q_count = len(c_qs)
-
-        r_keys = parse_keys_section(sections.get("KEYS:Reading", ""))
-        res.r_keys_count = len(r_keys)
-        bad_rk: list[int] = []
-        for q in range(26, 36):
-            if r_keys.get(q) not in set(expected_bank):
-                bad_rk.append(q)
-        for q in range(36, 46):
-            if not r_keys.get(q) or not ("A" <= r_keys[q] <= "Z"):
-                bad_rk.append(q)
-        for q in range(46, 56):
-            if r_keys.get(q) not in {"A", "B", "C", "D"}:
-                bad_rk.append(q)
-        if bad_rk:
-            res.errors.append(f"KEYS:Reading missing/invalid Qs: {bad_rk}")
+    # 4. READING (shared papers use the source paper's sections)
+    reading_sections = shared_source_sections if shared_source_sections else sections
+    reading_keys = sections.get("KEYS:Reading", "")
+    if shared_source_sections is not None and not reading_keys.strip():
+        reading_keys = shared_source_sections.get("KEYS:Reading", "")
+    _validate_reading(res, reading_sections, reading_keys)
 
     # 5. TRANSLATION
     trans = sections.get("TRANSLATION", "")
@@ -363,6 +401,42 @@ def render_report(results: list[ValidationResult], zip_bytes: int, index_errors:
     return "\n".join(lines)
 
 
+def _contained_paper_path(papers_dir: Path, rel_path: str) -> Path | None:
+    """Resolve an index path under papers_dir, rejecting escapes and absolutes."""
+    raw = rel_path.strip()
+    if not raw:
+        return None
+    path = Path(raw)
+    if path.is_absolute():
+        return None
+    root = papers_dir.resolve()
+    try:
+        resolved = (root / path).resolve()
+    except OSError:
+        return None
+    return resolved if resolved.is_relative_to(root) else None
+
+
+def _shared_source_id(
+    paper_id: str,
+    by_id: dict[str, dict[str, object]],
+) -> tuple[str | None, str | None]:
+    """Return the terminal paper of a shared-reading chain, or an error."""
+    seen: set[str] = set()
+    current = paper_id
+    while True:
+        if current in seen:
+            return None, f"Cyclic shared_reading_from chain involving {current}"
+        seen.add(current)
+        entry = by_id.get(current)
+        if entry is None:
+            return None, f"shared_reading_from target missing: {current}"
+        target = str(entry.get("shared_reading_from") or "").strip()
+        if not target:
+            return current, None
+        current = target
+
+
 def run_validation(args: argparse.Namespace) -> int:
     papers_dir = Path(args.papers_dir)
     index_path = papers_dir / "papers_index.json"
@@ -372,27 +446,87 @@ def run_validation(args: argparse.Namespace) -> int:
         print(f"ERROR: missing {index_path}")
         return 1
 
-    index_data = json.loads(index_path.read_text(encoding="utf-8"))
+    loaded = json.loads(index_path.read_text(encoding="utf-8"))
+    if not isinstance(loaded, list):
+        index_errors.append("papers_index.json must contain a list")
+        index_data: list[dict[str, object]] = []
+    else:
+        index_data = [entry for entry in loaded if isinstance(entry, dict)]
+        if len(index_data) != len(loaded):
+            index_errors.append("papers_index.json contains a non-object entry")
+    if not index_data:
+        index_errors.append("papers_index.json has no entries")
+
     by_id: dict[str, dict[str, object]] = {}
+    indexed_paths: set[str] = set()
     for entry in index_data:
-        pid = str(entry.get("id", ""))
+        pid = str(entry.get("id", "")).strip()
+        if not pid:
+            index_errors.append("Index entry missing id")
+            continue
+        if pid in by_id:
+            index_errors.append(f"Duplicate index id: {pid}")
+            continue
+        by_id[pid] = entry
         if entry.get("format") != "modern":
             index_errors.append(f"Index contains non-modern entry: {pid}")
         if str(entry.get("session", "")) < "2016.06":
             index_errors.append(f"Index contains pre-2016.06 session: {pid}")
-        by_id[pid] = entry
+        for field in ("title", "session", "set", "listening_mode"):
+            if entry.get(field) in (None, ""):
+                index_errors.append(f"Index entry {pid} missing required field: {field}")
+        rel_path = str(entry.get("path", "")).strip()
+        if not rel_path:
+            index_errors.append(f"Index entry {pid} missing required field: path")
+            continue
+        if _contained_paper_path(papers_dir, rel_path) is None:
+            index_errors.append(f"Index path escapes papers directory: {rel_path}")
+            continue
+        indexed_paths.add(Path(rel_path).as_posix())
+
+    sections_by_id: dict[str, dict[str, str]] = {}
+    for pid, entry in by_id.items():
+        rel_path = str(entry.get("path", "")).strip()
+        txt_path = _contained_paper_path(papers_dir, rel_path)
+        if txt_path is not None and txt_path.exists():
+            sections_by_id[pid] = parse_sections(
+                txt_path.read_text(encoding="utf-8")
+            )
 
     results: list[ValidationResult] = []
     for entry in index_data:
-        rel_path = str(entry.get("path", ""))
-        txt_path = papers_dir / rel_path
-        if not txt_path.exists():
+        pid = str(entry.get("id", "")).strip()
+        rel_path = str(entry.get("path", "")).strip()
+        txt_path = _contained_paper_path(papers_dir, rel_path)
+        if txt_path is None or not txt_path.exists():
             index_errors.append(f"Index points to missing file: {rel_path}")
             continue
-        res = validate_paper_file(txt_path, by_id)
+        shared = str(entry.get("shared_reading_from") or "").strip()
+        shared_sections: dict[str, str] | None = None
+        if shared:
+            source_id, chain_error = _shared_source_id(pid, by_id)
+            if chain_error is not None:
+                index_errors.append(chain_error)
+            elif source_id is not None:
+                shared_sections = sections_by_id.get(source_id)
+                if shared_sections is None:
+                    index_errors.append(
+                        f"shared_reading_from source file unavailable: {source_id}"
+                    )
+        res = validate_paper_file(
+            txt_path,
+            by_id,
+            index_entry=entry,
+            shared_source_sections=shared_sections,
+        )
         for w in entry.get("warnings", []) or []:
             res.warnings.append(str(w))
         results.append(res)
+
+    for txt_path in sorted(papers_dir.rglob("*.txt")):
+        rel = txt_path.relative_to(papers_dir).as_posix()
+        if rel not in indexed_paths:
+            index_errors.append(f"Unindexed paper text: {rel}")
 
     zip_bytes = compute_zip_bytes(papers_dir)
     if zip_bytes >= MAX_ZIP_BYTES:

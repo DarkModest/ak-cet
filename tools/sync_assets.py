@@ -10,6 +10,7 @@ import sys
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = REPO_ROOT / "papers"
 DST_DIR = REPO_ROOT / "apps" / "ak_cet4" / "assets" / "papers"
+PUBSPEC_PATH = REPO_ROOT / "apps" / "ak_cet4" / "pubspec.yaml"
 
 
 def sha256(path: Path) -> str:
@@ -18,16 +19,45 @@ def sha256(path: Path) -> str:
 
 def collect_sources() -> list[Path]:
     files = [SRC_DIR / "papers_index.json"]
-    files.extend(sorted(SRC_DIR.glob("*/*.txt")))
+    files.extend(sorted(SRC_DIR.rglob("*.txt")))
     return [p for p in files if p.is_file()]
 
 
-def main() -> int:
+def _missing_asset_dirs() -> list[str]:
+    """Session directories in papers/ whose Flutter asset entry is absent."""
+    pubspec = PUBSPEC_PATH.read_text(encoding="utf-8")
+    missing: list[str] = []
+    for session_dir in sorted(SRC_DIR.iterdir()):
+        if not session_dir.is_dir():
+            continue
+        entry = f"assets/papers/{session_dir.name}/"
+        if entry not in pubspec:
+            missing.append(entry)
+    return missing
+
+
+def _source_error() -> str | None:
+    if not (SRC_DIR / "papers_index.json").is_file():
+        return f"missing source index: {SRC_DIR / 'papers_index.json'}"
+    if not any(SRC_DIR.rglob("*.txt")):
+        return f"no paper text files under {SRC_DIR}"
+    return None
+
+
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
+    source_error = _source_error()
+    if source_error is not None:
+        print(f"SOURCE ERROR: {source_error}")
+        return 1
     sources = collect_sources()
     expected = {p.relative_to(SRC_DIR): p for p in sources}
+    missing_assets = _missing_asset_dirs()
+    if missing_assets:
+        print(f"PUBSPEC MISSING ASSETS: {', '.join(missing_assets)}")
+        return 1
     if args.check:
         stale = [str(r) for r, s in expected.items() if not (DST_DIR / r).is_file() or sha256(DST_DIR / r) != sha256(s)]
         extra = [str(p.relative_to(DST_DIR)) for p in DST_DIR.rglob("*") if p.is_file() and p.relative_to(DST_DIR) not in expected]

@@ -153,6 +153,72 @@ class PipelinePathsTests(unittest.TestCase):
             self.assertIn("Sample cloze text", content.cloze_passage)
             self.assertIn("这是来自自定义缓存目录的翻译内容。", content.translation)
 
+    def test_verify_script_uses_the_documented_flutter_order(self) -> None:
+        repo = Path(__file__).resolve().parents[2]
+        script = (
+            repo
+            / ".agents"
+            / "skills"
+            / "verify-ak-cet4"
+            / "scripts"
+            / "verify.ps1"
+        ).read_text(encoding="utf-8")
+        self.assertNotIn("'bin\\flutter'", script)
+        self.assertIn(
+            "$env:FLUTTER_STORAGE_BASE_URL = "
+            "'https://mirrors.cloud.tencent.com/flutter'",
+            script,
+        )
+        self.assertIn(
+            "$env:PUB_HOSTED_URL = "
+            "'https://mirrors.tuna.tsinghua.edu.cn/dart-pub'",
+            script,
+        )
+        self.assertEqual(script.count("if ($indexedCount -ne 70)"), 2)
+        self.assertIn("Cleanup requires proof artifact", script)
+
+        driver = (
+            repo
+            / ".agents"
+            / "skills"
+            / "verify-ak-cet4"
+            / "scripts"
+            / "verify_ak_cet4_test.dart"
+        ).read_text(encoding="utf-8")
+        self.assertIn("expect(indexedPaperCount, 70);", driver)
+        self.assertIn("snapshotContainsPersistedSession': snapshotRow != null", driver)
+        self.assertIn("AppDatabase(NativeDatabase(snapshot))", driver)
+
+    def test_pubspec_locks_are_tracked_and_pin_sqlite3(self) -> None:
+        repo = Path(__file__).resolve().parents[2]
+        gitignore = (repo / ".gitignore").read_text(encoding="utf-8")
+        self.assertNotIn("**/pubspec.lock", gitignore.splitlines())
+        pubspec = (repo / "apps" / "ak_cet4" / "pubspec.yaml").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("sqlite3: 3.9.2", pubspec)
+        lock = (repo / "apps" / "ak_cet4" / "pubspec.lock").read_text(
+            encoding="utf-8"
+        )
+        self.assertRegex(
+            lock,
+            r"\n  sqlite3:\n(?:.*\n)*?    version: \"3\.9\.2\"",
+        )
+        self.assertTrue(
+            (repo / "packages" / "cet4_core" / "pubspec.lock").is_file()
+        )
+
+    def test_partial_build_keeps_entries_outside_its_sessions(self) -> None:
+        existing = [{"id": f"2025_06_{n}", "path": f"2025_06/2025_06_{n}.txt"} for n in range(1, 4)]
+        rebuilt = [{"id": "2026_06_1", "path": "2026_06/2026_06_1.txt"}]
+
+        merged = build_corpus.merge_index_entries(existing, rebuilt)
+
+        self.assertEqual(
+            [entry["id"] for entry in merged],
+            ["2025_06_1", "2025_06_2", "2025_06_3", "2026_06_1"],
+        )
+
     def test_discover_paper_specs_missing_papers_root_raises(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             missing_papers = Path(tmp) / "missing_papers"

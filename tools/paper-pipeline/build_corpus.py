@@ -820,18 +820,76 @@ def _cloze_noise_replacement(m: re.Match[str]) -> str:
     return " "
 
 
+_CLOZE_UNIT_WORDS = (
+    r"percent|%|minutes?|hours?|years?|months?|days?|weeks?|states?|times?"
+)
+
+
+def _cloze_label_score(text: str, start: int, end: int) -> int:
+    """Score how likely a 26-35 occurrence is the real blank, not numeric prose."""
+    left = text[max(0, start - 40) : start].lower()
+    right = text[end : end + 40].lower()
+    score = 0
+    if re.match(rf"\s*(?:{_CLOZE_UNIT_WORDS})\b", right):
+        score -= 100
+    if re.search(r"\d\s*[-–—]\s*$", left):
+        score -= 100
+    if re.search(
+        r"(?:january|february|march|april|may|june|july|august|september|october|november|december)\s*$",
+        left,
+    ):
+        score -= 100
+    if re.search(r"(?:age|aged|ages|between|from)\s+(?:of\s+)?\d{1,2}\s+(?:and|to)\s*$", left):
+        score -= 80
+    if re.search(r"(?:年\s*\d{1,2}\s*月|四级)", left[-20:]):
+        score -= 100
+    if re.match(r"\s*[.,;:!?)]", right):
+        score += 5
+    if re.match(
+        r"\s*(?:is|are|was|were|has|have|had|the|a|an|to|of|for|and|but|that|whether|however)\b",
+        right,
+    ):
+        score += 2
+    return score
+
+
+def _dedupe_cloze_labels(text: str) -> str:
+    """Keep one occurrence of each 26-35 label, preferring grammatical blanks."""
+    for num in range(26, 36):
+        matches = list(re.finditer(rf"\[{num}\]", text))
+        if len(matches) < 2:
+            continue
+        keep = max(
+            matches,
+            key=lambda match: (_cloze_label_score(text, match.start(), match.end()), -match.start()),
+        )
+        for match in reversed(matches):
+            if match.start() == keep.start():
+                continue
+            text = text[: match.start()] + str(num) + text[match.end() :]
+    return text
+
+
 def normalize_cloze_blanks_text(text: str) -> str:
     text = re.sub(r"([_＿][ \t]*)(?<!\[)(2[6-9]|3[0-5])(?!\])(?=[ \t]*[_＿])", r"\1[\2]", text)
     text = re.sub(r"(?<![\[\d])(2[6-9]|3[0-5])(?!\])(?=[ \t]*[_＿])", r"[\1]", text)
     text = re.sub(r"([_＿][ \t]*)(?<!\[)(2[6-9]|3[0-5])\b(?!\])", r"\1[\2]", text)
     text = re.sub(r"[（(][ \t]*(2[6-9]|3[0-5])[ \t]*[)）]", r"[\1]", text)
-    text = re.sub(r"(?<!\[)\b(2[6-9]|3[0-5])\b(?!\])", r"[\1]", text)
+    # Bare numbers are blank markers unless the surrounding text names a unit,
+    # a date, an age, or a range; those are numeric prose ("by 29 percent").
+    text = re.sub(
+        rf"(?<![\d\[])(2[6-9]|3[0-5])(?![\d\]])(?!\s*(?:{_CLOZE_UNIT_WORDS})\b)(?!\s*(?:st|nd|rd|th)\b)(?!\s*[-–—])",
+        r"[\1]",
+        text,
+        flags=re.I,
+    )
     text = re.sub(
         r"(?<!\d)(2[6-9]|3[0-5])(?=[A-Za-z])(?!(?:st|nd|rd|th|s|am|pm)\b)",
         r"[\1] ",
         text,
         flags=re.I,
     )
+    text = _dedupe_cloze_labels(text)
     text = re.sub(rf"[ \t]*{_CLOZE_BLANK_NOISE}[ \t]*", _cloze_noise_replacement, text)
     return re.sub(r"\s{2,}", " ", text)
 
@@ -1563,6 +1621,19 @@ def _inline_shared_listening(
     return out
 
 
+def merge_index_entries(
+    existing: list[dict[str, object]],
+    rebuilt: list[dict[str, object]],
+) -> list[dict[str, object]]:
+    """Keep entries from a previous full index that this partial build did not touch."""
+    rebuilt_ids = {str(entry.get("id", "")) for entry in rebuilt}
+    merged = [
+        entry for entry in existing if str(entry.get("id", "")) not in rebuilt_ids
+    ]
+    merged.extend(rebuilt)
+    return sorted(merged, key=lambda entry: str(entry.get("id", "")))
+
+
 def run_build(args: argparse.Namespace) -> int:
     bili_parts = load_bili_parts(Path(args.html_path))
     sess_filter = {s.strip() for s in args.sessions.split(",") if s.strip()} if args.sessions else None
@@ -1620,6 +1691,13 @@ def run_build(args: argparse.Namespace) -> int:
             }
         )
         index_entries.append(entry)
+
+    if args.sessions:
+        index_path = out_dir / "papers_index.json"
+        if index_path.exists():
+            existing = json.loads(index_path.read_text(encoding="utf-8"))
+            if isinstance(existing, list):
+                index_entries = merge_index_entries(existing, index_entries)
 
     atomic_write_text(
         out_dir / "papers_index.json",

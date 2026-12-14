@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import re
 import sys
 import tempfile
 import unittest
@@ -127,6 +128,46 @@ class NormalizeClozeBlanksTests(unittest.TestCase):
                 self.assertEqual(normalized, expected)
                 self.assertNotIn("_", normalized)
                 self.assertNotIn("＿", normalized)
+
+
+class NumericProseTests(unittest.TestCase):
+    def test_standalone_numbers_are_not_cloze_blanks(self) -> None:
+        self.assertEqual(
+            build_corpus.normalize_cloze_blanks_text("by 29 percent"),
+            "by 29 percent",
+        )
+        self.assertEqual(
+            build_corpus.normalize_cloze_blanks_text(
+                "by 29 percent, 30 minutes, and 34 states"
+            ),
+            "by 29 percent, 30 minutes, and 34 states",
+        )
+
+    def test_every_paper_has_each_cloze_label_exactly_once(self) -> None:
+        papers_dir = Path(__file__).resolve().parents[2] / "papers"
+        offenders: list[str] = []
+        for path in sorted(papers_dir.rglob("*.txt")):
+            text = path.read_text(encoding="utf-8")
+            match = re.search(
+                r"^=== READING:Cloze ===\n(.*?)(?=\n=== |\Z)",
+                text,
+                re.MULTILINE | re.DOTALL,
+            )
+            if match is None:
+                continue
+            labels = [
+                int(label)
+                for label in re.findall(r"\[(\d{2})\]", match.group(1))
+                if 26 <= int(label) <= 35
+            ]
+            duplicated = sorted({n for n in labels if labels.count(n) > 1})
+            missing = [n for n in range(26, 36) if n not in labels]
+            if duplicated or missing:
+                offenders.append(
+                    f"{path.relative_to(papers_dir).as_posix()}: "
+                    f"duplicated={duplicated}, missing={missing}"
+                )
+        self.assertEqual(offenders, [])
 
 
 class ValidateClozeUnderlinesTests(unittest.TestCase):
