@@ -17,6 +17,7 @@ final class EvalRow {
     required this.reply,
     required this.promptTokens,
     required this.completionTokens,
+    this.runFingerprint = '',
   });
 
   final String itemId;
@@ -46,44 +47,50 @@ final class EvalRow {
   final int promptTokens;
   final int completionTokens;
 
+  /// Identifies the eval configuration that produced this row.
+  final String runFingerprint;
+
   bool get accepted => score15 != null;
 
   Map<String, Object?> toJson() => <String, Object?>{
-    'item_id': itemId,
-    'section': section,
-    'band': band,
-    'reference': reference,
-    'variant': variant,
-    'judge': judge,
-    'outcome': outcome,
-    'score15': score15,
-    'truncated': truncated,
-    'latency_ms': latencyMs,
-    'reply_tags': replyTags,
-    'reply': reply,
-    'prompt_tokens': promptTokens,
-    'completion_tokens': completionTokens,
-  };
+        'item_id': itemId,
+        'section': section,
+        'band': band,
+        'reference': reference,
+        'variant': variant,
+        'judge': judge,
+        'outcome': outcome,
+        'score15': score15,
+        'truncated': truncated,
+        'latency_ms': latencyMs,
+        'reply_tags': replyTags,
+        'reply': reply,
+        'prompt_tokens': promptTokens,
+        'completion_tokens': completionTokens,
+        'run_fingerprint': runFingerprint,
+      };
 
   static EvalRow fromJson(Map<String, Object?> raw) => EvalRow(
-    itemId: raw['item_id']! as String,
-    section: raw['section']! as String,
-    band: raw['band']! as String,
-    reference: raw['reference']! as int,
-    variant: raw['variant']! as String,
-    judge: raw['judge']! as String,
-    outcome: raw['outcome']! as String,
-    score15: raw['score15'] as int?,
-    truncated: raw['truncated'] == true,
-    latencyMs: raw['latency_ms'] as int? ?? 0,
-    replyTags: <String>[
-      for (final Object? tag in raw['reply_tags'] as List<Object?>? ?? const <Object?>[])
-        tag! as String,
-    ],
-    reply: raw['reply'] as String? ?? '',
-    promptTokens: raw['prompt_tokens'] as int? ?? 0,
-    completionTokens: raw['completion_tokens'] as int? ?? 0,
-  );
+        itemId: raw['item_id']! as String,
+        section: raw['section']! as String,
+        band: raw['band']! as String,
+        reference: raw['reference']! as int,
+        variant: raw['variant']! as String,
+        judge: raw['judge']! as String,
+        outcome: raw['outcome']! as String,
+        score15: raw['score15'] as int?,
+        truncated: raw['truncated'] == true,
+        latencyMs: raw['latency_ms'] as int? ?? 0,
+        replyTags: <String>[
+          for (final Object? tag
+              in raw['reply_tags'] as List<Object?>? ?? const <Object?>[])
+            tag! as String,
+        ],
+        reply: raw['reply'] as String? ?? '',
+        promptTokens: raw['prompt_tokens'] as int? ?? 0,
+        completionTokens: raw['completion_tokens'] as int? ?? 0,
+        runFingerprint: raw['run_fingerprint'] as String? ?? '',
+      );
 }
 
 /// Aggregates judge rows into the tables the report needs.
@@ -98,8 +105,7 @@ abstract final class GradingMetrics {
     Map<String, Object?> context = const <String, Object?>{},
   }) {
     final List<String> variants = <String>[
-      for (final String v in _distinct(rows.map((EvalRow r) => r.variant)))
-        v,
+      for (final String v in _distinct(rows.map((EvalRow r) => r.variant))) v,
     ];
     final List<String> judges = <String>[
       for (final String j in _distinct(rows.map((EvalRow r) => r.judge))) j,
@@ -136,19 +142,21 @@ abstract final class GradingMetrics {
   }
 
   static Map<String, Object?> _overall(List<EvalRow> rows) => <String, Object?>{
-    'n': rows.length,
-    'accepted': rows.where((EvalRow r) => r.accepted).length,
-    'acceptance_rate': _rate(rows.where((EvalRow r) => r.accepted).length, rows.length),
-    'truncated': rows.where((EvalRow r) => r.truncated).length,
-    'acceptance_rate_untruncated': _rate(
-      rows.where((EvalRow r) => r.accepted).length,
-      rows.where((EvalRow r) => !r.truncated).length,
-    ),
-    'outcomes': _outcomes(rows),
-  };
+        'n': rows.length,
+        'accepted': rows.where((EvalRow r) => r.accepted).length,
+        'acceptance_rate':
+            _rate(rows.where((EvalRow r) => r.accepted).length, rows.length),
+        'truncated': rows.where((EvalRow r) => r.truncated).length,
+        'acceptance_rate_untruncated': _rate(
+          rows.where((EvalRow r) => r.accepted && !r.truncated).length,
+          rows.where((EvalRow r) => !r.truncated).length,
+        ),
+        'outcomes': _outcomes(rows),
+      };
 
   static Map<String, Object?> _slice(List<EvalRow> rows) {
-    final List<EvalRow> accepted = rows.where((EvalRow r) => r.accepted).toList();
+    final List<EvalRow> accepted =
+        rows.where((EvalRow r) => r.accepted && !r.truncated).toList();
     return <String, Object?>{
       ..._overall(rows),
       'mae': _mae(accepted),
@@ -157,17 +165,19 @@ abstract final class GradingMetrics {
       'latency_ms_mean': rows.isEmpty
           ? 0
           : (rows
-                    .map((EvalRow r) => r.latencyMs)
-                    .reduce((int a, int b) => a + b) /
-                rows.length)
-                .round(),
+                      .map((EvalRow r) => r.latencyMs)
+                      .reduce((int a, int b) => a + b) /
+                  rows.length)
+              .round(),
       'bands': <String, Object?>{
-        for (final String band in _bands(rows)) band: _bandRow(
-          rows.where((EvalRow r) => r.band == band).toList(),
-        ),
+        for (final String band in _bands(rows))
+          band: _bandRow(
+            rows.where((EvalRow r) => r.band == band).toList(),
+          ),
       },
       'sections': <String, Object?>{
-        for (final String section in _distinct(rows.map((EvalRow r) => r.section)))
+        for (final String section
+            in _distinct(rows.map((EvalRow r) => r.section)))
           section: <String, Object?>{
             ..._bandRow(
               rows.where((EvalRow r) => r.section == section).toList(),
@@ -190,7 +200,8 @@ abstract final class GradingMetrics {
   }
 
   static Map<String, Object?> _bandRow(List<EvalRow> rows) {
-    final List<EvalRow> accepted = rows.where((EvalRow r) => r.accepted).toList();
+    final List<EvalRow> accepted =
+        rows.where((EvalRow r) => r.accepted && !r.truncated).toList();
     return <String, Object?>{
       'n': rows.length,
       'accepted': accepted.length,
@@ -213,7 +224,8 @@ abstract final class GradingMetrics {
         for (final EvalRow row in rows) {
           if (row.variant != variant ||
               row.section != section ||
-              !row.accepted) {
+              !row.accepted ||
+              row.truncated) {
             continue;
           }
           byItem.putIfAbsent(row.itemId, () => <EvalRow>[]).add(row);
@@ -226,14 +238,18 @@ abstract final class GradingMetrics {
           if (pair.length < 2) {
             continue;
           }
-          pairs++;
-          final int diff = (pair[0].score15! - pair[1].score15!).abs();
-          diffSum += diff;
-          if (diff == 0) {
-            exact++;
-          }
-          if (diff <= 1) {
-            withinOne++;
+          for (int i = 0; i < pair.length; i++) {
+            for (int j = i + 1; j < pair.length; j++) {
+              pairs++;
+              final int diff = (pair[i].score15! - pair[j].score15!).abs();
+              diffSum += diff;
+              if (diff == 0) {
+                exact++;
+              }
+              if (diff <= 1) {
+                withinOne++;
+              }
+            }
           }
         }
         out['$variant/$section'] = <String, Object?>{
@@ -264,7 +280,8 @@ abstract final class GradingMetrics {
     }
     final Map<String, EvalRow> control = <String, EvalRow>{
       for (final EvalRow row in rows)
-        if (row.variant == 'v2' && row.accepted) _cellKey(row): row,
+        if (row.variant == 'v2' && row.accepted && !row.truncated)
+          _cellKey(row): row,
     };
     final Map<String, Object?> out = <String, Object?>{};
     for (final String variant in variants) {
@@ -275,15 +292,14 @@ abstract final class GradingMetrics {
       int variantBetter = 0;
       int controlBetter = 0;
       for (final EvalRow row in rows) {
-        if (row.variant != variant || !row.accepted) {
+        if (row.variant != variant || !row.accepted || row.truncated) {
           continue;
         }
         final EvalRow? base = control[_cellKey(row)];
         if (base == null) {
           continue;
         }
-        final double delta =
-            (base.score15! - base.reference).abs().toDouble() -
+        final double delta = (base.score15! - base.reference).abs().toDouble() -
             (row.score15! - row.reference).abs().toDouble();
         deltas.add(delta);
         if (delta > 0) {
@@ -380,9 +396,9 @@ abstract final class GradingMetrics {
           'excerpt': _excerpt(entry.value.reply),
         },
     ]..sort(
-      (Map<String, Object?> a, Map<String, Object?> b) =>
-          (a['outcome']! as String).compareTo(b['outcome']! as String),
-    );
+        (Map<String, Object?> a, Map<String, Object?> b) =>
+            (a['outcome']! as String).compareTo(b['outcome']! as String),
+      );
   }
 
   static String _excerpt(String reply) {
@@ -393,9 +409,8 @@ abstract final class GradingMetrics {
   static Map<String, int> _outcomes(List<EvalRow> rows) {
     final Map<String, int> out = <String, int>{};
     for (final EvalRow row in rows) {
-      final String key = row.truncated && !row.accepted
-          ? 'truncated'
-          : row.outcome;
+      final String key =
+          row.truncated && !row.accepted ? 'truncated' : row.outcome;
       out[key] = (out[key] ?? 0) + 1;
     }
     return out;
@@ -414,8 +429,7 @@ abstract final class GradingMetrics {
   static List<String> _bands(List<EvalRow> rows) =>
       _distinct(rows.map((EvalRow r) => r.band)).toList();
 
-  static double? _rate(int part, int whole) =>
-      whole == 0 ? null : part / whole;
+  static double? _rate(int part, int whole) => whole == 0 ? null : part / whole;
 
   static double? _mae(List<EvalRow> accepted) {
     if (accepted.isEmpty) {

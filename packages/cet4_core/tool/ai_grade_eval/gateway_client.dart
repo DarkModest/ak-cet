@@ -24,12 +24,12 @@ final class JudgeReply {
   bool get truncated => finishReason == 'length';
 
   Map<String, Object?> toCacheJson() => <String, Object?>{
-    'content': content,
-    'finish': finishReason,
-    'prompt_tokens': promptTokens,
-    'completion_tokens': completionTokens,
-    'latency_ms': latencyMs,
-  };
+        'content': content,
+        'finish': finishReason,
+        'prompt_tokens': promptTokens,
+        'completion_tokens': completionTokens,
+        'latency_ms': latencyMs,
+      };
 }
 
 /// One model behind an OpenAI-compatible gateway, with an on-disk reply cache.
@@ -54,7 +54,8 @@ final class GatewayJudge {
   final String reasoningEffort;
   final Duration timeout;
 
-  final Map<String, Map<String, Object?>> _cache = <String, Map<String, Object?>>{};
+  final Map<String, Map<String, Object?>> _cache =
+      <String, Map<String, Object?>>{};
   bool _loaded = false;
 
   static const String _userAgent = 'ak-cet4-grade-eval/1';
@@ -115,9 +116,8 @@ final class GatewayJudge {
   /// `/v1`.
   static Uri chatCompletionsUri(Uri base) {
     final String path = base.path.replaceFirst(RegExp(r'/+$'), '');
-    final String suffix = path.endsWith('/v1')
-        ? '/chat/completions'
-        : '/v1/chat/completions';
+    final String suffix =
+        path.endsWith('/v1') ? '/chat/completions' : '/v1/chat/completions';
     return base.replace(path: '$path$suffix');
   }
 
@@ -136,9 +136,7 @@ final class GatewayJudge {
 
   Future<JudgeReply> ask(String prompt) async {
     _loadCache();
-    final String key = _fingerprint(
-      '$model\u0000$maxTokens\u0000$temperature\u0000$reasoningEffort\u0000$prompt',
-    );
+    final String key = cacheKey(prompt);
     final Map<String, Object?>? hit = _cache[key];
     if (hit != null) {
       return JudgeReply(
@@ -155,16 +153,21 @@ final class GatewayJudge {
     cacheFile.parent.createSync(recursive: true);
     cacheFile.writeAsStringSync(
       '${jsonEncode(<String, Object?>{
-        'key': key,
-        'model': model,
-        'prompt_chars': prompt.length,
-        'at': DateTime.now().toIso8601String(),
-        ...reply.toCacheJson(),
-      })}\n',
+            'key': key,
+            'model': model,
+            'prompt_chars': prompt.length,
+            'at': DateTime.now().toIso8601String(),
+            ...reply.toCacheJson(),
+          })}\n',
       mode: FileMode.append,
     );
     return reply;
   }
+
+  /// Cache identity for one prompt under this judge's limits.
+  String cacheKey(String prompt) => fingerprint(
+        '$model\u0000$maxTokens\u0000$temperature\u0000$reasoningEffort\u0000$prompt',
+      );
 
   void _loadCache() {
     if (_loaded) {
@@ -253,13 +256,11 @@ final class GatewayJudge {
         throw FormatException('gateway returned a broken choice: $body');
       }
       final Object? message = choice['message'];
-      final Object? content = message is Map<String, Object?>
-          ? message['content']
-          : null;
+      final Object? content =
+          message is Map<String, Object?> ? message['content'] : null;
       final Object? usage = decoded['usage'];
-      final Map<String, Object?> usageMap = usage is Map<String, Object?>
-          ? usage
-          : const <String, Object?>{};
+      final Map<String, Object?> usageMap =
+          usage is Map<String, Object?> ? usage : const <String, Object?>{};
       return JudgeReply(
         content: content is String ? content : '',
         finishReason: choice['finish_reason'] as String? ?? 'stop',
@@ -275,7 +276,7 @@ final class GatewayJudge {
 
   /// FNV-1a 64-bit over the prompt, hex encoded. Stable across runs and
   /// isolates, which `Object.hash` is not.
-  static String _fingerprint(String text) {
+  static String fingerprint(String text) {
     int hash = 0xcbf29ce484222325;
     for (final int byte in utf8.encode(text)) {
       hash ^= byte;

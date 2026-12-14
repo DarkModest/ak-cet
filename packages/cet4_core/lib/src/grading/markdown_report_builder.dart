@@ -67,10 +67,10 @@ abstract final class MarkdownReportBuilder {
     );
     final List<QuestionGradeDetail> scopedReading =
         SectionScorecard.inScopeReading(
-          paper: paper,
-          result: result,
-          scope: scope,
-        );
+      paper: paper,
+      result: result,
+      scope: scope,
+    );
     final _ReadingTally readingTally = _ReadingTally.of(scopedReading);
     final bool isLegacy = paper.isLegacy;
     final String clozeNumPat = isLegacy ? '(3[6-9]|4[0-5])' : '(2[6-9]|3[0-5])';
@@ -149,12 +149,11 @@ abstract final class MarkdownReportBuilder {
       final String status = d.isCorrect == true
           ? '✓'
           : d.isCorrect == false
-          ? '✗'
-          : '?';
+              ? '✗'
+              : '?';
       final String userStr = d.userAnswer.isNotEmpty ? d.userAnswer : '(空)';
-      final String correctStr = d.correctAnswer.isNotEmpty
-          ? d.correctAnswer
-          : '无';
+      final String correctStr =
+          d.correctAnswer.isNotEmpty ? d.correctAnswer : '无';
       lines.add('    学生: $userStr | 正确: $correctStr | $status');
       return lines.join('\n');
     }
@@ -244,10 +243,10 @@ abstract final class MarkdownReportBuilder {
       );
       final Map<ReadingSubType, List<QuestionGradeDetail>> bySubType =
           <ReadingSubType, List<QuestionGradeDetail>>{
-            ReadingSubType.cloze: clozeQs,
-            ReadingSubType.match: matchQs,
-            ReadingSubType.careful: carefulQs,
-          };
+        ReadingSubType.cloze: clozeQs,
+        ReadingSubType.match: matchQs,
+        ReadingSubType.careful: carefulQs,
+      };
       for (final ReadingSubType subType in ReadingSubType.values) {
         final _ReadingTally tally = _ReadingTally.of(bySubType[subType]!);
         if (tally.graded == 0) {
@@ -323,12 +322,10 @@ abstract final class MarkdownReportBuilder {
       );
 
     if (scope.hasWriting) {
-      final String promptText = paper.writingPrompt.isNotEmpty
-          ? paper.writingPrompt
-          : '(未识别到写作题目)';
-      final String writingBody = state.writingDraft.isNotEmpty
-          ? state.writingDraft
-          : '(未作答)';
+      final String promptText =
+          paper.writingPrompt.isNotEmpty ? paper.writingPrompt : '(未识别到写作题目)';
+      final String writingBody =
+          state.writingDraft.isNotEmpty ? state.writingDraft : '(未作答)';
       out
         ..write('## 写作 (Writing)\n\n')
         ..write('### 题目原文\n$promptText\n\n')
@@ -351,12 +348,10 @@ abstract final class MarkdownReportBuilder {
     }
 
     if (scope.hasTranslation) {
-      final String translationPrompt = paper.translationZh.isNotEmpty
-          ? paper.translationZh
-          : '(未识别到翻译原文)';
-      final String translationBody = state.translationDraft.isNotEmpty
-          ? state.translationDraft
-          : '(未作答)';
+      final String translationPrompt =
+          paper.translationZh.isNotEmpty ? paper.translationZh : '(未识别到翻译原文)';
+      final String translationBody =
+          state.translationDraft.isNotEmpty ? state.translationDraft : '(未作答)';
       out
         ..write('## 翻译 (Translation)\n\n')
         ..write('### 中文原文\n$translationPrompt\n\n')
@@ -402,14 +397,22 @@ abstract final class MarkdownReportBuilder {
     if (autoGraded.isEmpty) {
       return '无（本次练习只有${subjective.join('和')}，由 AI 评分）';
     }
-    final String autoPart = autoGraded.join('/');
-    final String autoState = result.hasKey
-        ? '$autoPart可自动判分'
-        : '$autoPart无法自动判分';
-    if (subjective.isEmpty) {
-      return result.hasKey ? '是（$autoState）' : '否（$autoState）';
+    final List<String> keyed = <String>[
+      if (scope.hasListening && result.hasListeningKey) '听力',
+      if (scope.hasReading && result.hasReadingKey) '阅读',
+    ];
+    final String subjectivePart =
+        subjective.isEmpty ? '' : '，${subjective.join('/')}由 AI 评分';
+    if (keyed.isEmpty) {
+      return '否（${autoGraded.join('/')}无法自动判分$subjectivePart）';
     }
-    return '${result.hasKey ? '是' : '否'}（$autoState，${subjective.join('/')}由 AI 评分）';
+    final String autoState = '${keyed.join('/')}可自动判分';
+    if (keyed.length < autoGraded.length) {
+      final List<String> unkeyed =
+          autoGraded.where((String name) => !keyed.contains(name)).toList();
+      return '是（$autoState，${unkeyed.join('/')}无标准答案$subjectivePart）';
+    }
+    return '是（$autoState$subjectivePart）';
   }
 
   static String _elapsedSummary(
@@ -478,8 +481,8 @@ abstract final class MarkdownReportBuilder {
   static String _tierLabel(int total710) => total710 >= 500
       ? '良好'
       : total710 >= 425
-      ? '通过'
-      : '未通过';
+          ? '通过'
+          : '未通过';
 
   /// One section line: its own points, or why it earned none.
   static String _sectionScoreLine(SectionScore score) {
@@ -585,8 +588,7 @@ abstract final class MarkdownReportBuilder {
     return buf.toString();
   }
 
-  static String _practiceOverviewRequirements(ReportScope scope) =>
-      '''
+  static String _practiceOverviewRequirements(ReportScope scope) => '''
 - 本次为专项练习，只涉及${scope.label}；不要按 710 总分或 425 及格线评价学生水平，用已练习部分的得分率判断本次练习表现
 - 指出已练习题型中得分率最高和最低的项，分析专项强项和短板
 - 关注各 Section 的实际用时，判断在所练题型上是否存在时间分配不合理的问题

@@ -23,8 +23,7 @@ abstract final class ExamReducer {
   };
 
   static List<SectionKind> timerPoolFor(SectionKind section) {
-    if (section == SectionKind.reading ||
-        section == SectionKind.translation) {
+    if (section == SectionKind.reading || section == SectionKind.translation) {
       return const <SectionKind>[
         SectionKind.reading,
         SectionKind.translation,
@@ -42,18 +41,18 @@ abstract final class ExamReducer {
     int total = 0;
     for (final SectionKind s in timerPoolFor(section)) {
       final int recorded = state.sectionElapsed[s]?.value ?? 0;
-      final int current =
-          running != null && running.section == s && running.elapsed.value > recorded
-              ? running.elapsed.value
-              : recorded;
+      final int current = running != null &&
+              running.section == s &&
+              running.elapsed.value > recorded
+          ? running.elapsed.value
+          : recorded;
       total += current;
     }
     return Millis(total);
   }
 
   static Millis? timerPoolLimit(ExamState state, SectionKind section) {
-    if (section == SectionKind.reading ||
-        section == SectionKind.translation) {
+    if (section == SectionKind.reading || section == SectionKind.translation) {
       if (state.mode is StrictMockMode ||
           (state.sectionOrder.contains(SectionKind.reading) &&
               state.sectionOrder.contains(SectionKind.translation))) {
@@ -83,8 +82,7 @@ abstract final class ExamReducer {
     SessionMode mode = const StrictMockMode(),
   }) {
     final List<SectionKind> sectionOrder = _computeSectionOrder(paper, mode);
-    final ReadingSubType activeSubType =
-        _initialReadingSubType(paper, mode);
+    final ReadingSubType activeSubType = _initialReadingSubType(paper, mode);
     final SectionKind firstSection = sectionOrder.first;
     final QuestionNum? selectedMatch = activeSubType == ReadingSubType.match
         ? _firstMatchQuestion(paper)
@@ -114,10 +112,8 @@ abstract final class ExamReducer {
     ExamState state,
     ExamCommand command, {
     bool hasAudio = true,
-    Map<QuestionNum, String> userListeningKeys =
-        const <QuestionNum, String>{},
-    Map<QuestionNum, String> userReadingKeys =
-        const <QuestionNum, String>{},
+    Map<QuestionNum, String> userListeningKeys = const <QuestionNum, String>{},
+    Map<QuestionNum, String> userReadingKeys = const <QuestionNum, String>{},
   }) {
     final ExamPaper? paper = state.paper;
     if (paper == null) {
@@ -306,7 +302,9 @@ abstract final class ExamReducer {
     ReadingSubType subType,
   ) {
     final SessionMode mode = state.mode;
-    return mode is! PracticeMode || mode.readingSubTypes.contains(subType);
+    return mode is! PracticeMode ||
+        mode.readingSubTypes.isEmpty ||
+        mode.readingSubTypes.contains(subType);
   }
 
   static bool _hasReadingSubType(ExamPaper paper, ReadingSubType subType) {
@@ -693,8 +691,7 @@ abstract final class ExamReducer {
       if (existing.isNotEmpty && existing == normalizedValue) {
         return ReduceOutput(
           state: state.copyWith(
-            statusMessage:
-                '词「$value」已用于第 ${blank.value} 空，请先清除或换一个词。',
+            statusMessage: '词「$value」已用于第 ${blank.value} 空，请先清除或换一个词。',
             statusIsWarning: true,
           ),
         );
@@ -1079,8 +1076,7 @@ abstract final class ExamReducer {
           : (_firstUnansweredMatch(paper, state.readingAnswers) ??
               _firstMatchQuestion(paper));
     } else if (subType == ReadingSubType.careful && paper.careful != null) {
-      nextPassage =
-          nextPassage.clamp(0, paper.careful!.passages.length - 1);
+      nextPassage = nextPassage.clamp(0, paper.careful!.passages.length - 1);
     }
 
     final QuestionNum? activeQuestion = _defaultQuestionForSection(
@@ -1122,8 +1118,7 @@ abstract final class ExamReducer {
     if (cloze == null || !cloze.blankNums.contains(num)) {
       return state;
     }
-    final QuestionNum? nextBlank =
-        state.selectedClozeBlank == num ? null : num;
+    final QuestionNum? nextBlank = state.selectedClozeBlank == num ? null : num;
     return state.copyWith(
       activeReadingSubType: ReadingSubType.cloze,
       selectedClozeBlank: nextBlank,
@@ -1292,11 +1287,19 @@ abstract final class ExamReducer {
     required Map<QuestionNum, String> userListeningKeys,
     required Map<QuestionNum, String> userReadingKeys,
   }) {
-    if (state.mode is! PracticeMode) {
+    final SessionMode mode = state.mode;
+    if (mode is! PracticeMode) {
       return ReduceOutput(state: state);
     }
     final bool isListeningQuestion =
         paper.listeningQuestions.any((McqQuestion q) => q.num == num);
+    final SectionKind questionSection =
+        isListeningQuestion ? SectionKind.listening : SectionKind.reading;
+    if (running.section != questionSection ||
+        (mode.sections.isNotEmpty &&
+            !mode.sections.contains(questionSection))) {
+      return ReduceOutput(state: state);
+    }
     ReadingSubType? readingSubType;
     if (!isListeningQuestion) {
       readingSubType = paper.readingQuestionSubType(num);
@@ -1407,8 +1410,7 @@ abstract final class ExamReducer {
     }
 
     if (nextSection != null) {
-      final Millis nextElapsed =
-          updatedElapsed[nextSection] ?? const Millis(0);
+      final Millis nextElapsed = updatedElapsed[nextSection] ?? const Millis(0);
       final QuestionNum? activeQuestion = _defaultQuestionForSection(
         paper: paper,
         section: nextSection,
@@ -1476,7 +1478,7 @@ abstract final class ExamReducer {
         if (mode is PracticeMode) {
           final ReadingSubType? subType =
               paper.readingQuestionSubType(detail.num);
-          if (subType == null || !mode.readingSubTypes.contains(subType)) {
+          if (subType == null || !_isReadingSubTypeAllowed(state, subType)) {
             continue;
           }
         }

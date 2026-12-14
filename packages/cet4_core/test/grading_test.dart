@@ -270,7 +270,8 @@ void main() {
   });
 
   group('ExamGrader', () {
-    test('matches baseline_results.json objective scores with and without audio',
+    test(
+        'matches baseline_results.json objective scores with and without audio',
         () {
       final ExamPaper paper = _buildFixturePaper();
       final Map<QuestionNum, String> listeningAnswers = <QuestionNum, String>{
@@ -453,8 +454,7 @@ void main() {
         result: result,
       );
 
-      final SectionScore writing =
-          scorecard.forSection(SectionKind.writing)!;
+      final SectionScore writing = scorecard.forSection(SectionKind.writing)!;
       final SectionScore translation =
           scorecard.forSection(SectionKind.translation)!;
 
@@ -463,7 +463,8 @@ void main() {
       expect(translation.state, SectionScoreState.awaitingAi);
       expect(scorecard.isAwaitingAi, isTrue);
       // The objective numbers do not wait for the AI.
-      expect(scorecard.forSection(SectionKind.listening)!.points710, result.l710);
+      expect(
+          scorecard.forSection(SectionKind.listening)!.points710, result.l710);
       expect(scorecard.forSection(SectionKind.reading)!.points710, result.r710);
       expect(scorecard.objectiveCorrect, result.lCorrect + result.rCorrect);
       expect(scorecard.objectiveGraded, result.lTotal + result.rTotal);
@@ -480,8 +481,7 @@ void main() {
         aiGrade: _aiGrade(writing15: 11, translation15: 9),
       );
 
-      final SectionScore writing =
-          scorecard.forSection(SectionKind.writing)!;
+      final SectionScore writing = scorecard.forSection(SectionKind.writing)!;
       final SectionScore translation =
           scorecard.forSection(SectionKind.translation)!;
 
@@ -523,6 +523,33 @@ void main() {
       expect(scorecard.total710Text, '710');
     });
 
+    test('listening without answer keys is noKey, not a zero score', () {
+      final ExamPaper paper = _buildFixturePaper();
+      const GradingResult keylessListening = GradingResult(
+        l710: 0,
+        r710: 0,
+        lDetails: <QuestionGradeDetail>[],
+        rDetails: <QuestionGradeDetail>[],
+        lCorrect: 0,
+        lTotal: 0,
+        rCorrect: 0,
+        rTotal: 0,
+        hasKey: true,
+        hasListeningKey: false,
+        hasReadingKey: true,
+        hasAudio: true,
+      );
+      final SectionScorecard scorecard = _fixtureScorecard(
+        paper,
+        result: keylessListening,
+      );
+
+      final SectionScore listening =
+          scorecard.forSection(SectionKind.listening)!;
+      expect(listening.state, SectionScoreState.noKey);
+      expect(listening.points710, isNull);
+    });
+
     test('a run without listening scales the composed total to 710', () {
       final ExamPaper paper = _buildFixturePaper();
       final GradingResult result = _gradeFixturePaper(paper, hasAudio: false);
@@ -536,9 +563,8 @@ void main() {
         scorecard.forSection(SectionKind.listening)!.state,
         SectionScoreState.skipped,
       );
-      final int subtotal = AiGrade.points710(10) +
-          AiGrade.points710(8) +
-          result.r710;
+      final int subtotal =
+          AiGrade.points710(10) + AiGrade.points710(8) + result.r710;
       expect(scorecard.rawSubtotalText, '${(subtotal)}');
       expect(
         scorecard.total710,
@@ -776,7 +802,8 @@ void main() {
     });
 
     test('StrictMockMode keeps every section and waits for the AI scores', () {
-      final String md = _fixturePrompt(_buildFixturePaper(), const StrictMockMode());
+      final String md =
+          _fixturePrompt(_buildFixturePaper(), const StrictMockMode());
 
       expect(md, contains('报告需包含以下四个部分：'));
       expect(md, isNot(contains('练习范围')));
@@ -806,6 +833,41 @@ void main() {
       ]) {
         expect(md, contains(expected), reason: expected);
       }
+    });
+
+    test('mentions only sections that actually have answer keys', () {
+      final ExamPaper paper = _buildFixturePaper();
+      const GradingResult readingOnly = GradingResult(
+        l710: 0,
+        r710: 0,
+        lDetails: <QuestionGradeDetail>[],
+        rDetails: <QuestionGradeDetail>[],
+        lCorrect: 0,
+        lTotal: 0,
+        rCorrect: 0,
+        rTotal: 0,
+        hasKey: true,
+        hasListeningKey: false,
+        hasReadingKey: true,
+        hasAudio: true,
+      );
+      final String md = MarkdownReportBuilder.build(
+        paper: paper,
+        state: ExamState(
+          paper: paper,
+          mode: const StrictMockMode(),
+          writingDraft: _fixtureWritingDraft,
+          translationDraft: _fixtureTranslationDraft,
+        ),
+        result: readingOnly,
+        reportDate: DateTime(2026, 11, 28),
+      );
+
+      expect(
+        md,
+        contains('- 是否提供标准答案: 是（阅读可自动判分，听力无标准答案，写作/翻译由 AI 评分）'),
+      );
+      expect(md, isNot(contains('听力/阅读可自动判分')));
     });
 
     test('reports missing section timing instead of listing zeros', () {
@@ -895,7 +957,8 @@ void main() {
       expect(md, isNot(contains('0 / 106.5')));
     });
 
-    test('renders delimited cloze blanks as ___ and prioritizes delimited context over bare numbers',
+    test(
+        'renders delimited cloze blanks as ___ and prioritizes delimited context over bare numbers',
         () {
       final ExamPaper base = _buildFixturePaper();
       final ExamPaper paper = ExamPaper(

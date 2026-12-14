@@ -158,7 +158,8 @@ void main() {
   });
 
   group('PausedVeilPhase and terminal guards', () {
-    test('PausedVeilPhase blocks all non-unlock commands and preserves resumeTo',
+    test(
+        'PausedVeilPhase blocks all non-unlock commands and preserves resumeTo',
         () {
       final ExamPaper paper = _buildTestPaper();
       final ExamState initial = ExamReducer.initialState(
@@ -360,37 +361,38 @@ void main() {
         const SwitchReadingSubType(ReadingSubType.careful),
       ).state;
       expect(state.activeReadingSubType, ReadingSubType.careful);
-      expect((state.phase as RunningPhase).activeQuestion,
-          const QuestionNum(46));
+      expect(
+          (state.phase as RunningPhase).activeQuestion, const QuestionNum(46));
 
       state = ExamReducer.reduce(
         state,
         const SelectCarefulPassage(1),
       ).state;
       expect(state.activeCarefulPassage, 1);
-      expect((state.phase as RunningPhase).activeQuestion,
-          const QuestionNum(47));
+      expect(
+          (state.phase as RunningPhase).activeQuestion, const QuestionNum(47));
 
       state = ExamReducer.reduce(state, const StepQuestion(-1)).state;
-      expect((state.phase as RunningPhase).activeQuestion,
-          const QuestionNum(46));
+      expect(
+          (state.phase as RunningPhase).activeQuestion, const QuestionNum(46));
       expect(state.activeCarefulPassage, 0);
 
       state = ExamReducer.reduce(
         state,
         const ToggleEliminate(num: QuestionNum(46), option: 'c'),
       ).state;
-      expect(state.eliminations[const QuestionNum(46)],
-          const <String>{'C'});
+      expect(state.eliminations[const QuestionNum(46)], const <String>{'C'});
       state = ExamReducer.reduce(
         state,
         const ToggleEliminate(num: QuestionNum(46), option: 'C'),
       ).state;
       expect(state.eliminations.containsKey(const QuestionNum(46)), isFalse);
 
-      state = ExamReducer.reduce(state, const ToggleFlag(QuestionNum(46))).state;
+      state =
+          ExamReducer.reduce(state, const ToggleFlag(QuestionNum(46))).state;
       expect(state.flaggedQuestions, contains(const QuestionNum(46)));
-      state = ExamReducer.reduce(state, const ToggleFlag(QuestionNum(46))).state;
+      state =
+          ExamReducer.reduce(state, const ToggleFlag(QuestionNum(46))).state;
       expect(state.flaggedQuestions, isEmpty);
 
       state = ExamReducer.reduce(
@@ -440,8 +442,8 @@ void main() {
           writingTimeout.events.first as SectionCompletedEvent;
       expect(wCompleted.section, SectionKind.writing);
       expect(wCompleted.elapsed, const Millis(1800000));
-      expect(writingTimeout.state.sectionSubmitted[SectionKind.writing],
-          isTrue);
+      expect(
+          writingTimeout.state.sectionSubmitted[SectionKind.writing], isTrue);
       expect((writingTimeout.state.phase as RunningPhase).section,
           SectionKind.reading);
 
@@ -507,7 +509,8 @@ void main() {
       expect(submitted.totalElapsed, const Millis(1800000 + 2400000 + 1800000));
     });
 
-    test('StrictMockMode spending full 70m pool in Reading auto-submits Reading and Translation',
+    test(
+        'StrictMockMode spending full 70m pool in Reading auto-submits Reading and Translation',
         () {
       final ExamPaper paper = _buildTestPaper(withListening: false);
       ExamState state = ExamReducer.initialState(paper: paper);
@@ -550,7 +553,8 @@ void main() {
       expect(attempt.totalElapsed, const Millis(1800000 + 4200000));
     });
 
-    test('StrictMockMode jumping between Reading and Translation shares remaining 70m pool',
+    test(
+        'StrictMockMode jumping between Reading and Translation shares remaining 70m pool',
         () {
       final ExamPaper paper = _buildTestPaper(withListening: false);
       ExamState state = ExamReducer.initialState(paper: paper);
@@ -618,7 +622,8 @@ void main() {
       );
     });
 
-    test('PracticeMode unifies Reading+Translation pool elapsed without auto-submitting at 70m',
+    test(
+        'PracticeMode unifies Reading+Translation pool elapsed without auto-submitting at 70m',
         () {
       final ExamPaper paper = _buildTestPaper(withListening: false);
       ExamState state = ExamReducer.initialState(
@@ -679,7 +684,8 @@ void main() {
       );
     });
 
-    test('PracticeMode instantReveal marks revealed and emits MistakeRecordedEvent',
+    test(
+        'PracticeMode instantReveal marks revealed and emits MistakeRecordedEvent',
         () {
       final ExamPaper paper = _buildTestPaper();
       final ExamState start = ExamReducer.initialState(
@@ -751,7 +757,8 @@ void main() {
   });
 
   group('ExamController', () {
-    test('emits stateStream and events on dispatch, supports restore and dispose',
+    test(
+        'emits stateStream and events on dispatch, supports restore and dispose',
         () async {
       final ExamPaper paper = _buildTestPaper();
       final ExamController controller = ExamController(
@@ -791,7 +798,8 @@ void main() {
       controller.dispose();
     });
 
-    test('ExamController.restore reconciles RunningPhase.elapsed into sectionElapsed',
+    test(
+        'ExamController.restore reconciles RunningPhase.elapsed into sectionElapsed',
         () {
       final ExamPaper paper = _buildTestPaper();
       final ExamController controller = ExamController(
@@ -860,12 +868,14 @@ void main() {
         const <QuestionNum>[QuestionNum(26), QuestionNum(27)],
       );
       expect(
-        mistakes.every((MistakeRecordedEvent e) => e.section == SectionKind.reading),
+        mistakes.every(
+            (MistakeRecordedEvent e) => e.section == SectionKind.reading),
         isTrue,
       );
     });
 
-    test('R2: SubmitAttempt is idempotent for submitted and out-of-order sections',
+    test(
+        'R2: SubmitAttempt is idempotent for submitted and out-of-order sections',
         () {
       final ExamPaper paper = _buildTestPaper();
       final ExamState start = ExamReducer.initialState(paper: paper);
@@ -875,7 +885,8 @@ void main() {
         const SubmitAttempt(section: SectionKind.writing),
       );
       expect(firstSubmit.state.sectionSubmitted[SectionKind.writing], isTrue);
-      expect(firstSubmit.events.whereType<SectionCompletedEvent>(), hasLength(1));
+      expect(
+          firstSubmit.events.whereType<SectionCompletedEvent>(), hasLength(1));
 
       final ReduceOutput duplicateSubmit = ExamReducer.reduce(
         firstSubmit.state,
@@ -898,7 +909,8 @@ void main() {
       expect(outOfOrder.events, isEmpty);
     });
 
-    test('R3: no duplicate MistakeRecordedEvents across instantReveal and SubmitAttempt',
+    test(
+        'R3: no duplicate MistakeRecordedEvents across instantReveal and SubmitAttempt',
         () {
       final ExamPaper paper = _buildTestPaper();
 
@@ -913,13 +925,15 @@ void main() {
         listenStart,
         const PickOption(num: QuestionNum(1), option: 'C'),
       );
-      expect(listenFirstWrong.events.whereType<MistakeRecordedEvent>(), hasLength(1));
+      expect(listenFirstWrong.events.whereType<MistakeRecordedEvent>(),
+          hasLength(1));
 
       final ReduceOutput listenSecondWrong = ExamReducer.reduce(
         listenFirstWrong.state,
         const PickOption(num: QuestionNum(1), option: 'D'),
       );
-      expect(listenSecondWrong.events.whereType<MistakeRecordedEvent>(), isEmpty);
+      expect(
+          listenSecondWrong.events.whereType<MistakeRecordedEvent>(), isEmpty);
 
       final ReduceOutput listenSubmit = ExamReducer.reduce(
         listenSecondWrong.state,
@@ -1085,9 +1099,62 @@ void main() {
       );
     });
 
+    test('R4b: an empty readingSubTypes set allows every reading subtype', () {
+      final ExamPaper paper = _buildTestPaper();
+      final ExamState allReading = ExamReducer.initialState(
+        paper: paper,
+        mode: const PracticeMode(
+          sections: <SectionKind>{SectionKind.reading},
+          readingSubTypes: <ReadingSubType>{},
+        ),
+      ).copyWith(
+        readingAnswers: const <QuestionNum, String>{
+          QuestionNum(26): 'B',
+        },
+      );
+
+      final ReduceOutput revealed = ExamReducer.reduce(
+        allReading,
+        const RevealPracticeAnswer(QuestionNum(26)),
+      );
+
+      expect(revealed.state.revealedQuestions, contains(const QuestionNum(26)));
+      expect(revealed.events, hasLength(1));
+    });
+
+    test('R4c: reveal is limited to the running practice section', () {
+      final ExamPaper paper = _buildTestPaper();
+      final ExamState listeningOnly = ExamReducer.initialState(
+        paper: paper,
+        mode: const PracticeMode(
+          sections: <SectionKind>{SectionKind.listening},
+        ),
+      );
+      final ReduceOutput crossSection = ExamReducer.reduce(
+        listeningOnly,
+        const RevealPracticeAnswer(QuestionNum(26)),
+      );
+      expect(identical(crossSection.state, listeningOnly), isTrue);
+      expect(crossSection.events, isEmpty);
+
+      final ExamState readingOnly = ExamReducer.initialState(
+        paper: paper,
+        mode: const PracticeMode(
+          sections: <SectionKind>{SectionKind.reading},
+        ),
+      );
+      final ReduceOutput wrongQuestion = ExamReducer.reduce(
+        readingOnly,
+        const RevealPracticeAnswer(QuestionNum(1)),
+      );
+      expect(identical(wrongQuestion.state, readingOnly), isTrue);
+      expect(wrongQuestion.events, isEmpty);
+    });
+
     test('R5: partial reading ranges and word-vs-letter cloze uniqueness', () {
       final ExamPaper paper = _buildTestPaper();
-      expect(paper.readingQuestionSubType(const QuestionNum(26)), ReadingSubType.cloze);
+      expect(paper.readingQuestionSubType(const QuestionNum(26)),
+          ReadingSubType.cloze);
       expect(paper.readingQuestionSubType(const QuestionNum(28)), isNull);
       expect(paper.readingQuestionSubType(const QuestionNum(39)), isNull);
       expect(paper.readingQuestionSubType(const QuestionNum(48)), isNull);
@@ -1179,7 +1246,8 @@ void main() {
       expect(wordDup.state.statusIsWarning, isTrue);
     });
 
-    test('R6: _submitSection reconciles RunningPhase.elapsed into sectionElapsed and totalElapsed',
+    test(
+        'R6: _submitSection reconciles RunningPhase.elapsed into sectionElapsed and totalElapsed',
         () {
       final ExamPaper paper = _buildTestPaper();
       final ExamState state = ExamReducer.initialState(
@@ -1229,7 +1297,8 @@ void main() {
       expect(submitted.totalElapsed, const Millis(17000));
     });
 
-    test('Listening PickOption and RevealPracticeAnswer reject unknown question numbers',
+    test(
+        'Listening PickOption and RevealPracticeAnswer reject unknown question numbers',
         () {
       final ExamPaper paper = _buildTestPaper();
       final ExamState start = ExamReducer.initialState(
@@ -1257,7 +1326,8 @@ void main() {
       expect(invalidReveal.events, isEmpty);
     });
 
-    test('Submitting non-current section keeps RunningPhase.section and elapsed until current submits',
+    test(
+        'Submitting non-current section keeps RunningPhase.section and elapsed until current submits',
         () {
       final ExamPaper paper = _buildTestPaper();
       final ExamState start = ExamReducer.initialState(
@@ -1286,7 +1356,8 @@ void main() {
           listeningSubmit.state.phase as RunningPhase;
       expect(afterListeningSubmit.section, SectionKind.writing);
       expect(afterListeningSubmit.elapsed, const Millis(4000));
-      expect(listeningSubmit.state.sectionSubmitted[SectionKind.listening], isTrue);
+      expect(listeningSubmit.state.sectionSubmitted[SectionKind.listening],
+          isTrue);
       expect(
         listeningSubmit.state.sectionSubmitted[SectionKind.writing] ?? false,
         isFalse,

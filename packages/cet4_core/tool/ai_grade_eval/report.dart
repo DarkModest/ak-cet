@@ -39,7 +39,9 @@ abstract final class EvalReport {
           ? '-'
           : _sortedEntries(
               rejections,
-            ).map((MapEntry<String, int> e) => '${e.key} ${e.value}').join(', ');
+            )
+              .map((MapEntry<String, int> e) => '${e.key} ${e.value}')
+              .join(', ');
       final (String variant, String judge) = _cellKey(entry.key);
       out.writeln(
         '| $variant | $judge | $calls | $accepted | ${_pct(accepted, calls)} | '
@@ -61,20 +63,22 @@ abstract final class EvalReport {
       final Map<String, Object?> sections = _map(slice['sections']);
       out.writeln(
         '| ${entry.key} | ${_i(slice['accepted'])} | ${_n(slice['mae'])} | '
-        '${_n(slice['mean_signed_error'])} | ${_i(slice['max_abs_error'])} | '
+        '${_n(slice['mean_signed_error'])} | ${_n(slice['max_abs_error'])} | '
         '${_n(_map(sections['writing'])['mae'])} | '
         '${_n(_map(sections['translation'])['mae'])} |',
       );
     }
     out
       ..writeln()
-      ..writeln('| judge | accepted | MAE | mean signed error | max abs error |')
+      ..writeln(
+          '| judge | accepted | MAE | mean signed error | max abs error |')
       ..writeln('|---|---|---|---|---|');
-    for (final MapEntry<String, Object?> entry in _map(summary['judges']).entries) {
+    for (final MapEntry<String, Object?> entry
+        in _map(summary['judges']).entries) {
       final Map<String, Object?> slice = _map(entry.value);
       out.writeln(
         '| ${entry.key} | ${_i(slice['accepted'])} | ${_n(slice['mae'])} | '
-        '${_n(slice['mean_signed_error'])} | ${_i(slice['max_abs_error'])} |',
+        '${_n(slice['mean_signed_error'])} | ${_n(slice['max_abs_error'])} |',
       );
     }
     return out.toString();
@@ -89,7 +93,8 @@ abstract final class EvalReport {
     final StringBuffer out = StringBuffer();
     for (final String section in sections) {
       out
-        ..write('### MAE by band, $section (accepted calls, both judges pooled)\n\n')
+        ..write(
+            '### MAE by band, $section (accepted calls, both judges pooled)\n\n')
         ..write('| band | reference | ')
         ..write(variants.keys.map((String v) => '$v MAE (n)').join(' | '))
         ..writeln(' |')
@@ -215,9 +220,9 @@ abstract final class EvalReport {
   }
 
   static Map<String, int> _counts(Object? raw) => <String, int>{
-    for (final MapEntry<String, Object?> entry in _map(raw).entries)
-      entry.key: _i(entry.value),
-  };
+        for (final MapEntry<String, Object?> entry in _map(raw).entries)
+          entry.key: _i(entry.value),
+      };
 
   static List<String> _strings(Object? raw) => raw is List<Object?>
       ? <String>[for (final Object? value in raw) value! as String]

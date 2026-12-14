@@ -33,7 +33,7 @@ abstract final class ReplyShape {
         continue;
       }
       contractCount++;
-      contract ??= block;
+      contract = block;
     }
     if (contractCount > 1) {
       tags.add('multiple_contract_blocks');
@@ -107,6 +107,10 @@ abstract final class ReplyShape {
     }
     if (value is! num) {
       tags.add('score_not_a_number');
+      return;
+    }
+    if (value is double && !value.isFinite) {
+      tags.add('score_out_of_range');
       return;
     }
     if (value is double && value != value.roundToDouble()) {

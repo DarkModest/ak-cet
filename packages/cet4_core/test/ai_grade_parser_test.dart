@@ -157,6 +157,27 @@ void main() {
       expect(rejected.reason, AiGradeRejection.invalidJson);
     });
 
+    test('malformed latest contract block wins over an older valid block', () {
+      final String reply = '$_validBlock\n```cet4-ai-grade\n'
+          '{"schema": "cet4-ai-grade", "version": 1, "writing_15": 11,}\n```';
+
+      final AiGradeRejected rejected = _rejected(reply);
+
+      expect(rejected.reason, AiGradeRejection.invalidJson);
+    });
+
+    test('non-finite score is rejected instead of throwing', () {
+      const String reply = '''
+```cet4-ai-grade
+{"schema": "cet4-ai-grade", "version": 1, "writing_15": 1e999, "writing_feedback": "还行。", "translation_15": 9, "translation_feedback": "漏译。"}
+```''';
+
+      final AiGradeRejected rejected = _rejected(reply);
+
+      expect(rejected.reason, AiGradeRejection.scoreOutOfRange);
+      expect(rejected.field, AiGradeContract.writingScoreField);
+    });
+
     test('a missing in-scope score', () {
       const String reply = '''
 ```cet4-ai-grade

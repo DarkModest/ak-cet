@@ -46,8 +46,8 @@ Future<void> main(List<String> argv) async {
 }
 
 Future<void> _runReplyFixtures(_Args args) async {
-  final String path =
-      args.flag('fixtures') ?? _resolvePath(<String>[
+  final String path = args.flag('fixtures') ??
+      _resolvePath(<String>[
         'test/fixtures/ai_grade_replies.jsonl',
         'packages/cet4_core/test/fixtures/ai_grade_replies.jsonl',
       ]);
@@ -78,13 +78,13 @@ Future<void> _runReplyFixtures(_Args args) async {
 }
 
 Future<void> _runEval(_Args args) async {
-  final String corpusPath =
-      args.flag('corpus') ??
+  final String corpusPath = args.flag('corpus') ??
       _resolvePath(<String>[
         'test/fixtures/ai_grade_corpus.jsonl',
         'packages/cet4_core/test/fixtures/ai_grade_corpus.jsonl',
       ]);
-  final String papersPath = args.flag('papers') ?? _resolveDir(<String>['papers', '../../papers', '../papers']);
+  final String papersPath = args.flag('papers') ??
+      _resolveDir(<String>['papers', '../../papers', '../papers']);
   final String outDirPath = args.flag('out') ?? '../../.cache/ai-grade-eval';
   final int limit = int.tryParse(args.flag('limit') ?? '') ?? 0;
   final int concurrency = int.tryParse(args.flag('concurrency') ?? '') ?? 6;
@@ -119,9 +119,8 @@ Future<void> _runEval(_Args args) async {
   }
 
   final List<CalibrationItem> corpus = CalibrationCorpus.load(corpusPath);
-  final List<CalibrationItem> items = limit > 0
-      ? _stratified(corpus, limit)
-      : corpus;
+  final List<CalibrationItem> items =
+      limit > 0 ? _stratified(corpus, limit) : corpus;
   final ExamPromptSource source = ExamPromptSource.load(papersPath);
   final Map<String, String> productionPrompts = <String, String>{
     for (final CalibrationItem item in items) item.id: source.build(item),
@@ -144,7 +143,6 @@ Future<void> _runEval(_Args args) async {
   final Directory outDir = Directory(outDirPath)..createSync(recursive: true);
   final File rowsFile = File('${outDir.path}/rows.jsonl');
   final File cacheFile = File('${outDir.path}/replies.cache.jsonl');
-  final Map<String, EvalRow> existing = _loadRows(rowsFile);
   final Uri gateway;
   try {
     gateway = GatewayJudge.gatewayUri();
@@ -164,7 +162,6 @@ Future<void> _runEval(_Args args) async {
       ),
   };
 
-  final List<_Cell> cells = <_Cell>[];
   final Map<String, String> variantPrompts = <String, String>{};
   for (final CalibrationItem item in items) {
     for (final String variant in variantList) {
@@ -173,6 +170,27 @@ Future<void> _runEval(_Args args) async {
         scope: item.scope,
         variant: variant,
       );
+    }
+  }
+
+  final String runFingerprint = evalRunFingerprint(
+    maxTokens: maxTokens,
+    judgeEfforts: judgeEfforts,
+    variants: variantList,
+    prompts: variantPrompts,
+  );
+  final Map<String, EvalRow> existing = _loadRows(rowsFile)
+      .entries
+      .where((MapEntry<String, EvalRow> entry) =>
+          entry.value.runFingerprint == runFingerprint)
+      .fold(<String, EvalRow>{}, (Map<String, EvalRow> out, entry) {
+    out[entry.key] = entry.value;
+    return out;
+  });
+
+  final List<_Cell> cells = <_Cell>[];
+  for (final CalibrationItem item in items) {
+    for (final String variant in variantList) {
       for (final String model in judgeModels) {
         if (existing.containsKey(_rowKey(item.id, variant, model))) {
           continue;
@@ -185,7 +203,8 @@ Future<void> _runEval(_Args args) async {
   stdout
     ..writeln('corpus: ${corpus.length} items, selected: ${items.length}')
     ..writeln('variants: ${variantList.join(', ')}')
-    ..writeln('judges: ${judgeModels.map((String model) => '$model@${judgeEfforts[model]}').join(', ')}')
+    ..writeln(
+        'judges: ${judgeModels.map((String model) => '$model@${judgeEfforts[model]}').join(', ')}')
     ..writeln(
       'prompts: min ${promptSizes.first} chars, '
       'median ${promptSizes[promptSizes.length ~/ 2]}, max ${promptSizes.last}',
@@ -196,7 +215,7 @@ Future<void> _runEval(_Args args) async {
   final DateTime started = DateTime.now();
   int done = 0;
   int failed = 0;
-  await _pool(cells, concurrency, ( _Cell cell) async {
+  await _pool(cells, concurrency, (_Cell cell) async {
     try {
       final JudgeReply reply = await judges[cell.judge]!.ask(
         variantPrompts[_cellKey(cell.item.id, cell.variant)]!,
@@ -206,9 +225,8 @@ Future<void> _runEval(_Args args) async {
         scope: cell.item.scope,
       );
       final int? score = switch (parsed) {
-        AiGradeAccepted(:final AiGrade grade) => cell.item.isWriting
-            ? grade.writing15
-            : grade.translation15,
+        AiGradeAccepted(:final AiGrade grade) =>
+          cell.item.isWriting ? grade.writing15 : grade.translation15,
         AiGradeRejected() => null,
       };
       final String outcome = switch (parsed) {
@@ -230,10 +248,12 @@ Future<void> _runEval(_Args args) async {
         replyTags: (ReplyShape.inspect(
           reply.content,
           scope: cell.item.scope,
-        ).toList()..sort()),
+        ).toList()
+          ..sort()),
         reply: reply.content,
         promptTokens: reply.promptTokens,
         completionTokens: reply.completionTokens,
+        runFingerprint: runFingerprint,
       );
       rowsFile.writeAsStringSync(
         '${jsonEncode(row.toJson())}\n',
@@ -241,7 +261,8 @@ Future<void> _runEval(_Args args) async {
       );
     } on Object catch (error) {
       failed++;
-      stderr.writeln('call failed (${cell.item.id} ${cell.variant} ${cell.judge}): $error');
+      stderr.writeln(
+          'call failed (${cell.item.id} ${cell.variant} ${cell.judge}): $error');
       final EvalRow row = EvalRow(
         itemId: cell.item.id,
         section: cell.item.isWriting ? 'writing' : 'translation',
@@ -257,6 +278,7 @@ Future<void> _runEval(_Args args) async {
         reply: '',
         promptTokens: 0,
         completionTokens: 0,
+        runFingerprint: runFingerprint,
       );
       rowsFile.writeAsStringSync(
         '${jsonEncode(row.toJson())}\n',
@@ -275,7 +297,8 @@ Future<void> _runEval(_Args args) async {
   };
   final List<EvalRow> rows = <EvalRow>[
     for (final EvalRow row in _loadRows(rowsFile).values)
-      if (wanted.contains(row.itemId) &&
+      if (row.runFingerprint == runFingerprint &&
+          wanted.contains(row.itemId) &&
           variantList.contains(row.variant) &&
           judgeModels.contains(row.judge))
         row,
@@ -289,10 +312,13 @@ Future<void> _runEval(_Args args) async {
       'variants': variantList,
       'judges': judgeModels,
       'max_tokens': maxTokens,
+      'run_fingerprint': runFingerprint,
       'temperature': 0.2,
       'papers': papersPath,
       'gateway': gateway.toString(),
-      'band_order': <String>[for (final CalibrationBand b in CalibrationBand.values) b.key],
+      'band_order': <String>[
+        for (final CalibrationBand b in CalibrationBand.values) b.key
+      ],
       'bands': <String, String>{
         for (final CalibrationBand b in CalibrationBand.values)
           b.key: '${b.minReference}-${b.maxReference}',
@@ -377,7 +403,8 @@ List<CalibrationItem> _stratified(List<CalibrationItem> items, int limit) {
   final Map<String, List<CalibrationItem>> buckets =
       <String, List<CalibrationItem>>{};
   for (final CalibrationItem item in items) {
-    final String key = '${item.isWriting ? 'writing' : 'translation'}/${item.band.key}';
+    final String key =
+        '${item.isWriting ? 'writing' : 'translation'}/${item.band.key}';
     buckets.putIfAbsent(key, () => <CalibrationItem>[]).add(item);
   }
   final List<String> keys = buckets.keys.toList()..sort();
@@ -419,7 +446,9 @@ Future<void> _pool<T>(
   }
 
   await Future.wait(<Future<void>>[
-    for (int i = 0; i < (concurrency < work.length ? concurrency : work.length); i++)
+    for (int i = 0;
+        i < (concurrency < work.length ? concurrency : work.length);
+        i++)
       worker(),
   ]);
 }
@@ -454,6 +483,26 @@ Map<String, EvalRow> _loadRows(File file) {
 
 String _rowKey(String itemId, String variant, String judge) =>
     '$itemId\u0000$variant\u0000$judge';
+
+/// Fingerprint of everything that can change an eval row's answer.
+String evalRunFingerprint({
+  required int maxTokens,
+  required Map<String, String> judgeEfforts,
+  required List<String> variants,
+  required Map<String, String> prompts,
+}) {
+  final List<String> judges = judgeEfforts.keys.toList()..sort();
+  final List<String> items = prompts.keys.toList()..sort();
+  final StringBuffer buffer = StringBuffer('max_tokens=$maxTokens\n')
+    ..writeln('variants=${variants.join(',')}');
+  for (final String judge in judges) {
+    buffer.writeln('judge=$judge@${judgeEfforts[judge]}');
+  }
+  for (final String item in items) {
+    buffer.writeln('prompt=$item:${GatewayJudge.fingerprint(prompts[item]!)}');
+  }
+  return GatewayJudge.fingerprint(buffer.toString());
+}
 
 String _judgeModel(String spec, Map<String, String> efforts) {
   final List<String> parts = spec.split('@');
@@ -516,7 +565,8 @@ final class _Args {
         continue;
       }
       final String name = arg.substring(2);
-      final bool hasValue = i + 1 < argv.length && !argv[i + 1].startsWith('--');
+      final bool hasValue =
+          i + 1 < argv.length && !argv[i + 1].startsWith('--');
       if (hasValue) {
         flags[name] = argv[i + 1];
         i++;

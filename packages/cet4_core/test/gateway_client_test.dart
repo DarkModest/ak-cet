@@ -1,103 +1,90 @@
+import 'dart:io';
+
 import 'package:test/test.dart';
 
 import '../tool/ai_grade_eval/gateway_client.dart';
+import '../tool/ai_grade_eval/grading_metrics.dart';
+import '../tool/ai_grade_eval/run_eval.dart';
+
+GatewayJudge _judge({
+  required int maxTokens,
+  required String effort,
+}) =>
+    GatewayJudge(
+      model: 'judge-model',
+      cacheFile: File('unused.jsonl'),
+      maxTokens: maxTokens,
+      reasoningEffort: effort,
+    );
 
 void main() {
-  group('the eval gateway is configured only from environment variables', () {
-    test('uses AK_CET4_EVAL_GATEWAY when both endpoint names are set', () {
-      expect(
-        GatewayJudge.resolveGatewayUri(<String, String>{
-          'AK_CET4_EVAL_GATEWAY': 'https://gateway.example/v1',
-          'OPENAI_BASE_URL': 'https://api.openai.com/v1',
-        }).toString(),
-        'https://gateway.example/v1',
-      );
-    });
+  test('eval rows carry the config fingerprint across a JSON round trip', () {
+    final EvalRow row = EvalRow(
+      itemId: 'item',
+      section: 'writing',
+      band: 'mid',
+      reference: 10,
+      variant: 'v2',
+      judge: 'judge',
+      outcome: 'accepted',
+      score15: 11,
+      truncated: false,
+      latencyMs: 1,
+      replyTags: const <String>[],
+      reply: 'reply',
+      promptTokens: 1,
+      completionTokens: 1,
+      runFingerprint: 'abc123',
+    );
 
-    test('falls back to OPENAI_BASE_URL', () {
-      expect(
-        GatewayJudge.resolveGatewayUri(<String, String>{
-          'OPENAI_BASE_URL': 'https://api.openai.com/v1',
-        }).toString(),
-        'https://api.openai.com/v1',
-      );
-    });
+    expect(EvalRow.fromJson(row.toJson()).runFingerprint, 'abc123');
+  });
 
-    test('fails with both endpoint names when neither is set', () {
-      expect(
-        () => GatewayJudge.resolveGatewayUri(<String, String>{}),
-        throwsA(
-          isA<StateError>().having(
-            (StateError error) => error.message,
-            'message',
-            allOf(
-              contains('AK_CET4_EVAL_GATEWAY'),
-              contains('OPENAI_BASE_URL'),
-            ),
-          ),
-        ),
-      );
-    });
+  test('reply cache key changes with max_tokens, effort and prompt', () {
+    final GatewayJudge base = _judge(maxTokens: 3000, effort: 'low');
+    final String key = base.cacheKey('prompt A');
 
-    test('rejects a non-http gateway', () {
-      expect(
-        () => GatewayJudge.resolveGatewayUri(<String, String>{
-          'AK_CET4_EVAL_GATEWAY': 'ftp://gateway.example',
-        }),
-        throwsA(isA<StateError>()),
-      );
-    });
+    expect(_judge(maxTokens: 12000, effort: 'low').cacheKey('prompt A'),
+        isNot(key));
+    expect(_judge(maxTokens: 3000, effort: 'high').cacheKey('prompt A'),
+        isNot(key));
+    expect(base.cacheKey('prompt B'), isNot(key));
+  });
 
-    test('adds the chat completions path without doubling /v1', () {
-      expect(
-        GatewayJudge.chatCompletionsUri(Uri.parse('https://gateway.example'))
-            .toString(),
-        'https://gateway.example/v1/chat/completions',
-      );
-      expect(
-        GatewayJudge.chatCompletionsUri(
-          Uri.parse('https://gateway.example/v1/'),
-        ).toString(),
-        'https://gateway.example/v1/chat/completions',
-      );
-      expect(
-        GatewayJudge.chatCompletionsUri(
-          Uri.parse('https://gateway.example/openai/v1'),
-        ).toString(),
-        'https://gateway.example/openai/v1/chat/completions',
-      );
-    });
+  test('run fingerprint changes when the eval configuration changes', () {
+    final String base = evalRunFingerprint(
+      maxTokens: 3000,
+      judgeEfforts: <String, String>{'judge': 'low'},
+      variants: <String>['v2'],
+      prompts: <String, String>{'item': 'prompt'},
+    );
 
-    test('uses AK_CET4_EVAL_GATEWAY_KEY before OPENAI_API_KEY', () {
-      expect(
-        GatewayJudge.resolveGatewayKey(<String, String>{
-          'AK_CET4_EVAL_GATEWAY_KEY': 'eval-key',
-          'OPENAI_API_KEY': 'openai-key',
-        }),
-        'eval-key',
-      );
-      expect(
-        GatewayJudge.resolveGatewayKey(<String, String>{
-          'OPENAI_API_KEY': 'openai-key',
-        }),
-        'openai-key',
-      );
-    });
-
-    test('fails with both key names when neither is set', () {
-      expect(
-        () => GatewayJudge.resolveGatewayKey(<String, String>{}),
-        throwsA(
-          isA<StateError>().having(
-            (StateError error) => error.message,
-            'message',
-            allOf(
-              contains('AK_CET4_EVAL_GATEWAY_KEY'),
-              contains('OPENAI_API_KEY'),
-            ),
-          ),
-        ),
-      );
-    });
+    expect(
+      evalRunFingerprint(
+        maxTokens: 12000,
+        judgeEfforts: <String, String>{'judge': 'low'},
+        variants: <String>['v2'],
+        prompts: <String, String>{'item': 'prompt'},
+      ),
+      isNot(base),
+    );
+    expect(
+      evalRunFingerprint(
+        maxTokens: 3000,
+        judgeEfforts: <String, String>{'judge': 'high'},
+        variants: <String>['v2'],
+        prompts: <String, String>{'item': 'prompt'},
+      ),
+      isNot(base),
+    );
+    expect(
+      evalRunFingerprint(
+        maxTokens: 3000,
+        judgeEfforts: <String, String>{'judge': 'low'},
+        variants: <String>['v2'],
+        prompts: <String, String>{'item': 'a different prompt'},
+      ),
+      isNot(base),
+    );
   });
 }

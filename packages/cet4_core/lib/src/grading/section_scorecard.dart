@@ -134,13 +134,18 @@ final class SectionScorecard {
         if (scope.hasListening)
           SectionScore(
             section: SectionKind.listening,
-            state: result.hasAudio
-                ? SectionScoreState.scored
-                : SectionScoreState.skipped,
+            state: !result.hasAudio
+                ? SectionScoreState.skipped
+                : !result.hasListeningKey
+                    ? SectionScoreState.noKey
+                    : SectionScoreState.scored,
             max710: 248.5,
-            points710: result.hasAudio ? result.l710 : null,
-            correct: result.hasAudio ? result.lCorrect : 0,
-            graded: result.hasAudio ? result.lTotal : 0,
+            points710:
+                result.hasListeningKey && result.hasAudio ? result.l710 : null,
+            correct:
+                result.hasListeningKey && result.hasAudio ? result.lCorrect : 0,
+            graded:
+                result.hasListeningKey && result.hasAudio ? result.lTotal : 0,
           ),
         if (scope.hasReading)
           SectionScore(
@@ -148,8 +153,8 @@ final class SectionScorecard {
             state: !result.hasReadingKey
                 ? SectionScoreState.noKey
                 : readingGraded > 0
-                ? SectionScoreState.scored
-                : SectionScoreState.blank,
+                    ? SectionScoreState.scored
+                    : SectionScoreState.blank,
             max710: 248.5,
             points710: result.hasReadingKey && readingGraded > 0
                 ? ((readingCorrect / readingGraded) * 248.5).round()
@@ -191,9 +196,7 @@ final class SectionScorecard {
           break;
       }
     }
-    return hasAudio
-        ? sum
-        : (sum / noListeningMax710 * max710Scale).round();
+    return hasAudio ? sum : (sum / noListeningMax710 * max710Scale).round();
   }
 
   /// [total710] as displayed, never above the scale's own 710.
@@ -248,18 +251,18 @@ final class SectionScorecard {
 
   /// Whether a subjective section still needs an AI grade.
   bool get isAwaitingAi => scores.any(
-    (SectionScore score) => score.state == SectionScoreState.awaitingAi,
-  );
+        (SectionScore score) => score.state == SectionScoreState.awaitingAi,
+      );
 
   /// Objective hits across the in-scope sections only.
   int get objectiveCorrect => scores.fold<int>(
-    0,
-    (int sum, SectionScore s) => sum + s.correct,
-  );
+        0,
+        (int sum, SectionScore s) => sum + s.correct,
+      );
 
   /// Objective questions graded across the in-scope sections only.
   int get objectiveGraded => scores.fold<int>(
-    0,
-    (int sum, SectionScore s) => sum + s.graded,
-  );
+        0,
+        (int sum, SectionScore s) => sum + s.graded,
+      );
 }

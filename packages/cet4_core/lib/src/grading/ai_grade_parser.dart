@@ -80,6 +80,11 @@ abstract final class AiGradeParser {
     for (final String body in _fencedBlocks(reply).reversed) {
       final Object? decoded = _tryDecode(body);
       if (decoded is! Map<String, Object?>) {
+        if (body.contains(AiGradeContract.schema)) {
+          return const AiGradeRejected(
+            reason: AiGradeRejection.invalidJson,
+          );
+        }
         continue;
       }
       if (decoded['schema'] != AiGradeContract.schema) {
@@ -108,8 +113,9 @@ abstract final class AiGradeParser {
   }
 
   static List<String> _fencedBlocks(String text) => <String>[
-    for (final RegExpMatch match in _fence.allMatches(text)) match.group(1)!,
-  ];
+        for (final RegExpMatch match in _fence.allMatches(text))
+          match.group(1)!,
+      ];
 
   /// The body of a final block whose closing fence is missing.
   ///
@@ -204,9 +210,8 @@ abstract final class AiGradeParser {
         writing: writing,
         translation: translation,
         confidence: confidence,
-        notes: rawNotes is String && rawNotes.trim().isNotEmpty
-            ? rawNotes
-            : null,
+        notes:
+            rawNotes is String && rawNotes.trim().isNotEmpty ? rawNotes : null,
       ),
     );
   }
@@ -238,7 +243,27 @@ abstract final class AiGradeParser {
         ),
       );
     }
-    if (rawScore is! num || rawScore != rawScore.roundToDouble()) {
+    if (rawScore is! num) {
+      return (
+        null,
+        AiGradeRejected(
+          reason: AiGradeRejection.scoreNotInteger,
+          field: scoreField,
+          detail: '$rawScore',
+        ),
+      );
+    }
+    if (rawScore is double && !rawScore.isFinite) {
+      return (
+        null,
+        AiGradeRejected(
+          reason: AiGradeRejection.scoreOutOfRange,
+          field: scoreField,
+          detail: '$rawScore',
+        ),
+      );
+    }
+    if (rawScore != rawScore.roundToDouble()) {
       return (
         null,
         AiGradeRejected(
