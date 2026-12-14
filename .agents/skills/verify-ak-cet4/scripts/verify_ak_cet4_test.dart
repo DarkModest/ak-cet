@@ -107,8 +107,9 @@ void main() {
       expect(defaults.instantRevealInPractice, isFalse);
       expect(defaults.language, AppLanguage.en);
 
-      final List<QueryRow> versionRows =
-          await database.customSelect('PRAGMA user_version').get();
+      final List<QueryRow> versionRows = await database
+          .customSelect('PRAGMA user_version')
+          .get();
       expect(versionRows.single.read<int>('user_version'), 4);
 
       final List<QueryRow> tableRows = await database
@@ -171,7 +172,7 @@ void main() {
 
     await _runRealAsync(tester, controller.initialize);
     final int indexedPaperCount = controller.papers.length;
-    expect(indexedPaperCount, greaterThan(0));
+    expect(indexedPaperCount, 70);
     final PaperSummary summary = controller.papers.singleWhere(
       (PaperSummary paper) => paper.id.value == _paperId,
     );
@@ -249,14 +250,10 @@ void main() {
     actions.add('Type a draft in the visible Your Composition editor.');
 
     ActiveSession? persistedRow;
-    await _waitUntilRealAsync(
-      tester,
-      () async {
-        persistedRow = await _queryActiveSession(database);
-        return persistedRow?.writingDraft == _draft;
-      },
-      reason: 'a real active_sessions row must be saved to disk',
-    );
+    await _waitUntilRealAsync(tester, () async {
+      persistedRow = await _queryActiveSession(database);
+      return persistedRow?.writingDraft == _draft;
+    }, reason: 'a real active_sessions row must be saved to disk');
     expect(
       persistedRow,
       isNotNull,
@@ -332,14 +329,25 @@ void main() {
     final Directory proof = Directory(_proofDirectory);
     late final File snapshot;
     late final List<int> dbBytes;
+    late final ActiveSession? snapshotRow;
     await _runRealAsync(tester, () async {
       await proof.create(recursive: true);
       snapshot = await databaseFile.copy(
         '${proof.path}${Platform.pathSeparator}database.snapshot.sqlite',
       );
       dbBytes = await snapshot.readAsBytes();
+      final AppDatabase reopened = AppDatabase(NativeDatabase(snapshot));
+      try {
+        snapshotRow = await _queryActiveSession(reopened);
+      } finally {
+        await reopened.close();
+      }
     });
     expect(dbBytes, isNotEmpty);
+    expect(snapshotRow, isNotNull);
+    expect(snapshotRow!.paperId, _paperId);
+    expect(snapshotRow!.currentSection, SectionKind.writing.name);
+    expect(snapshotRow!.writingDraft, _draft);
 
     final Map<String, Object?> evidence = <String, Object?>{
       'format': 'ak-cet4-verification/v1',
@@ -366,7 +374,7 @@ void main() {
         'snapshotPath': snapshot.path,
         'snapshotBytes': dbBytes.length,
         'snapshotSha256': sha256.convert(dbBytes).toString(),
-        'snapshotContainsPersistedSession': true,
+        'snapshotContainsPersistedSession': snapshotRow != null,
       },
       'sideEffects': <String, Object?>{
         'activeSessionRowCreated': true,
