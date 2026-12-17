@@ -4,6 +4,7 @@ import '../model/paper.dart';
 import '../model/primitives.dart';
 import '../model/report_scope.dart';
 import '../model/session.dart';
+import 'rubrics/cet4.dart';
 import 'section_scorecard.dart';
 import 'text_stats.dart';
 
@@ -524,18 +525,21 @@ abstract final class MarkdownReportBuilder {
     int partIndex = 0;
     String heading(String title) => '### ${++partIndex}. $title\n';
 
-    final StringBuffer buf = StringBuffer(_instructionPreamble)
+    final StringBuffer buf = StringBuffer(_instructionHeader)
+      ..write(cet4Rubric.persona)
+      ..write(_instructionTaskHeader)
+      ..write(cet4Rubric.taskLead)
       ..write('四个部分：\n\n')
       ..write(heading('总览分析'))
       ..write(
         scope.isStrictMock
-            ? _overviewRequirements
-            : _practiceOverviewRequirements(scope),
+            ? cet4Rubric.overviewRequirements
+            : cet4Rubric.practiceOverviewRequirements(scope),
       )
       ..write(heading('逐题型深度分析'))
       ..write('\n');
     if (scope.hasWriting) {
-      buf.write(_writingRequirements);
+      buf.write(cet4Rubric.writingRequirements);
     }
     if (scope.hasListening) {
       buf
@@ -544,26 +548,30 @@ abstract final class MarkdownReportBuilder {
               ? '**听力（Listening）（如有）：**\n'
               : '**听力（Listening）：**\n',
         )
-        ..write(_listeningRequirements);
+        ..write(cet4Rubric.listeningRequirements);
     }
     if (scope.hasReading) {
       buf
         ..write('**阅读（Reading）：**\n')
         ..write(
-          scope.includesReading(ReadingSubType.cloze) ? _clozeRequirement : '',
+          scope.includesReading(ReadingSubType.cloze)
+              ? cet4Rubric.clozeRequirement
+              : '',
         )
         ..write(
-          scope.includesReading(ReadingSubType.match) ? _matchRequirement : '',
+          scope.includesReading(ReadingSubType.match)
+              ? cet4Rubric.matchRequirement
+              : '',
         )
         ..write(
           scope.includesReading(ReadingSubType.careful)
-              ? _carefulRequirement
+              ? cet4Rubric.carefulRequirement
               : '',
         )
         ..write('\n');
     }
     if (scope.hasTranslation) {
-      buf.write(_translationRequirements);
+      buf.write(cet4Rubric.translationRequirements);
     }
     buf
       ..write(heading('备考建议'))
@@ -571,8 +579,8 @@ abstract final class MarkdownReportBuilder {
       ..write(heading(scope.isStrictMock ? '提分预测' : '专项提分预测'))
       ..write(
         scope.isStrictMock
-            ? _forecastRequirements
-            : _practiceForecastRequirements,
+            ? cet4Rubric.forecastRequirements
+            : cet4Rubric.practiceForecastRequirements,
       )
       ..write('## 输出格式要求\n')
       ..write(_formatRequirements)
@@ -588,21 +596,14 @@ abstract final class MarkdownReportBuilder {
     return buf.toString();
   }
 
-  static String _practiceOverviewRequirements(ReportScope scope) => '''
-- 本次为专项练习，只涉及${scope.label}；不要按 710 总分或 425 及格线评价学生水平，用已练习部分的得分率判断本次练习表现
-- 指出已练习题型中得分率最高和最低的项，分析专项强项和短板
-- 关注各 Section 的实际用时，判断在所练题型上是否存在时间分配不合理的问题
-
-''';
-
   static String _adviceRequirements(ReportScope scope) {
     final List<String> examples = <String>[
       if (scope.hasReading && scope.includesReading(ReadingSubType.cloze))
-        _adviceClozeExample,
-      if (scope.hasListening) _adviceListeningExample,
+        cet4Rubric.adviceClozeExample,
+      if (scope.hasListening) cet4Rubric.adviceListeningExample,
     ];
     if (examples.isEmpty) {
-      examples.add(_adviceWritingExample);
+      examples.add(cet4Rubric.adviceWritingExample);
     }
     return '- 精确到题型和方法的建议，不要泛泛而谈。范例：\n'
         '${examples.join('\n')}\n'
@@ -660,75 +661,10 @@ abstract final class MarkdownReportBuilder {
   static String _escapeMdCell(String s) =>
       s.replaceAll('|', r'\|').replaceAll(RegExp(r'\r?\n'), ' ');
 
-  static const String _instructionPreamble = '''# SYSTEM INSTRUCTION — 请先阅读
+  static const String _instructionHeader =
+      '# SYSTEM INSTRUCTION — 请先阅读\n\n## 你的身份\n\n';
 
-## 你的身份
-
-你是一位经验丰富的中国大学英语四级（CET-4）备考辅导专家，已经辅导过上百名学生通过四级。你熟悉四级的评分标准、各题型的命题规律，以及中国学生在英语学习中常见的薄弱环节。
-
-## 你的任务
-
-请基于下方的学生考试数据，生成一份非常详细的成绩分析报告。报告需包含以下''';
-
-  static const String _overviewRequirements = '''
-- 710 总分要等你按文末评分契约给出写作和翻译分数后才有，App 会据此计算；现在先按听力、阅读的正确率和本次用时评价学生当前水平
-- 指出得分率最高和最低的题型，分析整体强项和短板
-- 关注各 Section 的实际用时，判断是否存在时间分配不合理的问题
-
-''';
-
-  static const String _writingRequirements = '''**写作（Writing）：**
-- 按四级写作 15 分制给出一个整数分数，写进文末评分契约的 `writing_15` 字段
-- 对照题目，评价文章是否切题、结构是否完整（开头-主体-结尾）
-- 指出最严重的 3-5 个语法或表达问题，按严重程度排列
-- 评估词汇和句式多样性：是否过度使用简单句和基础词汇
-
-''';
-
-  static const String _listeningRequirements = '''
-- 分析错误是否集中在某个 Section（新闻/长对话/短文）
-- 判断主要障碍是语音辨识、词汇量、还是信息加工速度
-
-''';
-
-  static const String _clozeRequirement =
-      '- 选词填空：分析错误是否集中在特定词性（动词/名词/形容词/副词），判断是词汇量问题还是语法分析能力不足。题干中已经给出了每个空所在的句子上下文\n';
-
-  static const String _matchRequirement =
-      '- 段落匹配：统计错误率，分析错误是否因为对段落主旨理解有偏差，或是被干扰信息误导\n';
-
-  static const String _carefulRequirement =
-      '- 仔细阅读：逐题分析错因——是没看懂原文关键句？看懂了但选项理解有偏差？还是纯词汇障碍？对每道错题，具体指出是哪个词、哪个句子没理解对\n';
-
-  static const String _translationRequirements = '''**翻译（Translation）：**
-- 按四级翻译 15 分制给出一个整数分数，写进文末评分契约的 `translation_15` 字段
-- 对照中文原文，检查是否漏译、错译关键信息点
-- 指出最明显的 3-5 处英文表达问题
-- 评估是否恰当处理了中文特有的表达方式（如四字格、无主语句等）
-
-''';
-
-  static const String _adviceClozeExample =
-      '  - 不要说"多背单词"，要说"针对选词填空高频出错的动词，整理常见动词+介词搭配表，每天背 10 组"';
-
-  static const String _adviceListeningExample =
-      '  - 不要说"多练听力"，要说"每天做 1 篇 Section C 短文听写：逐句暂停写出内容，再对照原文纠错"';
-
-  static const String _adviceWritingExample =
-      '  - 不要说"多写多练"，要说"每篇作文或译文交稿后挑出 3 处最严重的语法错误，改写一遍并对照原句说明错因"';
-
-  static const String _forecastRequirements = '''
-- 如果学生严格按照你的建议复习 1 周（每天 2-3 小时），预测各题型能提多少分
-- 给出 1 周后的预期总分范围，以及通过四级的概率
-
-''';
-
-  static const String _practiceForecastRequirements = '''
-- 如果学生严格按照你的建议复习 1 周（每天 2-3 小时），预测本次练习涉及的题型能提多少分
-- 只给出 1 周后这些题型各自的预期得分区间，用得分率而不是 710 分数表达
-- 本次是专项练习：不要预测 710 总分，不要给出通过概率，也不要判定是否通过
-
-''';
+  static const String _instructionTaskHeader = '\n\n## 你的任务\n\n';
 
   static const String _formatRequirements = '''
 - 全部用中文输出，关键术语保留英文（如 S-V agreement、Chinglish 等）
@@ -763,7 +699,7 @@ abstract final class MarkdownReportBuilder {
         '- `${AiGradeContract.writingScoreField}` / `${AiGradeContract.writingFeedbackField}`：写作的 0-15 整数分，和非空的扣分说明',
       if (scope.hasTranslation)
         '- `${AiGradeContract.translationScoreField}` / `${AiGradeContract.translationFeedbackField}`：翻译的 0-15 整数分，和非空的扣分说明',
-      '- 分数按四级 15 分制整体评分，不要换算成 710 分制，不要写半分',
+      cet4Rubric.scoreScaleRule,
       '- `${AiGradeContract.confidenceField}` 可选，只能是 `high`、`medium`、`low`；`${AiGradeContract.notesField}` 可选字符串',
       '- 块内必须是合法 JSON：双引号、无注释、无尾逗号，上面列出的字段一个都不能少',
       '- 未作答的部分给 0 分，并在 feedback 里写明未作答',
