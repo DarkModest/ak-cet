@@ -1,4 +1,10 @@
-"""Strict validator and proofread report generator for AK-CET4 canonical .txt corpus."""
+"""Strict validator and proofread report generator for AK-CET canonical .txt corpus.
+
+Supports CET-4 (default) and CET-6 via an :class:`ExamProfile` table. The two
+levels share reading (26-35 cloze, 36-45 matching, 46-55 careful), writing and
+translation rules byte-for-byte; only the listening section layout and the
+required META level marker differ, so those live in the profile table.
+"""
 
 from __future__ import annotations
 
@@ -28,6 +34,54 @@ REQUIRED_META_FIELDS = (
 )
 
 
+# Per-level structure. Reading, writing and translation rules are identical
+# across levels and stay shared in the validators; only the listening section
+# layout and the required META level marker vary, so they are the only fields
+# here. Keeping them in one table avoids scattered level if/else branches.
+@dataclass(frozen=True)
+class ExamProfile:
+    level: str
+    listening_sections: tuple[tuple[str, int, int], ...]
+    listening_q_range: tuple[int, int]
+    extra_required_meta: tuple[str, ...] = ()
+    level_meta_key: str | None = None
+
+
+CET4_PROFILE = ExamProfile(
+    level="cet4",
+    listening_sections=(
+        ("LISTENING:Section A", 1, 7),
+        ("LISTENING:Section B", 8, 15),
+        ("LISTENING:Section C", 16, 25),
+    ),
+    listening_q_range=(1, 26),
+)
+
+CET6_PROFILE = ExamProfile(
+    level="cet6",
+    listening_sections=(
+        ("LISTENING:Section A", 1, 8),
+        ("LISTENING:Section B", 9, 15),
+        ("LISTENING:Section C", 16, 25),
+    ),
+    listening_q_range=(1, 26),
+    extra_required_meta=("level",),
+    level_meta_key="level",
+)
+
+EXAM_PROFILES = {"cet4": CET4_PROFILE, "cet6": CET6_PROFILE}
+
+
+def detect_level(
+    meta: dict[str, str], index_entry: dict[str, object] | None = None
+) -> str:
+    """Resolve a paper's level from META (then index), defaulting to cet4."""
+    raw = str(
+        meta.get("level") or (index_entry or {}).get("level") or ""
+    ).strip().lower()
+    return "cet6" if raw == "cet6" else "cet4"
+
+
 @dataclass
 class ValidationResult:
     paper_id: str
@@ -45,6 +99,7 @@ class ValidationResult:
     r_keys_count: int = 0
     has_ref_writing: bool = False
     has_ref_translation: bool = False
+    level: str = "cet4"
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
 
@@ -117,6 +172,67 @@ def parse_keys_section(body: str) -> dict[int, str]:
         if m:
             keys[int(m.group(1))] = m.group(2)
     return keys
+
+
+def _validate_listening(
+    res: ValidationResult,
+    sections: dict[str, str],
+    l_mode: str,
+    meta: dict[str, str],
+    profile: ExamProfile,
+) -> None:
+    """Validate the listening block against the level's section layout."""
+    l_headers = tuple(name for name, _lo, _hi in profile.listening_sections)
+    if l_mode != "standard":
+        for h in l_headers:
+            if h in sections and sections[h].strip():
+                res.errors.append(f"Unexpected {h} when listening_mode={l_mode}")
+        return
+
+    bili_page = meta.get("bili_page", "").strip()
+    if not bili_page.isdigit() or int(bili_page) <= 0:
+        res.errors.append(
+            f"listening_mode=standard requires positive integer bili_page, got {bili_page!r}"
+        )
+
+    all_l_qs: dict[int, set[str]] = {}
+    for name, lo, hi in profile.listening_sections:
+        if name not in sections:
+            res.errors.append(f"Missing section: {name}")
+            continue
+        parsed = parse_questions_section(sections[name])
+        out_of_range = sorted(q for q in parsed if not (lo <= q <= hi))
+        if out_of_range:
+            res.errors.append(
+                f"{name} expects Qs {lo}-{hi}; out-of-range: {out_of_range}"
+            )
+        all_l_qs.update(parsed)
+
+    allowed = set(l_headers)
+    for h in sections:
+        if (
+            h.startswith("LISTENING:Section")
+            and h not in allowed
+            and sections[h].strip()
+        ):
+            res.errors.append(f"Unexpected listening section: {h}")
+
+    res.listening_q_count = len(all_l_qs)
+    lo_q, hi_q = profile.listening_q_range
+    missing_l = [q for q in range(lo_q, hi_q) if q not in all_l_qs]
+    bad_opts_l = [
+        q for q in range(lo_q, hi_q) if q in all_l_qs and all_l_qs[q] != {"A", "B", "C", "D"}
+    ]
+    if missing_l:
+        res.errors.append(f"Listening missing Qs: {missing_l}")
+    if bad_opts_l:
+        res.errors.append(f"Listening incomplete A-D options for Qs: {bad_opts_l}")
+
+    l_keys = parse_keys_section(sections.get("KEYS:Listening", ""))
+    res.l_keys_count = len(l_keys)
+    missing_lk = [q for q in range(lo_q, hi_q) if l_keys.get(q) not in {"A", "B", "C", "D"}]
+    if missing_lk:
+        res.errors.append(f"KEYS:Listening missing/invalid Qs: {missing_lk}")
 
 
 def _validate_reading(
@@ -227,10 +343,14 @@ def validate_paper_file(
     *,
     index_entry: dict[str, object] | None = None,
     shared_source_sections: dict[str, str] | None = None,
+    level: str = "cet4",
 ) -> ValidationResult:
     text = txt_path.read_text(encoding="utf-8")
     sections = parse_sections(text)
     meta = parse_meta(sections.get("META", ""))
+
+    resolved_level = detect_level(meta, index_entry) if level == "auto" else level
+    profile = EXAM_PROFILES.get(resolved_level, CET4_PROFILE)
 
     paper_id = meta.get("id", txt_path.stem)
     session = meta.get("session", "")
@@ -246,6 +366,7 @@ def validate_paper_file(
         shared_reading_from=shared_reading,
         has_ref_writing=bool(sections.get("REFERENCE:Writing", "").strip()),
         has_ref_translation=bool(sections.get("REFERENCE:Translation", "").strip()),
+        level=profile.level,
     )
 
     if index_entry is not None:
@@ -258,9 +379,15 @@ def validate_paper_file(
                 )
 
     # 1. META & legacy check
-    for req in REQUIRED_META_FIELDS:
+    for req in REQUIRED_META_FIELDS + profile.extra_required_meta:
         if not meta.get(req):
             res.errors.append(f"META missing field: {req}")
+    if profile.level_meta_key:
+        declared_level = meta.get(profile.level_meta_key, "").strip().lower()
+        if declared_level and declared_level != profile.level:
+            res.errors.append(
+                f"META {profile.level_meta_key} must be {profile.level!r}, got {declared_level!r}"
+            )
     if meta.get("format") != "modern":
         res.errors.append(f"Invalid format={meta.get('format')!r} (legacy excluded)")
     if session < "2016.06" or session > "2026.06":
@@ -279,36 +406,7 @@ def validate_paper_file(
         res.errors.append(f"WRITING invalid or too short ({len(writing)} chars)")
 
     # 3. LISTENING
-    l_headers = ("LISTENING:Section A", "LISTENING:Section B", "LISTENING:Section C")
-    if l_mode == "standard":
-        bili_page = meta.get("bili_page", "").strip()
-        if not bili_page.isdigit() or int(bili_page) <= 0:
-            res.errors.append(
-                f"listening_mode=standard requires positive integer bili_page, got {bili_page!r}"
-            )
-        all_l_qs: dict[int, set[str]] = {}
-        for h in l_headers:
-            if h not in sections:
-                res.errors.append(f"Missing section: {h}")
-            else:
-                all_l_qs.update(parse_questions_section(sections[h]))
-        res.listening_q_count = len(all_l_qs)
-        missing_l = [q for q in range(1, 26) if q not in all_l_qs]
-        bad_opts_l = [q for q in range(1, 26) if q in all_l_qs and all_l_qs[q] != {"A", "B", "C", "D"}]
-        if missing_l:
-            res.errors.append(f"Listening missing Qs: {missing_l}")
-        if bad_opts_l:
-            res.errors.append(f"Listening incomplete A-D options for Qs: {bad_opts_l}")
-
-        l_keys = parse_keys_section(sections.get("KEYS:Listening", ""))
-        res.l_keys_count = len(l_keys)
-        missing_lk = [q for q in range(1, 26) if l_keys.get(q) not in {"A", "B", "C", "D"}]
-        if missing_lk:
-            res.errors.append(f"KEYS:Listening missing/invalid Qs: {missing_lk}")
-    else:
-        for h in l_headers:
-            if h in sections and sections[h].strip():
-                res.errors.append(f"Unexpected {h} when listening_mode={l_mode}")
+    _validate_listening(res, sections, l_mode, meta, profile)
 
     # 4. READING (shared papers use the source paper's sections)
     reading_sections = shared_source_sections if shared_source_sections else sections
@@ -351,8 +449,14 @@ def render_report(results: list[ValidationResult], zip_bytes: int, index_errors:
     total = len(results)
     passed = sum(1 for r in results if not r.errors)
     failed = total - passed
+    levels = {r.level for r in results}
+    title = (
+        "# AK-CET6 Phase 1 Corpus Proofread Report"
+        if levels == {"cet6"}
+        else "# AK-CET4 Phase 1 Corpus Proofread Report"
+    )
     lines = [
-        "# AK-CET4 Phase 1 Corpus Proofread Report",
+        title,
         "",
         f"- **Total papers validated**: {total}",
         f"- **Passed strict schema**: {passed}",
@@ -439,6 +543,7 @@ def _shared_source_id(
 
 def run_validation(args: argparse.Namespace) -> int:
     papers_dir = Path(args.papers_dir)
+    level = getattr(args, "level", "auto")
     index_path = papers_dir / "papers_index.json"
     index_errors: list[str] = []
 
@@ -518,6 +623,7 @@ def run_validation(args: argparse.Namespace) -> int:
             by_id,
             index_entry=entry,
             shared_source_sections=shared_sections,
+            level=level,
         )
         for w in entry.get("warnings", []) or []:
             res.warnings.append(str(w))
@@ -547,8 +653,18 @@ def run_validation(args: argparse.Namespace) -> int:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Validate canonical AK-CET4 .txt corpus.")
+    p = argparse.ArgumentParser(description="Validate canonical AK-CET .txt corpus.")
     p.add_argument("--papers-dir", default=str(DEFAULT_PAPERS_DIR))
+    p.add_argument(
+        "--level",
+        choices=("auto", "cet4", "cet6"),
+        default="auto",
+        help=(
+            "Exam level to validate. 'auto' (default) honours each paper's META "
+            "'level' field and treats papers without one as CET-4; 'cet4'/'cet6' "
+            "force that level for the whole run."
+        ),
+    )
     p.add_argument("--strict", action="store_true")
     return p.parse_args(argv)
 

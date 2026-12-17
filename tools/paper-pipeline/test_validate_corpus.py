@@ -342,3 +342,276 @@ class StrictIndexValidationTests(unittest.TestCase):
             self.assertEqual(self._run(root), 1)
             report = (root / "proofread_report.md").read_text(encoding="utf-8")
             self.assertIn("KEYS:Reading missing/invalid Qs: [36]", report)
+
+
+# --- CET-6 validation coverage ---------------------------------------------
+#
+# Reading (26-35 cloze, 36-45 matching, 46-55 careful), writing and translation
+# are shared with CET-4. Only the listening section layout and the META level
+# marker differ, so these fixtures exercise those two differences.
+
+_CET6_LISTENING_QS = {
+    "LISTENING:Section A": list(range(1, 9)),
+    "LISTENING:Section B": list(range(9, 16)),
+    "LISTENING:Section C": list(range(16, 26)),
+}
+
+
+def _cet6_reading_lines() -> list[str]:
+    bank_lines = [f"{chr(ord('A') + i)}) word{chr(ord('a') + i)}" for i in range(15)]
+    match_passages = [
+        f"{chr(ord('A') + i)}) Paragraph {chr(ord('A') + i)} sample content for validation."
+        for i in range(9)
+    ]
+    match_statements = [f"{n}. Statement {n} sample." for n in range(36, 46)]
+
+    def careful(index: int, start_q: int) -> list[str]:
+        prose = (
+            f"Passage {index} prose content repeated to exceed the minimum length "
+            "requirement for careful reading validation across modern CET-6 papers. "
+            "Additional sentences ensure at least one hundred and fifty characters."
+        )
+        lines = [f"=== READING:Careful:Passage {index} ===", prose]
+        for q in range(start_q, start_q + 5):
+            lines.extend(
+                [
+                    f"{q}. Question {q} stem?",
+                    "A) Option A",
+                    "B) Option B",
+                    "C) Option C",
+                    "D) Option D",
+                ]
+            )
+        return lines
+
+    return [
+        "=== READING:Cloze ===",
+        "Sample [26] [27] [28] [29] [30] [31] [32] [33] [34] [35] end.",
+        "",
+        "=== READING:ClozeBank ===",
+        *bank_lines,
+        "",
+        "=== READING:Match:Passages ===",
+        *match_passages,
+        "",
+        "=== READING:Match:Statements ===",
+        *match_statements,
+        "",
+        *careful(1, 46),
+        "",
+        *careful(2, 51),
+        "",
+    ]
+
+
+def _listening_lines(
+    sections: dict[str, list[int]], *, drop_option_for: tuple[int, ...] = ()
+) -> list[str]:
+    lines: list[str] = []
+    for name, qs in sections.items():
+        lines.append(f"=== {name} ===")
+        for q in qs:
+            lines.append(f"{q}.")
+            opts = ["A) Option A", "B) Option B", "C) Option C", "D) Option D"]
+            if q in drop_option_for:
+                opts = opts[:3]
+            lines.extend(opts)
+        lines.append("")
+    return lines
+
+
+def _cet6_paper(
+    paper_id: str = "2025_12_6_1",
+    *,
+    level: str | None = "cet6",
+    listening_mode: str = "standard",
+    listening_sections: dict[str, list[int]] | None = None,
+    drop_option_for: tuple[int, ...] = (),
+) -> str:
+    if listening_sections is None:
+        listening_sections = _CET6_LISTENING_QS
+    meta = [
+        "=== META ===",
+        f"id: {paper_id}",
+        "title: Synthetic CET-6 Paper",
+        "session: 2025.12",
+        "set: 1",
+        "format: modern",
+        "source_mode: pdf",
+        f"listening_mode: {listening_mode}",
+        "bili_page: 1",
+        "answer_source: synthetic",
+    ]
+    if level is not None:
+        meta.append(f"level: {level}")
+    parts = [
+        *meta,
+        "",
+        "=== WRITING ===",
+        "Write an essay on the importance of lifelong learning. You should write at least "
+        "150 words but no more than 200 words. Make your essay coherent and well structured.",
+        "",
+    ]
+    if listening_mode == "standard":
+        parts.extend(_listening_lines(listening_sections, drop_option_for=drop_option_for))
+    parts.extend(_cet6_reading_lines())
+    parts.extend(
+        [
+            "=== TRANSLATION ===",
+            "中国近年来在科技创新和高等教育领域取得了显著成就，越来越多年轻人积极参与社会建设与发展。",
+            "",
+            "=== KEYS:Listening ===",
+            *[f"{n}: A" for n in range(1, 26)],
+            "",
+            "=== KEYS:Reading ===",
+            *[f"{n}: A" for n in range(26, 56)],
+        ]
+    )
+    return "\n".join(parts) + "\n"
+
+
+def _cet6_entry(
+    paper_id: str = "2025_12_6_1",
+    path: str = "2025_12/2025_12_6_1.txt",
+    *,
+    level: str | None = "cet6",
+    listening_mode: str = "standard",
+) -> dict[str, object]:
+    entry: dict[str, object] = {
+        "id": paper_id,
+        "title": "Synthetic CET-6 Paper",
+        "session": "2025.12",
+        "set": 1,
+        "format": "modern",
+        "source_mode": "pdf",
+        "listening_mode": listening_mode,
+        "bili_page": "1",
+        "answer_source": "synthetic",
+        "path": path,
+    }
+    if level is not None:
+        entry["level"] = level
+    return entry
+
+
+class CET6ValidationTests(unittest.TestCase):
+    def _run(self, root: Path, level: str = "auto") -> int:
+        return validate_corpus.run_validation(
+            argparse.Namespace(papers_dir=str(root), strict=True, level=level)
+        )
+
+    def _write(self, root: Path, entry: dict[str, object], text: str) -> None:
+        path = root / str(entry["path"])
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    def _write_index(self, root: Path, entries: list[dict[str, object]]) -> None:
+        (root / "papers_index.json").write_text(json.dumps(entries), encoding="utf-8")
+
+    def _report(self, root: Path) -> str:
+        return (root / "proofread_report.md").read_text(encoding="utf-8")
+
+    def _assert_fails(
+        self,
+        text: str,
+        needle: str,
+        *,
+        level: str = "cet6",
+        entry_level: str | None = "cet6",
+    ) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            entry = _cet6_entry(level=entry_level)
+            self._write(root, entry, text)
+            self._write_index(root, [entry])
+            self.assertEqual(self._run(root, level=level), 1)
+            self.assertIn(needle, self._report(root))
+
+    def test_valid_cet6_paper_passes_under_auto(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            entry = _cet6_entry()
+            self._write(root, entry, _cet6_paper())
+            self._write_index(root, [entry])
+            self.assertEqual(self._run(root, level="auto"), 0)
+            self.assertIn("AK-CET6 Phase 1", self._report(root))
+
+    def test_valid_cet6_paper_passes_under_explicit_level(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            entry = _cet6_entry()
+            self._write(root, entry, _cet6_paper())
+            self._write_index(root, [entry])
+            self.assertEqual(self._run(root, level="cet6"), 0)
+
+    def test_missing_listening_question_fails(self) -> None:
+        sections = dict(_CET6_LISTENING_QS)
+        sections["LISTENING:Section A"] = list(range(1, 8))  # drop Q8
+        self._assert_fails(_cet6_paper(listening_sections=sections), "Listening missing Qs: [8]")
+
+    def test_skipped_listening_question_fails(self) -> None:
+        sections = dict(_CET6_LISTENING_QS)
+        sections["LISTENING:Section B"] = [9, 10, 11, 12, 13, 15]  # skip Q14
+        self._assert_fails(_cet6_paper(listening_sections=sections), "Listening missing Qs: [14]")
+
+    def test_cet4_listening_layout_rejected_under_cet6(self) -> None:
+        sections = {
+            "LISTENING:Section A": list(range(1, 8)),
+            "LISTENING:Section B": list(range(8, 16)),
+            "LISTENING:Section C": list(range(16, 26)),
+        }
+        self._assert_fails(
+            _cet6_paper(listening_sections=sections),
+            "LISTENING:Section B expects Qs 9-15; out-of-range: [8]",
+        )
+
+    def test_wrong_section_name_fails(self) -> None:
+        sections = {
+            "LISTENING:SectionA": list(range(1, 9)),
+            "LISTENING:Section B": list(range(9, 16)),
+            "LISTENING:Section C": list(range(16, 26)),
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            entry = _cet6_entry()
+            self._write(root, entry, _cet6_paper(listening_sections=sections))
+            self._write_index(root, [entry])
+            self.assertEqual(self._run(root, level="cet6"), 1)
+            report = self._report(root)
+            self.assertIn("Missing section: LISTENING:Section A", report)
+            self.assertIn("Unexpected listening section: LISTENING:SectionA", report)
+
+    def test_missing_option_fails(self) -> None:
+        self._assert_fails(
+            _cet6_paper(drop_option_for=(3,)),
+            "Listening incomplete A-D options for Qs: [3]",
+        )
+
+    def test_reading_question_number_wrong_fails(self) -> None:
+        text = _cet6_paper().replace("55. Question 55 stem?\n", "")
+        self._assert_fails(text, "READING:Careful:Passage 2 missing Qs: [55]")
+
+    def test_meta_level_value_wrong_fails(self) -> None:
+        self._assert_fails(
+            _cet6_paper(level="cet4"),
+            "META level must be 'cet6', got 'cet4'",
+            level="cet6",
+            entry_level="cet4",
+        )
+
+    def test_meta_level_missing_fails(self) -> None:
+        self._assert_fails(
+            _cet6_paper(level=None),
+            "META missing field: level",
+            level="cet6",
+            entry_level=None,
+        )
+
+    def test_cet4_paper_stays_cet4_under_auto(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            entry = _entry("2026_06_1", "2026_06/2026_06_1.txt")
+            self._write(root, entry, _paper_text("2026_06_1"))
+            self._write_index(root, [entry])
+            self.assertEqual(self._run(root, level="auto"), 0)
+            self.assertIn("AK-CET4 Phase 1", self._report(root))

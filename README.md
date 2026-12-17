@@ -84,6 +84,17 @@ python -m unittest discover -s tools/paper-pipeline -p "test_*.py" -v
 python tools/sync_assets.py --check
 ```
 
+`validate_corpus.py` 用 `--level` 选择校验级别：
+
+- `--level auto`（默认）：逐篇读取 `META` 的 `level` 字段，缺省或非 `cet6` 时按 CET-4 校验，因此现有 CET-4 语料的命令行、输出与错误信息完全不变。
+- `--level cet4` / `--level cet6`：强制整批按指定级别校验。
+
+CET-6 与 CET-4 的阅读（26–55）、写作、翻译校验相同，差异集中在听力分节与元数据：CET-6 听力为 Section A 1–8（长对话）、Section B 9–15（篇章）、Section C 16–25（讲座），且要求 `META` 声明 `level: cet6`。校验 CET-6 语料：
+
+```bash
+python tools/paper-pipeline/validate_corpus.py --level cet6 --papers-dir <cet6 语料目录> --strict
+```
+
 若修改了 `papers/` 下的真题文本或索引，可执行不带 `--check` 的 `python tools/sync_assets.py` 将改动同步至 `apps/ak_cet4/assets/papers/`。
 
 ### Dart 核心包与 Flutter 应用测试
