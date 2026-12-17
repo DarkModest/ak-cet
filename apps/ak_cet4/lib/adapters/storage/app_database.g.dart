@@ -1217,6 +1217,18 @@ class $AttemptsTable extends Attempts with TableInfo<$AttemptsTable, Attempt> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _examLevelMeta = const VerificationMeta(
+    'examLevel',
+  );
+  @override
+  late final GeneratedColumn<String> examLevel = GeneratedColumn<String>(
+    'exam_level',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant<String>('cet4'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1233,6 +1245,7 @@ class $AttemptsTable extends Attempts with TableInfo<$AttemptsTable, Attempt> {
     readingAnswersJson,
     aiGradeJson,
     aiReply,
+    examLevel,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1373,6 +1386,12 @@ class $AttemptsTable extends Attempts with TableInfo<$AttemptsTable, Attempt> {
         aiReply.isAcceptableOrUnknown(data['ai_reply']!, _aiReplyMeta),
       );
     }
+    if (data.containsKey('exam_level')) {
+      context.handle(
+        _examLevelMeta,
+        examLevel.isAcceptableOrUnknown(data['exam_level']!, _examLevelMeta),
+      );
+    }
     return context;
   }
 
@@ -1438,6 +1457,10 @@ class $AttemptsTable extends Attempts with TableInfo<$AttemptsTable, Attempt> {
         DriftSqlType.string,
         data['${effectivePrefix}ai_reply'],
       ),
+      examLevel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}exam_level'],
+      )!,
     );
   }
 
@@ -1465,6 +1488,9 @@ class Attempt extends DataClass implements Insertable<Attempt> {
   /// Both stay null until the paste-back step.
   final String? aiGradeJson;
   final String? aiReply;
+
+  /// The exam level the attempt was sat at; rows older than v5 read CET-4.
+  final String examLevel;
   const Attempt({
     required this.id,
     required this.paperId,
@@ -1480,6 +1506,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
     required this.readingAnswersJson,
     this.aiGradeJson,
     this.aiReply,
+    required this.examLevel,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1502,6 +1529,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
     if (!nullToAbsent || aiReply != null) {
       map['ai_reply'] = Variable<String>(aiReply);
     }
+    map['exam_level'] = Variable<String>(examLevel);
     return map;
   }
 
@@ -1525,6 +1553,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
       aiReply: aiReply == null && nullToAbsent
           ? const Value.absent()
           : Value(aiReply),
+      examLevel: Value(examLevel),
     );
   }
 
@@ -1554,6 +1583,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
       ),
       aiGradeJson: serializer.fromJson<String?>(json['aiGradeJson']),
       aiReply: serializer.fromJson<String?>(json['aiReply']),
+      examLevel: serializer.fromJson<String>(json['examLevel']),
     );
   }
   @override
@@ -1574,6 +1604,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
       'readingAnswersJson': serializer.toJson<String>(readingAnswersJson),
       'aiGradeJson': serializer.toJson<String?>(aiGradeJson),
       'aiReply': serializer.toJson<String?>(aiReply),
+      'examLevel': serializer.toJson<String>(examLevel),
     };
   }
 
@@ -1592,6 +1623,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
     String? readingAnswersJson,
     Value<String?> aiGradeJson = const Value.absent(),
     Value<String?> aiReply = const Value.absent(),
+    String? examLevel,
   }) => Attempt(
     id: id ?? this.id,
     paperId: paperId ?? this.paperId,
@@ -1607,6 +1639,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
     readingAnswersJson: readingAnswersJson ?? this.readingAnswersJson,
     aiGradeJson: aiGradeJson.present ? aiGradeJson.value : this.aiGradeJson,
     aiReply: aiReply.present ? aiReply.value : this.aiReply,
+    examLevel: examLevel ?? this.examLevel,
   );
   Attempt copyWithCompanion(AttemptsCompanion data) {
     return Attempt(
@@ -1644,6 +1677,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
           ? data.aiGradeJson.value
           : this.aiGradeJson,
       aiReply: data.aiReply.present ? data.aiReply.value : this.aiReply,
+      examLevel: data.examLevel.present ? data.examLevel.value : this.examLevel,
     );
   }
 
@@ -1663,7 +1697,8 @@ class Attempt extends DataClass implements Insertable<Attempt> {
           ..write('listeningAnswersJson: $listeningAnswersJson, ')
           ..write('readingAnswersJson: $readingAnswersJson, ')
           ..write('aiGradeJson: $aiGradeJson, ')
-          ..write('aiReply: $aiReply')
+          ..write('aiReply: $aiReply, ')
+          ..write('examLevel: $examLevel')
           ..write(')'))
         .toString();
   }
@@ -1684,6 +1719,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
     readingAnswersJson,
     aiGradeJson,
     aiReply,
+    examLevel,
   );
   @override
   bool operator ==(Object other) =>
@@ -1702,7 +1738,8 @@ class Attempt extends DataClass implements Insertable<Attempt> {
           other.listeningAnswersJson == this.listeningAnswersJson &&
           other.readingAnswersJson == this.readingAnswersJson &&
           other.aiGradeJson == this.aiGradeJson &&
-          other.aiReply == this.aiReply);
+          other.aiReply == this.aiReply &&
+          other.examLevel == this.examLevel);
 }
 
 class AttemptsCompanion extends UpdateCompanion<Attempt> {
@@ -1720,6 +1757,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
   final Value<String> readingAnswersJson;
   final Value<String?> aiGradeJson;
   final Value<String?> aiReply;
+  final Value<String> examLevel;
   final Value<int> rowid;
   const AttemptsCompanion({
     this.id = const Value.absent(),
@@ -1736,6 +1774,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
     this.readingAnswersJson = const Value.absent(),
     this.aiGradeJson = const Value.absent(),
     this.aiReply = const Value.absent(),
+    this.examLevel = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   AttemptsCompanion.insert({
@@ -1753,6 +1792,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
     required String readingAnswersJson,
     this.aiGradeJson = const Value.absent(),
     this.aiReply = const Value.absent(),
+    this.examLevel = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        paperId = Value(paperId),
@@ -1780,6 +1820,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
     Expression<String>? readingAnswersJson,
     Expression<String>? aiGradeJson,
     Expression<String>? aiReply,
+    Expression<String>? examLevel,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1800,6 +1841,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
         'reading_answers_json': readingAnswersJson,
       if (aiGradeJson != null) 'ai_grade_json': aiGradeJson,
       if (aiReply != null) 'ai_reply': aiReply,
+      if (examLevel != null) 'exam_level': examLevel,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1819,6 +1861,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
     Value<String>? readingAnswersJson,
     Value<String?>? aiGradeJson,
     Value<String?>? aiReply,
+    Value<String>? examLevel,
     Value<int>? rowid,
   }) {
     return AttemptsCompanion(
@@ -1836,6 +1879,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
       readingAnswersJson: readingAnswersJson ?? this.readingAnswersJson,
       aiGradeJson: aiGradeJson ?? this.aiGradeJson,
       aiReply: aiReply ?? this.aiReply,
+      examLevel: examLevel ?? this.examLevel,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1887,6 +1931,9 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
     if (aiReply.present) {
       map['ai_reply'] = Variable<String>(aiReply.value);
     }
+    if (examLevel.present) {
+      map['exam_level'] = Variable<String>(examLevel.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1910,6 +1957,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
           ..write('readingAnswersJson: $readingAnswersJson, ')
           ..write('aiGradeJson: $aiGradeJson, ')
           ..write('aiReply: $aiReply, ')
+          ..write('examLevel: $examLevel, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2021,6 +2069,18 @@ class $MistakesTable extends Mistakes with TableInfo<$MistakesTable, Mistake> {
       'CHECK ("mastered" IN (0, 1))',
     ),
   );
+  static const VerificationMeta _examLevelMeta = const VerificationMeta(
+    'examLevel',
+  );
+  @override
+  late final GeneratedColumn<String> examLevel = GeneratedColumn<String>(
+    'exam_level',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant<String>('cet4'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -2032,6 +2092,7 @@ class $MistakesTable extends Mistakes with TableInfo<$MistakesTable, Mistake> {
     recordedAt,
     wrongCount,
     mastered,
+    examLevel,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2118,6 +2179,12 @@ class $MistakesTable extends Mistakes with TableInfo<$MistakesTable, Mistake> {
     } else if (isInserting) {
       context.missing(_masteredMeta);
     }
+    if (data.containsKey('exam_level')) {
+      context.handle(
+        _examLevelMeta,
+        examLevel.isAcceptableOrUnknown(data['exam_level']!, _examLevelMeta),
+      );
+    }
     return context;
   }
 
@@ -2163,6 +2230,10 @@ class $MistakesTable extends Mistakes with TableInfo<$MistakesTable, Mistake> {
         DriftSqlType.bool,
         data['${effectivePrefix}mastered'],
       )!,
+      examLevel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}exam_level'],
+      )!,
     );
   }
 
@@ -2182,6 +2253,9 @@ class Mistake extends DataClass implements Insertable<Mistake> {
   final int recordedAt;
   final int wrongCount;
   final bool mastered;
+
+  /// The exam level the mistake was made at; rows older than v5 read CET-4.
+  final String examLevel;
   const Mistake({
     required this.id,
     required this.paperId,
@@ -2192,6 +2266,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
     required this.recordedAt,
     required this.wrongCount,
     required this.mastered,
+    required this.examLevel,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2207,6 +2282,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
     map['recorded_at'] = Variable<int>(recordedAt);
     map['wrong_count'] = Variable<int>(wrongCount);
     map['mastered'] = Variable<bool>(mastered);
+    map['exam_level'] = Variable<String>(examLevel);
     return map;
   }
 
@@ -2223,6 +2299,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
       recordedAt: Value(recordedAt),
       wrongCount: Value(wrongCount),
       mastered: Value(mastered),
+      examLevel: Value(examLevel),
     );
   }
 
@@ -2241,6 +2318,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
       recordedAt: serializer.fromJson<int>(json['recordedAt']),
       wrongCount: serializer.fromJson<int>(json['wrongCount']),
       mastered: serializer.fromJson<bool>(json['mastered']),
+      examLevel: serializer.fromJson<String>(json['examLevel']),
     );
   }
   @override
@@ -2256,6 +2334,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
       'recordedAt': serializer.toJson<int>(recordedAt),
       'wrongCount': serializer.toJson<int>(wrongCount),
       'mastered': serializer.toJson<bool>(mastered),
+      'examLevel': serializer.toJson<String>(examLevel),
     };
   }
 
@@ -2269,6 +2348,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
     int? recordedAt,
     int? wrongCount,
     bool? mastered,
+    String? examLevel,
   }) => Mistake(
     id: id ?? this.id,
     paperId: paperId ?? this.paperId,
@@ -2279,6 +2359,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
     recordedAt: recordedAt ?? this.recordedAt,
     wrongCount: wrongCount ?? this.wrongCount,
     mastered: mastered ?? this.mastered,
+    examLevel: examLevel ?? this.examLevel,
   );
   Mistake copyWithCompanion(MistakesCompanion data) {
     return Mistake(
@@ -2301,6 +2382,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
           ? data.wrongCount.value
           : this.wrongCount,
       mastered: data.mastered.present ? data.mastered.value : this.mastered,
+      examLevel: data.examLevel.present ? data.examLevel.value : this.examLevel,
     );
   }
 
@@ -2315,7 +2397,8 @@ class Mistake extends DataClass implements Insertable<Mistake> {
           ..write('correctAnswer: $correctAnswer, ')
           ..write('recordedAt: $recordedAt, ')
           ..write('wrongCount: $wrongCount, ')
-          ..write('mastered: $mastered')
+          ..write('mastered: $mastered, ')
+          ..write('examLevel: $examLevel')
           ..write(')'))
         .toString();
   }
@@ -2331,6 +2414,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
     recordedAt,
     wrongCount,
     mastered,
+    examLevel,
   );
   @override
   bool operator ==(Object other) =>
@@ -2344,7 +2428,8 @@ class Mistake extends DataClass implements Insertable<Mistake> {
           other.correctAnswer == this.correctAnswer &&
           other.recordedAt == this.recordedAt &&
           other.wrongCount == this.wrongCount &&
-          other.mastered == this.mastered);
+          other.mastered == this.mastered &&
+          other.examLevel == this.examLevel);
 }
 
 class MistakesCompanion extends UpdateCompanion<Mistake> {
@@ -2357,6 +2442,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
   final Value<int> recordedAt;
   final Value<int> wrongCount;
   final Value<bool> mastered;
+  final Value<String> examLevel;
   final Value<int> rowid;
   const MistakesCompanion({
     this.id = const Value.absent(),
@@ -2368,6 +2454,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
     this.recordedAt = const Value.absent(),
     this.wrongCount = const Value.absent(),
     this.mastered = const Value.absent(),
+    this.examLevel = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   MistakesCompanion.insert({
@@ -2380,6 +2467,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
     required int recordedAt,
     required int wrongCount,
     required bool mastered,
+    this.examLevel = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        paperId = Value(paperId),
@@ -2399,6 +2487,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
     Expression<int>? recordedAt,
     Expression<int>? wrongCount,
     Expression<bool>? mastered,
+    Expression<String>? examLevel,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2411,6 +2500,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
       if (recordedAt != null) 'recorded_at': recordedAt,
       if (wrongCount != null) 'wrong_count': wrongCount,
       if (mastered != null) 'mastered': mastered,
+      if (examLevel != null) 'exam_level': examLevel,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2425,6 +2515,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
     Value<int>? recordedAt,
     Value<int>? wrongCount,
     Value<bool>? mastered,
+    Value<String>? examLevel,
     Value<int>? rowid,
   }) {
     return MistakesCompanion(
@@ -2437,6 +2528,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
       recordedAt: recordedAt ?? this.recordedAt,
       wrongCount: wrongCount ?? this.wrongCount,
       mastered: mastered ?? this.mastered,
+      examLevel: examLevel ?? this.examLevel,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2471,6 +2563,9 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
     if (mastered.present) {
       map['mastered'] = Variable<bool>(mastered.value);
     }
+    if (examLevel.present) {
+      map['exam_level'] = Variable<String>(examLevel.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2489,6 +2584,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
           ..write('recordedAt: $recordedAt, ')
           ..write('wrongCount: $wrongCount, ')
           ..write('mastered: $mastered, ')
+          ..write('examLevel: $examLevel, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2855,6 +2951,18 @@ class $PreferencesTable extends Preferences
     requiredDuringInsert: false,
     defaultValue: const Constant<String>('en'),
   );
+  static const VerificationMeta _defaultExamLevelMeta = const VerificationMeta(
+    'defaultExamLevel',
+  );
+  @override
+  late final GeneratedColumn<String> defaultExamLevel = GeneratedColumn<String>(
+    'default_exam_level',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant<String>('cet4'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -2864,6 +2972,7 @@ class $PreferencesTable extends Preferences
     showTimerInPractice,
     instantRevealInPractice,
     language,
+    defaultExamLevel,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2935,6 +3044,15 @@ class $PreferencesTable extends Preferences
         language.isAcceptableOrUnknown(data['language']!, _languageMeta),
       );
     }
+    if (data.containsKey('default_exam_level')) {
+      context.handle(
+        _defaultExamLevelMeta,
+        defaultExamLevel.isAcceptableOrUnknown(
+          data['default_exam_level']!,
+          _defaultExamLevelMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -2972,6 +3090,10 @@ class $PreferencesTable extends Preferences
         DriftSqlType.string,
         data['${effectivePrefix}language'],
       )!,
+      defaultExamLevel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}default_exam_level'],
+      )!,
     );
   }
 
@@ -2989,6 +3111,9 @@ class Preference extends DataClass implements Insertable<Preference> {
   final bool showTimerInPractice;
   final bool instantRevealInPractice;
   final String language;
+
+  /// The level the library preselects; rows older than v5 read CET-4.
+  final String defaultExamLevel;
   const Preference({
     required this.id,
     required this.darkMode,
@@ -2997,6 +3122,7 @@ class Preference extends DataClass implements Insertable<Preference> {
     required this.showTimerInPractice,
     required this.instantRevealInPractice,
     required this.language,
+    required this.defaultExamLevel,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -3008,6 +3134,7 @@ class Preference extends DataClass implements Insertable<Preference> {
     map['show_timer_in_practice'] = Variable<bool>(showTimerInPractice);
     map['instant_reveal_in_practice'] = Variable<bool>(instantRevealInPractice);
     map['language'] = Variable<String>(language);
+    map['default_exam_level'] = Variable<String>(defaultExamLevel);
     return map;
   }
 
@@ -3020,6 +3147,7 @@ class Preference extends DataClass implements Insertable<Preference> {
       showTimerInPractice: Value(showTimerInPractice),
       instantRevealInPractice: Value(instantRevealInPractice),
       language: Value(language),
+      defaultExamLevel: Value(defaultExamLevel),
     );
   }
 
@@ -3042,6 +3170,7 @@ class Preference extends DataClass implements Insertable<Preference> {
         json['instantRevealInPractice'],
       ),
       language: serializer.fromJson<String>(json['language']),
+      defaultExamLevel: serializer.fromJson<String>(json['defaultExamLevel']),
     );
   }
   @override
@@ -3057,6 +3186,7 @@ class Preference extends DataClass implements Insertable<Preference> {
         instantRevealInPractice,
       ),
       'language': serializer.toJson<String>(language),
+      'defaultExamLevel': serializer.toJson<String>(defaultExamLevel),
     };
   }
 
@@ -3068,6 +3198,7 @@ class Preference extends DataClass implements Insertable<Preference> {
     bool? showTimerInPractice,
     bool? instantRevealInPractice,
     String? language,
+    String? defaultExamLevel,
   }) => Preference(
     id: id ?? this.id,
     darkMode: darkMode ?? this.darkMode,
@@ -3077,6 +3208,7 @@ class Preference extends DataClass implements Insertable<Preference> {
     instantRevealInPractice:
         instantRevealInPractice ?? this.instantRevealInPractice,
     language: language ?? this.language,
+    defaultExamLevel: defaultExamLevel ?? this.defaultExamLevel,
   );
   Preference copyWithCompanion(PreferencesCompanion data) {
     return Preference(
@@ -3093,6 +3225,9 @@ class Preference extends DataClass implements Insertable<Preference> {
           ? data.instantRevealInPractice.value
           : this.instantRevealInPractice,
       language: data.language.present ? data.language.value : this.language,
+      defaultExamLevel: data.defaultExamLevel.present
+          ? data.defaultExamLevel.value
+          : this.defaultExamLevel,
     );
   }
 
@@ -3105,7 +3240,8 @@ class Preference extends DataClass implements Insertable<Preference> {
           ..write('defaultPlaybackSpeed: $defaultPlaybackSpeed, ')
           ..write('showTimerInPractice: $showTimerInPractice, ')
           ..write('instantRevealInPractice: $instantRevealInPractice, ')
-          ..write('language: $language')
+          ..write('language: $language, ')
+          ..write('defaultExamLevel: $defaultExamLevel')
           ..write(')'))
         .toString();
   }
@@ -3119,6 +3255,7 @@ class Preference extends DataClass implements Insertable<Preference> {
     showTimerInPractice,
     instantRevealInPractice,
     language,
+    defaultExamLevel,
   );
   @override
   bool operator ==(Object other) =>
@@ -3130,7 +3267,8 @@ class Preference extends DataClass implements Insertable<Preference> {
           other.defaultPlaybackSpeed == this.defaultPlaybackSpeed &&
           other.showTimerInPractice == this.showTimerInPractice &&
           other.instantRevealInPractice == this.instantRevealInPractice &&
-          other.language == this.language);
+          other.language == this.language &&
+          other.defaultExamLevel == this.defaultExamLevel);
 }
 
 class PreferencesCompanion extends UpdateCompanion<Preference> {
@@ -3141,6 +3279,7 @@ class PreferencesCompanion extends UpdateCompanion<Preference> {
   final Value<bool> showTimerInPractice;
   final Value<bool> instantRevealInPractice;
   final Value<String> language;
+  final Value<String> defaultExamLevel;
   const PreferencesCompanion({
     this.id = const Value.absent(),
     this.darkMode = const Value.absent(),
@@ -3149,6 +3288,7 @@ class PreferencesCompanion extends UpdateCompanion<Preference> {
     this.showTimerInPractice = const Value.absent(),
     this.instantRevealInPractice = const Value.absent(),
     this.language = const Value.absent(),
+    this.defaultExamLevel = const Value.absent(),
   });
   PreferencesCompanion.insert({
     this.id = const Value.absent(),
@@ -3158,6 +3298,7 @@ class PreferencesCompanion extends UpdateCompanion<Preference> {
     required bool showTimerInPractice,
     required bool instantRevealInPractice,
     this.language = const Value.absent(),
+    this.defaultExamLevel = const Value.absent(),
   }) : darkMode = Value(darkMode),
        fontScale = Value(fontScale),
        defaultPlaybackSpeed = Value(defaultPlaybackSpeed),
@@ -3171,6 +3312,7 @@ class PreferencesCompanion extends UpdateCompanion<Preference> {
     Expression<bool>? showTimerInPractice,
     Expression<bool>? instantRevealInPractice,
     Expression<String>? language,
+    Expression<String>? defaultExamLevel,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -3183,6 +3325,7 @@ class PreferencesCompanion extends UpdateCompanion<Preference> {
       if (instantRevealInPractice != null)
         'instant_reveal_in_practice': instantRevealInPractice,
       if (language != null) 'language': language,
+      if (defaultExamLevel != null) 'default_exam_level': defaultExamLevel,
     });
   }
 
@@ -3194,6 +3337,7 @@ class PreferencesCompanion extends UpdateCompanion<Preference> {
     Value<bool>? showTimerInPractice,
     Value<bool>? instantRevealInPractice,
     Value<String>? language,
+    Value<String>? defaultExamLevel,
   }) {
     return PreferencesCompanion(
       id: id ?? this.id,
@@ -3204,6 +3348,7 @@ class PreferencesCompanion extends UpdateCompanion<Preference> {
       instantRevealInPractice:
           instantRevealInPractice ?? this.instantRevealInPractice,
       language: language ?? this.language,
+      defaultExamLevel: defaultExamLevel ?? this.defaultExamLevel,
     );
   }
 
@@ -3235,6 +3380,9 @@ class PreferencesCompanion extends UpdateCompanion<Preference> {
     if (language.present) {
       map['language'] = Variable<String>(language.value);
     }
+    if (defaultExamLevel.present) {
+      map['default_exam_level'] = Variable<String>(defaultExamLevel.value);
+    }
     return map;
   }
 
@@ -3247,7 +3395,8 @@ class PreferencesCompanion extends UpdateCompanion<Preference> {
           ..write('defaultPlaybackSpeed: $defaultPlaybackSpeed, ')
           ..write('showTimerInPractice: $showTimerInPractice, ')
           ..write('instantRevealInPractice: $instantRevealInPractice, ')
-          ..write('language: $language')
+          ..write('language: $language, ')
+          ..write('defaultExamLevel: $defaultExamLevel')
           ..write(')'))
         .toString();
   }
@@ -4225,6 +4374,7 @@ typedef $$AttemptsTableCreateCompanionBuilder = AttemptsCompanion Function({
   required String readingAnswersJson,
   Value<String?> aiGradeJson,
   Value<String?> aiReply,
+  Value<String> examLevel,
   Value<int> rowid,
 });
 typedef $$AttemptsTableUpdateCompanionBuilder = AttemptsCompanion Function({
@@ -4242,6 +4392,7 @@ typedef $$AttemptsTableUpdateCompanionBuilder = AttemptsCompanion Function({
   Value<String> readingAnswersJson,
   Value<String?> aiGradeJson,
   Value<String?> aiReply,
+  Value<String> examLevel,
   Value<int> rowid,
 });
 
@@ -4321,6 +4472,11 @@ class $$AttemptsTableFilterComposer
 
   ColumnFilters<String> get aiReply => $composableBuilder(
     column: $table.aiReply,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get examLevel => $composableBuilder(
+    column: $table.examLevel,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -4403,6 +4559,11 @@ class $$AttemptsTableOrderingComposer
     column: $table.aiReply,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get examLevel => $composableBuilder(
+    column: $table.examLevel,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$AttemptsTableAnnotationComposer
@@ -4475,6 +4636,9 @@ class $$AttemptsTableAnnotationComposer
 
   GeneratedColumn<String> get aiReply =>
       $composableBuilder(column: $table.aiReply, builder: (column) => column);
+
+  GeneratedColumn<String> get examLevel =>
+      $composableBuilder(column: $table.examLevel, builder: (column) => column);
 }
 
 class $$AttemptsTableTableManager
@@ -4519,6 +4683,7 @@ class $$AttemptsTableTableManager
                 Value<String> readingAnswersJson = const Value.absent(),
                 Value<String?> aiGradeJson = const Value.absent(),
                 Value<String?> aiReply = const Value.absent(),
+                Value<String> examLevel = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AttemptsCompanion(
                 id: id,
@@ -4535,6 +4700,7 @@ class $$AttemptsTableTableManager
                 readingAnswersJson: readingAnswersJson,
                 aiGradeJson: aiGradeJson,
                 aiReply: aiReply,
+                examLevel: examLevel,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -4553,6 +4719,7 @@ class $$AttemptsTableTableManager
                 required String readingAnswersJson,
                 Value<String?> aiGradeJson = const Value.absent(),
                 Value<String?> aiReply = const Value.absent(),
+                Value<String> examLevel = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AttemptsCompanion.insert(
                 id: id,
@@ -4569,6 +4736,7 @@ class $$AttemptsTableTableManager
                 readingAnswersJson: readingAnswersJson,
                 aiGradeJson: aiGradeJson,
                 aiReply: aiReply,
+                examLevel: examLevel,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -4612,6 +4780,7 @@ typedef $$MistakesTableCreateCompanionBuilder = MistakesCompanion Function({
   required int recordedAt,
   required int wrongCount,
   required bool mastered,
+  Value<String> examLevel,
   Value<int> rowid,
 });
 typedef $$MistakesTableUpdateCompanionBuilder = MistakesCompanion Function({
@@ -4624,6 +4793,7 @@ typedef $$MistakesTableUpdateCompanionBuilder = MistakesCompanion Function({
   Value<int> recordedAt,
   Value<int> wrongCount,
   Value<bool> mastered,
+  Value<String> examLevel,
   Value<int> rowid,
 });
 
@@ -4678,6 +4848,11 @@ class $$MistakesTableFilterComposer
 
   ColumnFilters<bool> get mastered => $composableBuilder(
     column: $table.mastered,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get examLevel => $composableBuilder(
+    column: $table.examLevel,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -4735,6 +4910,11 @@ class $$MistakesTableOrderingComposer
     column: $table.mastered,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get examLevel => $composableBuilder(
+    column: $table.examLevel,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$MistakesTableAnnotationComposer
@@ -4782,6 +4962,9 @@ class $$MistakesTableAnnotationComposer
 
   GeneratedColumn<bool> get mastered =>
       $composableBuilder(column: $table.mastered, builder: (column) => column);
+
+  GeneratedColumn<String> get examLevel =>
+      $composableBuilder(column: $table.examLevel, builder: (column) => column);
 }
 
 class $$MistakesTableTableManager
@@ -4821,6 +5004,7 @@ class $$MistakesTableTableManager
                 Value<int> recordedAt = const Value.absent(),
                 Value<int> wrongCount = const Value.absent(),
                 Value<bool> mastered = const Value.absent(),
+                Value<String> examLevel = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MistakesCompanion(
                 id: id,
@@ -4832,6 +5016,7 @@ class $$MistakesTableTableManager
                 recordedAt: recordedAt,
                 wrongCount: wrongCount,
                 mastered: mastered,
+                examLevel: examLevel,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -4845,6 +5030,7 @@ class $$MistakesTableTableManager
                 required int recordedAt,
                 required int wrongCount,
                 required bool mastered,
+                Value<String> examLevel = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MistakesCompanion.insert(
                 id: id,
@@ -4856,6 +5042,7 @@ class $$MistakesTableTableManager
                 recordedAt: recordedAt,
                 wrongCount: wrongCount,
                 mastered: mastered,
+                examLevel: examLevel,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -5063,6 +5250,7 @@ typedef $$PreferencesTableCreateCompanionBuilder =
       required bool showTimerInPractice,
       required bool instantRevealInPractice,
       Value<String> language,
+      Value<String> defaultExamLevel,
     });
 typedef $$PreferencesTableUpdateCompanionBuilder =
     PreferencesCompanion Function({
@@ -5073,6 +5261,7 @@ typedef $$PreferencesTableUpdateCompanionBuilder =
       Value<bool> showTimerInPractice,
       Value<bool> instantRevealInPractice,
       Value<String> language,
+      Value<String> defaultExamLevel,
     });
 
 class $$PreferencesTableFilterComposer
@@ -5116,6 +5305,11 @@ class $$PreferencesTableFilterComposer
 
   ColumnFilters<String> get language => $composableBuilder(
     column: $table.language,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get defaultExamLevel => $composableBuilder(
+    column: $table.defaultExamLevel,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -5163,6 +5357,11 @@ class $$PreferencesTableOrderingComposer
     column: $table.language,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get defaultExamLevel => $composableBuilder(
+    column: $table.defaultExamLevel,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$PreferencesTableAnnotationComposer
@@ -5200,6 +5399,11 @@ class $$PreferencesTableAnnotationComposer
 
   GeneratedColumn<String> get language =>
       $composableBuilder(column: $table.language, builder: (column) => column);
+
+  GeneratedColumn<String> get defaultExamLevel => $composableBuilder(
+    column: $table.defaultExamLevel,
+    builder: (column) => column,
+  );
 }
 
 class $$PreferencesTableTableManager
@@ -5240,6 +5444,7 @@ class $$PreferencesTableTableManager
                 Value<bool> showTimerInPractice = const Value.absent(),
                 Value<bool> instantRevealInPractice = const Value.absent(),
                 Value<String> language = const Value.absent(),
+                Value<String> defaultExamLevel = const Value.absent(),
               }) => PreferencesCompanion(
                 id: id,
                 darkMode: darkMode,
@@ -5248,6 +5453,7 @@ class $$PreferencesTableTableManager
                 showTimerInPractice: showTimerInPractice,
                 instantRevealInPractice: instantRevealInPractice,
                 language: language,
+                defaultExamLevel: defaultExamLevel,
               ),
           createCompanionCallback:
               ({
@@ -5258,6 +5464,7 @@ class $$PreferencesTableTableManager
                 required bool showTimerInPractice,
                 required bool instantRevealInPractice,
                 Value<String> language = const Value.absent(),
+                Value<String> defaultExamLevel = const Value.absent(),
               }) => PreferencesCompanion.insert(
                 id: id,
                 darkMode: darkMode,
@@ -5266,6 +5473,7 @@ class $$PreferencesTableTableManager
                 showTimerInPractice: showTimerInPractice,
                 instantRevealInPractice: instantRevealInPractice,
                 language: language,
+                defaultExamLevel: defaultExamLevel,
               ),
           withReferenceMapper: (p0) => p0
               .map(

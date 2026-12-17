@@ -178,7 +178,7 @@ void main() {
     });
 
     test(
-        'migrates a v1 database to v4 with default language and empty section timing',
+        'migrates a v1 database to v5 with default language, level, and empty section timing',
         () async {
       await database.close();
       final Directory tempDir =
@@ -231,6 +231,17 @@ void main() {
           '{"total710":0,"rawSubtotal":0,"w710":0,"l710":0,"r710":0,"t710":0,"writing15":0,"translation15":0,"wErrors":[],"tErrors":[],"lDetails":[],"rDetails":[],"lCorrect":0,"lTotal":0,"rCorrect":0,"rTotal":0,"hasKey":false,"hasListeningKey":false,"hasReadingKey":false,"hasAudio":false}',
           1200000, '', '', '{}', '{}'
         );
+        CREATE TABLE mistakes (
+          id TEXT NOT NULL PRIMARY KEY,
+          paper_id TEXT NOT NULL,
+          section TEXT NOT NULL,
+          question_num INTEGER NOT NULL,
+          user_answer TEXT,
+          correct_answer TEXT NOT NULL,
+          recorded_at INTEGER NOT NULL,
+          wrong_count INTEGER NOT NULL,
+          mastered INTEGER NOT NULL
+        );
         PRAGMA user_version = 1;
       ''');
       rawDb.close();
@@ -242,7 +253,7 @@ void main() {
         final versionRows = await migratedDb
             .customSelect('PRAGMA user_version')
             .get();
-        expect(versionRows.single.read<int>('user_version'), 4);
+        expect(versionRows.single.read<int>('user_version'), 5);
 
         final UserPreferences loaded = await migratedPort.loadPreferences();
 
@@ -252,6 +263,11 @@ void main() {
         expect(loaded.showTimerInPractice, isFalse);
         expect(loaded.instantRevealInPractice, isTrue);
         expect(loaded.language, AppLanguage.en);
+        expect(
+          loaded.defaultExamLevel,
+          ExamLevel.cet4,
+          reason: 'rows written before levels existed keep CET-4 meaning',
+        );
 
         await migratedPort.savePreferences(
           loaded.copyWith(language: AppLanguage.zh),
@@ -284,6 +300,172 @@ void main() {
           reason: 'a row saved before the AI flow has no AI grade',
         );
         expect(attempts.single.aiReply, isNull);
+        expect(attempts.single.examLevel, ExamLevel.cet4);
+      } finally {
+        await migratedDb.close();
+      }
+    });
+
+    test('migrates a fully populated v4 database to v5 and keeps it readable',
+        () async {
+      await database.close();
+      final Directory tempDir =
+          await Directory.systemTemp.createTemp('ak_cet4_v4_migrate_');
+      addTearDown(() async {
+        if (await tempDir.exists()) {
+          await tempDir.delete(recursive: true);
+        }
+      });
+
+      final File dbFile = File(p.join(tempDir.path, 'legacy_v4.sqlite'));
+      final sqlite.Database rawDb = sqlite.sqlite3.open(dbFile.path);
+      rawDb.execute('''
+        CREATE TABLE preferences (
+          id INTEGER NOT NULL PRIMARY KEY,
+          dark_mode INTEGER NOT NULL,
+          font_scale REAL NOT NULL,
+          default_playback_speed REAL NOT NULL,
+          show_timer_in_practice INTEGER NOT NULL,
+          instant_reveal_in_practice INTEGER NOT NULL,
+          language TEXT NOT NULL DEFAULT 'en'
+        );
+        INSERT INTO preferences VALUES (1, 0, 1.1, 1.25, 1, 0, 'zh');
+        CREATE TABLE active_sessions (
+          paper_id TEXT NOT NULL PRIMARY KEY,
+          mode_json TEXT NOT NULL,
+          current_section TEXT NOT NULL,
+          active_question INTEGER,
+          active_reading_sub_type TEXT NOT NULL,
+          active_careful_passage INTEGER NOT NULL,
+          section_order_json TEXT NOT NULL,
+          section_elapsed_json TEXT NOT NULL,
+          section_submitted_json TEXT NOT NULL,
+          writing_draft TEXT NOT NULL,
+          translation_draft TEXT NOT NULL,
+          listening_answers_json TEXT NOT NULL,
+          reading_answers_json TEXT NOT NULL,
+          eliminations_json TEXT NOT NULL,
+          flagged_questions_json TEXT NOT NULL,
+          revealed_questions_json TEXT NOT NULL,
+          saved_at INTEGER NOT NULL
+        );
+        INSERT INTO active_sessions VALUES (
+          'paper-v4', '{"kind":"strictMock"}', 'listening', 3, '', 0,
+          '["listening","reading","writing","translation"]', '{}', '[]',
+          'v4 draft', '', '{}', '{}', '{}', '[]', '[]', 1700000000000000
+        );
+        CREATE TABLE attempts (
+          id TEXT NOT NULL PRIMARY KEY,
+          paper_id TEXT NOT NULL,
+          paper_title TEXT NOT NULL,
+          submitted_at INTEGER NOT NULL,
+          mode_json TEXT NOT NULL,
+          result_json TEXT NOT NULL,
+          total_elapsed_ms INTEGER NOT NULL,
+          section_elapsed_json TEXT NOT NULL DEFAULT '',
+          writing_draft TEXT NOT NULL,
+          translation_draft TEXT NOT NULL,
+          listening_answers_json TEXT NOT NULL,
+          reading_answers_json TEXT NOT NULL,
+          ai_grade_json TEXT,
+          ai_reply TEXT
+        );
+        INSERT INTO attempts VALUES (
+          'attempt-v4', 'paper-v4', 'V4 Paper', 1700000000000000,
+          '{"kind":"strictMock"}',
+          '{"total710":0,"rawSubtotal":0,"w710":0,"l710":0,"r710":0,"t710":0,"writing15":0,"translation15":0,"wErrors":[],"tErrors":[],"lDetails":[],"rDetails":[],"lCorrect":0,"lTotal":0,"rCorrect":0,"rTotal":0,"hasKey":false,"hasListeningKey":false,"hasReadingKey":false,"hasAudio":false}',
+          1200000, '{"listening":60000}', '', '', '{}', '{}', NULL, NULL
+        );
+        CREATE TABLE mistakes (
+          id TEXT NOT NULL PRIMARY KEY,
+          paper_id TEXT NOT NULL,
+          section TEXT NOT NULL,
+          question_num INTEGER NOT NULL,
+          user_answer TEXT,
+          correct_answer TEXT NOT NULL,
+          recorded_at INTEGER NOT NULL,
+          wrong_count INTEGER NOT NULL,
+          mastered INTEGER NOT NULL
+        );
+        INSERT INTO mistakes VALUES (
+          'mistake-v4', 'paper-v4', 'reading', 46, 'A', 'B',
+          1700000000000000, 2, 0
+        );
+        CREATE TABLE user_keys (
+          paper_id TEXT NOT NULL,
+          question_num INTEGER NOT NULL,
+          answer_key TEXT NOT NULL,
+          PRIMARY KEY (paper_id, question_num)
+        );
+        INSERT INTO user_keys VALUES ('paper-v4', 46, 'A');
+        PRAGMA user_version = 4;
+      ''');
+      rawDb.close();
+
+      final AppDatabase migratedDb = AppDatabase(NativeDatabase(dbFile));
+      try {
+        final DriftAppStoragePort migratedPort = DriftAppStoragePort(migratedDb);
+        final versionRows = await migratedDb
+            .customSelect('PRAGMA user_version')
+            .get();
+        expect(versionRows.single.read<int>('user_version'), 5);
+
+        final UserPreferences prefs = await migratedPort.loadPreferences();
+        expect(prefs.language, AppLanguage.zh);
+        expect(prefs.fontScale, closeTo(1.1, 0.0001));
+        expect(
+          prefs.defaultExamLevel,
+          ExamLevel.cet4,
+          reason: 'a v4 preferences row predates levels and reads as CET-4',
+        );
+
+        final List<AttemptRecord> attempts = await migratedPort.listAttempts();
+        expect(attempts, hasLength(1));
+        expect(attempts.single.id, 'attempt-v4');
+        expect(attempts.single.examLevel, ExamLevel.cet4);
+        expect(attempts.single.sectionElapsed[SectionKind.listening]!.value,
+            60000);
+
+        final List<MistakeEntry> mistakes = await migratedPort.listMistakes();
+        expect(mistakes, hasLength(1));
+        expect(mistakes.single.examLevel, ExamLevel.cet4);
+        expect(mistakes.single.wrongCount, 2);
+
+        final ActiveSessionSnapshot? snapshot =
+            await migratedPort.loadActiveSession(const PaperId('paper-v4'));
+        expect(snapshot, isNotNull);
+        expect(snapshot!.currentSection, SectionKind.listening);
+        expect(snapshot.activeQuestion, const QuestionNum(3));
+        expect(snapshot.writingDraft, 'v4 draft');
+        expect(snapshot.savedAt, DateTime.fromMicrosecondsSinceEpoch(
+          1700000000000000,
+        ));
+
+        expect(
+          await migratedPort.loadUserKeys(const PaperId('paper-v4')),
+          <QuestionNum, String>{const QuestionNum(46): 'A'},
+        );
+
+        await migratedPort.savePreferences(
+          prefs.copyWith(defaultExamLevel: ExamLevel.cet6),
+        );
+        await migratedPort.saveAttempt(
+          attempts.single.copyWith(examLevel: ExamLevel.cet6),
+        );
+        await migratedPort.upsertMistake(
+          mistakes.single.copyWith(examLevel: ExamLevel.cet6),
+        );
+
+        expect((await migratedPort.loadPreferences()).defaultExamLevel,
+            ExamLevel.cet6);
+        expect(
+          (await migratedPort.listAttempts()).single.examLevel,
+          ExamLevel.cet6,
+        );
+        expect(
+          (await migratedPort.listMistakes()).single.examLevel,
+          ExamLevel.cet6,
+        );
       } finally {
         await migratedDb.close();
       }

@@ -139,6 +139,7 @@ final class DriftAppStoragePort implements AppStoragePort {
           translationDraft: row.translationDraft,
           listeningAnswers: _decodeQuestionAnswers(row.listeningAnswersJson),
           readingAnswers: _decodeQuestionAnswers(row.readingAnswersJson),
+          examLevel: ExamLevel.tryParse(row.examLevel) ?? ExamLevel.cet4,
           aiGrade: _decodeAiGrade(row.aiGradeJson),
           aiReply: row.aiReply,
         ),
@@ -173,6 +174,7 @@ final class DriftAppStoragePort implements AppStoragePort {
                   : jsonEncode(attempt.aiGrade!.toJson()),
             ),
             aiReply: Value<String?>(attempt.aiReply),
+            examLevel: Value<String>(attempt.examLevel.name),
           ),
         );
   }
@@ -216,6 +218,7 @@ final class DriftAppStoragePort implements AppStoragePort {
           userAnswer: row.userAnswer ?? '',
           correctAnswer: row.correctAnswer,
           recordedAt: DateTime.fromMicrosecondsSinceEpoch(row.recordedAt),
+          examLevel: ExamLevel.tryParse(row.examLevel) ?? ExamLevel.cet4,
           wrongCount: row.wrongCount,
           mastered: row.mastered,
         ),
@@ -237,6 +240,7 @@ final class DriftAppStoragePort implements AppStoragePort {
             userAnswer: Value<String?>(entry.userAnswer),
             correctAnswer: entry.correctAnswer,
             recordedAt: entry.recordedAt.microsecondsSinceEpoch,
+            examLevel: Value<String>(entry.examLevel.name),
             wrongCount: entry.wrongCount,
             mastered: entry.mastered,
           ),
@@ -266,6 +270,8 @@ final class DriftAppStoragePort implements AppStoragePort {
       showTimerInPractice: row.showTimerInPractice,
       instantRevealInPractice: row.instantRevealInPractice,
       language: AppLanguage.fromCode(row.language),
+      defaultExamLevel:
+          ExamLevel.tryParse(row.defaultExamLevel) ?? ExamLevel.cet4,
     );
   }
 
@@ -282,6 +288,7 @@ final class DriftAppStoragePort implements AppStoragePort {
             showTimerInPractice: prefs.showTimerInPractice,
             instantRevealInPractice: prefs.instantRevealInPractice,
             language: Value<String>(prefs.language.code),
+            defaultExamLevel: Value<String>(prefs.defaultExamLevel.name),
           ),
         );
   }

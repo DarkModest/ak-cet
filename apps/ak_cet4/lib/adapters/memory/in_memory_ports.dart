@@ -82,17 +82,7 @@ class InMemoryAppStoragePort implements AppStoragePort {
     if (existing == null) {
       return;
     }
-    _mistakes[mistakeId] = MistakeEntry(
-      id: existing.id,
-      paperId: existing.paperId,
-      section: existing.section,
-      questionNum: existing.questionNum,
-      userAnswer: existing.userAnswer,
-      correctAnswer: existing.correctAnswer,
-      recordedAt: existing.recordedAt,
-      wrongCount: existing.wrongCount,
-      mastered: mastered,
-    );
+    _mistakes[mistakeId] = existing.copyWith(mastered: mastered);
   }
 
   @override

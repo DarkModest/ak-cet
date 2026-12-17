@@ -54,7 +54,6 @@ class Attempts extends Table {
   TextColumn get paperTitle => text()();
 
   IntColumn get submittedAt => integer()();
-
   TextColumn get modeJson => text()();
 
   TextColumn get resultJson => text()();
@@ -78,6 +77,10 @@ class Attempts extends Table {
 
   TextColumn get aiReply => text().nullable()();
 
+  /// The exam level the attempt was sat at; rows older than v5 read CET-4.
+  TextColumn get examLevel =>
+      text().withDefault(const Constant<String>('cet4'))();
+
   @override
   Set<Column<Object>> get primaryKey => <Column<Object>>{id};
 }
@@ -100,6 +103,10 @@ class Mistakes extends Table {
   IntColumn get wrongCount => integer()();
 
   BoolColumn get mastered => boolean()();
+
+  /// The exam level the mistake was made at; rows older than v5 read CET-4.
+  TextColumn get examLevel =>
+      text().withDefault(const Constant<String>('cet4'))();
 
   @override
   Set<Column<Object>> get primaryKey => <Column<Object>>{id};
@@ -134,6 +141,10 @@ class Preferences extends Table {
 
   TextColumn get language =>
       text().withDefault(const Constant<String>('en'))();
+
+  /// The level the library preselects; rows older than v5 read CET-4.
+  TextColumn get defaultExamLevel =>
+      text().withDefault(const Constant<String>('cet4'))();
 
   @override
   Set<Column<Object>> get primaryKey => <Column<Object>>{id};
@@ -178,7 +189,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -193,6 +204,11 @@ class AppDatabase extends _$AppDatabase {
           if (from < 4) {
             await m.addColumn(attempts, attempts.aiGradeJson);
             await m.addColumn(attempts, attempts.aiReply);
+          }
+          if (from < 5) {
+            await m.addColumn(attempts, attempts.examLevel);
+            await m.addColumn(mistakes, mistakes.examLevel);
+            await m.addColumn(preferences, preferences.defaultExamLevel);
           }
         },
       );
