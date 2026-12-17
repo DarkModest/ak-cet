@@ -1,4 +1,10 @@
-"""Sync canonical CET-4 papers into apps/ak_cet4/assets/papers/."""
+"""Sync canonical papers into apps/ak_cet4/assets/papers/.
+
+The source tree is grouped by exam level and session:
+``papers/<level>/<session>/<paper>.txt``. Every session directory needs its
+own Flutter asset entry, so the check walks both levels instead of assuming
+that every directory directly under ``papers/`` is a session.
+"""
 from __future__ import annotations
 
 import argparse
@@ -23,14 +29,24 @@ def collect_sources() -> list[Path]:
     return [p for p in files if p.is_file()]
 
 
+def _level_session_dirs() -> list[Path]:
+    """Session directories under ``papers/<level>/``."""
+    sessions: list[Path] = []
+    for level_dir in sorted(SRC_DIR.iterdir()):
+        if not level_dir.is_dir():
+            continue
+        for session_dir in sorted(level_dir.iterdir()):
+            if session_dir.is_dir():
+                sessions.append(session_dir)
+    return sessions
+
+
 def _missing_asset_dirs() -> list[str]:
-    """Session directories in papers/ whose Flutter asset entry is absent."""
+    """Level/session directories whose Flutter asset entry is absent."""
     pubspec = PUBSPEC_PATH.read_text(encoding="utf-8")
     missing: list[str] = []
-    for session_dir in sorted(SRC_DIR.iterdir()):
-        if not session_dir.is_dir():
-            continue
-        entry = f"assets/papers/{session_dir.name}/"
+    for session_dir in _level_session_dirs():
+        entry = f"assets/papers/{session_dir.parent.name}/{session_dir.name}/"
         if entry not in pubspec:
             missing.append(entry)
     return missing

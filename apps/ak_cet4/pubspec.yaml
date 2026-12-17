@@ -71,30 +71,30 @@ flutter:
   uses-material-design: true
   assets:
     - assets/papers/
-    - assets/papers/2016_06/
-    - assets/papers/2016_12/
-    - assets/papers/2017_06/
-    - assets/papers/2017_12/
-    - assets/papers/2018_06/
-    - assets/papers/2018_12/
-    - assets/papers/2019_06/
-    - assets/papers/2019_12/
-    - assets/papers/2020_07/
-    - assets/papers/2020_09/
-    - assets/papers/2020_12/
-    - assets/papers/2021_06/
-    - assets/papers/2021_12/
-    - assets/papers/2022_06/
-    - assets/papers/2022_09/
-    - assets/papers/2022_12/
-    - assets/papers/2023_03/
-    - assets/papers/2023_06/
-    - assets/papers/2023_12/
-    - assets/papers/2024_06/
-    - assets/papers/2024_12/
-    - assets/papers/2025_06/
-    - assets/papers/2025_12/
-    - assets/papers/2026_06/
+    - assets/papers/cet4/2016_06/
+    - assets/papers/cet4/2016_12/
+    - assets/papers/cet4/2017_06/
+    - assets/papers/cet4/2017_12/
+    - assets/papers/cet4/2018_06/
+    - assets/papers/cet4/2018_12/
+    - assets/papers/cet4/2019_06/
+    - assets/papers/cet4/2019_12/
+    - assets/papers/cet4/2020_07/
+    - assets/papers/cet4/2020_09/
+    - assets/papers/cet4/2020_12/
+    - assets/papers/cet4/2021_06/
+    - assets/papers/cet4/2021_12/
+    - assets/papers/cet4/2022_06/
+    - assets/papers/cet4/2022_09/
+    - assets/papers/cet4/2022_12/
+    - assets/papers/cet4/2023_03/
+    - assets/papers/cet4/2023_06/
+    - assets/papers/cet4/2023_12/
+    - assets/papers/cet4/2024_06/
+    - assets/papers/cet4/2024_12/
+    - assets/papers/cet4/2025_06/
+    - assets/papers/cet4/2025_12/
+    - assets/papers/cet4/2026_06/
   fonts:
     - family: PlusJakartaSans
       fonts:

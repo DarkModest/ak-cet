@@ -1,6 +1,7 @@
 [
   {
     "id": "2016_06_1",
+    "level": "cet4",
     "title": "2016年6月大学英语四级真题（第1套）",
     "session": "2016.06",
     "set": 1,
@@ -14,11 +15,12 @@
     "has_reading_keys": true,
     "has_ref_writing": true,
     "has_ref_translation": false,
-    "path": "2016_06/2016_06_1.txt",
+    "path": "cet4/2016_06/2016_06_1.txt",
     "warnings": []
   },
   {
     "id": "2016_06_2",
+    "level": "cet4",
     "title": "2016年6月大学英语四级真题（第2套）",
     "session": "2016.06",
     "set": 2,
@@ -32,11 +34,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": true,
-    "path": "2016_06/2016_06_2.txt",
+    "path": "cet4/2016_06/2016_06_2.txt",
     "warnings": []
   },
   {
     "id": "2016_06_3",
+    "level": "cet4",
     "title": "2016年6月大学英语四级真题（第3套）",
     "session": "2016.06",
     "set": 3,
@@ -50,11 +53,12 @@
     "has_reading_keys": true,
     "has_ref_writing": true,
     "has_ref_translation": false,
-    "path": "2016_06/2016_06_3.txt",
+    "path": "cet4/2016_06/2016_06_3.txt",
     "warnings": []
   },
   {
     "id": "2016_12_1",
+    "level": "cet4",
     "title": "2016年12月大学英语四级真题（第1套）",
     "session": "2016.12",
     "set": 1,
@@ -68,11 +72,12 @@
     "has_reading_keys": true,
     "has_ref_writing": true,
     "has_ref_translation": false,
-    "path": "2016_12/2016_12_1.txt",
+    "path": "cet4/2016_12/2016_12_1.txt",
     "warnings": []
   },
   {
     "id": "2016_12_2",
+    "level": "cet4",
     "title": "2016年12月大学英语四级真题（第2套）",
     "session": "2016.12",
     "set": 2,
@@ -86,11 +91,12 @@
     "has_reading_keys": true,
     "has_ref_writing": true,
     "has_ref_translation": true,
-    "path": "2016_12/2016_12_2.txt",
+    "path": "cet4/2016_12/2016_12_2.txt",
     "warnings": []
   },
   {
     "id": "2016_12_3",
+    "level": "cet4",
     "title": "2016年12月大学英语四级真题（第3套）",
     "session": "2016.12",
     "set": 3,
@@ -104,11 +110,12 @@
     "has_reading_keys": true,
     "has_ref_writing": true,
     "has_ref_translation": false,
-    "path": "2016_12/2016_12_3.txt",
+    "path": "cet4/2016_12/2016_12_3.txt",
     "warnings": []
   },
   {
     "id": "2017_06_1",
+    "level": "cet4",
     "title": "2017年6月大学英语四级真题（第1套）",
     "session": "2017.06",
     "set": 1,
@@ -122,11 +129,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": true,
-    "path": "2017_06/2017_06_1.txt",
+    "path": "cet4/2017_06/2017_06_1.txt",
     "warnings": []
   },
   {
     "id": "2017_06_2",
+    "level": "cet4",
     "title": "2017年6月大学英语四级真题（第2套）",
     "session": "2017.06",
     "set": 2,
@@ -140,11 +148,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2017_06/2017_06_2.txt",
+    "path": "cet4/2017_06/2017_06_2.txt",
     "warnings": []
   },
   {
     "id": "2017_06_3",
+    "level": "cet4",
     "title": "2017年6月大学英语四级真题（第3套）",
     "session": "2017.06",
     "set": 3,
@@ -158,11 +167,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": true,
-    "path": "2017_06/2017_06_3.txt",
+    "path": "cet4/2017_06/2017_06_3.txt",
     "warnings": []
   },
   {
     "id": "2017_12_1",
+    "level": "cet4",
     "title": "2017年12月大学英语四级真题（第1套）",
     "session": "2017.12",
     "set": 1,
@@ -176,11 +186,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2017_12/2017_12_1.txt",
+    "path": "cet4/2017_12/2017_12_1.txt",
     "warnings": []
   },
   {
     "id": "2017_12_2",
+    "level": "cet4",
     "title": "2017年12月大学英语四级真题（第2套）",
     "session": "2017.12",
     "set": 2,
@@ -194,11 +205,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": true,
-    "path": "2017_12/2017_12_2.txt",
+    "path": "cet4/2017_12/2017_12_2.txt",
     "warnings": []
   },
   {
     "id": "2017_12_3",
+    "level": "cet4",
     "title": "2017年12月大学英语四级真题（第3套）",
     "session": "2017.12",
     "set": 3,
@@ -212,11 +224,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2017_12/2017_12_3.txt",
+    "path": "cet4/2017_12/2017_12_3.txt",
     "warnings": []
   },
   {
     "id": "2018_06_1",
+    "level": "cet4",
     "title": "2018年6月大学英语四级真题（第1套）",
     "session": "2018.06",
     "set": 1,
@@ -230,11 +243,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2018_06/2018_06_1.txt",
+    "path": "cet4/2018_06/2018_06_1.txt",
     "warnings": []
   },
   {
     "id": "2018_06_2",
+    "level": "cet4",
     "title": "2018年6月大学英语四级真题（第2套）",
     "session": "2018.06",
     "set": 2,
@@ -248,11 +262,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2018_06/2018_06_2.txt",
+    "path": "cet4/2018_06/2018_06_2.txt",
     "warnings": []
   },
   {
     "id": "2018_06_3",
+    "level": "cet4",
     "title": "2018年6月大学英语四级真题（第3套）",
     "session": "2018.06",
     "set": 3,
@@ -266,11 +281,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2018_06/2018_06_3.txt",
+    "path": "cet4/2018_06/2018_06_3.txt",
     "warnings": []
   },
   {
     "id": "2018_12_1",
+    "level": "cet4",
     "title": "2018年12月大学英语四级真题（第1套）",
     "session": "2018.12",
     "set": 1,
@@ -284,11 +300,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2018_12/2018_12_1.txt",
+    "path": "cet4/2018_12/2018_12_1.txt",
     "warnings": []
   },
   {
     "id": "2018_12_2",
+    "level": "cet4",
     "title": "2018年12月大学英语四级真题（第2套）",
     "session": "2018.12",
     "set": 2,
@@ -302,11 +319,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2018_12/2018_12_2.txt",
+    "path": "cet4/2018_12/2018_12_2.txt",
     "warnings": []
   },
   {
     "id": "2018_12_3",
+    "level": "cet4",
     "title": "2018年12月大学英语四级真题（第3套）",
     "session": "2018.12",
     "set": 3,
@@ -320,11 +338,12 @@
     "has_reading_keys": true,
     "has_ref_writing": true,
     "has_ref_translation": false,
-    "path": "2018_12/2018_12_3.txt",
+    "path": "cet4/2018_12/2018_12_3.txt",
     "warnings": []
   },
   {
     "id": "2019_06_1",
+    "level": "cet4",
     "title": "2019年6月大学英语四级真题（第1套）",
     "session": "2019.06",
     "set": 1,
@@ -338,11 +357,12 @@
     "has_reading_keys": true,
     "has_ref_writing": true,
     "has_ref_translation": false,
-    "path": "2019_06/2019_06_1.txt",
+    "path": "cet4/2019_06/2019_06_1.txt",
     "warnings": []
   },
   {
     "id": "2019_06_2",
+    "level": "cet4",
     "title": "2019年6月大学英语四级真题（第2套）",
     "session": "2019.06",
     "set": 2,
@@ -356,11 +376,12 @@
     "has_reading_keys": true,
     "has_ref_writing": true,
     "has_ref_translation": false,
-    "path": "2019_06/2019_06_2.txt",
+    "path": "cet4/2019_06/2019_06_2.txt",
     "warnings": []
   },
   {
     "id": "2019_06_3",
+    "level": "cet4",
     "title": "2019年6月大学英语四级真题（第3套）",
     "session": "2019.06",
     "set": 3,
@@ -374,11 +395,12 @@
     "has_reading_keys": true,
     "has_ref_writing": true,
     "has_ref_translation": false,
-    "path": "2019_06/2019_06_3.txt",
+    "path": "cet4/2019_06/2019_06_3.txt",
     "warnings": []
   },
   {
     "id": "2019_12_1",
+    "level": "cet4",
     "title": "2019年12月大学英语四级真题（第1套）",
     "session": "2019.12",
     "set": 1,
@@ -392,11 +414,12 @@
     "has_reading_keys": true,
     "has_ref_writing": true,
     "has_ref_translation": false,
-    "path": "2019_12/2019_12_1.txt",
+    "path": "cet4/2019_12/2019_12_1.txt",
     "warnings": []
   },
   {
     "id": "2019_12_2",
+    "level": "cet4",
     "title": "2019年12月大学英语四级真题（第2套）",
     "session": "2019.12",
     "set": 2,
@@ -410,11 +433,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2019_12/2019_12_2.txt",
+    "path": "cet4/2019_12/2019_12_2.txt",
     "warnings": []
   },
   {
     "id": "2019_12_3",
+    "level": "cet4",
     "title": "2019年12月大学英语四级真题（第3套）",
     "session": "2019.12",
     "set": 3,
@@ -428,11 +452,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2019_12/2019_12_3.txt",
+    "path": "cet4/2019_12/2019_12_3.txt",
     "warnings": []
   },
   {
     "id": "2020_07_1",
+    "level": "cet4",
     "title": "2020年7月大学英语四级真题（第1套）",
     "session": "2020.07",
     "set": 1,
@@ -447,11 +472,12 @@
     "has_reading_keys": true,
     "has_ref_writing": true,
     "has_ref_translation": true,
-    "path": "2020_07/2020_07_1.txt",
+    "path": "cet4/2020_07/2020_07_1.txt",
     "warnings": []
   },
   {
     "id": "2020_09_1",
+    "level": "cet4",
     "title": "2020年9月大学英语四级真题（第1套）",
     "session": "2020.09",
     "set": 1,
@@ -465,11 +491,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2020_09/2020_09_1.txt",
+    "path": "cet4/2020_09/2020_09_1.txt",
     "warnings": []
   },
   {
     "id": "2020_09_2",
+    "level": "cet4",
     "title": "2020年9月大学英语四级真题（第2套）",
     "session": "2020.09",
     "set": 2,
@@ -483,11 +510,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2020_09/2020_09_2.txt",
+    "path": "cet4/2020_09/2020_09_2.txt",
     "warnings": []
   },
   {
     "id": "2020_09_3",
+    "level": "cet4",
     "title": "2020年9月大学英语四级真题（第3套）",
     "session": "2020.09",
     "set": 3,
@@ -501,11 +529,12 @@
     "has_reading_keys": false,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2020_09/2020_09_3.txt",
+    "path": "cet4/2020_09/2020_09_3.txt",
     "warnings": []
   },
   {
     "id": "2020_12_1",
+    "level": "cet4",
     "title": "2020年12月大学英语四级真题（第1套）",
     "session": "2020.12",
     "set": 1,
@@ -519,11 +548,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2020_12/2020_12_1.txt",
+    "path": "cet4/2020_12/2020_12_1.txt",
     "warnings": []
   },
   {
     "id": "2020_12_2",
+    "level": "cet4",
     "title": "2020年12月大学英语四级真题（第2套）",
     "session": "2020.12",
     "set": 2,
@@ -537,11 +567,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2020_12/2020_12_2.txt",
+    "path": "cet4/2020_12/2020_12_2.txt",
     "warnings": []
   },
   {
     "id": "2020_12_3",
+    "level": "cet4",
     "title": "2020年12月大学英语四级真题（第3套）",
     "session": "2020.12",
     "set": 3,
@@ -555,11 +586,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2020_12/2020_12_3.txt",
+    "path": "cet4/2020_12/2020_12_3.txt",
     "warnings": []
   },
   {
     "id": "2021_06_1",
+    "level": "cet4",
     "title": "2021年6月大学英语四级真题（第1套）",
     "session": "2021.06",
     "set": 1,
@@ -573,11 +605,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2021_06/2021_06_1.txt",
+    "path": "cet4/2021_06/2021_06_1.txt",
     "warnings": []
   },
   {
     "id": "2021_06_2",
+    "level": "cet4",
     "title": "2021年6月大学英语四级真题（第2套）",
     "session": "2021.06",
     "set": 2,
@@ -591,11 +624,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2021_06/2021_06_2.txt",
+    "path": "cet4/2021_06/2021_06_2.txt",
     "warnings": []
   },
   {
     "id": "2021_06_3",
+    "level": "cet4",
     "title": "2021年6月大学英语四级真题（第3套）",
     "session": "2021.06",
     "set": 3,
@@ -609,11 +643,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2021_06/2021_06_3.txt",
+    "path": "cet4/2021_06/2021_06_3.txt",
     "warnings": []
   },
   {
     "id": "2021_12_1",
+    "level": "cet4",
     "title": "2021年12月大学英语四级真题（第1套）",
     "session": "2021.12",
     "set": 1,
@@ -627,11 +662,12 @@
     "has_reading_keys": true,
     "has_ref_writing": true,
     "has_ref_translation": true,
-    "path": "2021_12/2021_12_1.txt",
+    "path": "cet4/2021_12/2021_12_1.txt",
     "warnings": []
   },
   {
     "id": "2021_12_2",
+    "level": "cet4",
     "title": "2021年12月大学英语四级真题（第2套）",
     "session": "2021.12",
     "set": 2,
@@ -645,11 +681,12 @@
     "has_reading_keys": true,
     "has_ref_writing": true,
     "has_ref_translation": true,
-    "path": "2021_12/2021_12_2.txt",
+    "path": "cet4/2021_12/2021_12_2.txt",
     "warnings": []
   },
   {
     "id": "2021_12_3",
+    "level": "cet4",
     "title": "2021年12月大学英语四级真题（第3套）",
     "session": "2021.12",
     "set": 3,
@@ -663,11 +700,12 @@
     "has_reading_keys": true,
     "has_ref_writing": true,
     "has_ref_translation": true,
-    "path": "2021_12/2021_12_3.txt",
+    "path": "cet4/2021_12/2021_12_3.txt",
     "warnings": []
   },
   {
     "id": "2022_06_1",
+    "level": "cet4",
     "title": "2022年6月大学英语四级真题（第1套）",
     "session": "2022.06",
     "set": 1,
@@ -681,11 +719,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2022_06/2022_06_1.txt",
+    "path": "cet4/2022_06/2022_06_1.txt",
     "warnings": []
   },
   {
     "id": "2022_06_2",
+    "level": "cet4",
     "title": "2022年6月大学英语四级真题（第2套）",
     "session": "2022.06",
     "set": 2,
@@ -699,11 +738,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2022_06/2022_06_2.txt",
+    "path": "cet4/2022_06/2022_06_2.txt",
     "warnings": []
   },
   {
     "id": "2022_06_3",
+    "level": "cet4",
     "title": "2022年6月大学英语四级真题（第3套）",
     "session": "2022.06",
     "set": 3,
@@ -717,11 +757,12 @@
     "has_reading_keys": false,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2022_06/2022_06_3.txt",
+    "path": "cet4/2022_06/2022_06_3.txt",
     "warnings": []
   },
   {
     "id": "2022_09_1",
+    "level": "cet4",
     "title": "2022年9月大学英语四级真题（第1套）",
     "session": "2022.09",
     "set": 1,
@@ -735,11 +776,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": true,
-    "path": "2022_09/2022_09_1.txt",
+    "path": "cet4/2022_09/2022_09_1.txt",
     "warnings": []
   },
   {
     "id": "2022_09_2",
+    "level": "cet4",
     "title": "2022年9月大学英语四级真题（第2套）",
     "session": "2022.09",
     "set": 2,
@@ -753,11 +795,12 @@
     "has_reading_keys": false,
     "has_ref_writing": false,
     "has_ref_translation": true,
-    "path": "2022_09/2022_09_2.txt",
+    "path": "cet4/2022_09/2022_09_2.txt",
     "warnings": []
   },
   {
     "id": "2022_09_3",
+    "level": "cet4",
     "title": "2022年9月大学英语四级真题（第3套）",
     "session": "2022.09",
     "set": 3,
@@ -771,11 +814,12 @@
     "has_reading_keys": false,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2022_09/2022_09_3.txt",
+    "path": "cet4/2022_09/2022_09_3.txt",
     "warnings": []
   },
   {
     "id": "2022_12_1",
+    "level": "cet4",
     "title": "2022年12月大学英语四级真题（第1套）",
     "session": "2022.12",
     "set": 1,
@@ -789,11 +833,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2022_12/2022_12_1.txt",
+    "path": "cet4/2022_12/2022_12_1.txt",
     "warnings": []
   },
   {
     "id": "2022_12_2",
+    "level": "cet4",
     "title": "2022年12月大学英语四级真题（第2套）",
     "session": "2022.12",
     "set": 2,
@@ -807,11 +852,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2022_12/2022_12_2.txt",
+    "path": "cet4/2022_12/2022_12_2.txt",
     "warnings": []
   },
   {
     "id": "2022_12_3",
+    "level": "cet4",
     "title": "2022年12月大学英语四级真题（第3套）",
     "session": "2022.12",
     "set": 3,
@@ -825,11 +871,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2022_12/2022_12_3.txt",
+    "path": "cet4/2022_12/2022_12_3.txt",
     "warnings": []
   },
   {
     "id": "2023_03_1",
+    "level": "cet4",
     "title": "2023年3月大学英语四级真题（第1套）",
     "session": "2023.03",
     "set": 1,
@@ -843,11 +890,12 @@
     "has_reading_keys": true,
     "has_ref_writing": true,
     "has_ref_translation": true,
-    "path": "2023_03/2023_03_1.txt",
+    "path": "cet4/2023_03/2023_03_1.txt",
     "warnings": []
   },
   {
     "id": "2023_03_2",
+    "level": "cet4",
     "title": "2023年3月大学英语四级真题（第2套）",
     "session": "2023.03",
     "set": 2,
@@ -861,11 +909,12 @@
     "has_reading_keys": false,
     "has_ref_writing": true,
     "has_ref_translation": true,
-    "path": "2023_03/2023_03_2.txt",
+    "path": "cet4/2023_03/2023_03_2.txt",
     "warnings": []
   },
   {
     "id": "2023_03_3",
+    "level": "cet4",
     "title": "2023年3月大学英语四级真题（第3套）",
     "session": "2023.03",
     "set": 3,
@@ -879,11 +928,12 @@
     "has_reading_keys": false,
     "has_ref_writing": true,
     "has_ref_translation": true,
-    "path": "2023_03/2023_03_3.txt",
+    "path": "cet4/2023_03/2023_03_3.txt",
     "warnings": []
   },
   {
     "id": "2023_06_1",
+    "level": "cet4",
     "title": "2023年6月大学英语四级真题（第1套）",
     "session": "2023.06",
     "set": 1,
@@ -897,11 +947,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2023_06/2023_06_1.txt",
+    "path": "cet4/2023_06/2023_06_1.txt",
     "warnings": []
   },
   {
     "id": "2023_06_2",
+    "level": "cet4",
     "title": "2023年6月大学英语四级真题（第2套）",
     "session": "2023.06",
     "set": 2,
@@ -915,11 +966,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2023_06/2023_06_2.txt",
+    "path": "cet4/2023_06/2023_06_2.txt",
     "warnings": []
   },
   {
     "id": "2023_06_3",
+    "level": "cet4",
     "title": "2023年6月大学英语四级真题（第3套）",
     "session": "2023.06",
     "set": 3,
@@ -933,11 +985,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2023_06/2023_06_3.txt",
+    "path": "cet4/2023_06/2023_06_3.txt",
     "warnings": []
   },
   {
     "id": "2023_12_1",
+    "level": "cet4",
     "title": "2023年12月大学英语四级真题（第1套）",
     "session": "2023.12",
     "set": 1,
@@ -951,11 +1004,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2023_12/2023_12_1.txt",
+    "path": "cet4/2023_12/2023_12_1.txt",
     "warnings": []
   },
   {
     "id": "2023_12_2",
+    "level": "cet4",
     "title": "2023年12月大学英语四级真题（第2套）",
     "session": "2023.12",
     "set": 2,
@@ -969,11 +1023,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2023_12/2023_12_2.txt",
+    "path": "cet4/2023_12/2023_12_2.txt",
     "warnings": []
   },
   {
     "id": "2023_12_3",
+    "level": "cet4",
     "title": "2023年12月大学英语四级真题（第3套）",
     "session": "2023.12",
     "set": 3,
@@ -987,11 +1042,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2023_12/2023_12_3.txt",
+    "path": "cet4/2023_12/2023_12_3.txt",
     "warnings": []
   },
   {
     "id": "2024_06_1",
+    "level": "cet4",
     "title": "2024年6月大学英语四级真题（第1套）",
     "session": "2024.06",
     "set": 1,
@@ -1005,11 +1061,12 @@
     "has_reading_keys": true,
     "has_ref_writing": true,
     "has_ref_translation": true,
-    "path": "2024_06/2024_06_1.txt",
+    "path": "cet4/2024_06/2024_06_1.txt",
     "warnings": []
   },
   {
     "id": "2024_06_2",
+    "level": "cet4",
     "title": "2024年6月大学英语四级真题（第2套）",
     "session": "2024.06",
     "set": 2,
@@ -1023,11 +1080,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": true,
-    "path": "2024_06/2024_06_2.txt",
+    "path": "cet4/2024_06/2024_06_2.txt",
     "warnings": []
   },
   {
     "id": "2024_06_3",
+    "level": "cet4",
     "title": "2024年6月大学英语四级真题（第3套）",
     "session": "2024.06",
     "set": 3,
@@ -1041,11 +1099,12 @@
     "has_reading_keys": true,
     "has_ref_writing": true,
     "has_ref_translation": true,
-    "path": "2024_06/2024_06_3.txt",
+    "path": "cet4/2024_06/2024_06_3.txt",
     "warnings": []
   },
   {
     "id": "2024_12_1",
+    "level": "cet4",
     "title": "2024年12月大学英语四级真题（第1套）",
     "session": "2024.12",
     "set": 1,
@@ -1059,11 +1118,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2024_12/2024_12_1.txt",
+    "path": "cet4/2024_12/2024_12_1.txt",
     "warnings": []
   },
   {
     "id": "2024_12_2",
+    "level": "cet4",
     "title": "2024年12月大学英语四级真题（第2套）",
     "session": "2024.12",
     "set": 2,
@@ -1077,11 +1137,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2024_12/2024_12_2.txt",
+    "path": "cet4/2024_12/2024_12_2.txt",
     "warnings": []
   },
   {
     "id": "2024_12_3",
+    "level": "cet4",
     "title": "2024年12月大学英语四级真题（第3套）",
     "session": "2024.12",
     "set": 3,
@@ -1095,11 +1156,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2024_12/2024_12_3.txt",
+    "path": "cet4/2024_12/2024_12_3.txt",
     "warnings": []
   },
   {
     "id": "2025_06_1",
+    "level": "cet4",
     "title": "2025年6月大学英语四级真题（第1套）",
     "session": "2025.06",
     "set": 1,
@@ -1113,11 +1175,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2025_06/2025_06_1.txt",
+    "path": "cet4/2025_06/2025_06_1.txt",
     "warnings": []
   },
   {
     "id": "2025_06_2",
+    "level": "cet4",
     "title": "2025年6月大学英语四级真题（第2套）",
     "session": "2025.06",
     "set": 2,
@@ -1131,11 +1194,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2025_06/2025_06_2.txt",
+    "path": "cet4/2025_06/2025_06_2.txt",
     "warnings": []
   },
   {
     "id": "2025_06_3",
+    "level": "cet4",
     "title": "2025年6月大学英语四级真题（第3套）",
     "session": "2025.06",
     "set": 3,
@@ -1149,11 +1213,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2025_06/2025_06_3.txt",
+    "path": "cet4/2025_06/2025_06_3.txt",
     "warnings": []
   },
   {
     "id": "2025_12_1",
+    "level": "cet4",
     "title": "2025年12月大学英语四级真题（第1套）",
     "session": "2025.12",
     "set": 1,
@@ -1167,11 +1232,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2025_12/2025_12_1.txt",
+    "path": "cet4/2025_12/2025_12_1.txt",
     "warnings": []
   },
   {
     "id": "2025_12_2",
+    "level": "cet4",
     "title": "2025年12月大学英语四级真题（第2套）",
     "session": "2025.12",
     "set": 2,
@@ -1185,11 +1251,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2025_12/2025_12_2.txt",
+    "path": "cet4/2025_12/2025_12_2.txt",
     "warnings": []
   },
   {
     "id": "2025_12_3",
+    "level": "cet4",
     "title": "2025年12月大学英语四级真题（第3套）",
     "session": "2025.12",
     "set": 3,
@@ -1203,11 +1270,12 @@
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
-    "path": "2025_12/2025_12_3.txt",
+    "path": "cet4/2025_12/2025_12_3.txt",
     "warnings": []
   },
   {
     "id": "2026_06_1",
+    "level": "cet4",
     "title": "2026年6月大学英语四级真题（第1套）",
     "session": "2026.06",
     "set": 1,
@@ -1221,11 +1289,12 @@
     "has_reading_keys": true,
     "has_ref_writing": true,
     "has_ref_translation": true,
-    "path": "2026_06/2026_06_1.txt",
+    "path": "cet4/2026_06/2026_06_1.txt",
     "warnings": []
   },
   {
     "id": "2026_06_2",
+    "level": "cet4",
     "title": "2026年6月大学英语四级真题（第2套）",
     "session": "2026.06",
     "set": 2,
@@ -1239,11 +1308,12 @@
     "has_reading_keys": true,
     "has_ref_writing": true,
     "has_ref_translation": true,
-    "path": "2026_06/2026_06_2.txt",
+    "path": "cet4/2026_06/2026_06_2.txt",
     "warnings": []
   },
   {
     "id": "2026_06_3",
+    "level": "cet4",
     "title": "2026年6月大学英语四级真题（第3套）",
     "session": "2026.06",
     "set": 3,
@@ -1257,7 +1327,7 @@
     "has_reading_keys": true,
     "has_ref_writing": true,
     "has_ref_translation": true,
-    "path": "2026_06/2026_06_3.txt",
+    "path": "cet4/2026_06/2026_06_3.txt",
     "warnings": []
   }
 ]

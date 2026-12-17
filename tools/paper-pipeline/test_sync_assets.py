@@ -58,12 +58,12 @@ class SyncAssetsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             src, dst, pubspec = self._roots(root)
-            paper = src / "2026_06" / "2026_06_1.txt"
+            paper = src / "cet4" / "2026_06" / "2026_06_1.txt"
             paper.parent.mkdir(parents=True)
             paper.write_text("=== META ===\nid: 2026_06_1\n", encoding="utf-8")
             (src / "papers_index.json").write_text("[]", encoding="utf-8")
             pubspec.write_text(
-                "flutter:\n  assets:\n    - assets/papers/2026_06/\n",
+                "flutter:\n  assets:\n    - assets/papers/cet4/2026_06/\n",
                 encoding="utf-8",
             )
             with (
@@ -72,14 +72,14 @@ class SyncAssetsTests(unittest.TestCase):
                 mock.patch.object(sync_assets, "PUBSPEC_PATH", pubspec),
             ):
                 self.assertEqual(sync_assets.main([]), 0)
-                self.assertTrue((dst / "2026_06" / "2026_06_1.txt").is_file())
+                self.assertTrue((dst / "cet4" / "2026_06" / "2026_06_1.txt").is_file())
                 self.assertEqual(sync_assets.main(["--check"]), 0)
 
     def test_missing_pubspec_asset_entry_fails(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             src, dst, pubspec = self._roots(root)
-            paper = src / "2026_06" / "2026_06_1.txt"
+            paper = src / "cet4" / "2026_06" / "2026_06_1.txt"
             paper.parent.mkdir(parents=True)
             paper.write_text("=== META ===\nid: 2026_06_1\n", encoding="utf-8")
             (src / "papers_index.json").write_text("[]", encoding="utf-8")
@@ -95,12 +95,12 @@ class SyncAssetsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             src, dst, pubspec = self._roots(root)
-            paper = src / "2026_06" / "2026_06_1.txt"
+            paper = src / "cet4" / "2026_06" / "2026_06_1.txt"
             paper.parent.mkdir(parents=True)
             paper.write_text("=== META ===\nid: 2026_06_1\n", encoding="utf-8")
             (src / "papers_index.json").write_text("[]", encoding="utf-8")
             pubspec.write_text(
-                "flutter:\n  assets:\n    - assets/papers/2026_06/\n",
+                "flutter:\n  assets:\n    - assets/papers/cet4/2026_06/\n",
                 encoding="utf-8",
             )
             with (
