@@ -54,6 +54,7 @@ final class AttemptRecord {
     required this.translationDraft,
     required this.listeningAnswers,
     required this.readingAnswers,
+    this.examLevel = ExamLevel.cet4,
     this.aiGrade,
     this.aiReply,
   });
@@ -63,6 +64,12 @@ final class AttemptRecord {
   final String paperTitle;
   final DateTime submittedAt;
   final SessionMode mode;
+
+  /// The exam level the attempt was sat at.
+  ///
+  /// Defaults to CET-4 so attempts stored before levels existed keep their
+  /// meaning without a data rewrite.
+  final ExamLevel examLevel;
 
   /// The objective grade, frozen at submit.
   final GradingResult result;
@@ -100,8 +107,30 @@ final class AttemptRecord {
       translationDraft: translationDraft,
       listeningAnswers: listeningAnswers,
       readingAnswers: readingAnswers,
+      examLevel: examLevel,
       aiGrade: grade,
       aiReply: reply,
+    );
+  }
+
+  /// The same attempt at another exam level, every other field unchanged.
+  AttemptRecord copyWith({ExamLevel? examLevel}) {
+    return AttemptRecord(
+      id: id,
+      paperId: paperId,
+      paperTitle: paperTitle,
+      submittedAt: submittedAt,
+      mode: mode,
+      result: result,
+      totalElapsed: totalElapsed,
+      sectionElapsed: sectionElapsed,
+      writingDraft: writingDraft,
+      translationDraft: translationDraft,
+      listeningAnswers: listeningAnswers,
+      readingAnswers: readingAnswers,
+      examLevel: examLevel ?? this.examLevel,
+      aiGrade: aiGrade,
+      aiReply: aiReply,
     );
   }
 }
@@ -115,6 +144,7 @@ final class MistakeEntry {
     required this.userAnswer,
     required this.correctAnswer,
     required this.recordedAt,
+    this.examLevel = ExamLevel.cet4,
     this.wrongCount = 1,
     this.mastered = false,
   });
@@ -126,8 +156,27 @@ final class MistakeEntry {
   final String userAnswer;
   final String correctAnswer;
   final DateTime recordedAt;
+
+  /// The exam level the mistake was made at.
+  final ExamLevel examLevel;
   final int wrongCount;
   final bool mastered;
+
+  /// The same mistake with another mastery flag or exam level.
+  MistakeEntry copyWith({ExamLevel? examLevel, bool? mastered}) {
+    return MistakeEntry(
+      id: id,
+      paperId: paperId,
+      section: section,
+      questionNum: questionNum,
+      userAnswer: userAnswer,
+      correctAnswer: correctAnswer,
+      recordedAt: recordedAt,
+      examLevel: examLevel ?? this.examLevel,
+      wrongCount: wrongCount,
+      mastered: mastered ?? this.mastered,
+    );
+  }
 }
 
 enum AppLanguage {
@@ -155,6 +204,7 @@ final class UserPreferences {
     this.showTimerInPractice = true,
     this.instantRevealInPractice = false,
     this.language = AppLanguage.en,
+    this.defaultExamLevel = ExamLevel.cet4,
   });
 
   final bool darkMode;
@@ -164,6 +214,9 @@ final class UserPreferences {
   final bool instantRevealInPractice;
   final AppLanguage language;
 
+  /// The level a fresh library screen preselects.
+  final ExamLevel defaultExamLevel;
+
   UserPreferences copyWith({
     bool? darkMode,
     double? fontScale,
@@ -171,6 +224,7 @@ final class UserPreferences {
     bool? showTimerInPractice,
     bool? instantRevealInPractice,
     AppLanguage? language,
+    ExamLevel? defaultExamLevel,
   }) {
     return UserPreferences(
       darkMode: darkMode ?? this.darkMode,
@@ -180,6 +234,7 @@ final class UserPreferences {
       instantRevealInPractice:
           instantRevealInPractice ?? this.instantRevealInPractice,
       language: language ?? this.language,
+      defaultExamLevel: defaultExamLevel ?? this.defaultExamLevel,
     );
   }
 }
