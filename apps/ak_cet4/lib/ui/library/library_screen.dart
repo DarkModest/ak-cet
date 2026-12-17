@@ -27,6 +27,60 @@ class _LibraryScreenState extends State<LibraryScreen> {
   int? _selectedSetNumber;
   bool _unmasteredOnly = true;
 
+  /// Null until the student picks a level, so the stored default keeps acting
+  /// as the default when it changes in settings.
+  ExamLevel? _selectedLevelOverride;
+
+  /// The level whose newest paper was already pre-selected, so clearing the
+  /// cascade does not immediately refill it on the next rebuild.
+  ExamLevel? _defaultsAppliedFor;
+
+  ExamLevel get _level =>
+      _selectedLevelOverride ?? widget.controller.prefs.defaultExamLevel;
+
+  List<PaperSummary> _levelPapers(AkCet4Controller controller) {
+    return <PaperSummary>[
+      for (final PaperSummary summary in controller.papers)
+        if (summary.examLevel == _level) summary,
+    ];
+  }
+
+  void _setLevel(ExamLevel level) {
+    if (level == _level) {
+      return;
+    }
+    setState(() {
+      _selectedLevelOverride = level;
+      _selectedYear = null;
+      _selectedMonth = null;
+      _selectedSetNumber = null;
+      _defaultsAppliedFor = null;
+    });
+  }
+
+  /// Picks the newest year, its newest month, and that month's first set once
+  /// per level, so a level with papers never lands on an empty cascade.
+  void _applyDefaultSelection(_PaperCascadeIndex index) {
+    if (_defaultsAppliedFor == _level) {
+      return;
+    }
+    _defaultsAppliedFor = _level;
+    final List<String> years = index.years;
+    if (years.isEmpty) {
+      return;
+    }
+    final String year = years.first;
+    _selectedYear = year;
+    final List<String> months = index.monthsFor(year);
+    if (months.isEmpty) {
+      return;
+    }
+    final String month = months.first;
+    _selectedMonth = month;
+    final List<PaperSummary> papers = index.papersFor(year, month);
+    _selectedSetNumber = papers.isEmpty ? null : papers.first.setNumber;
+  }
+
   /// Live views of the stored attempts, keyed by attempt id.
   ///
   /// The stored grade is frozen at submit, so the row would disagree with the
@@ -165,11 +219,15 @@ class _LibraryScreenState extends State<LibraryScreen> {
           );
           final Widget tabs = _buildTabSwitcher(tokens, controller, s);
 
+          final Widget levelSwitcher = _buildLevelSwitcher(tokens, s);
+
           if (wide) {
             return Row(
               children: <Widget>[
                 title,
-                const SizedBox(width: 20),
+                const SizedBox(width: 16),
+                levelSwitcher,
+                const SizedBox(width: 12),
                 Expanded(
                   child: Align(alignment: Alignment.centerLeft, child: tabs),
                 ),
@@ -189,7 +247,13 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 ],
               ),
               const SizedBox(height: 10),
-              tabs,
+              Row(
+                children: <Widget>[
+                  levelSwitcher,
+                  const SizedBox(width: 10),
+                  Expanded(child: tabs),
+                ],
+              ),
             ],
           );
         },
@@ -329,13 +393,62 @@ class _LibraryScreenState extends State<LibraryScreen> {
     );
   }
 
+  Widget _buildLevelSwitcher(AkCet4Tokens tokens, AppStrings s) {
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: tokens.bgPage,
+        borderRadius: BorderRadius.circular(9),
+        border: Border.all(color: tokens.borderHairline),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          for (final ExamLevel level in ExamLevel.values)
+            _buildLevelButton(tokens, s, level),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLevelButton(
+    AkCet4Tokens tokens,
+    AppStrings s,
+    ExamLevel level,
+  ) {
+    final bool active = _level == level;
+    return InkWell(
+      borderRadius: BorderRadius.circular(6),
+      onTap: active ? null : () => _setLevel(level),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        decoration: BoxDecoration(
+          color: active ? tokens.bgSurface : Colors.transparent,
+          borderRadius: BorderRadius.circular(6),
+          border: active ? Border.all(color: tokens.borderHairline) : null,
+        ),
+        child: Text(
+          s.levelLabel(level),
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+            color: active ? tokens.accent : tokens.textSecondary,
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildTabSwitcher(
     AkCet4Tokens tokens,
     AkCet4Controller controller,
     AppStrings s,
   ) {
     final int unmasteredCount = controller.mistakes
-        .where((MistakeEntry m) => !m.mastered)
+        .where((MistakeEntry m) => !m.mastered && m.examLevel == _level)
+        .length;
+    final int attemptCount = controller.attempts
+        .where((AttemptRecord a) => a.examLevel == _level)
         .length;
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
@@ -352,7 +465,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
             _buildTabButton(
               tokens: tokens,
               tab: _LibraryTab.papers,
-              label: s.papersTabLabel(controller.papers.length),
+              label: s.papersTabLabel(_levelPapers(controller).length),
               icon: Icons.description_outlined,
             ),
             _buildTabButton(
@@ -364,7 +477,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
             _buildTabButton(
               tokens: tokens,
               tab: _LibraryTab.history,
-              label: s.historyTabLabel(controller.attempts.length),
+              label: s.historyTabLabel(attemptCount),
               icon: Icons.history_rounded,
             ),
           ],
@@ -515,7 +628,25 @@ class _LibraryScreenState extends State<LibraryScreen> {
     AkCet4Controller controller,
     AppStrings s,
   ) {
-    final _PaperCascadeIndex index = _PaperCascadeIndex(controller.papers);
+    final List<PaperSummary> levelPapers = _levelPapers(controller);
+    if (levelPapers.isEmpty) {
+      return Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 580),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: _buildEmptyState(
+              tokens,
+              icon: Icons.inbox_outlined,
+              title: s.noPapersForLevel(_level),
+              subtitle: s.papersEmptySubtitle,
+            ),
+          ),
+        ),
+      );
+    }
+    final _PaperCascadeIndex index = _PaperCascadeIndex(levelPapers);
+    _applyDefaultSelection(index);
     final PaperSummary? selectedPaper = index.resolve(
       _selectedYear,
       _selectedMonth,
@@ -698,9 +829,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
     AkCet4Controller controller,
     AppStrings s,
   ) {
+    final Iterable<MistakeEntry> levelMistakes = controller.mistakes.where(
+      (MistakeEntry m) => m.examLevel == _level,
+    );
     final List<MistakeEntry> items = _unmasteredOnly
-        ? controller.mistakes.where((MistakeEntry m) => !m.mastered).toList()
-        : controller.mistakes;
+        ? levelMistakes.where((MistakeEntry m) => !m.mastered).toList()
+        : levelMistakes.toList();
 
     return Center(
       child: ConstrainedBox(
@@ -749,6 +883,18 @@ class _LibraryScreenState extends State<LibraryScreen> {
     );
   }
 
+  Widget _buildLevelBadge(
+    AkCet4Tokens tokens,
+    AppStrings s,
+    ExamLevel level,
+  ) {
+    return _buildAkMetaBadge(
+      label: s.levelLabel(level),
+      fg: tokens.textSecondary,
+      bg: tokens.bgSubtle,
+    );
+  }
+
   Widget _buildMistakeCard(
     AkCet4Tokens tokens,
     AkCet4Controller controller,
@@ -793,6 +939,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                       fg: tokens.accent,
                       bg: tokens.accentTint,
                     ),
+                    _buildLevelBadge(tokens, s, entry.examLevel),
                     _buildAkMetaBadge(
                       label: '×${entry.wrongCount}',
                       fg: tokens.statusError,
@@ -863,7 +1010,10 @@ class _LibraryScreenState extends State<LibraryScreen> {
     AkCet4Controller controller,
     AppStrings s,
   ) {
-    final List<AttemptRecord> attempts = controller.attempts;
+    final List<AttemptRecord> attempts = <AttemptRecord>[
+      for (final AttemptRecord record in controller.attempts)
+        if (record.examLevel == _level) record,
+    ];
 
     return Center(
       child: ConstrainedBox(
@@ -924,7 +1074,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
         view?.scope.showsTotal710 ?? record.mode is StrictMockMode;
     final String? totalText = view?.scorecard.total710Text;
     final int score = view?.scorecard.total710 ?? 0;
-    final Color scoreColor = score >= 425
+    final int passLine =
+        (view?.scorecard.profile ?? ExamProfile.of(record.examLevel)).passLine710;
+    final Color scoreColor = score >= passLine
         ? tokens.statusPass
         : tokens.statusError;
 
@@ -965,6 +1117,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                       fg: tokens.accent,
                       bg: tokens.accentTint,
                     ),
+                    _buildLevelBadge(tokens, s, record.examLevel),
                     Text(
                       '$dateLabel  •  $durationLabel',
                       style: AkCet4Theme.tabularStyle(
@@ -1077,7 +1230,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
           SectionScoreState.blank =>
             '${s.sectionName(score.section)} ${s.notAttemptedLabel}',
           SectionScoreState.skipped =>
-            '${s.sectionName(score.section)} ${s.skippedListeningDetail}',
+            '${s.sectionName(score.section)} '
+                '${s.skippedListeningDetailLabel(scorecard.profile.noListeningMax710)}',
           SectionScoreState.noKey => s.sectionName(score.section),
           SectionScoreState.awaitingAi =>
             '${s.sectionName(score.section)} ${s.aiGradePending}',

@@ -99,6 +99,27 @@ class SettingsDialog extends StatelessWidget {
                     },
                   ),
                   const SizedBox(height: 16),
+                  _SectionLabel(
+                    title: s.levelFieldLabel,
+                    tokens: tokens,
+                  ),
+                  const SizedBox(height: 8),
+                  SegmentedButton<ExamLevel>(
+                    segments: <ButtonSegment<ExamLevel>>[
+                      for (final ExamLevel level in ExamLevel.values)
+                        ButtonSegment<ExamLevel>(
+                          value: level,
+                          label: Text(s.levelLabel(level)),
+                        ),
+                    ],
+                    selected: <ExamLevel>{prefs.defaultExamLevel},
+                    onSelectionChanged: (Set<ExamLevel> next) {
+                      if (next.isNotEmpty) {
+                        unawaited(controller.setDefaultExamLevel(next.first));
+                      }
+                    },
+                  ),
+                  const SizedBox(height: 16),
                   const Divider(),
                   const SizedBox(height: 12),
                   _SectionLabel(

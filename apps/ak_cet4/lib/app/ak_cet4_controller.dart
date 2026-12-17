@@ -637,6 +637,10 @@ final class AkCet4Controller extends ChangeNotifier {
     }
   }
 
+  Future<void> setDefaultExamLevel(ExamLevel level) => updatePreferences(
+    (UserPreferences p) => p.copyWith(defaultExamLevel: level),
+  );
+
   Future<void> setShowTimerInPractice(bool show) => updatePreferences(
     (UserPreferences p) => p.copyWith(showTimerInPractice: show),
   );
@@ -714,22 +718,17 @@ final class AkCet4Controller extends ChangeNotifier {
     if (idx >= 0) {
       final MistakeEntry existing = _mistakes[idx];
       final List<MistakeEntry> updated = List<MistakeEntry>.of(_mistakes);
-      updated[idx] = MistakeEntry(
-        id: existing.id,
-        paperId: existing.paperId,
-        section: existing.section,
-        questionNum: existing.questionNum,
-        userAnswer: existing.userAnswer,
-        correctAnswer: existing.correctAnswer,
-        recordedAt: existing.recordedAt,
-        wrongCount: existing.wrongCount,
-        mastered: mastered,
-      );
+      updated[idx] = existing.copyWith(mastered: mastered);
       _mistakes = List<MistakeEntry>.unmodifiable(updated);
       notifyListeners();
     }
     await storage.setMistakeMastered(id, mastered);
   }
+
+  /// Replaces characters that file pickers and Windows reject, so a paper id
+  /// can never break the save dialog or land an unopenable file.
+  static String _safeFileName(String name) =>
+      name.replaceAll(RegExp(r'[\\/:*?"<>|\x00-\x1f]'), '_');
 
   Future<ExportOutcome> exportCurrentReport() async {
     final GradingReport? report = currentReport();
@@ -892,6 +891,10 @@ final class AkCet4Controller extends ChangeNotifier {
     final int wrongCount = existingIdx >= 0
         ? _mistakes[existingIdx].wrongCount + 1
         : 1;
+    final ExamLevel level =
+        _examController?.state.paper?.summary.examLevel ??
+        _selectedPaper?.examLevel ??
+        ExamLevel.cet4;
 
     final MistakeEntry entry = MistakeEntry(
       id: id,
@@ -901,6 +904,7 @@ final class AkCet4Controller extends ChangeNotifier {
       userAnswer: event.userAnswer,
       correctAnswer: event.correctAnswer,
       recordedAt: DateTime.now(),
+      examLevel: level,
       wrongCount: wrongCount,
       mastered: false,
     );
@@ -925,6 +929,10 @@ final class AkCet4Controller extends ChangeNotifier {
         state.paper?.summary.title ??
         _selectedPaper?.title ??
         event.paperId.value;
+    final ExamLevel level =
+        state.paper?.summary.examLevel ??
+        _selectedPaper?.examLevel ??
+        ExamLevel.cet4;
 
     final AttemptRecord record = AttemptRecord(
       id: '${event.paperId.value}_${now.microsecondsSinceEpoch}',
@@ -939,6 +947,7 @@ final class AkCet4Controller extends ChangeNotifier {
       translationDraft: state.translationDraft,
       listeningAnswers: state.listeningAnswers,
       readingAnswers: state.readingAnswers,
+      examLevel: level,
     );
 
     _attempts = List<AttemptRecord>.unmodifiable(<AttemptRecord>[
@@ -1215,7 +1224,7 @@ final class AkCet4Controller extends ChangeNotifier {
       userKeys: userKeys,
     );
     return GradingReport(
-      fileName: '${paper.summary.id.value}_report.md',
+      fileName: _safeFileName('${paper.summary.id.value}_report.md'),
       markdown: MarkdownReportBuilder.build(
         paper: paper,
         state: state,

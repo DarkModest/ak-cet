@@ -390,6 +390,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                 s.noAudioScaleNote(
                   scorecard.rawSubtotalText,
                   scorecard.total710Text!,
+                  scorecard.profile.noListeningMax710,
                 ),
                 style: AkCet4Theme.tabularStyle(
                   TextStyle(
@@ -472,14 +473,15 @@ class _ResultsScreenState extends State<ResultsScreen> {
   ) {
     final String? totalText = scorecard.total710Text;
     final int total = scorecard.total710 ?? 0;
-    final Color totalColor = total >= 425
+    final ExamProfile profile = scorecard.profile;
+    final Color totalColor = total >= profile.passLine710
         ? tokens.statusPass
         : tokens.statusError;
-    final String tierLabel = total >= 500
-        ? s.tierStrong
-        : total >= 425
-        ? s.tierPassing
-        : s.tierBelow;
+    final String tierLabel = total >= profile.strongLine710
+        ? s.tierStrongLabel(profile.strongLine710)
+        : total >= profile.passLine710
+        ? s.tierPassingLabel(profile.passLine710)
+        : s.tierBelowLabel(profile.passLine710);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -531,7 +533,9 @@ class _ResultsScreenState extends State<ResultsScreen> {
               _buildTag(
                 label: tierLabel,
                 fg: totalColor,
-                bg: total >= 425 ? tokens.statusPassBg : tokens.statusErrorBg,
+                bg: total >= profile.passLine710
+                    ? tokens.statusPassBg
+                    : tokens.statusErrorBg,
               ),
             ],
           ),
@@ -578,7 +582,11 @@ class _ResultsScreenState extends State<ResultsScreen> {
       case SectionScoreState.skipped:
         value = '—';
         detail = score.section == SectionKind.listening
-            ? s.skippedListeningDetail
+            ? s.skippedListeningDetailLabel(
+                (widget.controller.examState?.paper?.profile ??
+                        ExamProfile.cet4)
+                    .noListeningMax710,
+              )
             : s.notAttemptedLabel;
       case SectionScoreState.blank:
         value = s.notAttemptedLabel;
@@ -1017,7 +1025,14 @@ class _ResultsScreenState extends State<ResultsScreen> {
           :final String field,
           :final String detail,
         ) =>
-          s.aiGradeRejected(reason, field, detail),
+          s.aiGradeRejected(
+            reason,
+            field,
+            detail,
+            schema:
+                widget.controller.currentPaper?.profile.aiSchema ??
+                ExamProfile.cet4.aiSchema,
+          ),
         AiGradeAccepted() => null,
       };
     });

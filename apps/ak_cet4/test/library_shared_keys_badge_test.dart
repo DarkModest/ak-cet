@@ -151,7 +151,7 @@ void main() {
   ) async {
     await _pumpLibrary(tester);
 
-    await tester.tap(find.text('Select year'));
+    await tester.tap(find.text('YEAR'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('2022').last);
     await tester.pumpAndSettle();

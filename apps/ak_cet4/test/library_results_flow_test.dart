@@ -173,6 +173,54 @@ D) Fast food
 46: A
 ''';
 
+const String _cet6PaperText = '''
+=== META ===
+id: cet6_2025_06_1
+title: 2025 CET-6 Synthetic Paper
+session: 2025.06
+level: cet6
+set: 1
+format: modern
+source_mode: synthetic
+listening_mode: none
+answer_source: synthetic fixture
+
+=== WRITING ===
+Write a short essay about balancing a demanding campus week.
+
+=== READING:Cloze ===
+Students should [26] the weekly plan and [27] the final result carefully.
+
+=== READING:ClozeBank ===
+A) absorb
+B) balance
+C) collect
+D) deliver
+
+=== READING:Match:Passages ===
+A) The first paragraph explains how planning protects focus.
+
+=== READING:Match:Statements ===
+36. The first paragraph connects planning with focus.
+
+=== READING:Careful:Passage 1 ===
+A demanding campus week needs a plan that protects study, rest and focus.
+
+46. What does the passage focus on?
+A) A careful plan
+B) A faster routine
+C) A costly routine
+D) A lonely routine
+
+=== TRANSLATION ===
+繁忙的校园生活需要合理的计划。
+
+=== KEYS:Reading ===
+26: A
+36: B
+46: A
+''';
+
 final class _TestAssetBundle extends CachingAssetBundle {
   _TestAssetBundle(this._files);
 
@@ -307,8 +355,8 @@ final class _FlowHarness {
   final AudioEnginePort audioEngine;
 }
 
-String _buildIndexJson() {
-  return jsonEncode(<Map<String, Object?>>[
+String _buildIndexJson({bool includeCet6 = false}) {
+  final List<Map<String, Object?>> entries = <Map<String, Object?>>[
     <String, Object?>{
       'id': 'legacy_2014_06_1',
       'title': '2014 Legacy No Listening Paper',
@@ -363,24 +411,54 @@ String _buildIndexJson() {
       'path': 'no_listen_2022_12_1.txt',
       'warnings': <String>[],
     },
-  ]);
+  ];
+  if (includeCet6) {
+    entries.add(<String, Object?>{
+      'id': 'cet6_2025_06_1',
+      'title': '2025 CET-6 Synthetic Paper',
+      'session': '2025.06',
+      'level': 'cet6',
+      'set': 1,
+      'format': 'modern',
+      'source_mode': 'synthetic',
+      'listening_mode': 'none',
+      'shared_reading_from': null,
+      'bili_page': 'none',
+      'answer_source': 'synthetic fixture',
+      'has_listening_keys': false,
+      'has_reading_keys': true,
+      'has_ref_writing': false,
+      'has_ref_translation': false,
+      'path': 'cet6_2025_06_1.txt',
+      'warnings': <String>[],
+    });
+  }
+  return jsonEncode(entries);
 }
 
-_TestAssetBundle _buildAssetBundle() {
+_TestAssetBundle _buildAssetBundle({bool includeCet6 = false}) {
   return _TestAssetBundle(<String, String>{
-    'assets/papers/papers_index.json': _buildIndexJson(),
+    'assets/papers/papers_index.json': _buildIndexJson(
+      includeCet6: includeCet6,
+    ),
     'assets/papers/legacy_2014_06_1.txt': _legacyPaperText,
     'assets/papers/modern_2024_06_1.txt': _modernPaperText,
     'assets/papers/no_listen_2022_12_1.txt': _noListeningPaperText,
+    if (includeCet6) 'assets/papers/cet6_2025_06_1.txt': _cet6PaperText,
   });
 }
 
-_FlowHarness _createHarness() {
-  final InMemoryAppStoragePort storage = InMemoryAppStoragePort();
+_FlowHarness _createHarness({
+  bool includeCet6 = false,
+  UserPreferences preferences = const UserPreferences(),
+}) {
+  final InMemoryAppStoragePort storage = InMemoryAppStoragePort(
+    initialPreferences: preferences,
+  );
   final InMemoryExportPort exporter = InMemoryExportPort();
   final InMemoryAudioEnginePort audioEngine = InMemoryAudioEnginePort();
   final FlutterPaperAssetSource source = FlutterPaperAssetSource(
-    bundle: _buildAssetBundle(),
+    bundle: _buildAssetBundle(includeCet6: includeCet6),
   );
   final AkCet4Controller controller = AkCet4Controller(
     source,
@@ -432,9 +510,16 @@ Future<void> _pumpApp(WidgetTester tester, AkCet4Controller controller) async {
   await tester.pumpAndSettle();
 }
 
-Future<_FlowHarness> _initializeHarness(WidgetTester tester) async {
+Future<_FlowHarness> _initializeHarness(
+  WidgetTester tester, {
+  bool includeCet6 = false,
+  UserPreferences preferences = const UserPreferences(),
+}) async {
   _configureDesktopView(tester);
-  final _FlowHarness harness = _createHarness();
+  final _FlowHarness harness = _createHarness(
+    includeCet6: includeCet6,
+    preferences: preferences,
+  );
   addTearDown(harness.controller.dispose);
   addTearDown(harness.audioEngine.dispose);
   await harness.controller.initialize();
@@ -566,22 +651,22 @@ void main() {
         expect(find.text('YEAR'), findsOneWidget);
         expect(find.text('MONTH'), findsOneWidget);
         expect(find.text('NO.'), findsOneWidget);
-        expect(find.text('Select year'), findsOneWidget);
-        expect(find.text('Month'), findsOneWidget);
-        expect(find.text('Set NO.'), findsOneWidget);
+        // The newest CET-4 paper is pre-selected, so the tab lands on a paper
+        // instead of an empty cascade.
+        expect(find.text('Select year'), findsNothing);
+        expect(find.text('2024 Modern Flow Paper'), findsOneWidget);
         expect(find.text('2014 Legacy No Listening Paper'), findsNothing);
-        expect(find.text('2024 Modern Flow Paper'), findsNothing);
         expect(find.text('2022 No Listening Paper'), findsNothing);
-        expect(find.text('Start Strict Mock'), findsNothing);
-        expect(find.text('Practice Builder'), findsNothing);
+        expect(find.text('Start Strict Mock'), findsOneWidget);
+        expect(find.text('Practice Builder'), findsOneWidget);
 
         await tester.tap(find.text('MONTH'));
         await tester.pumpAndSettle();
-        expect(find.text('06月'), findsNothing);
+        expect(find.text('06月'), findsWidgets);
 
         await tester.tap(find.text('NO.'));
         await tester.pumpAndSettle();
-        expect(find.text('Set 1 (第1套)'), findsNothing);
+        expect(find.text('Set 1 (第1套)'), findsWidgets);
 
         await _selectPaperFromDropdowns(
           tester,
@@ -1159,7 +1244,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
       await tester.pumpAndSettle();
       expect(controller.examState, isNull);
-      expect(find.text('AK CET-4'), findsOneWidget);
+      expect(find.text('AK CET'), findsOneWidget);
 
       await tester.tap(find.text('History (1)'));
       await tester.pumpAndSettle();
@@ -2143,5 +2228,129 @@ void main() {
       );
       expect(find.text('AI score 7 / 15'), findsOneWidget);
     });
+  });
+
+  group('Exam level selection', () {
+    testWidgets(
+      'the level switcher filters papers and explains missing CET-6 corpora',
+      (WidgetTester tester) async {
+        await _initializeHarness(tester);
+
+        expect(find.text('CET-4'), findsOneWidget);
+        expect(find.text('CET-6'), findsOneWidget);
+        expect(find.text('2024 Modern Flow Paper'), findsOneWidget);
+
+        await tester.tap(find.text('CET-6'));
+        await tester.pumpAndSettle();
+
+        expect(
+          find.text('No CET-6 papers yet — stay tuned.'),
+          findsOneWidget,
+        );
+        expect(find.text('2024 Modern Flow Paper'), findsNothing);
+        // With no papers the cascade itself is gone, so no stale CET-4 year
+        // can remain selected.
+        expect(find.text('YEAR'), findsNothing);
+
+        await tester.tap(find.text('CET-4'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('2024 Modern Flow Paper'), findsOneWidget);
+        expect(find.text('No CET-6 papers yet — stay tuned.'), findsNothing);
+      },
+    );
+
+    testWidgets('the stored default level picks the starting tab', (
+      WidgetTester tester,
+    ) async {
+      await _initializeHarness(
+        tester,
+        includeCet6: true,
+        preferences: const UserPreferences(defaultExamLevel: ExamLevel.cet6),
+      );
+
+      expect(find.text('2025 CET-6 Synthetic Paper'), findsOneWidget);
+      expect(find.text('2024 Modern Flow Paper'), findsNothing);
+    });
+
+    testWidgets(
+      'a synthetic CET-6 paper runs end to end and its history is level-aware',
+      (WidgetTester tester) async {
+        final _FlowHarness harness = await _initializeHarness(
+          tester,
+          includeCet6: true,
+        );
+        final AkCet4Controller controller = harness.controller;
+
+        await tester.tap(find.text('CET-6'));
+        await tester.pumpAndSettle();
+        expect(find.text('2025 CET-6 Synthetic Paper'), findsOneWidget);
+
+        final PaperSummary summary = _findSummary(
+          controller,
+          'cet6_2025_06_1',
+        );
+        expect(summary.examLevel, ExamLevel.cet6);
+
+        await controller.startExam(summary, const StrictMockMode());
+        await tester.pumpAndSettle();
+
+        controller.dispatch(const SubmitAttempt());
+        await tester.pump();
+        controller.dispatch(
+          const PickOption(num: QuestionNum(26), option: 'A'),
+        );
+        controller.dispatch(const SubmitAttempt());
+        await tester.pump();
+        controller.dispatch(
+          const PickOption(num: QuestionNum(36), option: 'B'),
+        );
+        controller.dispatch(
+          const PickOption(num: QuestionNum(46), option: 'A'),
+        );
+        controller.dispatch(const SubmitAttempt());
+        await tester.pump();
+        controller.dispatch(const SubmitAttempt());
+        await tester.pumpAndSettle();
+
+        final AttemptRecord attempt = controller.attempts.single;
+        expect(attempt.examLevel, ExamLevel.cet6);
+        expect(controller.currentAttemptView()!.scorecard.profile.level,
+            ExamLevel.cet6);
+
+        final GradingReport report = controller.currentReport()!;
+        expect(report.fileName, contains('cet6_2025_06_1'));
+        expect(
+          RegExp(r'[\\/:*?"<>|]').hasMatch(report.fileName),
+          isFalse,
+          reason: 'export names must never carry a path or reserved character',
+        );
+        expect(report.markdown, contains('CET-6'));
+
+        final ExportOutcome outcome = await controller.exportCurrentReport();
+        expect(outcome, isA<ExportSaved>());
+        expect(
+          harness.exporter.lastMarkdownFileName,
+          report.fileName,
+        );
+
+        await controller.exitToLibrary();
+        await tester.pumpAndSettle();
+        // A fresh library screen starts on the stored default level (CET-4),
+        // so switch back before checking the CET-6 history row.
+        await tester.tap(find.text('CET-6'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('History (1)'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('2025 CET-6 Synthetic Paper'), findsOneWidget);
+        expect(find.text('CET-6'), findsWidgets);
+
+        await tester.tap(find.text('CET-4'));
+        await tester.pumpAndSettle();
+        expect(find.text('No completed attempts yet'), findsOneWidget);
+        expect(find.text('2025 CET-6 Synthetic Paper'), findsNothing);
+      },
+    );
   });
 }

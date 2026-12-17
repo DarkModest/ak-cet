@@ -170,7 +170,7 @@ class _ExamScreenState extends State<ExamScreen> {
           section: SectionKind.writing,
           title: s.partWritingTitle,
           prompt: paper.writingPrompt,
-          hint: s.writingHint,
+          hint: s.writingHint(paper.profile),
           referenceText: paper.references.writing,
           textController: _writingController,
           focusNode: _writingFocus,

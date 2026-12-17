@@ -290,6 +290,7 @@ void main() {
       expect(find.text('界面语言'), findsOneWidget);
       expect(find.text('试卷 (1)'), findsOneWidget);
 
+      await tester.ensureVisible(find.text('完成'));
       await tester.tap(find.text('完成'));
       await tester.pumpAndSettle();
       expect(find.byType(SettingsDialog), findsNothing);
@@ -327,6 +328,7 @@ void main() {
 
       await tester.tap(find.text('中文'));
       await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('完成'));
       await tester.tap(find.text('完成'));
       await tester.pumpAndSettle();
 
@@ -390,14 +392,16 @@ void main() {
       await tester.pumpAndSettle();
       expect(harness.controller.prefs.showTimerInPractice, isFalse);
 
-      await tester.tap(find.text('Instant Answer Reveal'));
+      await tester.tap(find.text('Instant Answer Reveal').last);
       await tester.pumpAndSettle();
       expect(harness.controller.prefs.instantRevealInPractice, isTrue);
 
+      await tester.ensureVisible(find.text('1.5x'));
       await tester.tap(find.text('1.5x'));
       await tester.pumpAndSettle();
       expect(harness.controller.prefs.defaultPlaybackSpeed, 1.5);
 
+      await tester.ensureVisible(find.text('Done'));
       await tester.tap(find.text('Done'));
       await tester.pumpAndSettle();
 
@@ -510,6 +514,7 @@ void main() {
       expect(find.byType(SettingsDialog), findsOneWidget);
       expect(errors, isEmpty, reason: 'SettingsDialog zh @ 390x844');
 
+      await tester.ensureVisible(find.text('完成'));
       await tester.tap(find.text('完成'));
       await tester.pumpAndSettle();
 
@@ -580,7 +585,7 @@ void main() {
           await tester.pumpWidget(AkCet4App(controller: harness.controller));
           await tester.pumpAndSettle();
 
-          expect(find.text('AK CET-4'), findsOneWidget);
+          expect(find.text('AK CET'), findsOneWidget);
           expect(find.text('v1.0.0'), findsOneWidget);
           expect(errors, isEmpty, reason: 'LibraryScreen en @ $viewportLabel');
 
@@ -594,9 +599,10 @@ void main() {
           expect(find.text('版本 v1.0.0'), findsOneWidget);
           expect(errors, isEmpty, reason: 'SettingsDialog zh @ $viewportLabel');
 
-          await tester.tap(find.text('完成'));
+          await tester.ensureVisible(find.text('完成'));
+      await tester.tap(find.text('完成'));
           await tester.pumpAndSettle();
-          expect(find.text('AK CET-4'), findsOneWidget);
+          expect(find.text('AK CET'), findsOneWidget);
           expect(find.text('v1.0.0'), findsOneWidget);
           expect(errors, isEmpty, reason: 'LibraryScreen zh @ $viewportLabel');
         }

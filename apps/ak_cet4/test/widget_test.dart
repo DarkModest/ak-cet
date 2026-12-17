@@ -18,7 +18,7 @@ void main() {
     );
 
     await tester.pumpWidget(AkCet4App(controller: controller));
-    expect(find.text('AK CET-4'), findsOneWidget);
+    expect(find.text('AK CET'), findsOneWidget);
     controller.dispose();
   });
 

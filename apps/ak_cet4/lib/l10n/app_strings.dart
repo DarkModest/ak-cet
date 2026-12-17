@@ -20,7 +20,6 @@ final class AppStrings {
   const AppStrings._({
     required this.language,
     required this.appTitle,
-    required this.cet4ExamTitle,
     required this.settingsTitle,
     required this.settingsTooltip,
     required this.closeTooltip,
@@ -105,7 +104,6 @@ final class AppStrings {
     required this.nextQuestionTooltip,
     required this.jumpToQuestionTitle,
     required this.partWritingTitle,
-    required this.writingHint,
     required this.partTranslationTitle,
     required this.translationHint,
     required this.noPromptText,
@@ -150,14 +148,10 @@ final class AppStrings {
     required this.practiceScoreTitle,
     required this.noTotal710Note,
     required this.notAttemptedLabel,
-    required this.tierStrong,
-    required this.tierPassing,
-    required this.tierBelow,
     required this.objectiveHitsLabel,
     required this.accuracyLabel,
     required this.totalTimeLabel,
     required this.noObjectiveKeysWarning,
-    required this.skippedListeningDetail,
     required this.userKeysHelperText,
     required this.noObjectiveQuestionsInPaper,
     required this.aiGradingTitle,
@@ -194,8 +188,7 @@ final class AppStrings {
   const AppStrings.en()
       : this._(
           language: AppLanguage.en,
-          appTitle: 'AK CET-4',
-          cet4ExamTitle: 'CET-4 Exam',
+          appTitle: 'AK CET',
           settingsTitle: 'Settings',
           settingsTooltip: 'Settings',
           closeTooltip: 'Close',
@@ -284,7 +277,6 @@ final class AppStrings {
           nextQuestionTooltip: 'Next question',
           jumpToQuestionTitle: 'Jump to Question',
           partWritingTitle: 'Part I · Writing',
-          writingHint: 'Write your essay here (recommended 120–180 words)...',
           partTranslationTitle: 'Part IV · Translation',
           translationHint: 'Translate the Chinese passage into English...',
           noPromptText: 'No prompt text in this paper.',
@@ -332,15 +324,11 @@ final class AppStrings {
           noTotal710Note:
               'Practice run: no 710 total and no pass/fail verdict. Each practised section is shown on its own.',
           notAttemptedLabel: 'Not attempted',
-          tierStrong: 'Strong (500+)',
-          tierPassing: 'Passing (425+)',
-          tierBelow: 'Below 425',
           objectiveHitsLabel: 'Objective Hits',
           accuracyLabel: 'Accuracy',
           totalTimeLabel: 'Total Time',
           noObjectiveKeysWarning:
               'No objective answer keys found for this paper. Enter user keys below to score Listening and Reading immediately.',
-          skippedListeningDetail: 'Skipped (461.5 base)',
           userKeysHelperText:
               'Enter or update answer keys (e.g. A–Q). Changes save immediately and update the score above.',
           noObjectiveQuestionsInPaper:
@@ -381,8 +369,7 @@ final class AppStrings {
   const AppStrings.zh()
       : this._(
           language: AppLanguage.zh,
-          appTitle: 'AK CET-4',
-          cet4ExamTitle: '四级模拟考试',
+          appTitle: 'AK CET',
           settingsTitle: '设置',
           settingsTooltip: '设置',
           closeTooltip: '关闭',
@@ -468,7 +455,6 @@ final class AppStrings {
           nextQuestionTooltip: '下一题',
           jumpToQuestionTitle: '跳转题号',
           partWritingTitle: '第一部分 · 写作',
-          writingHint: '在此输入作文（建议 120–180 词）...',
           partTranslationTitle: '第四部分 · 翻译',
           translationHint: '请将左侧中文段落翻译成英文...',
           noPromptText: '本卷暂无题目提示文本。',
@@ -514,15 +500,11 @@ final class AppStrings {
           practiceScoreTitle: '分项得分',
           noTotal710Note: '本次为专项练习，不显示 710 总分，也不判定是否通过；以下只列出已练习 Section 的得分。',
           notAttemptedLabel: '未作答',
-          tierStrong: '优秀 (500+)',
-          tierPassing: '及格 (425+)',
-          tierBelow: '未达 425',
           objectiveHitsLabel: '客观题命中',
           accuracyLabel: '正确率',
           totalTimeLabel: '总用时',
           noObjectiveKeysWarning:
               '本卷暂无客观题标准答案，可在下方补录自定义答案以立即计算听力与阅读得分。',
-          skippedListeningDetail: '已跳过（按 461.5 折算）',
           userKeysHelperText:
               '输入或修改参考答案（如 A–Q），修改后将自动保存并实时刷新上方的分项得分。',
           noObjectiveQuestionsInPaper: '本卷暂无客观题。',
@@ -573,7 +555,6 @@ final class AppStrings {
 
   final AppLanguage language;
   final String appTitle;
-  final String cet4ExamTitle;
   final String settingsTitle;
   final String settingsTooltip;
   final String closeTooltip;
@@ -658,7 +639,6 @@ final class AppStrings {
   final String nextQuestionTooltip;
   final String jumpToQuestionTitle;
   final String partWritingTitle;
-  final String writingHint;
   final String partTranslationTitle;
   final String translationHint;
   final String noPromptText;
@@ -703,14 +683,10 @@ final class AppStrings {
   final String practiceScoreTitle;
   final String noTotal710Note;
   final String notAttemptedLabel;
-  final String tierStrong;
-  final String tierPassing;
-  final String tierBelow;
   final String objectiveHitsLabel;
   final String accuracyLabel;
   final String totalTimeLabel;
   final String noObjectiveKeysWarning;
-  final String skippedListeningDetail;
   final String userKeysHelperText;
   final String noObjectiveQuestionsInPaper;
   final String aiGradingTitle;
@@ -905,9 +881,13 @@ final class AppStrings {
   String exportFailed(String message) =>
       isZh ? '导出失败：$message' : 'Export failed: $message';
 
-  String noAudioScaleNote(String rawSubtotal, String total710) => isZh
-      ? '换算说明：本次未启用听力——写作、阅读、翻译三项原始分 $rawSubtotal / 461.5 已按比例折算为 $total710 / 710。'
-      : 'Scale note: Listening was skipped/inactive — raw subtotal $rawSubtotal / 461.5 (Writing + Reading + Translation) is pro-rated to $total710 / 710.';
+  String noAudioScaleNote(
+    String rawSubtotal,
+    String total710,
+    double base,
+  ) => isZh
+      ? '换算说明：本次未启用听力——写作、阅读、翻译三项原始分 $rawSubtotal / $base 已按比例折算为 $total710 / 710。'
+      : 'Scale note: Listening was skipped/inactive — raw subtotal $rawSubtotal / $base (Writing + Reading + Translation) is pro-rated to $total710 / 710.';
 
   String aiScore15(int score15) =>
       isZh ? 'AI 评分 $score15 / 15' : 'AI score $score15 / 15';
@@ -922,13 +902,14 @@ final class AppStrings {
   String aiGradeRejected(
     AiGradeRejection reason,
     String field,
-    String detail,
-  ) {
+    String detail, {
+    String schema = 'cet4-ai-grade',
+  }) {
     final String at = field.isEmpty ? '' : ' ($field)';
     if (isZh) {
       return switch (reason) {
         AiGradeRejection.blockMissing =>
-          '没有找到评分契约代码块。请把 AI 回复的完整内容（包含末尾的 cet4-ai-grade 代码块）粘贴进来。',
+          '没有找到评分契约代码块。请把 AI 回复的完整内容（包含末尾的 $schema 代码块）粘贴进来。',
         AiGradeRejection.invalidJson =>
           '评分契约代码块里的 JSON 无法解析。请检查双引号、逗号和多余的字符。',
         AiGradeRejection.unsupportedVersion =>
@@ -946,7 +927,7 @@ final class AppStrings {
     }
     return switch (reason) {
       AiGradeRejection.blockMissing =>
-        'No grading-contract block was found. Paste the whole AI reply, including its final cet4-ai-grade block.',
+        'No grading-contract block was found. Paste the whole AI reply, including its final $schema block.',
       AiGradeRejection.invalidJson =>
         'The grading-contract block is not valid JSON. Check the quotes, commas, and stray characters.',
       AiGradeRejection.unsupportedVersion =>
@@ -963,6 +944,40 @@ final class AppStrings {
         'confidence must be high, medium, or low; got $detail.',
     };
   }
+
+  String writingHint(ExamProfile profile) => isZh
+      ? '在此输入作文（建议 ${profile.writingWordsMin}–${profile.writingWordsMax} 词）...'
+      : 'Write your essay here (recommended '
+            '${profile.writingWordsMin}–${profile.writingWordsMax} words)...';
+
+  String examTitle(ExamLevel level) => isZh
+      ? (level == ExamLevel.cet6 ? '六级模拟考试' : '四级模拟考试')
+      : (level == ExamLevel.cet6 ? 'CET-6 Exam' : 'CET-4 Exam');
+
+  String get papersEmptySubtitle => isZh
+      ? '切换级别或稍后再来看看。'
+      : 'Switch level or check back later.';
+
+  String levelLabel(ExamLevel level) =>
+      level == ExamLevel.cet6 ? 'CET-6' : 'CET-4';
+
+  String tierStrongLabel(int strongLine) =>
+      isZh ? '优秀 ($strongLine+)' : 'Strong ($strongLine+)';
+
+  String tierPassingLabel(int passLine) =>
+      isZh ? '及格 ($passLine+)' : 'Passing ($passLine+)';
+
+  String tierBelowLabel(int passLine) =>
+      isZh ? '未达 $passLine' : 'Below $passLine';
+
+  String skippedListeningDetailLabel(double base) =>
+      isZh ? '已跳过（按 $base 折算）' : 'Skipped ($base base)';
+
+  String get levelFieldLabel => isZh ? '考试级别' : 'Exam level';
+
+  String noPapersForLevel(ExamLevel level) => isZh
+      ? '暂无 ${levelLabel(level)} 语料，敬请期待。'
+      : 'No ${levelLabel(level)} papers yet — stay tuned.';
 
   String correctCountDetail(int correct, int total) =>
       isZh ? '答对 $correct / $total' : '$correct / $total correct';

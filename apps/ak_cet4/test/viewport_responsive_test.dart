@@ -246,10 +246,12 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(LibraryScreen), findsOneWidget);
-        expect(find.text('AK CET-4'), findsOneWidget);
-        expect(find.text('Select year'), findsOneWidget);
-        expect(find.text('Viewport Fixture Paper'), findsNothing);
-        _expectNoFlutterErrors(errors, 'LibraryScreen empty @ $viewportLabel');
+        expect(find.text('AK CET'), findsOneWidget);
+        expect(find.text('Viewport Fixture Paper'), findsOneWidget);
+        _expectNoFlutterErrors(
+          errors,
+          'LibraryScreen pre-selected @ $viewportLabel',
+        );
         errors.clear();
 
         await tester.tap(find.text('YEAR'));

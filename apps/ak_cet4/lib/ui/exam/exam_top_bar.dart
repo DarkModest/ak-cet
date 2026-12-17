@@ -58,7 +58,9 @@ class ExamTopBar extends StatelessWidget {
     RunningPhase? running,
     bool isPaused,
   ) {
-    final String paperTitle = state.paper?.summary.title ?? s.cet4ExamTitle;
+    final String paperTitle =
+        state.paper?.summary.title ??
+        s.examTitle(state.paper?.summary.examLevel ?? ExamLevel.cet4);
     final bool showReadingSubs = running?.section == SectionKind.reading;
     final String? timerText = _formatTimer(running);
 
