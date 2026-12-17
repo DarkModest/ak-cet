@@ -64,12 +64,12 @@ final class AiGradeRejected extends AiGradeParseResult {
 ///
 /// The assistant is not trusted to format anything else exactly: prose before
 /// the block, after it, or between several blocks is ignored. Only a fenced
-/// block whose JSON names [AiGradeContract.schema] is read, and the block
-/// nearest the end of the reply wins, so a revised block supersedes an earlier
-/// one. A section outside the attempt's scope is ignored, so a write-only
-/// practice run accepts a block that also carries a translation score. `notes`
-/// is informational and is dropped rather than rejected when it is not a
-/// string.
+/// block whose JSON names one of [AiGradeContract.supportedSchemas] is read,
+/// and the block nearest the end of the reply wins, so a revised block
+/// supersedes an earlier one. A section outside the attempt's scope is ignored,
+/// so a write-only practice run accepts a block that also carries a translation
+/// score. `notes` is informational and is dropped rather than rejected when it
+/// is not a string.
 abstract final class AiGradeParser {
   static final RegExp _fence = RegExp(r'```[^\n`]*\n([\s\S]*?)```');
 
@@ -80,14 +80,14 @@ abstract final class AiGradeParser {
     for (final String body in _fencedBlocks(reply).reversed) {
       final Object? decoded = _tryDecode(body);
       if (decoded is! Map<String, Object?>) {
-        if (body.contains(AiGradeContract.schema)) {
+        if (AiGradeContract.mentionsAnySchema(body)) {
           return const AiGradeRejected(
             reason: AiGradeRejection.invalidJson,
           );
         }
         continue;
       }
-      if (decoded['schema'] != AiGradeContract.schema) {
+      if (!AiGradeContract.isSupportedSchema(decoded['schema'])) {
         continue;
       }
       return _read(decoded, scope);
@@ -97,12 +97,12 @@ abstract final class AiGradeParser {
     if (unclosed != null) {
       final Object? decoded = _tryDecode(unclosed);
       if (decoded is Map<String, Object?> &&
-          decoded['schema'] == AiGradeContract.schema) {
+          AiGradeContract.isSupportedSchema(decoded['schema'])) {
         return _read(decoded, scope);
       }
     }
 
-    if (reply.contains(AiGradeContract.schema)) {
+    if (AiGradeContract.mentionsAnySchema(reply)) {
       return const AiGradeRejected(
         reason: AiGradeRejection.invalidJson,
       );
@@ -122,7 +122,13 @@ abstract final class AiGradeParser {
   /// An assistant that forgets the closing fence still gets its scores read,
   /// as long as the JSON itself runs to the end of the reply.
   static String? _unclosedBlockTail(String reply) {
-    final int marker = reply.lastIndexOf('```${AiGradeContract.schema}');
+    int marker = -1;
+    for (final String schema in AiGradeContract.supportedSchemas) {
+      final int index = reply.lastIndexOf('```$schema');
+      if (index > marker) {
+        marker = index;
+      }
+    }
     if (marker < 0) {
       return null;
     }

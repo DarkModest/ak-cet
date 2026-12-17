@@ -1,3 +1,4 @@
+import '../../model/exam_profile.dart';
 import '../../model/report_scope.dart';
 import 'rubric.dart';
 
@@ -6,17 +7,16 @@ import 'rubric.dart';
 /// Moved verbatim out of the report builder; the prompt golden locks it
 /// byte for byte.
 const ExamRubric cet4Rubric = ExamRubric(
-  persona:
-      '你是一位经验丰富的中国大学英语四级（CET-4）备考辅导专家，已经辅导过上百名学生通过四级。你熟悉四级的评分标准、各题型的命题规律，以及中国学生在英语学习中常见的薄弱环节。',
+  persona: cet4AiPersona,
   taskLead: '请基于下方的学生考试数据，生成一份非常详细的成绩分析报告。报告需包含以下',
   overviewRequirements: '''
-- 710 总分要等你按文末评分契约给出写作和翻译分数后才有，App 会据此计算；现在先按听力、阅读的正确率和本次用时评价学生当前水平
+- {{max710}} 总分要等你按文末评分契约给出写作和翻译分数后才有，App 会据此计算；现在先按听力、阅读的正确率和本次用时评价学生当前水平
 - 指出得分率最高和最低的题型，分析整体强项和短板
 - 关注各 Section 的实际用时，判断是否存在时间分配不合理的问题
 
 ''',
   writingRequirements: '''**写作（Writing）：**
-- 按四级写作 15 分制给出一个整数分数，写进文末评分契约的 `writing_15` 字段
+- 按{{shortTitle}}写作 15 分制给出一个整数分数，写进文末评分契约的 `writing_15` 字段
 - 对照题目，评价文章是否切题、结构是否完整（开头-主体-结尾）
 - 指出最严重的 3-5 个语法或表达问题，按严重程度排列
 - 评估词汇和句式多样性：是否过度使用简单句和基础词汇
@@ -34,7 +34,7 @@ const ExamRubric cet4Rubric = ExamRubric(
   carefulRequirement:
       '- 仔细阅读：逐题分析错因——是没看懂原文关键句？看懂了但选项理解有偏差？还是纯词汇障碍？对每道错题，具体指出是哪个词、哪个句子没理解对\n',
   translationRequirements: '''**翻译（Translation）：**
-- 按四级翻译 15 分制给出一个整数分数，写进文末评分契约的 `translation_15` 字段
+- 按{{shortTitle}}翻译 15 分制给出一个整数分数，写进文末评分契约的 `translation_15` 字段
 - 对照中文原文，检查是否漏译、错译关键信息点
 - 指出最明显的 3-5 处英文表达问题
 - 评估是否恰当处理了中文特有的表达方式（如四字格、无主语句等）
@@ -48,21 +48,22 @@ const ExamRubric cet4Rubric = ExamRubric(
       '  - 不要说"多写多练"，要说"每篇作文或译文交稿后挑出 3 处最严重的语法错误，改写一遍并对照原句说明错因"',
   forecastRequirements: '''
 - 如果学生严格按照你的建议复习 1 周（每天 2-3 小时），预测各题型能提多少分
-- 给出 1 周后的预期总分范围，以及通过四级的概率
+- 给出 1 周后的预期总分范围，以及通过{{shortTitle}}的概率
 
 ''',
   practiceForecastRequirements: '''
 - 如果学生严格按照你的建议复习 1 周（每天 2-3 小时），预测本次练习涉及的题型能提多少分
-- 只给出 1 周后这些题型各自的预期得分区间，用得分率而不是 710 分数表达
-- 本次是专项练习：不要预测 710 总分，不要给出通过概率，也不要判定是否通过
+- 只给出 1 周后这些题型各自的预期得分区间，用得分率而不是 {{max710}} 分数表达
+- 本次是专项练习：不要预测 {{max710}} 总分，不要给出通过概率，也不要判定是否通过
 
 ''',
   practiceOverviewRequirements: cet4PracticeOverviewRequirements,
-  scoreScaleRule: '- 分数按四级 15 分制整体评分，不要换算成 710 分制，不要写半分',
+  scoreScaleRule:
+      '- 分数按{{shortTitle}} 15 分制整体评分，不要换算成 {{max710}} 分制，不要写半分',
 );
 
 String cet4PracticeOverviewRequirements(ReportScope scope) => '''
-- 本次为专项练习，只涉及${scope.label}；不要按 710 总分或 425 及格线评价学生水平，用已练习部分的得分率判断本次练习表现
+- 本次为专项练习，只涉及${scope.label}；不要按 {{max710}} 总分或 {{passLine}} 及格线评价学生水平，用已练习部分的得分率判断本次练习表现
 - 指出已练习题型中得分率最高和最低的项，分析专项强项和短板
 - 关注各 Section 的实际用时，判断在所练题型上是否存在时间分配不合理的问题
 

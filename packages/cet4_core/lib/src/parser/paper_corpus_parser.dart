@@ -25,6 +25,8 @@ abstract final class PaperCorpusParser {
         throw const FormatException('Each paper index entry must be an object.');
       }
       final String idRaw = _requireString(item['id'], 'id');
+      _validateId(idRaw, 'id');
+      final ExamLevel examLevel = _parseLevel(item['level'], 'level');
       final String listeningMode =
           _requireString(item['listening_mode'], 'listening_mode');
 
@@ -40,6 +42,7 @@ abstract final class PaperCorpusParser {
             mode: listeningMode,
             biliPage: item['bili_page'],
             biliBvid: item['bili_bvid'],
+            level: examLevel,
           ),
           sharedReadingFrom: _parseSharedReadingFrom(
             _optionalString(item['shared_reading_from'], 'shared_reading_from'),
@@ -52,6 +55,7 @@ abstract final class PaperCorpusParser {
           hasRefTranslation: item['has_ref_translation'] == true,
           path: _optionalString(item['path'], 'path') ?? '',
           warnings: _parseWarnings(item['warnings']),
+          examLevel: examLevel,
         ),
       );
     }
@@ -61,6 +65,7 @@ abstract final class PaperCorpusParser {
   static ExamPaper parsePaper(
     String rawText, {
     ExamPaper? sharedReadingSource,
+    ExamLevel? indexLevel,
   }) {
     final Map<String, String> sections = _splitSections(rawText);
     final String? metaBody = sections['META'];
@@ -70,6 +75,22 @@ abstract final class PaperCorpusParser {
     final Map<String, String> meta = _parseMeta(metaBody);
 
     final String idRaw = _requireString(meta['id'], 'META.id');
+    _validateId(idRaw, 'META.id');
+    final ExamLevel examLevel = _parseLevel(meta['level'], 'META.level');
+    if (indexLevel != null && indexLevel != examLevel) {
+      throw FormatException(
+        'Exam level mismatch for ${idRaw}: index says ${indexLevel.key}, '
+        'META says ${examLevel.key}.',
+      );
+    }
+    if (sharedReadingSource != null &&
+        sharedReadingSource.summary.examLevel != examLevel) {
+      throw FormatException(
+        'shared_reading_from crosses exam levels for ${idRaw}: '
+        '${examLevel.key} cannot share ${sharedReadingSource.summary.id.value} '
+        'from ${sharedReadingSource.summary.examLevel.key}.',
+      );
+    }
     final PaperFormat format = _parseFormat(meta['format']);
     final bool isLegacy = format == PaperFormat.legacy;
 
@@ -79,6 +100,7 @@ abstract final class PaperCorpusParser {
       mode: listeningMode,
       biliPage: meta['bili_page'],
       biliBvid: meta['bili_bvid'],
+      level: examLevel,
     );
     final PaperId? sharedReadingFrom =
         _parseSharedReadingFrom(meta['shared_reading_from']);
@@ -133,6 +155,7 @@ abstract final class PaperCorpusParser {
       hasRefTranslation: refTranslation != null,
       path: meta['path'] ?? '',
       warnings: _parseWarnings(meta['warnings']),
+      examLevel: examLevel,
     );
 
     return ExamPaper(
@@ -155,12 +178,14 @@ abstract final class PaperCorpusParser {
   static ExamPaper resolvePaper({
     required PaperId id,
     required Map<PaperId, String> rawById,
+    Map<PaperId, ExamLevel>? indexLevels,
   }) {
     final Map<PaperId, ExamPaper> resolved = <PaperId, ExamPaper>{};
     final Set<PaperId> visiting = <PaperId>{};
     return _resolveRecursive(
       id: id,
       rawById: rawById,
+      indexLevels: indexLevels,
       resolved: resolved,
       visiting: visiting,
     );
@@ -169,6 +194,7 @@ abstract final class PaperCorpusParser {
   static ExamPaper _resolveRecursive({
     required PaperId id,
     required Map<PaperId, String> rawById,
+    Map<PaperId, ExamLevel>? indexLevels,
     required Map<PaperId, ExamPaper> resolved,
     required Set<PaperId> visiting,
   }) {
@@ -192,10 +218,12 @@ abstract final class PaperCorpusParser {
     }
     final Map<String, String> meta = _parseMeta(metaBody);
 
+    final ExamLevel examLevel = _parseLevel(meta['level'], 'META.level');
     _parseListeningSource(
       mode: _requireString(meta['listening_mode'], 'META.listening_mode'),
       biliPage: meta['bili_page'],
       biliBvid: meta['bili_bvid'],
+      level: examLevel,
     );
     final PaperId? sharedReadingFrom =
         _parseSharedReadingFrom(meta['shared_reading_from']);
@@ -205,6 +233,7 @@ abstract final class PaperCorpusParser {
       sharedReadingSource = _resolveRecursive(
         id: sharedReadingFrom,
         rawById: rawById,
+        indexLevels: indexLevels,
         resolved: resolved,
         visiting: visiting,
       );
@@ -213,6 +242,7 @@ abstract final class PaperCorpusParser {
     final ExamPaper paper = parsePaper(
       rawText,
       sharedReadingSource: sharedReadingSource,
+      indexLevel: indexLevels?[id],
     );
     visiting.remove(id);
     resolved[id] = paper;
@@ -312,6 +342,7 @@ abstract final class PaperCorpusParser {
     required String mode,
     required Object? biliPage,
     Object? biliBvid,
+    required ExamLevel level,
   }) {
     final String trimmed = mode.trim();
     if (trimmed == 'none') {
@@ -320,7 +351,7 @@ abstract final class PaperCorpusParser {
     if (trimmed == 'standard') {
       return StandardListening(
         _parseBiliPage(biliPage),
-        biliBvid: _resolveBiliBvid(biliBvid),
+        biliBvid: _resolveBiliBvid(biliBvid, level),
       );
     }
     throw FormatException('Invalid listening_mode: $mode');
@@ -344,11 +375,19 @@ abstract final class PaperCorpusParser {
     return page;
   }
 
-  static String _resolveBiliBvid(Object? biliBvid) {
+  static String _resolveBiliBvid(Object? biliBvid, ExamLevel level) {
     final String raw = biliBvid?.toString().trim() ?? '';
-    return raw.isEmpty || raw == 'none'
-        ? StandardListening.defaultBiliBvid
-        : raw;
+    if (raw.isNotEmpty && raw != 'none') {
+      return raw;
+    }
+    final String? fallback = ExamProfile.of(level).defaultBiliBvid;
+    if (fallback == null) {
+      throw FormatException(
+        'Missing bili_bvid for ${level.key} standard listening; only a level '
+        'with a declared default may omit it.',
+      );
+    }
+    return fallback;
   }
 
   static PaperId? _parseSharedReadingFrom(String? raw) {
@@ -359,7 +398,35 @@ abstract final class PaperCorpusParser {
     if (trimmed.isEmpty || trimmed == 'null' || trimmed == 'none') {
       return null;
     }
+    _validateId(trimmed, 'shared_reading_from');
     return PaperId(trimmed);
+  }
+
+  static ExamLevel _parseLevel(Object? raw, String fieldName) {
+    if (raw == null) {
+      return ExamLevel.cet4;
+    }
+    final String trimmed = raw.toString().trim();
+    if (trimmed.isEmpty) {
+      return ExamLevel.cet4;
+    }
+    final ExamLevel? level = ExamLevel.tryParse(trimmed);
+    if (level == null) {
+      throw FormatException(
+        'Invalid exam level for $fieldName: $raw (expected cet4 or cet6).',
+      );
+    }
+    return level;
+  }
+
+  static void _validateId(String id, String fieldName) {
+    for (final String illegal in const <String>[':', '/', '\\']) {
+      if (id.contains(illegal)) {
+        throw FormatException(
+          'Illegal character "$illegal" in $fieldName: $id.',
+        );
+      }
+    }
   }
 
   static List<String> _parseWarnings(Object? raw) {

@@ -7,6 +7,29 @@
 abstract final class AiGradeContract {
   static const String schema = 'cet4-ai-grade';
 
+  /// Every reply schema the parser accepts.
+  ///
+  /// CET-4 keeps its historical value; CET-6 has its own so a reply written
+  /// for one level cannot silently score the other.
+  static const Set<String> supportedSchemas = <String>{
+    schema,
+    'cet6-ai-grade',
+  };
+
+  static bool isSupportedSchema(Object? raw) =>
+      raw is String && supportedSchemas.contains(raw);
+
+  /// Whether [text] names any accepted schema, used to tell a malformed block
+  /// from a reply that carries no block at all.
+  static bool mentionsAnySchema(String text) {
+    for (final String supported in supportedSchemas) {
+      if (text.contains(supported)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   static const int version = 1;
 
   static const String writingScoreField = 'writing_15';
@@ -93,9 +116,12 @@ final class AiGrade {
 
   /// Points on the 710 scale for a 15-point AI score.
   ///
-  /// The writing and translation sections are worth 106.5 each, so this is the
-  /// same conversion the objective sections use for their own maxima.
-  static int points710(int score15) => (score15 / 15 * 106.5).round();
+  /// The writing and translation sections are worth 106.5 each in CET-4, so
+  /// this is the same conversion the objective sections use for their own
+  /// maxima. The section maximum comes from the paper's profile; the default
+  /// keeps the CET-4 scale for callers that only show a CET-4 score.
+  static int points710(int score15, {double max710 = 106.5}) =>
+      (score15 / 15 * max710).round();
 
   Map<String, Object?> toJson() => <String, Object?>{
     'writing': writing?.toJson(),

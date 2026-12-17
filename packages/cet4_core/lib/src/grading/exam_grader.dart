@@ -1,3 +1,4 @@
+import '../model/exam_profile.dart';
 import '../model/grading.dart';
 import '../model/paper.dart';
 import '../model/primitives.dart';
@@ -118,8 +119,11 @@ abstract final class ExamGrader {
       }
     }
 
-    final int l710 = lTotal > 0 ? ((lCorrect / lTotal) * 248.5).round() : 0;
-    final int r710 = rTotal > 0 ? ((rCorrect / rTotal) * 248.5).round() : 0;
+    final ExamProfile profile = paper.profile;
+    final int l710 =
+        lTotal > 0 ? ((lCorrect / lTotal) * profile.listeningMax710).round() : 0;
+    final int r710 =
+        rTotal > 0 ? ((rCorrect / rTotal) * profile.readingMax710).round() : 0;
 
     return GradingResult(
       l710: l710,

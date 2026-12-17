@@ -12,16 +12,6 @@ final class ReduceOutput {
 }
 
 abstract final class ExamReducer {
-  static const Millis unifiedReadingTranslationLimit = Millis(4200000);
-
-  static const Map<SectionKind, Millis> strictSectionLimits =
-      <SectionKind, Millis>{
-    SectionKind.writing: Millis(1800000),
-    SectionKind.listening: Millis(1500000),
-    SectionKind.reading: Millis(2400000),
-    SectionKind.translation: Millis(1800000),
-  };
-
   static List<SectionKind> timerPoolFor(SectionKind section) {
     if (section == SectionKind.reading || section == SectionKind.translation) {
       return const <SectionKind>[
@@ -52,15 +42,16 @@ abstract final class ExamReducer {
   }
 
   static Millis? timerPoolLimit(ExamState state, SectionKind section) {
+    final ExamProfile profile = state.paper?.profile ?? ExamProfile.cet4;
     if (section == SectionKind.reading || section == SectionKind.translation) {
       if (state.mode is StrictMockMode ||
           (state.sectionOrder.contains(SectionKind.reading) &&
               state.sectionOrder.contains(SectionKind.translation))) {
-        return unifiedReadingTranslationLimit;
+        return profile.unifiedReadingTranslationLimit;
       }
-      return strictSectionLimits[section];
+      return profile.sectionLimit(section);
     }
-    return strictSectionLimits[section];
+    return profile.sectionLimit(section);
   }
 
   static const List<SectionKind> _canonicalSections = <SectionKind>[

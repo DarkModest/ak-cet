@@ -1,4 +1,5 @@
 import '../model/ai_grade.dart';
+import '../model/exam_profile.dart';
 import '../model/grading.dart';
 import '../model/paper.dart';
 import '../model/primitives.dart';
@@ -77,7 +78,11 @@ final class SectionScore {
 /// It is also the only place that assembles the 710 total, because that total
 /// needs the AI's writing and translation scores as well as the objective grade.
 final class SectionScorecard {
-  const SectionScorecard(this.scores, {required this.hasAudio});
+  const SectionScorecard(
+    this.scores, {
+    required this.hasAudio,
+    this.profile = ExamProfile.cet4,
+  });
 
   factory SectionScorecard.of({
     required ExamPaper paper,
@@ -103,6 +108,8 @@ final class SectionScorecard {
       }
     }
 
+    final ExamProfile profile = paper.profile;
+
     // A subjective section carries no score until the AI grade arrives. The
     // app does not estimate one, so there is nothing to fall back to.
     SectionScore subjective({
@@ -113,14 +120,15 @@ final class SectionScorecard {
         return SectionScore(
           section: section,
           state: SectionScoreState.awaitingAi,
-          max710: 106.5,
+          max710: profile.subjectiveMax710,
         );
       }
       return SectionScore(
         section: section,
         state: SectionScoreState.scored,
-        max710: 106.5,
-        points710: AiGrade.points710(grade.score15),
+        max710: profile.subjectiveMax710,
+        points710:
+            AiGrade.points710(grade.score15, max710: profile.subjectiveMax710),
       );
     }
 
@@ -139,7 +147,7 @@ final class SectionScorecard {
                 : !result.hasListeningKey
                     ? SectionScoreState.noKey
                     : SectionScoreState.scored,
-            max710: 248.5,
+            max710: profile.listeningMax710,
             points710:
                 result.hasListeningKey && result.hasAudio ? result.l710 : null,
             correct:
@@ -155,9 +163,10 @@ final class SectionScorecard {
                 : readingGraded > 0
                     ? SectionScoreState.scored
                     : SectionScoreState.blank,
-            max710: 248.5,
+            max710: profile.readingMax710,
             points710: result.hasReadingKey && readingGraded > 0
-                ? ((readingCorrect / readingGraded) * 248.5).round()
+                ? ((readingCorrect / readingGraded) * profile.readingMax710)
+                    .round()
                 : null,
             correct: readingCorrect,
             graded: readingGraded,
@@ -169,6 +178,7 @@ final class SectionScorecard {
           ),
       ],
       hasAudio: result.hasAudio,
+      profile: profile,
     );
   }
 
@@ -177,6 +187,9 @@ final class SectionScorecard {
   /// Whether the attempt included listening. Without it the 710 total is scaled
   /// up from the sections that could be sat.
   final bool hasAudio;
+
+  /// The paper's exam level rules for the scale and the no-listening base.
+  final ExamProfile profile;
 
   /// The attempt's 710 total, or null while a subjective section waits for AI.
   ///
@@ -196,13 +209,15 @@ final class SectionScorecard {
           break;
       }
     }
-    return hasAudio ? sum : (sum / noListeningMax710 * max710Scale).round();
+    return hasAudio
+        ? sum
+        : (sum / profile.noListeningMax710 * profile.max710).round();
   }
 
   /// [total710] as displayed, never above the scale's own 710.
   String? get total710Text {
     final int? total = total710;
-    return total == null ? null : displayScore(total, max710Scale);
+    return total == null ? null : displayScore(total, profile.max710);
   }
 
   /// Everything scored without listening, against its own 461.5 maximum.
@@ -219,7 +234,7 @@ final class SectionScorecard {
         sum += score.points710!;
       }
     }
-    return displayScore(sum, noListeningMax710);
+    return displayScore(sum, profile.noListeningMax710);
   }
 
   /// Reading answer details that carry a standard answer and are in scope.

@@ -1,3 +1,4 @@
+import 'exam_profile.dart';
 import 'primitives.dart';
 
 final class PaperSummary {
@@ -9,6 +10,7 @@ final class PaperSummary {
     required this.format,
     required this.sourceMode,
     required this.listeningSource,
+    this.examLevel = ExamLevel.cet4,
     this.sharedReadingFrom,
     required this.answerSource,
     required this.hasListeningKeys,
@@ -26,6 +28,7 @@ final class PaperSummary {
   final PaperFormat format;
   final String sourceMode;
   final ListeningSource listeningSource;
+  final ExamLevel examLevel;
   final PaperId? sharedReadingFrom;
   final String answerSource;
   final bool hasListeningKeys;
@@ -210,6 +213,9 @@ final class ExamPaper {
   final PaperReferences references;
 
   bool get isLegacy => summary.format == PaperFormat.legacy;
+
+  /// This paper's exam level rules.
+  ExamProfile get profile => ExamProfile.of(summary.examLevel);
 
   bool get hasListening => listeningSections.any(
         (ListeningSection section) =>

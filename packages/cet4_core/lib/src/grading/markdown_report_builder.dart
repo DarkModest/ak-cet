@@ -1,10 +1,12 @@
 import '../model/ai_grade.dart';
+import '../model/exam_profile.dart';
 import '../model/grading.dart';
 import '../model/paper.dart';
 import '../model/primitives.dart';
 import '../model/report_scope.dart';
 import '../model/session.dart';
-import 'rubrics/cet4.dart';
+import 'rubrics/rubric.dart';
+import 'rubrics/rubrics.dart';
 import 'section_scorecard.dart';
 import 'text_stats.dart';
 
@@ -60,6 +62,7 @@ abstract final class MarkdownReportBuilder {
     DateTime? reportDate,
   }) {
     final ReportScope scope = ReportScope.of(state.mode);
+    final ExamProfile profile = paper.profile;
     final SectionScorecard scorecard = SectionScorecard.of(
       paper: paper,
       state: state,
@@ -300,7 +303,7 @@ abstract final class MarkdownReportBuilder {
         : 'PDF 导入';
 
     final StringBuffer out = StringBuffer()
-      ..write(_systemInstruction(scope))
+      ..write(_systemInstruction(scope, profile))
       ..write('# 学生考试数据\n\n')
       ..write('## 基本概况\n')
       ..write(
@@ -318,6 +321,7 @@ abstract final class MarkdownReportBuilder {
                 scope: scope,
                 result: result,
                 scorecard: scorecard,
+                profile: profile,
               )
             : _scoreExplanation(scope: scope),
       );
@@ -332,7 +336,7 @@ abstract final class MarkdownReportBuilder {
         ..write('### 题目原文\n$promptText\n\n')
         ..write('### 学生作文全文\n$wFence\n$writingBody\n$wFence\n\n')
         ..write(
-          '字数: ${TextStats.countWords(state.writingDraft)} 词（要求 120-180 词）\n\n',
+          '字数: ${TextStats.countWords(state.writingDraft)} 词（要求 ${profile.writingWordsMin}-${profile.writingWordsMax} 词）\n\n',
         );
     }
 
@@ -366,10 +370,10 @@ abstract final class MarkdownReportBuilder {
       ..write('---\n\n')
       ..write(
         scope.isStrictMock
-            ? '> 以上数据由 CET-4 全真模拟考试平台 (v1.3.1 · prompt v$promptVersion) 自动生成。请你根据 SYSTEM INSTRUCTION 中的要求，为学生输出一份完整的成绩分析报告。\n'
-            : '> 以上数据由 CET-4 全真模拟考试平台 (v1.3.1 · prompt v$promptVersion) 自动生成。请你根据 SYSTEM INSTRUCTION 中的要求，为这次专项练习（${scope.label}）输出一份只覆盖所选题型的分析报告。\n',
+            ? '> 以上数据由 ${profile.platformLabel} (v1.3.1 · prompt v${profile.promptVersion}) 自动生成。请你根据 SYSTEM INSTRUCTION 中的要求，为学生输出一份完整的成绩分析报告。\n'
+            : '> 以上数据由 ${profile.platformLabel} (v1.3.1 · prompt v${profile.promptVersion}) 自动生成。请你根据 SYSTEM INSTRUCTION 中的要求，为这次专项练习（${scope.label}）输出一份只覆盖所选题型的分析报告。\n',
       )
-      ..write(_gradingContractSection(scope));
+      ..write(_gradingContractSection(scope, profile));
 
     return out.toString();
   }
@@ -452,6 +456,7 @@ abstract final class MarkdownReportBuilder {
     required ReportScope scope,
     required GradingResult result,
     required SectionScorecard scorecard,
+    required ExamProfile profile,
   }) {
     final StringBuffer buf = StringBuffer(
       scope.showsTotal710 ? '\n## 得分总览\n' : '\n## 分项得分\n',
@@ -461,11 +466,14 @@ abstract final class MarkdownReportBuilder {
       if (total == null) {
         buf.write('- 总分: 待 AI 评分后由 App 计算（写作与翻译按文末评分契约给分）\n');
       } else {
-        final String tier = _tierLabel(scorecard.total710!);
+        final String tier = _tierLabel(scorecard.total710!, profile);
         final String noAudioNote = result.hasAudio
             ? ''
-            : '（无听力实得 ${scorecard.rawSubtotalText} / 461.5）';
-        buf.write('- 总分: $total / 710 ($tier，及格线 425)$noAudioNote\n');
+            : '（无听力实得 ${scorecard.rawSubtotalText} / ${profile.noListeningMax710Text}）';
+        buf.write(
+          '- 总分: $total / ${profile.max710Text} '
+          '($tier，及格线 ${profile.passLine710})$noAudioNote\n',
+        );
       }
     } else {
       buf.write(
@@ -479,11 +487,12 @@ abstract final class MarkdownReportBuilder {
     return buf.toString();
   }
 
-  static String _tierLabel(int total710) => total710 >= 500
-      ? '良好'
-      : total710 >= 425
-          ? '通过'
-          : '未通过';
+  static String _tierLabel(int total710, ExamProfile profile) =>
+      total710 >= profile.strongLine710
+          ? '良好'
+          : total710 >= profile.passLine710
+              ? '通过'
+              : '未通过';
 
   /// One section line: its own points, or why it earned none.
   static String _sectionScoreLine(SectionScore score) {
@@ -521,25 +530,27 @@ abstract final class MarkdownReportBuilder {
     return buf.toString();
   }
 
-  static String _systemInstruction(ReportScope scope) {
+  static String _systemInstruction(ReportScope scope, ExamProfile profile) {
+    final ExamRubric rubric = _requireRubric(profile);
+    String render(String template) => _renderRubric(template, profile);
     int partIndex = 0;
     String heading(String title) => '### ${++partIndex}. $title\n';
 
     final StringBuffer buf = StringBuffer(_instructionHeader)
-      ..write(cet4Rubric.persona)
+      ..write(render(rubric.persona))
       ..write(_instructionTaskHeader)
-      ..write(cet4Rubric.taskLead)
+      ..write(render(rubric.taskLead))
       ..write('四个部分：\n\n')
       ..write(heading('总览分析'))
       ..write(
         scope.isStrictMock
-            ? cet4Rubric.overviewRequirements
-            : cet4Rubric.practiceOverviewRequirements(scope),
+            ? render(rubric.overviewRequirements)
+            : render(rubric.practiceOverviewRequirements(scope)),
       )
       ..write(heading('逐题型深度分析'))
       ..write('\n');
     if (scope.hasWriting) {
-      buf.write(cet4Rubric.writingRequirements);
+      buf.write(render(rubric.writingRequirements));
     }
     if (scope.hasListening) {
       buf
@@ -548,39 +559,39 @@ abstract final class MarkdownReportBuilder {
               ? '**听力（Listening）（如有）：**\n'
               : '**听力（Listening）：**\n',
         )
-        ..write(cet4Rubric.listeningRequirements);
+        ..write(render(rubric.listeningRequirements));
     }
     if (scope.hasReading) {
       buf
         ..write('**阅读（Reading）：**\n')
         ..write(
           scope.includesReading(ReadingSubType.cloze)
-              ? cet4Rubric.clozeRequirement
+              ? render(rubric.clozeRequirement)
               : '',
         )
         ..write(
           scope.includesReading(ReadingSubType.match)
-              ? cet4Rubric.matchRequirement
+              ? render(rubric.matchRequirement)
               : '',
         )
         ..write(
           scope.includesReading(ReadingSubType.careful)
-              ? cet4Rubric.carefulRequirement
+              ? render(rubric.carefulRequirement)
               : '',
         )
         ..write('\n');
     }
     if (scope.hasTranslation) {
-      buf.write(cet4Rubric.translationRequirements);
+      buf.write(render(rubric.translationRequirements));
     }
     buf
       ..write(heading('备考建议'))
-      ..write(_adviceRequirements(scope))
+      ..write(_adviceRequirements(scope, profile))
       ..write(heading(scope.isStrictMock ? '提分预测' : '专项提分预测'))
       ..write(
         scope.isStrictMock
-            ? cet4Rubric.forecastRequirements
-            : cet4Rubric.practiceForecastRequirements,
+            ? render(rubric.forecastRequirements)
+            : render(rubric.practiceForecastRequirements),
       )
       ..write('## 输出格式要求\n')
       ..write(_formatRequirements)
@@ -596,14 +607,33 @@ abstract final class MarkdownReportBuilder {
     return buf.toString();
   }
 
-  static String _adviceRequirements(ReportScope scope) {
+  static ExamRubric _requireRubric(ExamProfile profile) {
+    final ExamRubric? rubric = rubricFor(profile.level);
+    if (rubric == null) {
+      throw UnsupportedError(
+        'No report rubric for exam level ${profile.level.key}.',
+      );
+    }
+    return rubric;
+  }
+
+  /// Fills the profile-owned numbers a rubric template names.
+  static String _renderRubric(String template, ExamProfile profile) =>
+      template
+          .replaceAll('{{max710}}', profile.max710Text)
+          .replaceAll('{{passLine}}', '${profile.passLine710}')
+          .replaceAll('{{shortTitle}}', profile.shortTitle);
+
+  static String _adviceRequirements(ReportScope scope, ExamProfile profile) {
+    final ExamRubric rubric = _requireRubric(profile);
+    String render(String template) => _renderRubric(template, profile);
     final List<String> examples = <String>[
       if (scope.hasReading && scope.includesReading(ReadingSubType.cloze))
-        cet4Rubric.adviceClozeExample,
-      if (scope.hasListening) cet4Rubric.adviceListeningExample,
+        render(rubric.adviceClozeExample),
+      if (scope.hasListening) render(rubric.adviceListeningExample),
     ];
     if (examples.isEmpty) {
-      examples.add(cet4Rubric.adviceWritingExample);
+      examples.add(render(rubric.adviceWritingExample));
     }
     return '- 精确到题型和方法的建议，不要泛泛而谈。范例：\n'
         '${examples.join('\n')}\n'
@@ -678,9 +708,13 @@ abstract final class MarkdownReportBuilder {
   ///
   /// The app parses this block instead of scoring the drafts itself, so the
   /// field names come from [AiGradeContract] and cannot drift from the parser.
-  static String _gradingContractSection(ReportScope scope) {
+  static String _gradingContractSection(
+    ReportScope scope,
+    ExamProfile profile,
+  ) {
+    final ExamRubric rubric = _requireRubric(profile);
     final List<String> entries = <String>[
-      '  "schema": "${AiGradeContract.schema}"',
+      '  "schema": "${profile.aiSchema}"',
       '  "version": ${AiGradeContract.version}',
       if (scope.hasWriting) ...<String>[
         '  "${AiGradeContract.writingScoreField}": 0',
@@ -699,7 +733,7 @@ abstract final class MarkdownReportBuilder {
         '- `${AiGradeContract.writingScoreField}` / `${AiGradeContract.writingFeedbackField}`：写作的 0-15 整数分，和非空的扣分说明',
       if (scope.hasTranslation)
         '- `${AiGradeContract.translationScoreField}` / `${AiGradeContract.translationFeedbackField}`：翻译的 0-15 整数分，和非空的扣分说明',
-      cet4Rubric.scoreScaleRule,
+      _renderRubric(rubric.scoreScaleRule, profile),
       '- `${AiGradeContract.confidenceField}` 可选，只能是 `high`、`medium`、`low`；`${AiGradeContract.notesField}` 可选字符串',
       '- 块内必须是合法 JSON：双引号、无注释、无尾逗号，上面列出的字段一个都不能少',
       '- 未作答的部分给 0 分，并在 feedback 里写明未作答',
@@ -707,7 +741,7 @@ abstract final class MarkdownReportBuilder {
     ];
     return '\n## 评分契约\n\n'
         'App 不会自动给写作和翻译打分。请在回复最后输出下面这个代码块，App 只读取代码块里的分数。\n\n'
-        '```${AiGradeContract.schema}\n$sample\n```\n\n'
+        '```${profile.aiSchema}\n$sample\n```\n\n'
         '${rules.join('\n')}\n';
   }
 

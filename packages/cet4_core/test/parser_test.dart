@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:cet4_core/src/grading/ai_grade_parser.dart';
 import 'package:cet4_core/src/model/models.dart';
 import 'package:cet4_core/src/parser/parser.dart';
 import 'package:test/test.dart';
@@ -643,6 +644,403 @@ D) Delta
       expect(legacyP1.questions, hasLength(1));
       expect(legacyP1.questions.single.num, const QuestionNum(56));
       expect(legacyP1.questions.single.stem, 'Legacy multiline stem?');
+    });
+  });
+
+  group('Exam level parsing', () {
+    test('defaults an unlabelled paper and profile to CET-4', () {
+      const String raw = '''
+=== META ===
+id: level_default
+title: Default
+session: 2020.09
+set: 1
+format: modern
+listening_mode: none
+''';
+      final ExamPaper paper = PaperCorpusParser.parsePaper(raw);
+      expect(paper.summary.examLevel, ExamLevel.cet4);
+      expect(paper.profile, same(ExamProfile.cet4));
+    });
+
+    test('reads a CET-6 META level and resolves its profile', () {
+      const String raw = '''
+=== META ===
+id: cet6_demo_1
+title: Demo CET-6
+session: 2020.09
+set: 1
+format: modern
+level: cet6
+listening_mode: standard
+bili_bvid: BV6DemoTrack
+bili_page: 1
+''';
+      final ExamPaper paper = PaperCorpusParser.parsePaper(raw);
+      expect(paper.summary.examLevel, ExamLevel.cet6);
+      expect(paper.profile, same(ExamProfile.cet6));
+      final StandardListening listening =
+          paper.summary.listeningSource as StandardListening;
+      expect(listening.biliBvid, 'BV6DemoTrack');
+      expect(listening.biliPage, 1);
+    });
+
+    test('reads level from index entries and rejects unknown values', () {
+      const String indexJson = '''
+[
+  {
+    "id": "idx_cet4",
+    "title": "A",
+    "session": "2020.09",
+    "set": 1,
+    "listening_mode": "none"
+  },
+  {
+    "id": "idx_cet6",
+    "title": "B",
+    "session": "2020.09",
+    "set": 2,
+    "level": "cet6",
+    "listening_mode": "standard",
+    "bili_bvid": "BV6DemoTrack"
+  }
+]
+''';
+      final List<PaperSummary> entries =
+          PaperCorpusParser.parseIndex(indexJson);
+      expect(entries.map((PaperSummary e) => e.examLevel), <ExamLevel>[
+        ExamLevel.cet4,
+        ExamLevel.cet6,
+      ]);
+
+      const String badLevelJson = '''
+[
+  {
+    "id": "idx_bad",
+    "title": "Bad",
+    "session": "2020.09",
+    "set": 1,
+    "level": "cet5",
+    "listening_mode": "none"
+  }
+]
+''';
+      expect(
+        () => PaperCorpusParser.parseIndex(badLevelJson),
+        throwsFormatException,
+      );
+    });
+  });
+
+  group('CET-6 audio and level guards', () {
+    test('CET-6 standard listening requires its own bili_bvid', () {
+      const String missing = '''
+=== META ===
+id: cet6_missing_bvid
+title: Missing
+session: 2020.09
+set: 1
+format: modern
+level: cet6
+listening_mode: standard
+bili_page: 1
+''';
+      expect(
+        () => PaperCorpusParser.parsePaper(missing),
+        throwsFormatException,
+      );
+
+      const String none = '''
+=== META ===
+id: cet6_none_bvid
+title: None
+session: 2020.09
+set: 1
+format: modern
+level: cet6
+listening_mode: standard
+bili_bvid: none
+''';
+      expect(() => PaperCorpusParser.parsePaper(none), throwsFormatException);
+    });
+
+    test('CET-4 standard listening still falls back to the default BVID', () {
+      const String raw = '''
+=== META ===
+id: cet4_default_bvid
+title: Default BVID
+session: 2020.09
+set: 1
+format: modern
+listening_mode: standard
+''';
+      final ExamPaper paper = PaperCorpusParser.parsePaper(raw);
+      final StandardListening listening =
+          paper.summary.listeningSource as StandardListening;
+      expect(listening.biliBvid, StandardListening.defaultBiliBvid);
+    });
+
+    test('CET-6 index entries also refuse a missing BVID', () {
+      const String indexJson = '''
+[
+  {
+    "id": "idx_cet6_no_bvid",
+    "title": "B",
+    "session": "2020.09",
+    "set": 1,
+    "level": "cet6",
+    "listening_mode": "standard"
+  }
+]
+''';
+      expect(
+        () => PaperCorpusParser.parseIndex(indexJson),
+        throwsFormatException,
+      );
+    });
+
+    test('rejects an index and META level conflict', () {
+      const String cet6Meta = '''
+=== META ===
+id: conflict_paper
+title: Conflict
+session: 2020.09
+set: 1
+format: modern
+level: cet6
+listening_mode: none
+''';
+      expect(
+        () => PaperCorpusParser.parsePaper(
+          cet6Meta,
+          indexLevel: ExamLevel.cet4,
+        ),
+        throwsFormatException,
+      );
+
+      const String cet4Meta = '''
+=== META ===
+id: conflict_paper
+title: Conflict
+session: 2020.09
+set: 1
+format: modern
+listening_mode: none
+''';
+      expect(
+        () => PaperCorpusParser.parsePaper(
+          cet4Meta,
+          indexLevel: ExamLevel.cet6,
+        ),
+        throwsFormatException,
+      );
+    });
+
+    test('rejects cross-level shared_reading_from and keeps same-level sharing',
+        () {
+      const String cet4Raw = '''
+=== META ===
+id: shared_cet4
+title: CET-4 half
+session: 2020.09
+set: 1
+format: modern
+listening_mode: none
+shared_reading_from: shared_cet6
+''';
+      const String cet6Raw = '''
+=== META ===
+id: shared_cet6
+title: CET-6 half
+session: 2020.09
+set: 2
+format: modern
+level: cet6
+listening_mode: none
+''';
+      const Map<PaperId, String> rawById = <PaperId, String>{
+        PaperId('shared_cet4'): cet4Raw,
+        PaperId('shared_cet6'): cet6Raw,
+      };
+      expect(
+        () => PaperCorpusParser.resolvePaper(
+          id: const PaperId('shared_cet4'),
+          rawById: rawById,
+        ),
+        throwsFormatException,
+      );
+
+      final ExamPaper cet6Paper = PaperCorpusParser.parsePaper(cet6Raw);
+      expect(
+        () => PaperCorpusParser.parsePaper(
+          cet4Raw,
+          sharedReadingSource: cet6Paper,
+        ),
+        throwsFormatException,
+      );
+
+      const String cet4Source = '''
+=== META ===
+id: shared_cet4_source
+title: CET-4 source
+session: 2020.09
+set: 3
+format: modern
+listening_mode: none
+''';
+      const String cet4Ok = '''
+=== META ===
+id: shared_cet4_ok
+title: CET-4 same-level share
+session: 2020.09
+set: 4
+format: modern
+listening_mode: none
+shared_reading_from: shared_cet4_source
+''';
+      final ExamPaper resolved = PaperCorpusParser.resolvePaper(
+        id: const PaperId('shared_cet4_ok'),
+        rawById: const <PaperId, String>{
+          PaperId('shared_cet4_ok'): cet4Ok,
+          PaperId('shared_cet4_source'): cet4Source,
+        },
+      );
+      expect(resolved.summary.examLevel, ExamLevel.cet4);
+      expect(
+        resolved.summary.sharedReadingFrom,
+        const PaperId('shared_cet4_source'),
+      );
+    });
+
+    test('rejects path-unsafe ids in META and in the index', () {
+      for (final String badId in <String>[
+        'bad:id',
+        'bad/id',
+        r'bad\id',
+      ]) {
+        final String raw = '''
+=== META ===
+id: $badId
+title: Bad
+session: 2020.09
+set: 1
+format: modern
+listening_mode: none
+''';
+        expect(
+          () => PaperCorpusParser.parsePaper(raw),
+          throwsFormatException,
+          reason: 'META id $badId must be rejected',
+        );
+      }
+
+      const String badIndex = '''
+[
+  {
+    "id": "bad:index",
+    "title": "Bad",
+    "session": "2020.09",
+    "set": 1,
+    "listening_mode": "none"
+  }
+]
+''';
+      expect(
+        () => PaperCorpusParser.parseIndex(badIndex),
+        throwsFormatException,
+      );
+    });
+  });
+
+  group('AiGradeParser schema support', () {
+    const ReportScope mockScope = ReportScope(
+      isStrictMock: true,
+      sections: ReportScope.allSections,
+      readingSubTypes: ReportScope.allReadingSubTypes,
+    );
+
+    const String cet6Block = '''
+```cet6-ai-grade
+{
+  "schema": "cet6-ai-grade",
+  "version": 1,
+  "writing_15": 12,
+  "writing_feedback": "论证充分。",
+  "translation_15": 10,
+  "translation_feedback": "漏译一处。",
+  "confidence": "high"
+}
+```''';
+
+    test('accepts a CET-6 schema block', () {
+      final AiGradeParseResult result =
+          AiGradeParser.parse(cet6Block, scope: mockScope);
+      final AiGradeAccepted accepted = result as AiGradeAccepted;
+      expect(accepted.grade.writing15, 12);
+      expect(accepted.grade.translation15, 10);
+      expect(accepted.grade.confidence, AiConfidence.high);
+    });
+
+    test('still accepts the CET-4 schema block', () {
+      const String cet4Block = '''
+```cet4-ai-grade
+{
+  "schema": "cet4-ai-grade",
+  "version": 1,
+  "writing_15": 11,
+  "writing_feedback": "结构完整。",
+  "translation_15": 9,
+  "translation_feedback": "两处搭配不准。"
+}
+```''';
+      final AiGradeAccepted accepted =
+          AiGradeParser.parse(cet4Block, scope: mockScope) as AiGradeAccepted;
+      expect(accepted.grade.writing15, 11);
+    });
+
+    test('ignores an unknown schema instead of scoring it', () {
+      const String cet5Block = '''
+```cet5-ai-grade
+{
+  "schema": "cet5-ai-grade",
+  "version": 1,
+  "writing_15": 12,
+  "writing_feedback": "x",
+  "translation_15": 10,
+  "translation_feedback": "y"
+}
+```''';
+      final AiGradeRejected rejected =
+          AiGradeParser.parse(cet5Block, scope: mockScope) as AiGradeRejected;
+      expect(rejected.reason, AiGradeRejection.blockMissing);
+    });
+
+    test('reports malformed CET-6 JSON as invalid', () {
+      const String malformed = '''
+```cet6-ai-grade
+{"schema": "cet6-ai-grade", "version": 1,
+```
+''';
+      final AiGradeRejected rejected =
+          AiGradeParser.parse(malformed, scope: mockScope) as AiGradeRejected;
+      expect(rejected.reason, AiGradeRejection.invalidJson);
+    });
+
+    test('reads an unclosed CET-6 code block at the end of the reply', () {
+      const String unclosed = '''
+Here is the grade.
+```cet6-ai-grade
+{
+  "schema": "cet6-ai-grade",
+  "version": 1,
+  "writing_15": 13,
+  "writing_feedback": "清楚。",
+  "translation_15": 11,
+  "translation_feedback": "准确。"
+}''';
+      final AiGradeAccepted accepted =
+          AiGradeParser.parse(unclosed, scope: mockScope) as AiGradeAccepted;
+      expect(accepted.grade.writing15, 13);
     });
   });
 }
