@@ -61,9 +61,9 @@ def split_major_parts_v2(lines: list[str]) -> dict[str, list[str]]:
 # (``pressureM)``).  The value must be lowercase so the greedy match stops at the
 # next glued capital letter instead of swallowing it.
 _CLOZE_PAIR_RE = re.compile(
-    r"(?:^|(?<=[\s\.\w]))([A-O0l1\|\]]|I)\s*[\)\）\.\,、]\s*([A-Za-z](?:(?![A-O]\s*[\)\）])[A-Za-z'’\-])*)"
+    r"(?:^|(?<=[\s\.\w]))([A-O0l1\|\]]|I)\s*[\)\）\.\,、]+\s*([A-Za-z](?:(?![A-O]\s*[\)\）])[A-Za-z'’\-])*)"
 )
-_CLOZE_BANK_LINE_RE = re.compile(r"^\s*(?:[A-O0l1\|\]]|I)\s*[\)\）\.\,、]\s*[A-Za-z]")
+_CLOZE_BANK_LINE_RE = re.compile(r"^\s*(?:[A-O0l1\|\]]|I)\s*[\)\）\.\,、]+\s*[A-Za-z]")
 _CLOZE_PAGE_NOISE_RE = re.compile(
     r"^(?:===PAGE \d+===|第\s*\d+\s*页(?:\s*共\s*\d+\s*页)?$)"
 )
@@ -111,11 +111,15 @@ def parse_cloze_v2(lines: list[str]) -> tuple[str, list[tuple[str, str]]]:
     """
     from build_corpus import normalize_cloze_blanks_text, strip_directions
 
-    cleaned = [
-        _normalize_cloze_line(l)
-        for l in strip_directions(lines)
-        if not re.match(r"^===PAGE \d+===$", l)
-    ]
+    cleaned = []
+    wb_idx = -1
+    for l in strip_directions(lines):
+        if re.match(r"^===PAGE \d+===$", l):
+            continue
+        if re.search(r"Word\s*Bank\s*[:：]", l, re.I):
+            l = re.sub(r"^.*?Word\s*Bank\s*[:：]\s*", "", l, flags=re.I)
+            wb_idx = len(cleaned)
+        cleaned.append(_normalize_cloze_line(l))
     cleaned = [
         l
         for l in cleaned
@@ -123,27 +127,40 @@ def parse_cloze_v2(lines: list[str]) -> tuple[str, list[tuple[str, str]]]:
             r"^(?:Section\s*A|Part\s*(?:III|3)|Reading\s+Comprehension)\b", l, re.I
         )
     ]
-
-    last_bank = next(
-        (i for i in range(len(cleaned) - 1, -1, -1) if _CLOZE_BANK_LINE_RE.match(cleaned[i])),
-        -1,
-    )
+    if wb_idx >= len(cleaned):
+        wb_idx = -1
 
     bank_map: dict[str, str] = {}
-    if last_bank >= 0:
-        bank_start = last_bank
-        while bank_start > 0 and (
-            _CLOZE_BANK_LINE_RE.match(cleaned[bank_start - 1])
-            or _CLOZE_PAGE_NOISE_RE.match(cleaned[bank_start - 1])
-        ):
-            bank_start -= 1
-        for line in cleaned[bank_start : last_bank + 1]:
-            if _CLOZE_PAGE_NOISE_RE.match(line):
-                continue
-            for m in _CLOZE_PAIR_RE.finditer(line):
-                bank_map.setdefault(m.group(1), m.group(2))
+    bank_start = -1
+    if wb_idx >= 0:
+        bank_lines = []
+        for line in cleaned[wb_idx:]:
+            if (re.search(r"[\u4e00-\u9fff]", line)
+                    or re.match(r"^(?:Section|Passage)\b", line, re.I)):
+                break
+            bank_lines.append(line)
+        bank_start = wb_idx
+        bank_blob = " ".join(bank_lines)
+        for m in _CLOZE_PAIR_RE.finditer(bank_blob):
+            bank_map.setdefault(m.group(1), m.group(2))
     else:
-        bank_start = -1
+        last_bank = next(
+            (i for i in range(len(cleaned) - 1, -1, -1) if _CLOZE_BANK_LINE_RE.match(cleaned[i])),
+            -1,
+        )
+        if last_bank >= 0:
+            bank_start = last_bank
+            while bank_start > 0 and (
+                _CLOZE_BANK_LINE_RE.match(cleaned[bank_start - 1])
+                or _CLOZE_PAGE_NOISE_RE.match(cleaned[bank_start - 1])
+            ):
+                bank_start -= 1
+            bank_blob = " ".join(
+                line for line in cleaned[bank_start : last_bank + 1]
+                if not _CLOZE_PAGE_NOISE_RE.match(line)
+            )
+            for m in _CLOZE_PAIR_RE.finditer(bank_blob):
+                bank_map.setdefault(m.group(1), m.group(2))
 
     passage_lines = cleaned[:bank_start] if bank_start >= 0 else cleaned
     passage = normalize_cloze_blanks_text(normalize_cloze_blanks_v2(_join_wrapped(passage_lines)))

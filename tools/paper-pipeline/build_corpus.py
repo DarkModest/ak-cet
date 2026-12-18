@@ -109,6 +109,8 @@ class PaperContent:
     shared_listening_from: str | None = None
     answer_source: str = "missing"
     warnings: list[str] = field(default_factory=list)
+    listening_omitted: bool = False
+    listening_prefer: list[int] = field(default_factory=list)
 
 
 def atomic_write_text(path: Path, text: str) -> None:
@@ -551,10 +553,10 @@ def split_major_parts(lines: list[str]) -> dict[str, list[str]]:
         ("listening", re.compile(r"^\s*Part\s*(?:II|2|Ⅱ|:U:)\s*$", re.I)),
         ("reading", re.compile(r"^\s*Part\s*(?:III|3|Ⅲ|\]\[)\s*$", re.I)),
         ("translation", re.compile(r"^\s*Part\s*(?:IV|4|Ⅳ|IN|N)\s*$", re.I)),
-        ("writing", re.compile(r"^\s*写作(?:\s*部分)?\s*[（(：:]?")),
-        ("listening", re.compile(r"^\s*听力(?:\s*部分|理解)?\s*[（(：:]?")),
-        ("reading", re.compile(r"^\s*阅读(?:\s*部分|理解)?\s*[（(：:]?")),
-        ("translation", re.compile(r"^\s*翻译(?:\s*部分)?\s*[（(：:]?")),
+        ("writing", re.compile(r"^\s*写作(?:\s*部分)?\s*(?:[（(：:]|$)")),
+        ("listening", re.compile(r"^\s*听力(?:\s*部分|理解)?\s*(?:[（(：:]|$)")),
+        ("reading", re.compile(r"^\s*阅读(?:\s*部分|理解)?\s*(?:[（(：:]|$)")),
+        ("translation", re.compile(r"^\s*翻译(?:\s*部分)?\s*(?:[（(：:]|$)")),
     ]
     _midline_listening_re = re.compile(
         r"(?:(?:[Il1\]]{1,2}\s+)?Part(?:\s*(?:II|2|Ⅱ|:U:|\]I|I\]|Il|lI|\[I))?\s+)Listening\s+Comprehension\b(?:\s*\(\s*\d*\s*minutes?\s*\))?",
@@ -771,32 +773,6 @@ def parse_listening_sections(lines: list[str]) -> dict[str, list[QuestionItem]]:
         k: [QuestionItem(num=q.num, stem=q.stem, options=dict(q.options)) for q in v]
         for k, v in secs.items()
     }
-    cleaned = strip_directions(lines)
-    chunks: dict[str, list[str]] = {"Section A": [], "Section B": [], "Section C": []}
-    cur: str | None = None
-    for s in cleaned:
-        if re.match(r"^===PAGE \d+===$", s):
-            continue
-        sm = re.match(r"^Section\s*([ABC])\b", s, re.I)
-        if sm:
-            cur = f"Section {sm.group(1).upper()}"
-            continue
-        if cur:
-            chunks[cur].append(s)
-
-    if not any(chunks.values()):
-        all_qs = parse_questions_block(cleaned, (1, 25))
-        return {
-            "Section A": [q for q in all_qs if 1 <= q.num <= 7],
-            "Section B": [q for q in all_qs if 8 <= q.num <= 15],
-            "Section C": [q for q in all_qs if 16 <= q.num <= 25],
-        }
-
-    return {
-        "Section A": parse_questions_block(chunks["Section A"], (1, 7)),
-        "Section B": parse_questions_block(chunks["Section B"], (8, 15)),
-        "Section C": parse_questions_block(chunks["Section C"], (16, 25)),
-    }
 
 
 _CLOZE_BLANK_NOISE = r"·*[_＿]+(?:[ \t·]*[_＿]+)*·*"
@@ -878,7 +854,7 @@ def normalize_cloze_blanks_text(text: str) -> str:
     # Bare numbers are blank markers unless the surrounding text names a unit,
     # a date, an age, or a range; those are numeric prose ("by 29 percent").
     text = re.sub(
-        rf"(?<![\d\[])(2[6-9]|3[0-5])(?![\d\]])(?!\s*(?:{_CLOZE_UNIT_WORDS})\b)(?!\s*(?:st|nd|rd|th)\b)(?!\s*[-–—])",
+        rf"(?<![\d\[])(2[6-9]|3[0-5])(?![\d\]])(?!\s*(?:{_CLOZE_UNIT_WORDS})\b)(?!\s*(?:st|nd|rd|th)\b)(?!\s*[-–—])(?!\s*%)",
         r"[\1]",
         text,
         flags=re.I,
@@ -1064,6 +1040,28 @@ def split_reading_sections(lines: list[str]) -> dict[str, list[str]]:
     elif not chunks["A"]:
         first_b = next((i for i, l in enumerate(lines) if re.match(r"^Section\s*[BC]\b", l, re.I)), len(lines))
         chunks["A"] = lines[:first_b]
+
+    # Marker-based re-chunk: some Word sets omit 'Section A' / the cloze
+    # Directions (e.g. 2019_12_3), so the cloze lands in Section B.  Anchor on
+    # the "Questions 26 to 35" heading and the matching-passage / careful
+    # boundaries instead.
+    q26 = next((i for i, l in enumerate(lines)
+                if re.match(r"^\s*Questions\s*26\s+to\s*35\b", l)), -1)
+    if q26 >= 0:
+        b_match = next((i for i in range(q26 + 1, len(lines))
+                        if (re.match(r"^\s*\[?A[\].、)]\s+\S", lines[i]) and len(lines[i].strip()) > 45)
+                        or re.match(r"^\s*Questions\s*36\s+to\s*45\b", lines[i])
+                        or re.match(r"^\s*Section\s*B\b", lines[i], re.I)), len(lines))
+        c_match = next((i for i in range(b_match, len(lines))
+                        if re.match(r"^\s*Passage\s+One\b", lines[i], re.I)
+                        or re.match(r"^\s*Questions\s*46\s+to\s*50\b", lines[i])
+                        or re.match(r"^\s*Section\s*C\b", lines[i], re.I)), len(lines))
+        a_text = " ".join(chunks.get("A", []))
+        if not chunks.get("A") or re.search(r"ten\s+statements", a_text, re.I):
+            chunks["A"] = lines[q26:b_match]
+            chunks["B"] = lines[b_match:c_match]
+            if c_match < len(lines):
+                chunks["C"] = lines[c_match:]
     return chunks
 
 
@@ -1073,7 +1071,18 @@ def extract_paper_from_lines(lines: list[str], has_listening_expected: bool = Tr
     content.writing = clean_writing(parts["writing"])
     content.translation = clean_translation(parts["translation"])
     if parts["listening"]:
-        content.listening = parse_listening_sections(parts["listening"])
+        l_text = "\n".join(parts["listening"])
+        # Some recent sets explicitly omit the listening part because it is
+        # shared with another set ("该套听力内容与第一套相同，...不重复显示").
+        if re.search(r"(听力内容与第[一1]套相同|不重复显示|听力试题与第\s*[一二1]\s*套)", l_text):
+            content.listening = {}
+            content.listening_omitted = True
+            cn = {"一": 1, "二": 2, "三": 3, "1": 1, "2": 2, "3": 3}
+            mm = re.search(r"与第\s*([一二三123])\s*套(?:或第\s*([一二三123])\s*套)?", l_text)
+            if mm:
+                content.listening_prefer = [cn[g] for g in mm.groups() if g]
+        else:
+            content.listening = parse_listening_sections(parts["listening"])
     r_chunks = split_reading_sections(parts["reading"])
     if r_chunks["A"]:
         content.cloze_passage, content.cloze_bank = parse_cloze(r_chunks["A"])

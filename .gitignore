@@ -6,3 +6,11 @@
 .flutter-plugins
 .flutter-plugins-dependencies
 .cache/
+
+# CET-6 exam sources & scratch (downloaded/derived, rebuilt via cet6_fetch.py)
+papers/cet6/raw/
+papers/cet6/_work/
+_ocrwd/
+
+# CET-6 audio binaries (manifest.json is tracked)
+papers/cet6/audio/*/
