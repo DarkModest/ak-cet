@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 19
-answer_source: missing
+answer_source: exam_db+koolearn+quiz_js+repo_pdf
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay that begins with the sentence "Nowadays more and more people choose to live an environmentally friendly lifestyle. You can make comments, cite examples, or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words.
@@ -252,6 +252,61 @@ D) Collaborative efforts can overcome individuals limitations in scientific inqu
 卢沟桥位于天安门广场西南15公里处，横跨永定河，是北京现存最古老的多拱石桥。卢沟桥最初建成于1192年 ，1698年重建，由 281根柱子支撑。每根柱子上都有一头石狮。这些石狮的头、背、腹部或爪子上都藏着更多的狮子。这些石狮生动逼真、千姿百态，是卢沟桥石刻艺术的精品。桥上的石狮不计其数，因而北京地区流传着"卢沟桥上的石狮子——数不清"的说法。卢沟桥不仅以其美学特征闻名于世，还被公认为石桥建筑史上的一座丰碑。
 
 === KEYS:Listening ===
-
+1: A
+2: B
+3: C
+4: A
+5: D
+6: D
+7: C
+8: D
+9: A
+10: B
+11: B
+12: C
+13: D
+14: A
+15: B
+16: A
+17: D
+18: C
+19: C
+20: B
+21: A
+22: A
+23: D
+24: D
+25: B
 
 === KEYS:Reading ===
+26: A
+27: B
+28: K
+29: H
+30: J
+31: G
+32: L
+33: I
+34: E
+35: F
+36: E
+37: B
+38: J
+39: D
+40: K
+41: F
+42: C
+43: G
+44: A
+45: H
+46: B
+47: A
+48: C
+49: D
+50: B
+51: A
+52: D
+53: A
+54: C
+55: D
+

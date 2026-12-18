@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 25
-answer_source: missing
+answer_source: exam_db+koolearn_legacy+quiz_js+repo_pdf
 shared: inherited_listening_from:2020_12_2
 
 === WRITING ===
@@ -258,6 +258,61 @@ D) Explore the cultures of species before they vanish.
 北京大兴国际机场位于天安门广场以南46公里处，于2019年9月30日投入使用。该巨型工程于2014年开工建设，高峰时工地上有4万多工人。航站楼设计紧凑，可以允许最大数量的飞机直接停靠在最靠近航站楼中心的位置，这给乘客提供了极大的方便。航站楼共有82个登机口，但乘客通过安检后，只需不到8分钟就能抵达任何一个登机口。机场的设计可确保每小时300架次起降。机场年客运量2040年将达到1亿人次，有望成为世界上最繁忙的机场。参考答案Part I Writing(见解析)Part II Listening Comprehension略Part III Reading ComprehensionSection A26. C27.O28.E29.N30.H31.K32.A33.D34.J35.BSection B36. H37.E38.B39.K40. I41.C42.J43.N44.F45.MSection C46.C47.A48.C49.A50. D51.A52.D53.B54.B55.C见解析
 
 === KEYS:Listening ===
-
+1: B
+2: A
+3: C
+4: B
+5: D
+6: D
+7: C
+8: A
+9: C
+10: D
+11: B
+12: B
+13: D
+14: A
+15: A
+16: C
+17: D
+18: C
+19: D
+20: A
+21: A
+22: C
+23: D
+24: B
+25: B
 
 === KEYS:Reading ===
+26: C
+27: O
+28: E
+29: N
+30: H
+31: K
+32: A
+33: D
+34: J
+35: B
+36: H
+37: E
+38: B
+39: K
+40: I
+41: C
+42: J
+43: N
+44: F
+45: M
+46: C
+47: A
+48: C
+49: A
+50: D
+51: A
+52: D
+53: B
+54: B
+55: C
+

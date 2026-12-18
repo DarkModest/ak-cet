@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 28
-answer_source: missing
+answer_source: exam_db+repo_pdf
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay on the importance of having a sense of social responsibility. You should write at least 150 words but no more than 200 words.
@@ -251,6 +251,61 @@ D) It keeps haunting Cascadia residents.
 牡丹花色艳丽，形象高雅，象征着和平与繁荣，因而在中国被称为"花中之王"。中国许多地方都培育和种植牡丹。千百年来，创造了许多诗歌和绘画赞美牡丹。唐代时期，牡丹在皇家园林普遍种植并被誉为国花，因而特别风行。十世纪时，洛阳古城成为牡丹栽培中心，而且这一地位一直保持到今天。现在，成千上万的国内游客蜂拥到洛阳参加一年一度的牡丹节，欣赏洛阳牡丹独特之美，同时探索九朝古都的历史。
 
 === KEYS:Listening ===
-
+1: D
+2: C
+3: B
+4: A
+5: A
+6: D
+7: D
+8: B
+9: C
+10: A
+11: A
+12: B
+13: A
+14: C
+15: D
+16: D
+17: C
+18: C
+19: D
+20: A
+21: B
+22: B
+23: C
+24: A
+25: B
 
 === KEYS:Reading ===
+26: G
+27: J
+28: E
+29: A
+30: L
+31: B
+32: O
+33: C
+34: D
+35: N
+36: G
+37: C
+38: H
+39: D
+40: B
+41: E
+42: J
+43: F
+44: I
+45: A
+46: A
+47: D
+48: B
+49: B
+50: B
+51: C
+52: A
+53: D
+54: B
+55: C
+

@@ -79,21 +79,28 @@ Independent read-only verification (two reviewer agents) checked 2019_12_3,
 2025_12_3, 2018_06_2, 2025_12_1 and 2025_06_3 against the raw sources; the
 findings above are folded in.
 
-## Answers & transcripts — status
+## Answers & transcripts — status (2026-12-18)
 
-**No content is fabricated.**  The upstream `答案解析` PDFs do contain answer
-keys and listening transcripts, but their layout is too irregular for a
-reliable automatic parse (tested: the quick-key extractor returns implausible
-all-`A` listening keys on some files).  Therefore in this pass:
+**No content is fabricated.**  Answer keys were sourced from the upstream
+`答案解析` PDFs plus at least one independent public source and checked with
+question-content alignment; only consensus answers were written.
 
-* `answer_source: missing` and the `=== KEYS:* ===` sections are empty for every
-  paper.  The keys live in the upstream `答案解析` PDFs and are a documented
-  remaining task.
-* A `=== TRANSCRIPT ===` section is emitted **only** when a clean listening
-  transcript (≥6 speaker turns, no Chinese explanation bleed) could be extracted
-  from an answer PDF; otherwise it is absent.
-
-See `completeness.md` for the per-paper truth.
+* **26/68 papers have complete dual-source keys** (listening 1–25 + reading
+  26–55), **17/68 have partial keys**, and **25/68 remain missing**.  Per-paper
+  counts and `keys_*` / `keys_skipped` flags are in `completeness.md/.json`.
+* Source families recorded in `answer_source`: `exam_db` (practice-question
+  database), `repo_pdf` (0609x/CET46-Resources official answer PDFs, including
+  OCR/summary extraction), `koolearn` / `koolearn_legacy` (新东方在线 pages),
+  `qqreader_web` (qqreader answer images OCR), `quiz_js`, `drhm_repo`,
+  `eol_web`, and `hujiang_web`.  Every written key is backed by at least two
+  independent families; `answer_source: missing` remains for papers without a
+  consensus key.
+* Where the corpus body is structurally damaged (for example missing matching
+  passage letters or shifted questions), answers are left empty instead of
+  guessing.  Skipped consensus keys are recorded in `completeness.json` flags
+  (e.g. `2025_12_3` q36/q40 matching letters absent from its passage labels).
+* **Transcripts** remain absent: no reliable dual-source transcript extraction
+  was completed, so `=== TRANSCRIPT ===` is not written.
 
 ## Rebuild
 
@@ -139,7 +146,8 @@ from `TESSERACT_CMD`, `PATH`, then `%PROGRAMFILES%\Tesseract-OCR`.
   - 2025.06 (esp. set 3): scanned PDF OCR is weak — set 3 listening options are
     empty.  Needs higher-quality re-OCR / manual repair.
   - a few 24/25 option blocks, 8-9/10 matching statements, 9/10 cloze blanks.
-* **Answers / transcripts**: still `answer_source: missing`, empty `KEYS`
-  (never fabricated).
+* **Answers / transcripts**: 26 full + 17 partial dual-source key sets written
+  (see `completeness.md`); 25 papers still `answer_source: missing`; transcripts
+  remain absent (never fabricated).
 * Source binaries (`papers/cet6/raw/`, ~185 MB) and audio are gitignored and not
   committed.

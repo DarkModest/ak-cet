@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 23
-answer_source: missing
+answer_source: exam_db+koolearn+quiz_js
 
 === WRITING ===
 
@@ -243,6 +243,59 @@ D) The culture of Silicon Valley ought not to be emulated.
 中国西北部的一.个省份 , 平均海拔3000米以上大部分地区为高山和高原，青海省得名于全国最大的咸水糊青海湖 O 青海湖被誉为"中国最美的湖泊，是最受欢迎的景点之一 ，也是摄影师和艺术家的天堂青海山川壮丽，地大物博 !石油和天然气储量丰富 ! 省内许多城市的经济在石油和天然气的带动下得到了长足发展，青海尤以水资源丰富而闻名，是中国三大河流长江、黄河和澜沧江的发源地 '在中国的水生态中发挥着重要作用六级 2021 年 6 月 31
 
 === KEYS:Listening ===
-
+1: D
+2: D
+3: B
+4: C
+5: A
+6: B
+7: C
+8: B
+9: D
+10: A
+11: C
+12: B
+13: A
+14: B
+15: C
+16: D
+17: C
+18: B
+19: D
+20: A
+21: D
+22: A
+24: C
+25: A
 
 === KEYS:Reading ===
+27: F
+28: A
+29: E
+30: G
+31: D
+32: B
+33: L
+34: J
+35: C
+36: I
+37: C
+38: K
+39: F
+40: B
+41: H
+42: A
+43: J
+44: D
+45: G
+46: A
+47: C
+48: A
+49: D
+50: D
+51: B
+52: C
+53: A
+54: B
+55: C
+

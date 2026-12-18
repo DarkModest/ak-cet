@@ -9,7 +9,7 @@ source_mode: pdf-merged
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 1
-answer_source: missing
+answer_source: exam_db+quiz_js+repo_pdf
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay that begins with the sentence "Faced with growing globalization, students realize that a deep understanding of traditional Chinese culture helps cultivate cultural confidence." You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words. [You should copy the sentence given in quotes at the beginning of your essay.]
@@ -254,6 +254,61 @@ D) It would continue because of noncooperation from the U. S.
 科技进步使中国的医疗事业得到快速发展。近年来，远程医疗使优质医疗资源惠及更多患者。医学专家可以通过视频为偏远地区患者提供咨询，指导当地医生制定并实施治疗方案。人工智能辅助诊断系统帮助医生识别患者的早期症状，提高诊断准确率。电子健康档案的普及让医生能够快速了解患者病史，避免重复检查。线上医疗咨询平台极大地方便了患者就诊。科技与医疗的深度融合更好地满足了人民的健康需求。答案速查（第1套）Part II Listening Comprehension1. B 2. C 3. A 4. D 5. A 6. C7. B 8. A 9. A 10. D 11. C 12. D13. B 14. D 15. A 16. A 17. C 18. B19. B 20. C 21. D 22. D 23. B 24. A25. CPart III Reading Comprehension26. J 27. I 28. D 29. C 30. F 31. K32. B 33. G 34. A 35. E 36. D 37. I38. F 39. K 40. B 41. H 42. L 43. E44. M 45. J 46. A 47. B 48. C 49. D50. A 51. C 52. B 53. A 54. D 55. D全真试题整理 · 仅供学习使用 | 2026年6月大学英语六级考试真题（第1套）```
 
 === KEYS:Listening ===
-
+1: B
+2: C
+3: A
+4: D
+5: A
+6: C
+7: B
+8: A
+9: A
+10: D
+11: C
+12: D
+13: B
+14: D
+15: A
+16: A
+17: C
+18: B
+19: B
+20: C
+21: D
+22: D
+23: B
+24: A
+25: C
 
 === KEYS:Reading ===
+26: J
+27: I
+28: D
+29: C
+30: F
+31: K
+32: B
+33: G
+34: A
+35: E
+36: D
+37: I
+38: F
+39: K
+40: B
+41: H
+42: L
+43: E
+44: M
+45: J
+46: A
+47: B
+48: C
+49: D
+50: A
+51: C
+52: B
+53: A
+54: D
+55: D
+

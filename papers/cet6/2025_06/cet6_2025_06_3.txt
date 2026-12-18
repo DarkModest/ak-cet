@@ -9,7 +9,7 @@ source_mode: ocr
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 6
-answer_source: missing
+answer_source: exam_db+koolearn+quiz_js
 shared: inherited_listening_from:2025_06_2
 
 === WRITING ===
@@ -250,6 +250,61 @@ D) Lacking resources to address biological problems.
 自古以来 ,中国的水资源北缺南丰 , 分布极不均衡 。 为了有效解决北方产重缺水问题 ， 中国政府实施了南水北调工程 (the South-to-North Water Diversion Project) 。 这是一项跨区域配置水资源的宏大水利工程 。 历经数十年的规划与筹备 ,工程于 2002 年开工建设 ,分为东 \. 中 \ 西三条线路 ,总长 4350 公里 ,惠及人口将超过 4 亿 。 自 2014 年通水以来 ,工程向北方调水累计已超500 亿立方米 ,为北方地区的人民提供了可靠的水资源 ,同时也极大地改善了这一地区的生态环境 ,促进了经济的可持续健康发展 。6° 8未得到监考教师指令前 ,不得翻阅该试题册sentence “As requirements for job applications are getting increasingly higher ,college students ought to be better prepared for their future career.” You canmake comments , cite examples or use your personal experiences to develop your essay.You should write at least 150 words but no more than 200 words.You should copy the sentence given in quotes at the beginning of your essay.aed准考证号 :
 
 === KEYS:Listening ===
-
+1: D
+2: B
+3: A
+4: D
+5: B
+6: C
+7: A
+8: B
+9: D
+10: C
+11: B
+12: A
+13: C
+14: A
+15: D
+16: C
+17: A
+18: D
+19: A
+20: D
+21: B
+22: C
+23: D
+24: B
+25: C
 
 === KEYS:Reading ===
+26: K
+27: B
+28: I
+29: A
+30: J
+31: C
+32: D
+33: F
+34: O
+35: E
+36: E
+37: K
+38: H
+39: A
+40: I
+41: M
+42: D
+43: L
+44: C
+45: J
+46: A
+47: C
+48: D
+49: A
+50: B
+51: B
+52: B
+53: C
+54: D
+55: B
+

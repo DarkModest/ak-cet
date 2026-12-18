@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 19
-answer_source: missing
+answer_source: exam_db+koolearn+quiz_js+repo_pdf
 shared: inherited_listening_from:2022_06_1
 
 === WRITING ===
@@ -253,6 +253,61 @@ D) Develop communication skills.
 南京长江大桥是长江上首座由中国设计、采用国产材料建造的铁路、公路两用桥，上层的 4 车道公路桥长4589米，下层的双轨道铁路桥长6772米。铁路桥连接原来的天津一浦口和上海一南京两条铁路线，使火车过江从过去一个半小时缩短为现在的2 分钟。大桥是南北交通的重要枢纽，也是南京的著名景点之一。南京长江大桥的建成标志着中国桥梁建设的一个飞跃，大大方便了长江两岸的物资交流和人员来往，对促进经济发展和改善人民生活起到了巨大作用。
 
 === KEYS:Listening ===
-
+1: A
+2: B
+3: C
+4: A
+5: D
+6: D
+7: C
+8: D
+9: A
+10: B
+11: B
+12: C
+13: D
+14: A
+15: B
+16: A
+17: D
+18: C
+19: C
+20: B
+21: A
+22: A
+23: D
+24: D
+25: B
 
 === KEYS:Reading ===
+26: G
+27: B
+28: F
+29: A
+30: N
+31: C
+32: M
+33: D
+34: L
+35: E
+36: F
+37: B
+38: H
+39: D
+40: K
+41: C
+42: G
+43: A
+44: J
+45: E
+46: B
+47: A
+48: A
+49: D
+50: B
+51: B
+52: C
+53: D
+54: C
+55: D
+

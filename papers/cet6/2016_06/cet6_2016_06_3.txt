@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 46
-answer_source: missing
+answer_source: eol_web+koolearn_legacy
 shared: inherited_listening_from:2016_06_2
 
 === WRITING ===
@@ -259,5 +259,15 @@ D) Many of its functions have changed greatly.
 
 === KEYS:Listening ===
 
-
 === KEYS:Reading ===
+36: I
+37: C
+38: L
+39: D
+40: K
+41: E
+42: G
+43: A
+44: N
+45: J
+

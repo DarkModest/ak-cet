@@ -9,7 +9,7 @@ source_mode: ocr
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 5
-answer_source: missing
+answer_source: drhm_repo+exam_db+quiz_js
 shared: inherited_listening_from:2025_06_2
 
 === WRITING ===
@@ -229,6 +229,61 @@ D) They encourage these workers to realize their aspirations.
 天宫空间站 (Tiangong Space Station) 是中国首个太空实验室 ,拥有 110 多立方米使用空间 ,可驻留三名宇航员 ,在距地球表面 400-450 公里的轨道上运行 。 天富空间站已实施 180 多个科学研究与应用项目 ,涉及空间生命科学太空医学 .空间材料科学等领域 。 天宫空间站的研究成果在我国得到了广泛应用 ,产生了显著的经济效益 。 例如 ,太空育种创造的直接经济效益高达数千亿元 。 这不仅标志中国在航天技术上取得了巨大进步 ,也表明中国为全球的太空研究和应用做出了重大贡献 。未得到监考教师指令前 ,不得翻阅该试题册 !sentence “With the increasing application of AI technology, there is a growingconcern that it may negatively impact human creativity.” You can makecomments, cite examples or use your personal experiences to develop your essay. Youshould write at least 150 words but no more than 200 words.You should copy the sentence given in quotes at the beginning of your essay.
 
 === KEYS:Listening ===
-
+1: D
+2: B
+3: A
+4: D
+5: B
+6: C
+7: A
+8: B
+9: D
+10: C
+11: B
+12: A
+13: C
+14: A
+15: D
+16: C
+17: A
+18: D
+19: A
+20: D
+21: B
+22: C
+23: D
+24: B
+25: C
 
 === KEYS:Reading ===
+26: J
+27: B
+28: L
+29: F
+30: A
+31: D
+32: C
+33: E
+34: G
+35: O
+36: G
+37: C
+38: I
+39: D
+40: A
+41: L
+42: F
+43: H
+44: B
+45: K
+46: C
+47: A
+48: B
+49: B
+50: C
+51: D
+52: A
+53: D
+54: C
+55: B
+

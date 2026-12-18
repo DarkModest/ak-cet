@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 22
-answer_source: missing
+answer_source: exam_db+koolearn+quiz_js
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay based on the graph below . You should start your essay with a brief description of the graph and comment on China's achievements in urbanization . You should write at least 150 words but no more than200 words . Degree of urbanization in China from 1980 to 2019 70% 60% .J 50% 'a 1 40% J30% 10% 1980 1985 1990 1995 2000 2005 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019
@@ -244,6 +244,59 @@ D) Unclear .
 海南是仅次于台湾的中国第二大岛，是位于中国最南端的省份o 海南岛，风景秀丽，气候宜人，阳光充足，气候多样，温泉密布,海水清澈貞大部分海滩几乎全年都是游泳和日光浴的理想场所,因而被誉为中国的四季花园和度假胜地 ,每年都吸引了大批中外游客o海南1988年建省以来，旅游业, 服务业，高新技术产业飞速发展, 是中国唯一的省级经济特区，在中央政府和全国人民的大力支持下,海南将建成中国最大的自由贸易试验区o
 
 === KEYS:Listening ===
-
+1: A
+2: B
+3: C
+4: A
+5: B
+6: D
+7: D
+8: C
+9: B
+10: C
+11: B
+12: A
+13: D
+14: C
+15: D
+17: B
+18: A
+19: D
+20: A
+21: C
+22: B
+23: C
+24: B
+25: A
 
 === KEYS:Reading ===
+26: F
+27: E
+28: I
+29: H
+30: K
+31: C
+32: B
+33: G
+34: A
+35: L
+36: F
+37: I
+38: D
+39: J
+40: C
+41: E
+42: K
+43: G
+44: B
+45: H
+46: D
+47: A
+48: B
+49: A
+50: D
+51: B
+52: C
+53: D
+55: C
+

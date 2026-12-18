@@ -9,7 +9,7 @@ source_mode: pdf-merged
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 4
-answer_source: missing
+answer_source: drhm_repo+exam_db+quiz_js+repo_pdf
 shared: inherited_listening_from:2025_12_1
 
 === WRITING ===
@@ -258,6 +258,59 @@ D) We may not awake in time to the danger digital tech poses to us.
 中文原文】节俭(frugality)是中华民族的传统美德。在中国古代，生产力低下，先人们深知劳动成果来之不易，因而秉持节俭的理念。到了物质极大丰富的今天，中国人民依然坚持节俭的生活方式，体现了理性消费的生活理念和对劳动的尊重。近年来，中国政府持续加强节约型社会的建设，倡导"光盘行动"，减少食物浪费，提倡简约低碳的生活方式，推进资源循环利用，反对过度消费。节约型社会的建设有力地推动了中国经济的高质量发展。本资源根据2025年12月六级真题（第三套）内容整理，完整保留所有原文及题目，仅用于学习交流，排版原创。题目版权归原考试机构所有，
 
 === KEYS:Listening ===
-
+1: A
+2: D
+3: C
+4: A
+5: B
+6: B
+7: D
+8: C
+9: D
+10: A
+11: C
+12: A
+13: B
+14: B
+15: D
+16: B
+17: A
+18: D
+19: C
+20: B
+21: D
+22: C
+23: A
+24: C
+25: D
 
 === KEYS:Reading ===
+26: N
+27: G
+28: F
+29: J
+30: H
+31: M
+32: E
+33: C
+34: D
+35: B
+37: I
+38: A
+39: J
+41: L
+42: F
+43: K
+44: B
+45: N
+46: B
+47: B
+48: A
+49: C
+50: C
+51: D
+52: C
+53: B
+54: A
+55: D
+

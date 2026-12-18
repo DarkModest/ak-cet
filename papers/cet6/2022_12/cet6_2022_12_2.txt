@@ -9,7 +9,7 @@ source_mode: ocr
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 17
-answer_source: missing
+answer_source: exam_db+koolearn+quiz_js
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay that begins with the sentence “In an era of information explosion, it is vitally important to develop the ability to think critically and make rational choices.” You can make statements, give reasons, or cite examples to develop your essay. You should write at least 150 words but no more than 200 words.
@@ -257,6 +257,60 @@ D) They can relate what they learn on the screen to real life situations.
 黄土高原 ( the Loess Plateau) 是中国第三大高原 ， 面积约 60 万平方公里 ， 平均海拔大的区域 。 这是大自然创造的一个奇迹 ， 在世界上也是绝无仅有的 。黄土高原是中华民族的发祥地之一 。 早在 5500 年前 ， 人们就已经在黄土高原上开始农耕 。 随着农耕业的持续发展 ， 黄土高原人口不断增加 ， 在秦汉时期就成为中国的政治和经济中心 。 如今 ， 随着西部大开发战略的实施 ， 黄土高原地区的经济得到了迅速发展 。2022 年 12 月英语六级真题第 2 套第 10 页共 10 页
 
 === KEYS:Listening ===
-
+1: A
+2: A
+3: D
+4: C
+5: C
+6: D
+7: B
+8: B
+9: A
+10: B
+11: C
+12: A
+13: C
+14: D
+15: B
+16: C
+17: A
+18: B
+19: B
+20: D
+21: A
+22: D
+24: A
+25: C
 
 === KEYS:Reading ===
+26: B
+27: D
+28: A
+29: L
+30: I
+31: J
+32: O
+33: G
+34: M
+35: E
+36: F
+37: A
+38: J
+39: C
+40: G
+41: P
+42: E
+43: M
+44: D
+45: N
+46: B
+47: B
+48: A
+49: C
+50: C
+51: D
+52: A
+53: A
+54: C
+55: D
+

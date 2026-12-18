@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 29
-answer_source: missing
+answer_source: exam_db+repo_pdf
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay on the importance of having a sense of family responsibility. You should write at least 150 words but no more than 200 words.
@@ -241,6 +241,58 @@ D) An initiator of marine sanctuaries.
 梅花位居中国十大名花之首，源于中国南方，已有三千多年的栽培历史和种植历史。隆冬时节，五颜六色的梅花不畏严寒，迎着风雪傲然绽放。在中国传统文化中，梅花象征着坚强、纯洁、高雅，激励人们不畏艰难、砥砺前行。自古以来，许多诗人和画家从梅花中获取灵感，创作了无数不朽的作品。普通大众也都喜爱梅花，春节期间常用于家庭装饰。南京市已将梅花定为市花，每年举办梅花节，成千上万的人冒着严寒到梅花山踏雪赏梅。
 
 === KEYS:Listening ===
-
+1: A
+2: B
+3: A
+4: C
+5: D
+6: B
+7: C
+8: B
+9: C
+10: D
+11: D
+12: A
+13: B
+14: C
+15: A
+16: D
+17: A
+18: B
+19: D
+20: A
+21: C
+22: C
+23: B
+24: D
+25: C
 
 === KEYS:Reading ===
+26: K
+27: C
+28: N
+30: D
+31: I
+32: H
+33: J
+34: O
+35: L
+36: C
+37: E
+38: A
+39: F
+40: M
+41: G
+42: B
+43: H
+44: D
+45: L
+46: C
+47: A
+49: D
+50: B
+51: C
+53: A
+54: D
+55: C
+

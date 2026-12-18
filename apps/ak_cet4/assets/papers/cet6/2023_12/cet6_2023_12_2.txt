@@ -9,7 +9,7 @@ source_mode: pdf-merged
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 12
-answer_source: missing
+answer_source: exam_db+qqreader_web+quiz_js
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay that begins with the sentence �Nowadays parents are increasingly aware that allowing kids more freedom to explore and learn on their own helps foster their independence and boost their confidence.�- You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words not including the sentence given).
@@ -254,6 +254,61 @@ D) People's attitude towards competition is actually culture-bound.
 随着经济与社会的发展，中国人口结构发生了显著变化，逐渐步入老龄化社会。中国老年人口将持续增加，人口老龄化趋势将更加明显。为了应对人口老龄化带来的种种挑战，国家正积极采取措施，加大对养老的支持。通过改革社会保障(social security)制度，政府不断增加社会保障经费，逐步扩大社会保障覆盖范围，使更多老年人受益。政府还鼓励各种社会团体为老年人提供服务。在政府和社会团体的共同努力下，老年人将生活得更加幸福。·2023年12月六级真题(第二套)· 18
 
 === KEYS:Listening ===
-
+1: D
+2: A
+3: D
+4: B
+5: B
+6: C
+7: A
+8: C
+9: B
+10: D
+11: D
+12: B
+13: C
+14: C
+15: A
+16: A
+17: C
+18: D
+19: B
+20: A
+21: D
+22: A
+23: B
+24: C
+25: D
 
 === KEYS:Reading ===
+26: E
+27: D
+28: B
+29: M
+30: G
+31: O
+32: C
+33: L
+34: A
+35: F
+36: F
+37: B
+38: I
+39: D
+40: G
+41: L
+42: C
+43: J
+44: E
+45: K
+46: C
+47: C
+48: D
+49: B
+50: A
+51: D
+52: D
+53: C
+54: B
+55: D
+

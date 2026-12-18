@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 26
-answer_source: missing
+answer_source: exam_db+quiz_js
 shared: inherited_listening_from:2020_09_2, inherited_reading_from:2020_09_2
 
 === WRITING ===
@@ -257,6 +257,56 @@ D) Organic farming does long-term good to the ecosystem.
 水浒传》（Water Margin）是中国文学四大经典小说之一。这部小说基于历史人物宋江及其伙伴反抗封建帝王的故事，数百年来一直深受中国读者的喜爱。毫不夸张地说，几乎每个中国人都熟悉小说中的一些主要人物。这部小说中的精彩故事在茶馆、戏剧舞台、广播电视、电影屏幕和无数家庭中反复讲述。事实上，这部小说的影响已经远远超出了国界。越来越多的外国读者也感到这部小说里的故事生动感人、趣味盎然。
 
 === KEYS:Listening ===
-
+1: A
+2: D
+3: A
+4: B
+5: B
+6: C
+7: D
+8: C
+9: A
+10: B
+11: D
+12: A
+13: D
+14: C
+15: B
+16: A
+17: D
+18: C
+19: B
+20: D
+21: A
+22: B
+23: C
+24: A
+25: C
 
 === KEYS:Reading ===
+26: C
+27: H
+28: E
+29: M
+30: L
+31: O
+32: J
+33: A
+34: I
+35: K
+36: D
+37: H
+38: E
+39: B
+40: K
+41: O
+42: G
+43: F
+44: I
+45: N
+46: C
+47: A
+48: A
+49: C
+50: B
+

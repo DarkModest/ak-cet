@@ -9,7 +9,7 @@ source_mode: ocr
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 14
-answer_source: missing
+answer_source: drhm_repo+exam_db+koolearn+quiz_js
 shared: inherited_listening_from:2023_06_2
 
 === WRITING ===
@@ -254,6 +254,59 @@ D) It is naive to laugh at someone embracing nonconformity.
 近年来 ,中国城市加快发展 , 城市人居环境得到显著改善 。 许多城市努力探索中国特色的城市高质量发展之路 ,城市功能不断完善 , 治理水平明显提高 。 中国持续开展城市生态修复和功能修补 ,全面实施城镇老旧小区改造 ,大力推进城市园林绿化 ,消除污染 ;同时大力推进城市基础设施体系化建设 ,开展房屋建筑和市政设施善查以及安全隐患排查整治 ,努力为市民创造高品质的生活环境 ,让城市更美丽更安全 、 更aE.第 6 页 / 共 6 页
 
 === KEYS:Listening ===
-
+1: D
+2: A
+3: B
+4: C
+5: C
+6: A
+7: D
+8: B
+9: D
+10: C
+11: B
+12: C
+13: B
+14: A
+15: A
+16: D
+17: B
+18: A
+19: C
+20: D
+21: B
+22: D
+23: A
+24: A
+25: C
 
 === KEYS:Reading ===
+26: L
+27: I
+28: A
+29: K
+30: D
+31: C
+32: G
+33: E
+34: H
+35: F
+36: G
+37: D
+39: H
+40: B
+42: C
+43: L
+44: E
+45: N
+46: A
+47: D
+48: A
+49: C
+50: D
+51: C
+52: D
+53: A
+54: B
+55: B
+

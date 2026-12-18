@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 10
-answer_source: missing
+answer_source: exam_db+quiz_js+repo_pdf
 
 === WRITING ===
 For this part,you are allowed 30 minutes to write an essay that begins with the sentence"Nowadays more and more college students have come to realize social practice and academic learning are equally important. "You can make comments,cite examples or use your personal experiences to develop your essay.You should write at least 150 words but no more than 200 words. You should copy the sentence given in quotes at the beginning of your essay.
@@ -223,6 +223,61 @@ D) Exercise self-discipline consciously.
 中国盛产竹子，是最早开发利用竹资源的国家。竹子在中国分布广泛，品种丰富。竹子实用性强， 用于生产和生活的许多方面，如筷子、桌椅的制作和桥梁、房屋的建造。中国人爱竹，自古以来就有无数文人以竹为主题，创作了绚丽多彩的文学和绘画作品。竹子主干(stem) 笔直，象征正直的品格。竹子具有强大的生命力和适应能力，无论环境多么恶劣，都能够顽强生存，因而寓意坚韧不拔的精神。几千年来，竹子一直被视为中华民族品格的象征。
 
 === KEYS:Listening ===
-
+1: A
+2: B
+3: D
+4: A
+5: D
+6: C
+7: D
+8: A
+9: A
+10: D
+11: B
+12: B
+13: C
+14: D
+15: C
+16: D
+17: A
+18: C
+19: C
+20: B
+21: C
+22: B
+23: B
+24: A
+25: D
 
 === KEYS:Reading ===
+26: I
+27: O
+28: H
+29: E
+30: G
+31: N
+32: A
+33: F
+34: J
+35: D
+36: D
+37: I
+38: A
+39: K
+40: H
+41: F
+42: J
+43: L
+44: G
+45: K
+46: B
+47: C
+48: A
+49: A
+50: D
+51: C
+52: D
+53: B
+54: D
+55: A
+

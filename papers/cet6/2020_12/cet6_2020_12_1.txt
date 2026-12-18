@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 24
-answer_source: missing
+answer_source: exam_db+koolearn_legacy+quiz_js+repo_pdf
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay on why students should be encouraged to develop creativity.You should write at least 150 words but no more than 200 words.
@@ -252,6 +252,59 @@ D) Study the long-term impact of climate change on food production.
 青藏铁路是世界上最高最长的高原铁路，全长1 956公里，其中有960公里在海拔4 000多米之上，是连接西藏和中国其他地区的第一条铁路。由于铁路穿越世界上最脆弱的生态系统， 在建设期间和建成后都采取了生态保护措施，以确保其成为一条"绿色铁路"。青藏铁路大大缩短了中国内地与西藏之间的旅行时间。更重要的是，它极大地促进了西藏的经济发展，改善了当地居民的生活。铁路开通后，愈来愈多的人选择乘火车前往西藏，这样还有机会欣赏沿线的美景。参考答案Part I Writing(见解析)Part II Listening ComprehensionSection A1. C2. A3. D4. A5. B6. C7. B8. DSection B9. B10. A11. C12. B13. A14. C15.DSection C16. A17. D18. A19. C20. C21. B22. D23. A24. D 25. BPart III Reading ComprehensionSection A26. A 27. E 28. J 29. N 30. G 31. M 32. B 33. L 34. H 35. OSection B36. D37. L38. E39. N40. F41. Q42. H43. C44. K45. MSection C46. B47. A48. C49. B50. C51. D52. A53. D54. C55. B见解析
 
 === KEYS:Listening ===
-
+1: C
+2: A
+3: D
+4: A
+5: B
+6: C
+7: B
+8: D
+9: B
+10: A
+11: C
+12: B
+13: A
+14: C
+15: D
+16: A
+17: D
+18: A
+19: C
+20: C
+21: B
+22: D
+23: A
+24: D
+25: B
 
 === KEYS:Reading ===
+26: A
+27: E
+28: J
+29: N
+30: G
+31: M
+32: B
+33: L
+34: H
+35: O
+36: D
+37: L
+38: E
+39: N
+40: F
+42: H
+44: K
+45: M
+46: B
+47: A
+48: C
+49: B
+50: C
+51: D
+52: A
+53: D
+54: C
+55: B
+

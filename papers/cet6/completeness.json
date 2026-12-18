@@ -30,7 +30,9 @@
     "flags": [
       "cloze_bank=1/15",
       "careful_questions=0/10"
-    ]
+    ],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2015_06_2",
@@ -62,7 +64,9 @@
     "audio_size": 16157678,
     "flags": [
       "cloze_bank=1/15"
-    ]
+    ],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2015_06_3",
@@ -94,7 +98,9 @@
     "audio_size": 15636817,
     "flags": [
       "cloze_bank=1/15"
-    ]
+    ],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2015_12_1",
@@ -128,7 +134,9 @@
       "cloze_bank=1/15",
       "match_statements=8/10",
       "careful_questions=5/10"
-    ]
+    ],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2015_12_2",
@@ -160,7 +168,9 @@
     "audio_size": 16828930,
     "flags": [
       "cloze_bank=1/15"
-    ]
+    ],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2015_12_3",
@@ -193,7 +203,9 @@
     "flags": [
       "cloze_bank=1/15",
       "careful_questions=5/10"
-    ]
+    ],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2016_06_1",
@@ -212,8 +224,8 @@
     "match_passages": 15,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "eol_web+hujiang_web+koolearn_legacy",
     "transcript": false,
     "source_mode": "docx",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -223,7 +235,12 @@
     "audio_file": "papers/cet6/audio/2016_06/cet6_2016_06_1.mp3",
     "audio_actual_dur": 1580.8,
     "audio_size": 16206360,
-    "flags": []
+    "flags": [
+      "keys_listening=15/25",
+      "keys_reading=19/30"
+    ],
+    "listening_keys_count": 15,
+    "reading_keys_count": 19
   },
   {
     "id": "cet6_2016_06_2",
@@ -255,7 +272,9 @@
     "audio_size": 14425728,
     "flags": [
       "cloze_bank=8/15"
-    ]
+    ],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2016_06_3",
@@ -274,8 +293,8 @@
     "match_passages": 15,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "eol_web+koolearn_legacy",
     "transcript": false,
     "source_mode": "docx",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -286,8 +305,12 @@
     "audio_actual_dur": 1597.8,
     "audio_size": 13345272,
     "flags": [
-      "inherited_listening_from:2016_06_2"
-    ]
+      "inherited_listening_from:2016_06_2",
+      "keys_listening=0/25",
+      "keys_reading=10/30"
+    ],
+    "listening_keys_count": 0,
+    "reading_keys_count": 10
   },
   {
     "id": "cet6_2016_12_1",
@@ -317,7 +340,9 @@
     "audio_file": "papers/cet6/audio/2016_12/cet6_2016_12_1.mp3",
     "audio_actual_dur": 1617.4,
     "audio_size": 15819648,
-    "flags": []
+    "flags": [],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2016_12_2",
@@ -347,7 +372,9 @@
     "audio_file": "papers/cet6/audio/2016_12/cet6_2016_12_2.mp3",
     "audio_actual_dur": 1675.5,
     "audio_size": 14537952,
-    "flags": []
+    "flags": [],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2016_12_3",
@@ -379,7 +406,9 @@
     "audio_size": 16136837,
     "flags": [
       "inherited_listening_from:2016_12_2"
-    ]
+    ],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2017_06_1",
@@ -409,7 +438,9 @@
     "audio_file": "papers/cet6/audio/2017_06/cet6_2017_06_1.mp3",
     "audio_actual_dur": 1608.1,
     "audio_size": 12774504,
-    "flags": []
+    "flags": [],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2017_06_2",
@@ -441,7 +472,9 @@
     "audio_size": 12949464,
     "flags": [
       "listening_opts_complete=24/25"
-    ]
+    ],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2017_06_3",
@@ -474,7 +507,9 @@
     "flags": [
       "listening_opts_complete=24/25",
       "inherited_listening_from:2017_06_2"
-    ]
+    ],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2017_12_1",
@@ -504,7 +539,9 @@
     "audio_file": "papers/cet6/audio/2017_12/cet6_2017_12_1.mp3",
     "audio_actual_dur": 1615.6,
     "audio_size": 14463432,
-    "flags": []
+    "flags": [],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2017_12_2",
@@ -534,7 +571,9 @@
     "audio_file": "papers/cet6/audio/2017_12/cet6_2017_12_2.mp3",
     "audio_actual_dur": 1638.4,
     "audio_size": 14083056,
-    "flags": []
+    "flags": [],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2017_12_3",
@@ -566,7 +605,9 @@
     "audio_size": 13756056,
     "flags": [
       "inherited_listening_from:2017_12_2"
-    ]
+    ],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2018_06_1",
@@ -598,7 +639,9 @@
     "audio_size": 12838128,
     "flags": [
       "listening_opts_complete=24/25"
-    ]
+    ],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2018_06_2",
@@ -628,7 +671,9 @@
     "audio_file": "papers/cet6/audio/2018_06/cet6_2018_06_2.mp3",
     "audio_actual_dur": 1666.0,
     "audio_size": 11199312,
-    "flags": []
+    "flags": [],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2018_06_3",
@@ -660,7 +705,9 @@
     "audio_size": 11199312,
     "flags": [
       "inherited_listening_from:2018_06_2"
-    ]
+    ],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2018_12_1",
@@ -690,7 +737,9 @@
     "audio_file": "papers/cet6/audio/2018_12/cet6_2018_12_1.mp3",
     "audio_actual_dur": 1616.4,
     "audio_size": 16061448,
-    "flags": []
+    "flags": [],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2018_12_2",
@@ -720,7 +769,9 @@
     "audio_file": "papers/cet6/audio/2018_12/cet6_2018_12_2.mp3",
     "audio_actual_dur": 1580.5,
     "audio_size": 17298336,
-    "flags": []
+    "flags": [],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2018_12_3",
@@ -753,7 +804,9 @@
     "flags": [
       "cloze_blanks=9/10",
       "inherited_listening_from:2018_12_2"
-    ]
+    ],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2019_06_1",
@@ -783,7 +836,9 @@
     "audio_file": "papers/cet6/audio/2019_06/cet6_2019_06_1.mp3",
     "audio_actual_dur": 1653.5,
     "audio_size": 16808472,
-    "flags": []
+    "flags": [],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2019_06_2",
@@ -813,7 +868,9 @@
     "audio_file": "papers/cet6/audio/2019_06/cet6_2019_06_2.mp3",
     "audio_actual_dur": 1672.0,
     "audio_size": 15273000,
-    "flags": []
+    "flags": [],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2019_06_3",
@@ -845,7 +902,9 @@
     "audio_size": 14643509,
     "flags": [
       "inherited_listening_from:2019_06_2"
-    ]
+    ],
+    "listening_keys_count": 0,
+    "reading_keys_count": 0
   },
   {
     "id": "cet6_2019_12_1",
@@ -864,8 +923,8 @@
     "match_passages": 10,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+repo_pdf",
     "transcript": false,
     "source_mode": "docx",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -876,8 +935,12 @@
     "audio_actual_dur": 1691.8,
     "audio_size": 16003368,
     "flags": [
-      "cloze_blanks=9/10"
-    ]
+      "cloze_blanks=9/10",
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2019_12_2",
@@ -896,8 +959,8 @@
     "match_passages": 14,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+repo_pdf",
     "transcript": false,
     "source_mode": "docx",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -909,8 +972,12 @@
     "audio_size": 17063544,
     "flags": [
       "cloze_blanks=6/10",
-      "cloze_bank=1/15"
-    ]
+      "cloze_bank=1/15",
+      "keys_listening=25/25",
+      "keys_reading=27/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 27
   },
   {
     "id": "cet6_2019_12_3",
@@ -929,8 +996,8 @@
     "match_passages": 12,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+repo_pdf",
     "transcript": false,
     "source_mode": "docx",
     "audio_bvid": "BV1Zu411x7k4",
@@ -941,8 +1008,12 @@
     "audio_actual_dur": 1626.1,
     "audio_size": 16528814,
     "flags": [
-      "inherited_listening_from:2019_12_2"
-    ]
+      "inherited_listening_from:2019_12_2",
+      "keys_listening=25/25",
+      "keys_reading=29/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 29
   },
   {
     "id": "cet6_2020_07_1",
@@ -961,8 +1032,8 @@
     "match_passages": 13,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+quiz_js",
     "transcript": false,
     "source_mode": "docx",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -973,8 +1044,12 @@
     "audio_actual_dur": 1611.2,
     "audio_size": 16473723,
     "flags": [
-      "cloze_bank=14/15"
-    ]
+      "cloze_bank=14/15",
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2020_09_1",
@@ -993,8 +1068,8 @@
     "match_passages": 15,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+quiz_js",
     "transcript": false,
     "source_mode": "docx",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1004,7 +1079,12 @@
     "audio_file": "papers/cet6/audio/2020_09/cet6_2020_09_1.mp3",
     "audio_actual_dur": 1565.6,
     "audio_size": 14747208,
-    "flags": []
+    "flags": [
+      "keys_listening=25/25",
+      "keys_reading=27/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 27
   },
   {
     "id": "cet6_2020_09_2",
@@ -1023,8 +1103,8 @@
     "match_passages": 15,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+quiz_js",
     "transcript": false,
     "source_mode": "docx",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1035,8 +1115,12 @@
     "audio_actual_dur": 1565.6,
     "audio_size": 14747208,
     "flags": [
-      "inherited_listening_from:2020_09_1"
-    ]
+      "inherited_listening_from:2020_09_1",
+      "keys_listening=25/25",
+      "keys_reading=25/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 25
   },
   {
     "id": "cet6_2020_09_3",
@@ -1055,8 +1139,8 @@
     "match_passages": 15,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+quiz_js",
     "transcript": false,
     "source_mode": "docx",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1068,8 +1152,12 @@
     "audio_size": 14747208,
     "flags": [
       "inherited_listening_from:2020_09_2",
-      "inherited_reading_from:2020_09_2"
-    ]
+      "inherited_reading_from:2020_09_2",
+      "keys_listening=25/25",
+      "keys_reading=25/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 25
   },
   {
     "id": "cet6_2020_12_1",
@@ -1088,8 +1176,8 @@
     "match_passages": 15,
     "careful_questions": 9,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+koolearn_legacy+quiz_js+repo_pdf",
     "transcript": false,
     "source_mode": "docx",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1100,8 +1188,12 @@
     "audio_actual_dur": 1540.5,
     "audio_size": 13023816,
     "flags": [
-      "careful_questions=9/10"
-    ]
+      "careful_questions=9/10",
+      "keys_listening=25/25",
+      "keys_reading=28/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 28
   },
   {
     "id": "cet6_2020_12_2",
@@ -1120,8 +1212,8 @@
     "match_passages": 11,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+koolearn_legacy+quiz_js+repo_pdf",
     "transcript": false,
     "source_mode": "docx",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1131,7 +1223,12 @@
     "audio_file": "papers/cet6/audio/2020_12/cet6_2020_12_2.mp3",
     "audio_actual_dur": 1598.9,
     "audio_size": 13539456,
-    "flags": []
+    "flags": [
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2020_12_3",
@@ -1150,8 +1247,8 @@
     "match_passages": 15,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+koolearn_legacy+quiz_js+repo_pdf",
     "transcript": false,
     "source_mode": "docx",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1162,8 +1259,12 @@
     "audio_actual_dur": 1598.9,
     "audio_size": 13539456,
     "flags": [
-      "inherited_listening_from:2020_12_2"
-    ]
+      "inherited_listening_from:2020_12_2",
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2021_06_1",
@@ -1182,8 +1283,8 @@
     "match_passages": 11,
     "careful_questions": 9,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+koolearn+quiz_js",
     "transcript": false,
     "source_mode": "docx",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1197,8 +1298,12 @@
       "listening_opts_complete=24/25",
       "cloze_blanks=9/10",
       "cloze_bank=14/15",
-      "careful_questions=9/10"
-    ]
+      "careful_questions=9/10",
+      "keys_listening=24/25",
+      "keys_reading=29/30"
+    ],
+    "listening_keys_count": 24,
+    "reading_keys_count": 29
   },
   {
     "id": "cet6_2021_06_2",
@@ -1217,8 +1322,8 @@
     "match_passages": 11,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+koolearn+quiz_js",
     "transcript": false,
     "source_mode": "docx",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1231,8 +1336,12 @@
     "flags": [
       "listening_opts_complete=21/25",
       "cloze_blanks=9/10",
-      "cloze_bank=14/15"
-    ]
+      "cloze_bank=14/15",
+      "keys_listening=24/25",
+      "keys_reading=29/30"
+    ],
+    "listening_keys_count": 24,
+    "reading_keys_count": 29
   },
   {
     "id": "cet6_2021_06_3",
@@ -1251,8 +1360,8 @@
     "match_passages": 12,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+koolearn+quiz_js",
     "transcript": false,
     "source_mode": "docx",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1265,8 +1374,12 @@
     "flags": [
       "listening_opts_complete=21/25",
       "match_statements=9/10",
-      "inherited_listening_from:2021_06_2"
-    ]
+      "inherited_listening_from:2021_06_2",
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2022_06_1",
@@ -1285,8 +1398,8 @@
     "match_passages": 11,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+koolearn+quiz_js+repo_pdf",
     "transcript": false,
     "source_mode": "docx",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1296,7 +1409,12 @@
     "audio_file": "papers/cet6/audio/2022_06/cet6_2022_06_1.mp3",
     "audio_actual_dur": 1707.4,
     "audio_size": 14714274,
-    "flags": []
+    "flags": [
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2022_06_2",
@@ -1315,8 +1433,8 @@
     "match_passages": 11,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+koolearn+quiz_js+repo_pdf",
     "transcript": false,
     "source_mode": "docx",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1327,8 +1445,12 @@
     "audio_actual_dur": 1707.4,
     "audio_size": 14714274,
     "flags": [
-      "inherited_listening_from:2022_06_1"
-    ]
+      "inherited_listening_from:2022_06_1",
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2022_06_3",
@@ -1347,8 +1469,8 @@
     "match_passages": 11,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+koolearn+quiz_js+repo_pdf",
     "transcript": false,
     "source_mode": "docx",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1360,8 +1482,12 @@
     "audio_size": 14714274,
     "flags": [
       "inherited_listening_from:2022_06_2",
-      "inherited_reading_from:2022_06_2"
-    ]
+      "inherited_reading_from:2022_06_2",
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2022_09_1",
@@ -1380,8 +1506,8 @@
     "match_passages": 15,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+koolearn+quiz_js",
     "transcript": false,
     "source_mode": "pdf-merged",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1391,7 +1517,12 @@
     "audio_file": "papers/cet6/audio/2022_09/cet6_2022_09_1.mp3",
     "audio_actual_dur": 1623.7,
     "audio_size": 15529812,
-    "flags": []
+    "flags": [
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2022_12_1",
@@ -1410,8 +1541,8 @@
     "match_passages": 12,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+koolearn+quiz_js",
     "transcript": false,
     "source_mode": "ocr",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1422,8 +1553,12 @@
     "audio_actual_dur": 1636.2,
     "audio_size": 18092338,
     "flags": [
-      "cloze_blanks=9/10"
-    ]
+      "cloze_blanks=9/10",
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2022_12_2",
@@ -1442,8 +1577,8 @@
     "match_passages": 15,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+koolearn+quiz_js",
     "transcript": false,
     "source_mode": "ocr",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1453,7 +1588,12 @@
     "audio_file": "papers/cet6/audio/2022_12/cet6_2022_12_2.mp3",
     "audio_actual_dur": 1586.5,
     "audio_size": 14640398,
-    "flags": []
+    "flags": [
+      "keys_listening=24/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 24,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2022_12_3",
@@ -1472,8 +1612,8 @@
     "match_passages": 14,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+koolearn+quiz_js",
     "transcript": false,
     "source_mode": "ocr",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1484,8 +1624,13 @@
     "audio_actual_dur": 1586.5,
     "audio_size": 14640398,
     "flags": [
-      "inherited_listening_from:2022_12_2"
-    ]
+      "inherited_listening_from:2022_12_2",
+      "keys_listening=25/25",
+      "keys_reading=29/30",
+      "keys_skipped=q36:E"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 29
   },
   {
     "id": "cet6_2023_06_1",
@@ -1504,8 +1649,8 @@
     "match_passages": 13,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "drhm_repo+exam_db+koolearn+quiz_js",
     "transcript": false,
     "source_mode": "ocr",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1517,8 +1662,12 @@
     "audio_size": 19433785,
     "flags": [
       "listening_opts_complete=24/25",
-      "match_statements=9/10"
-    ]
+      "match_statements=9/10",
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2023_06_2",
@@ -1537,8 +1686,8 @@
     "match_passages": 9,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "drhm_repo+exam_db+koolearn+quiz_js",
     "transcript": false,
     "source_mode": "ocr",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1548,7 +1697,13 @@
     "audio_file": "papers/cet6/audio/2023_06/cet6_2023_06_2.mp3",
     "audio_actual_dur": 1652.9,
     "audio_size": 17935964,
-    "flags": []
+    "flags": [
+      "keys_listening=25/25",
+      "keys_reading=29/30",
+      "keys_skipped=q42:I"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 29
   },
   {
     "id": "cet6_2023_06_3",
@@ -1567,8 +1722,8 @@
     "match_passages": 12,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "drhm_repo+exam_db+koolearn+quiz_js",
     "transcript": false,
     "source_mode": "ocr",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1579,8 +1734,13 @@
     "audio_actual_dur": 1652.9,
     "audio_size": 17935964,
     "flags": [
-      "inherited_listening_from:2023_06_2"
-    ]
+      "inherited_listening_from:2023_06_2",
+      "keys_listening=25/25",
+      "keys_reading=28/30",
+      "keys_skipped=q38:J;q41:I"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 28
   },
   {
     "id": "cet6_2023_12_1",
@@ -1599,8 +1759,8 @@
     "match_passages": 11,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "drhm_repo+exam_db+quiz_js",
     "transcript": false,
     "source_mode": "pdf-merged",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1610,7 +1770,12 @@
     "audio_file": "papers/cet6/audio/2023_12/cet6_2023_12_1.mp3",
     "audio_actual_dur": 1593.7,
     "audio_size": 17017076,
-    "flags": []
+    "flags": [
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2023_12_2",
@@ -1629,8 +1794,8 @@
     "match_passages": 13,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+qqreader_web+quiz_js",
     "transcript": false,
     "source_mode": "pdf-merged",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1640,7 +1805,12 @@
     "audio_file": "papers/cet6/audio/2023_12/cet6_2023_12_2.mp3",
     "audio_actual_dur": 1574.9,
     "audio_size": 14477249,
-    "flags": []
+    "flags": [
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2023_12_3",
@@ -1659,8 +1829,8 @@
     "match_passages": 12,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "drhm_repo+exam_db+quiz_js",
     "transcript": false,
     "source_mode": "pdf-merged",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1671,8 +1841,12 @@
     "audio_actual_dur": 1574.9,
     "audio_size": 14477249,
     "flags": [
-      "inherited_listening_from:2023_12_2"
-    ]
+      "inherited_listening_from:2023_12_2",
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2024_06_1",
@@ -1691,8 +1865,8 @@
     "match_passages": 15,
     "careful_questions": 7,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "drhm_repo+exam_db+quiz_js+repo_pdf",
     "transcript": false,
     "source_mode": "docx",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1704,8 +1878,12 @@
     "audio_size": 13791512,
     "flags": [
       "match_statements=9/10",
-      "careful_questions=7/10"
-    ]
+      "careful_questions=7/10",
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2024_06_2",
@@ -1724,8 +1902,8 @@
     "match_passages": 12,
     "careful_questions": 6,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+quiz_js+repo_pdf",
     "transcript": false,
     "source_mode": "docx",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1738,8 +1916,12 @@
     "flags": [
       "cloze_bank=6/15",
       "match_statements=9/10",
-      "careful_questions=6/10"
-    ]
+      "careful_questions=6/10",
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2024_06_3",
@@ -1758,8 +1940,8 @@
     "match_passages": 14,
     "careful_questions": 6,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "drhm_repo+exam_db+quiz_js",
     "transcript": false,
     "source_mode": "docx",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1772,8 +1954,12 @@
     "flags": [
       "match_statements=8/10",
       "careful_questions=6/10",
-      "inherited_listening_from:2024_06_1"
-    ]
+      "inherited_listening_from:2024_06_1",
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2024_12_1",
@@ -1792,8 +1978,8 @@
     "match_passages": 14,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+quiz_js",
     "transcript": false,
     "source_mode": "pdf-merged",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1803,7 +1989,12 @@
     "audio_file": "papers/cet6/audio/2024_12/cet6_2024_12_1.mp3",
     "audio_actual_dur": 1664.5,
     "audio_size": 14645905,
-    "flags": []
+    "flags": [
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2024_12_2",
@@ -1822,8 +2013,8 @@
     "match_passages": 13,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+quiz_js",
     "transcript": false,
     "source_mode": "pdf-merged",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1833,7 +2024,13 @@
     "audio_file": "papers/cet6/audio/2024_12/cet6_2024_12_2.mp3",
     "audio_actual_dur": 1696.2,
     "audio_size": 15651112,
-    "flags": []
+    "flags": [
+      "keys_listening=25/25",
+      "keys_reading=29/30",
+      "keys_skipped=q39:B"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 29
   },
   {
     "id": "cet6_2024_12_3",
@@ -1852,8 +2049,8 @@
     "match_passages": 13,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "drhm_repo+exam_db+quiz_js",
     "transcript": false,
     "source_mode": "pdf-merged",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1864,8 +2061,12 @@
     "audio_actual_dur": 1696.2,
     "audio_size": 15651112,
     "flags": [
-      "inherited_listening_from:2024_12_2"
-    ]
+      "inherited_listening_from:2024_12_2",
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2025_06_1",
@@ -1884,8 +2085,8 @@
     "match_passages": 14,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "drhm_repo+exam_db+quiz_js",
     "transcript": false,
     "source_mode": "ocr",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1898,8 +2099,12 @@
     "flags": [
       "listening_opts_complete=24/25",
       "cloze_bank=7/15",
-      "inherited_listening_from:2025_06_2"
-    ]
+      "inherited_listening_from:2025_06_2",
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2025_06_2",
@@ -1918,8 +2123,8 @@
     "match_passages": 12,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+quiz_js",
     "transcript": false,
     "source_mode": "ocr",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1930,8 +2135,13 @@
     "audio_actual_dur": 1566.0,
     "audio_size": 14565168,
     "flags": [
-      "listening_opts_complete=24/25"
-    ]
+      "listening_opts_complete=24/25",
+      "keys_listening=25/25",
+      "keys_reading=27/30",
+      "keys_skipped=q42:O;q44:G;q45:N"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 27
   },
   {
     "id": "cet6_2025_06_3",
@@ -1950,8 +2160,8 @@
     "match_passages": 15,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+koolearn+quiz_js",
     "transcript": false,
     "source_mode": "ocr",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1963,8 +2173,12 @@
     "audio_size": 14565168,
     "flags": [
       "listening_opts_complete=24/25",
-      "inherited_listening_from:2025_06_2"
-    ]
+      "inherited_listening_from:2025_06_2",
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2025_12_1",
@@ -1983,8 +2197,8 @@
     "match_passages": 15,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "drhm_repo+exam_db+quiz_js+repo_pdf",
     "transcript": false,
     "source_mode": "pdf-merged",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1994,7 +2208,12 @@
     "audio_file": "papers/cet6/audio/2025_12/cet6_2025_12_1.mp3",
     "audio_actual_dur": 1541.7,
     "audio_size": 15672552,
-    "flags": []
+    "flags": [
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2025_12_2",
@@ -2013,8 +2232,8 @@
     "match_passages": 15,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "drhm_repo+exam_db+qqreader_web+quiz_js+repo_pdf",
     "transcript": false,
     "source_mode": "pdf-merged",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -2024,7 +2243,12 @@
     "audio_file": "papers/cet6/audio/2025_12/cet6_2025_12_2.mp3",
     "audio_actual_dur": 1554.3,
     "audio_size": 14102295,
-    "flags": []
+    "flags": [
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2025_12_3",
@@ -2043,8 +2267,8 @@
     "match_passages": 15,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "drhm_repo+exam_db+quiz_js+repo_pdf",
     "transcript": false,
     "source_mode": "pdf-merged",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -2055,8 +2279,13 @@
     "audio_actual_dur": 1554.3,
     "audio_size": 14102295,
     "flags": [
-      "inherited_listening_from:2025_12_1"
-    ]
+      "inherited_listening_from:2025_12_1",
+      "keys_listening=25/25",
+      "keys_reading=28/30",
+      "keys_skipped=q36:Q;q40:R"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 28
   },
   {
     "id": "cet6_2026_06_1",
@@ -2075,8 +2304,8 @@
     "match_passages": 13,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+quiz_js+repo_pdf",
     "transcript": false,
     "source_mode": "pdf-merged",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -2086,7 +2315,12 @@
     "audio_file": "papers/cet6/audio/2026_06/cet6_2026_06_1.mp3",
     "audio_actual_dur": 1548.5,
     "audio_size": 17142141,
-    "flags": []
+    "flags": [
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2026_06_2",
@@ -2105,8 +2339,8 @@
     "match_passages": 13,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+quiz_js+repo_pdf",
     "transcript": false,
     "source_mode": "pdf-merged",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -2116,7 +2350,12 @@
     "audio_file": "papers/cet6/audio/2026_06/cet6_2026_06_2.mp3",
     "audio_actual_dur": 1568.9,
     "audio_size": 15985250,
-    "flags": []
+    "flags": [
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2026_06_3",
@@ -2135,8 +2374,8 @@
     "match_passages": 15,
     "careful_questions": 10,
     "translation": true,
-    "answers": false,
-    "answer_source": "missing",
+    "answers": true,
+    "answer_source": "exam_db+qqreader_web+quiz_js+repo_pdf",
     "transcript": false,
     "source_mode": "pdf-merged",
     "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -2147,7 +2386,11 @@
     "audio_actual_dur": 1568.9,
     "audio_size": 15985250,
     "flags": [
-      "inherited_listening_from:2026_06_2"
-    ]
+      "inherited_listening_from:2026_06_2",
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30
   }
 ]

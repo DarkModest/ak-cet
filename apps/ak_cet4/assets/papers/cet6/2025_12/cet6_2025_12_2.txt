@@ -9,7 +9,7 @@ source_mode: pdf-merged
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 4
-answer_source: missing
+answer_source: drhm_repo+exam_db+qqreader_web+quiz_js+repo_pdf
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay that begins with the sentence "While striving for the Chinese Dream, young people enjoy more opportunities to realize their self-worth." You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words. You should copy the sentence given in quotes at the beginning of your essay. ✍️ 写作提示：文章需以指定句子开头，可从教育机会、职业发展、科技创新、文化自信等 角度论述青年如何在中国梦进程中实现自我价值。
@@ -257,6 +257,61 @@ D) Explain their chosen way of handling the situation.
 中文原文】中华民族崇尚自强自立的精神，这一精神深植于中国文化之中，是民族生存与发展的重要支撑。改革开放以来，中国在自强自立的征程上，持续加大科研投入，在信息技术、人工智能、航天工程等领域不断取得新突破。5G网络覆盖全国，远程医疗发展迅速，电子支付的使用全球领先，嫦娥探月工程展现了航天领域引人注目的发展。自强自立精神成为推动国家现代化进程的强大动力，激励着中国人民为实现民族复兴(rejuvenation)的中国梦不断奋进。本资源根据2025年12月六级真题（第二套）内容整理，完整保留所有原文及题目，仅用于学习交流，排版原创。题目版权归原考试机构所有，无商业用途。
 
 === KEYS:Listening ===
-
+1: B
+2: A
+3: C
+4: D
+5: A
+6: B
+7: D
+8: C
+9: B
+10: C
+11: A
+12: C
+13: A
+14: C
+15: D
+16: C
+17: B
+18: D
+19: D
+20: A
+21: C
+22: C
+23: A
+24: D
+25: B
 
 === KEYS:Reading ===
+26: I
+27: B
+28: M
+29: C
+30: K
+31: A
+32: D
+33: F
+34: J
+35: O
+36: F
+37: K
+38: J
+39: E
+40: M
+41: I
+42: O
+43: C
+44: N
+45: H
+46: A
+47: B
+48: C
+49: B
+50: C
+51: D
+52: B
+53: D
+54: A
+55: C
+

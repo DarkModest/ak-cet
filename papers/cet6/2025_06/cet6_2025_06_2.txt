@@ -9,7 +9,7 @@ source_mode: ocr
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 6
-answer_source: missing
+answer_source: exam_db+quiz_js
 
 === WRITING ===
 
@@ -242,6 +242,58 @@ D) Happiness depends on sustainable economic growth. What does philosopher. Juli
 具有得天独厚的地理位置 ,拥有完善的交通基础设施和丰富的产业资源 。 大湾区是中国开放程度最高经济活力最强的区域之一 ,在国家经济发展中具有重要的战略地位 。 大湾区不仅将建成充满活力的世界级城市群和具有全球影响力的国际科技创新中心 , 还将打造成适合工作购物旅游的优质生活Fl随着改革开放的不断深入 ,大湾区的建设将进一步推动区域经济发展 。 到 2035 年 ,大湾区将实现成为国际一流湾区的目标 。" 12sentence “As social media is used more and more extensively , there is a growingawareness of the importance of using it properly and responsibly.” You canmake comments , cite examples or use your personal experiences to develop your essay.You should write at least 150 words but no more than 200 words.You should copy the sentence given in quotes at the beginning of your essay.
 
 === KEYS:Listening ===
-
+1: D
+2: B
+3: A
+4: D
+5: B
+6: C
+7: A
+8: B
+9: D
+10: C
+11: B
+12: A
+13: C
+14: A
+15: D
+16: C
+17: A
+18: D
+19: A
+20: D
+21: B
+22: C
+23: D
+24: B
+25: C
 
 === KEYS:Reading ===
+26: B
+27: E
+28: F
+29: A
+30: I
+31: D
+32: C
+33: G
+34: L
+35: N
+36: C
+37: H
+38: B
+39: I
+40: M
+41: E
+43: L
+46: C
+47: A
+48: A
+49: D
+50: B
+51: A
+52: C
+53: B
+54: D
+55: B
+

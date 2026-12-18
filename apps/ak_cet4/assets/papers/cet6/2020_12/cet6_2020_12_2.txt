@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 25
-answer_source: missing
+answer_source: exam_db+koolearn_legacy+quiz_js+repo_pdf
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay on why students should be encouraged to effective communication skills. You should write at least 150 words but no more than 200 words.
@@ -252,6 +252,61 @@ D) Awaiting something magical to happen.
 港珠澳大桥(Hong Kong-Zhuhai-Macau Bridge)全长55公里，是我国一项不同寻常的工程壮举。大桥将三个城市连接起来，是世界上最长的跨海桥梁和隧道系统。大桥将三个城市之间的旅行时间从3小时缩短到30分钟。这座跨度巨大的钢筋混凝土大桥充分证明中国有能力建造创纪录的巨型建筑。它将助推区域一体化，促进经济增长。大桥是中国发展自己的大湾区总体规划的关键。中国希望将大湾区建成在技术创新和经济繁荣上能与旧金山、纽约和东京的湾区相媲美的地区。参考答案Part I Writing(见解析)Part II Listening ComprehensionSection A1. B2. A3.C4. B5. D6. D7. C8. ASection B9. C10. D11. B12. B13. D14. A15. ASection C16. C17. D18. C19. D20. A21. A22. C23. D24. B 25. BPart III Reading ComprehensionSection A26. N27.I28.F29.J30.G31.D32.B33.H34.M35.ESection B36. E37.I38.C39.K40.D41.G42.A43.F44.I45.BSection C46. B47.C48.B49.D50.A51.C52.D53.A54.B55.C见解析
 
 === KEYS:Listening ===
-
+1: B
+2: A
+3: C
+4: B
+5: D
+6: D
+7: C
+8: A
+9: C
+10: D
+11: B
+12: B
+13: D
+14: A
+15: A
+16: C
+17: D
+18: C
+19: D
+20: A
+21: A
+22: C
+23: D
+24: B
+25: B
 
 === KEYS:Reading ===
+26: N
+27: I
+28: F
+29: J
+30: G
+31: D
+32: B
+33: H
+34: M
+35: E
+36: E
+37: I
+38: C
+39: K
+40: D
+41: G
+42: A
+43: F
+44: I
+45: B
+46: B
+47: C
+48: B
+49: D
+50: A
+51: C
+52: D
+53: A
+54: B
+55: C
+

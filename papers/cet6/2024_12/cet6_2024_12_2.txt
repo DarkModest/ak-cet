@@ -9,7 +9,7 @@ source_mode: pdf-merged
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 8
-answer_source: missing
+answer_source: exam_db+quiz_js
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay that begins with the sentence "Nowadays, more and more students have realized the importance of self-discipline in their personal growth." You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words. You should copy the sentence given in quotes at the beginning of your essay.
@@ -254,6 +254,60 @@ D) Their creators interpret the universal principle of beauty each in their pref
 洋山港（Yangshan Port）是上海航运中心的重要组成部分，是中国第一个深水港，也是世界上规模最大的深水港之一。经过近20 年的发展，洋山港已实现高度自动化。数字技术和人工智能的使用大大减少了用工成本和碳排放。自主研发的码头管理系统可以在百公里之外对大型设备进行远程操控。洋山港看上去一片繁忙，现场却见不到人工操作，而且能够24 小时不间断运作。洋山港将不断发展，为把上海建成一个全球航运中心做出更大贡献。2024 年12 月英语六级真题第2 套第9 页，共9 页
 
 === KEYS:Listening ===
-
+1: A
+2: C
+3: A
+4: B
+5: D
+6: C
+7: D
+8: B
+9: A
+10: B
+11: B
+12: D
+13: C
+14: C
+15: A
+16: D
+17: C
+18: B
+19: A
+20: C
+21: B
+22: A
+23: D
+24: D
+25: A
 
 === KEYS:Reading ===
+26: L
+27: A
+28: F
+29: G
+30: N
+31: H
+32: D
+33: O
+34: M
+35: I
+36: E
+37: K
+38: G
+40: H
+41: M
+42: F
+43: N
+44: D
+45: J
+46: A
+47: B
+48: D
+49: A
+50: D
+51: A
+52: C
+53: D
+54: B
+55: C
+

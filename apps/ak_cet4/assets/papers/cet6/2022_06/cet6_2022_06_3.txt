@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 19
-answer_source: missing
+answer_source: exam_db+koolearn+quiz_js+repo_pdf
 shared: inherited_listening_from:2022_06_2, inherited_reading_from:2022_06_2
 
 === WRITING ===
@@ -253,6 +253,61 @@ D) Develop communication skills.
 赵州桥建于隋朝，公元 605年左右，长 50.82米 ，宽 9 .6米 ，跨度 37.37米 。天才建筑师李春设计并监督了桥的建设。赵州桥结构新颖、造型优美。桥有一个大拱，在大拱的两端有两个小拱，帮助排泄洪水、减轻桥梁重量并节省石材。建成以来，该桥经受了多次洪水和地震，但其主体结构仍然完好无损，至今仍在使用。赵州桥是世界桥梁建筑史上的一次创举，是中国古代文明史上的一项杰出成就。类似设计的桥梁直到 14世纪才在欧洲出现，比赵州桥晚了 7 0 0多年。
 
 === KEYS:Listening ===
-
+1: A
+2: B
+3: C
+4: A
+5: D
+6: D
+7: C
+8: D
+9: A
+10: B
+11: B
+12: C
+13: D
+14: A
+15: B
+16: A
+17: D
+18: C
+19: C
+20: B
+21: A
+22: A
+23: D
+24: D
+25: B
 
 === KEYS:Reading ===
+26: G
+27: B
+28: F
+29: A
+30: N
+31: C
+32: M
+33: D
+34: L
+35: E
+36: F
+37: B
+38: H
+39: D
+40: K
+41: C
+42: G
+43: A
+44: J
+45: E
+46: B
+47: A
+48: A
+49: D
+50: B
+51: B
+52: C
+53: D
+54: C
+55: D
+

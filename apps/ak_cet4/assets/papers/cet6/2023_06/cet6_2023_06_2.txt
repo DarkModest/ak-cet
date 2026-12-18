@@ -9,7 +9,7 @@ source_mode: ocr
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 14
-answer_source: missing
+answer_source: drhm_repo+exam_db+koolearn+quiz_js
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay that begins with the sentence “When faced with differing opinions , we should try to reach agreement through friendly discussion and reasonable argument.” You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words.
@@ -250,6 +250,60 @@ D) They may become counterproductive in the long run.
 随着中国经济的快速发展和人们生活水平的稳步提高 ,城市居民对环境和生活品质的要求越来越高 。中国地方政府更加注重公共设施的建设和改进 ,以更好地满足人们的需求 。 通过兴建新的广场公园和公共绿地或对原有公共场地重新加以规划改造 ,许多城市为市民提供了更多休闲和社交的场所 。 如今 , 政府出资购置的健身器械和铺设的健身步道在不少城市随处可见 , 既明显改善了市民户外活动的条件 , 又使城市更加美丽 。第 8 页 / 共 8 页
 
 === KEYS:Listening ===
-
+1: D
+2: A
+3: B
+4: C
+5: C
+6: A
+7: D
+8: B
+9: D
+10: C
+11: B
+12: C
+13: B
+14: A
+15: A
+16: D
+17: B
+18: A
+19: C
+20: D
+21: B
+22: D
+23: A
+24: A
+25: C
 
 === KEYS:Reading ===
+26: H
+27: I
+28: J
+29: A
+30: K
+31: M
+32: G
+33: N
+34: E
+35: B
+36: E
+37: A
+38: F
+39: C
+40: H
+41: B
+43: E
+44: K
+45: G
+46: A
+47: B
+48: A
+49: A
+50: D
+51: A
+52: D
+53: B
+54: D
+55: C
+

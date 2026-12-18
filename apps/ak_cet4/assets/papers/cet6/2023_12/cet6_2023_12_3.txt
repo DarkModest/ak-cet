@@ -9,7 +9,7 @@ source_mode: pdf-merged
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 12
-answer_source: missing
+answer_source: drhm_repo+exam_db+quiz_js
 shared: inherited_listening_from:2023_12_2
 
 === WRITING ===
@@ -254,6 +254,61 @@ D) There would be more people appreciating spiders' splendour.
 近年来，中国老龄人口持续增长。中国政府正采取各种措施，推进养老服务体系建设，使老年人晚年生活健康幸福。全国兴建了各类养老服务机构。为了提升养老机构的服务质量，政府颁布了一系列标准，加强对养老机构的监管。许多城市为方便老年人用餐，开设了社区食堂，为他们提供价格实惠的饭菜。行动不便的老年人还能享受上门送餐服务。同时，中国还在积极探索居家和社区养老等其他养老模式，以确保所有老年人老有所养。·2023年12月六级真题(第三套)·
 
 === KEYS:Listening ===
-
+1: D
+2: A
+3: D
+4: B
+5: B
+6: C
+7: A
+8: C
+9: B
+10: D
+11: D
+12: B
+13: C
+14: C
+15: A
+16: A
+17: C
+18: D
+19: B
+20: A
+21: D
+22: A
+23: B
+24: C
+25: D
 
 === KEYS:Reading ===
+26: G
+27: M
+28: A
+29: F
+30: E
+31: B
+32: I
+33: K
+34: D
+35: C
+36: D
+37: F
+38: A
+39: K
+40: E
+41: I
+42: C
+43: G
+44: B
+45: H
+46: D
+47: A
+48: B
+49: A
+50: C
+51: A
+52: B
+53: C
+54: B
+55: D
+

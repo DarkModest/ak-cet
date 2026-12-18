@@ -9,7 +9,7 @@ source_mode: pdf-merged
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 7
-answer_source: missing
+answer_source: exam_db+quiz_js
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay that begins with the sentence "To increase the likelihood of success, one should set realistic goals and work persistently towards them, " You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words. You should copy the sentence given in quotes at the beginning of your essay.
@@ -255,6 +255,61 @@ D) Its root cause should be meticulously examined and analyzed.
 北斗（Beidou）卫星导航系统的成功研制是中国自改革开放以来取得的一项重大科技成就。研发人员经过不懈努力，攻克了一系列技术难题，北斗系统最终实现了全球覆盖和高精度定位，使中国成为世界上少数几个独立拥有全球卫星导航系统的国家之一。北斗系统已广泛应用于交通运输、灾害救援、天气预报、公共安全等诸多领域。北斗系统现在已经在国际上得到广泛认可，开始为越来越多的国家和地区提供优质服务。2024 年12 月英语六级真题第1 套第9 页，共9 页
 
 === KEYS:Listening ===
-
+1: D
+2: D
+3: B
+4: C
+5: A
+6: A
+7: B
+8: C
+9: D
+10: B
+11: D
+12: C
+13: B
+14: A
+15: A
+16: C
+17: B
+18: D
+19: A
+20: D
+21: B
+22: C
+23: C
+24: D
+25: A
 
 === KEYS:Reading ===
+26: O
+27: B
+28: A
+29: J
+30: L
+31: D
+32: E
+33: K
+34: N
+35: M
+36: F
+37: C
+38: G
+39: J
+40: H
+41: O
+42: D
+43: I
+44: E
+45: K
+46: B
+47: B
+48: A
+49: C
+50: D
+51: D
+52: C
+53: A
+54: C
+55: B
+

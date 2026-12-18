@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 44
-answer_source: missing
+answer_source: eol_web+hujiang_web+koolearn_legacy
 
 === WRITING ===
 For this part,you are allowed 30 minutes to write a short essay on living in the virtual world.Try to imagine what will happen when people spend more and more time in the virtual world instead of interacting in the real world.You are required to write at least l50 words but no more than 200 words.
@@ -256,6 +256,40 @@ D) To alert American workers to the urgency for adaptation.
 中国的创新正以前所未有的速度蓬勃发展：为了在科学技术上尽快赶超世界发达国家, 中国近年来大幅度增加了研究开发资金：中国的大学和研究所正在积极开展创新研究, 这些研究覆盖了从大数据到生物化学、从新能源到机器人等各类高科技领域。它们还与各地的科技园合作, 使创新成果商业化：与此同时, 无论在产品还是商业模式上, 中国企业家也在努力争做创新的先锋, 以适应国内外消费市场不断变化和增长的需求。
 
 === KEYS:Listening ===
-
+1: D
+2: A
+3: D
+4: B
+5: A
+6: B
+7: C
+8: C
+9: B
+10: A
+11: C
+12: A
+13: D
+14: D
+15: B
 
 === KEYS:Reading ===
+26: O
+27: K
+28: H
+29: J
+30: A
+31: N
+32: E
+33: M
+34: D
+35: B
+47: C
+48: C
+49: B
+50: A
+51: B
+52: D
+53: A
+54: A
+55: C
+
