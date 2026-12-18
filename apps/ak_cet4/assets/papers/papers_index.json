@@ -1,5 +1,153 @@
 [
   {
+    "id": "cet6_2015_06_1",
+    "level": "cet6",
+    "title": "2015年6月大学英语六级真题（第1套）",
+    "session": "2015.06",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "52",
+    "bili_bvid": "BV1Zu411x7k4",
+    "audio_file": "papers/cet6/audio/2015_06/cet6_2015_06_1.mp3",
+    "audio_duration_s": 1538.2,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2015_06/cet6_2015_06_1.txt",
+    "warnings": [
+      "cloze_bank=1/15",
+      "careful_questions=0/10"
+    ]
+  },
+  {
+    "id": "cet6_2015_06_2",
+    "level": "cet6",
+    "title": "2015年6月大学英语六级真题（第2套）",
+    "session": "2015.06",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "50",
+    "bili_bvid": "BV1Zu411x7k4",
+    "audio_file": "papers/cet6/audio/2015_06/cet6_2015_06_2.mp3",
+    "audio_duration_s": 1511.7,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2015_06/cet6_2015_06_2.txt",
+    "warnings": [
+      "cloze_bank=1/15"
+    ]
+  },
+  {
+    "id": "cet6_2015_06_3",
+    "level": "cet6",
+    "title": "2015年6月大学英语六级真题（第3套）",
+    "session": "2015.06",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "51",
+    "bili_bvid": "BV1Zu411x7k4",
+    "audio_file": "papers/cet6/audio/2015_06/cet6_2015_06_3.mp3",
+    "audio_duration_s": 1521.8,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2015_06/cet6_2015_06_3.txt",
+    "warnings": [
+      "cloze_bank=1/15"
+    ]
+  },
+  {
+    "id": "cet6_2015_12_1",
+    "level": "cet6",
+    "title": "2015年12月大学英语六级真题（第1套）",
+    "session": "2015.12",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "49",
+    "bili_bvid": "BV1Zu411x7k4",
+    "audio_file": "papers/cet6/audio/2015_12/cet6_2015_12_1.mp3",
+    "audio_duration_s": 1635.4,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2015_12/cet6_2015_12_1.txt",
+    "warnings": [
+      "cloze_bank=1/15",
+      "match_statements=8/10",
+      "careful_questions=5/10"
+    ]
+  },
+  {
+    "id": "cet6_2015_12_2",
+    "level": "cet6",
+    "title": "2015年12月大学英语六级真题（第2套）",
+    "session": "2015.12",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "47",
+    "bili_bvid": "BV1Zu411x7k4",
+    "audio_file": "papers/cet6/audio/2015_12/cet6_2015_12_2.mp3",
+    "audio_duration_s": 1674.4,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2015_12/cet6_2015_12_2.txt",
+    "warnings": [
+      "cloze_bank=1/15"
+    ]
+  },
+  {
+    "id": "cet6_2015_12_3",
+    "level": "cet6",
+    "title": "2015年12月大学英语六级真题（第3套）",
+    "session": "2015.12",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "48",
+    "bili_bvid": "BV1Zu411x7k4",
+    "audio_file": "papers/cet6/audio/2015_12/cet6_2015_12_3.mp3",
+    "audio_duration_s": 1633.6,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2015_12/cet6_2015_12_3.txt",
+    "warnings": [
+      "cloze_bank=1/15",
+      "careful_questions=5/10"
+    ]
+  },
+  {
     "id": "2016_06_1",
     "level": "cet4",
     "title": "2016年6月大学英语四级真题（第1套）",
@@ -16,6 +164,28 @@
     "has_ref_writing": true,
     "has_ref_translation": false,
     "path": "cet4/2016_06/2016_06_1.txt",
+    "warnings": []
+  },
+  {
+    "id": "cet6_2016_06_1",
+    "level": "cet6",
+    "title": "2016年6月大学英语六级真题（第1套）",
+    "session": "2016.06",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "44",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2016_06/cet6_2016_06_1.mp3",
+    "audio_duration_s": 1580.8,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2016_06/cet6_2016_06_1.txt",
     "warnings": []
   },
   {
@@ -38,6 +208,30 @@
     "warnings": []
   },
   {
+    "id": "cet6_2016_06_2",
+    "level": "cet6",
+    "title": "2016年6月大学英语六级真题（第2套）",
+    "session": "2016.06",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "45",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2016_06/cet6_2016_06_2.mp3",
+    "audio_duration_s": 1626.0,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2016_06/cet6_2016_06_2.txt",
+    "warnings": [
+      "cloze_bank=8/15"
+    ]
+  },
+  {
     "id": "2016_06_3",
     "level": "cet4",
     "title": "2016年6月大学英语四级真题（第3套）",
@@ -57,6 +251,30 @@
     "warnings": []
   },
   {
+    "id": "cet6_2016_06_3",
+    "level": "cet6",
+    "title": "2016年6月大学英语六级真题（第3套）",
+    "session": "2016.06",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "46",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2016_06/cet6_2016_06_3.mp3",
+    "audio_duration_s": 1597.8,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2016_06/cet6_2016_06_3.txt",
+    "warnings": [
+      "inherited_listening_from:2016_06_2"
+    ]
+  },
+  {
     "id": "2016_12_1",
     "level": "cet4",
     "title": "2016年12月大学英语四级真题（第1套）",
@@ -73,6 +291,28 @@
     "has_ref_writing": true,
     "has_ref_translation": false,
     "path": "cet4/2016_12/2016_12_1.txt",
+    "warnings": []
+  },
+  {
+    "id": "cet6_2016_12_1",
+    "level": "cet6",
+    "title": "2016年12月大学英语六级真题（第1套）",
+    "session": "2016.12",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "42",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2016_12/cet6_2016_12_1.mp3",
+    "audio_duration_s": 1617.4,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2016_12/cet6_2016_12_1.txt",
     "warnings": []
   },
   {
@@ -95,6 +335,28 @@
     "warnings": []
   },
   {
+    "id": "cet6_2016_12_2",
+    "level": "cet6",
+    "title": "2016年12月大学英语六级真题（第2套）",
+    "session": "2016.12",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "43",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2016_12/cet6_2016_12_2.mp3",
+    "audio_duration_s": 1675.5,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2016_12/cet6_2016_12_2.txt",
+    "warnings": []
+  },
+  {
     "id": "2016_12_3",
     "level": "cet4",
     "title": "2016年12月大学英语四级真题（第3套）",
@@ -114,6 +376,30 @@
     "warnings": []
   },
   {
+    "id": "cet6_2016_12_3",
+    "level": "cet6",
+    "title": "2016年12月大学英语六级真题（第3套）",
+    "session": "2016.12",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "43",
+    "bili_bvid": "BV1Zu411x7k4",
+    "audio_file": "papers/cet6/audio/2016_12/cet6_2016_12_3.mp3",
+    "audio_duration_s": 1570.5,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2016_12/cet6_2016_12_3.txt",
+    "warnings": [
+      "inherited_listening_from:2016_12_2"
+    ]
+  },
+  {
     "id": "2017_06_1",
     "level": "cet4",
     "title": "2017年6月大学英语四级真题（第1套）",
@@ -130,6 +416,28 @@
     "has_ref_writing": false,
     "has_ref_translation": true,
     "path": "cet4/2017_06/2017_06_1.txt",
+    "warnings": []
+  },
+  {
+    "id": "cet6_2017_06_1",
+    "level": "cet6",
+    "title": "2017年6月大学英语六级真题（第1套）",
+    "session": "2017.06",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "39",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2017_06/cet6_2017_06_1.mp3",
+    "audio_duration_s": 1608.1,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2017_06/cet6_2017_06_1.txt",
     "warnings": []
   },
   {
@@ -152,6 +460,30 @@
     "warnings": []
   },
   {
+    "id": "cet6_2017_06_2",
+    "level": "cet6",
+    "title": "2017年6月大学英语六级真题（第2套）",
+    "session": "2017.06",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "40",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2017_06/cet6_2017_06_2.mp3",
+    "audio_duration_s": 1677.9,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2017_06/cet6_2017_06_2.txt",
+    "warnings": [
+      "listening_opts_complete=24/25"
+    ]
+  },
+  {
     "id": "2017_06_3",
     "level": "cet4",
     "title": "2017年6月大学英语四级真题（第3套）",
@@ -171,6 +503,31 @@
     "warnings": []
   },
   {
+    "id": "cet6_2017_06_3",
+    "level": "cet6",
+    "title": "2017年6月大学英语六级真题（第3套）",
+    "session": "2017.06",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "41",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2017_06/cet6_2017_06_3.mp3",
+    "audio_duration_s": 1653.4,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2017_06/cet6_2017_06_3.txt",
+    "warnings": [
+      "listening_opts_complete=24/25",
+      "inherited_listening_from:2017_06_2"
+    ]
+  },
+  {
     "id": "2017_12_1",
     "level": "cet4",
     "title": "2017年12月大学英语四级真题（第1套）",
@@ -187,6 +544,28 @@
     "has_ref_writing": false,
     "has_ref_translation": false,
     "path": "cet4/2017_12/2017_12_1.txt",
+    "warnings": []
+  },
+  {
+    "id": "cet6_2017_12_1",
+    "level": "cet6",
+    "title": "2017年12月大学英语六级真题（第1套）",
+    "session": "2017.12",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "36",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2017_12/cet6_2017_12_1.mp3",
+    "audio_duration_s": 1615.6,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2017_12/cet6_2017_12_1.txt",
     "warnings": []
   },
   {
@@ -209,6 +588,28 @@
     "warnings": []
   },
   {
+    "id": "cet6_2017_12_2",
+    "level": "cet6",
+    "title": "2017年12月大学英语六级真题（第2套）",
+    "session": "2017.12",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "37",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2017_12/cet6_2017_12_2.mp3",
+    "audio_duration_s": 1638.4,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2017_12/cet6_2017_12_2.txt",
+    "warnings": []
+  },
+  {
     "id": "2017_12_3",
     "level": "cet4",
     "title": "2017年12月大学英语四级真题（第3套）",
@@ -226,6 +627,30 @@
     "has_ref_translation": false,
     "path": "cet4/2017_12/2017_12_3.txt",
     "warnings": []
+  },
+  {
+    "id": "cet6_2017_12_3",
+    "level": "cet6",
+    "title": "2017年12月大学英语六级真题（第3套）",
+    "session": "2017.12",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "38",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2017_12/cet6_2017_12_3.mp3",
+    "audio_duration_s": 1658.2,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2017_12/cet6_2017_12_3.txt",
+    "warnings": [
+      "inherited_listening_from:2017_12_2"
+    ]
   },
   {
     "id": "2018_06_1",
@@ -247,6 +672,30 @@
     "warnings": []
   },
   {
+    "id": "cet6_2018_06_1",
+    "level": "cet6",
+    "title": "2018年6月大学英语六级真题（第1套）",
+    "session": "2018.06",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "34",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2018_06/cet6_2018_06_1.mp3",
+    "audio_duration_s": 1662.3,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2018_06/cet6_2018_06_1.txt",
+    "warnings": [
+      "listening_opts_complete=24/25"
+    ]
+  },
+  {
     "id": "2018_06_2",
     "level": "cet4",
     "title": "2018年6月大学英语四级真题（第2套）",
@@ -263,6 +712,28 @@
     "has_ref_writing": false,
     "has_ref_translation": false,
     "path": "cet4/2018_06/2018_06_2.txt",
+    "warnings": []
+  },
+  {
+    "id": "cet6_2018_06_2",
+    "level": "cet6",
+    "title": "2018年6月大学英语六级真题（第2套）",
+    "session": "2018.06",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "35",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2018_06/cet6_2018_06_2.mp3",
+    "audio_duration_s": 1666.0,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2018_06/cet6_2018_06_2.txt",
     "warnings": []
   },
   {
@@ -285,6 +756,30 @@
     "warnings": []
   },
   {
+    "id": "cet6_2018_06_3",
+    "level": "cet6",
+    "title": "2018年6月大学英语六级真题（第3套）",
+    "session": "2018.06",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "35",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2018_06/cet6_2018_06_2.mp3",
+    "audio_duration_s": 1666.0,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2018_06/cet6_2018_06_3.txt",
+    "warnings": [
+      "inherited_listening_from:2018_06_2"
+    ]
+  },
+  {
     "id": "2018_12_1",
     "level": "cet4",
     "title": "2018年12月大学英语四级真题（第1套）",
@@ -301,6 +796,28 @@
     "has_ref_writing": false,
     "has_ref_translation": false,
     "path": "cet4/2018_12/2018_12_1.txt",
+    "warnings": []
+  },
+  {
+    "id": "cet6_2018_12_1",
+    "level": "cet6",
+    "title": "2018年12月大学英语六级真题（第1套）",
+    "session": "2018.12",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "32",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2018_12/cet6_2018_12_1.mp3",
+    "audio_duration_s": 1616.4,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2018_12/cet6_2018_12_1.txt",
     "warnings": []
   },
   {
@@ -323,6 +840,28 @@
     "warnings": []
   },
   {
+    "id": "cet6_2018_12_2",
+    "level": "cet6",
+    "title": "2018年12月大学英语六级真题（第2套）",
+    "session": "2018.12",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "33",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2018_12/cet6_2018_12_2.mp3",
+    "audio_duration_s": 1580.5,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2018_12/cet6_2018_12_2.txt",
+    "warnings": []
+  },
+  {
     "id": "2018_12_3",
     "level": "cet4",
     "title": "2018年12月大学英语四级真题（第3套）",
@@ -342,6 +881,31 @@
     "warnings": []
   },
   {
+    "id": "cet6_2018_12_3",
+    "level": "cet6",
+    "title": "2018年12月大学英语六级真题（第3套）",
+    "session": "2018.12",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "33",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2018_12/cet6_2018_12_2.mp3",
+    "audio_duration_s": 1580.5,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2018_12/cet6_2018_12_3.txt",
+    "warnings": [
+      "cloze_blanks=9/10",
+      "inherited_listening_from:2018_12_2"
+    ]
+  },
+  {
     "id": "2019_06_1",
     "level": "cet4",
     "title": "2019年6月大学英语四级真题（第1套）",
@@ -358,6 +922,28 @@
     "has_ref_writing": true,
     "has_ref_translation": false,
     "path": "cet4/2019_06/2019_06_1.txt",
+    "warnings": []
+  },
+  {
+    "id": "cet6_2019_06_1",
+    "level": "cet6",
+    "title": "2019年6月大学英语六级真题（第1套）",
+    "session": "2019.06",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "30",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2019_06/cet6_2019_06_1.mp3",
+    "audio_duration_s": 1653.5,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2019_06/cet6_2019_06_1.txt",
     "warnings": []
   },
   {
@@ -380,6 +966,28 @@
     "warnings": []
   },
   {
+    "id": "cet6_2019_06_2",
+    "level": "cet6",
+    "title": "2019年6月大学英语六级真题（第2套）",
+    "session": "2019.06",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "31",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2019_06/cet6_2019_06_2.mp3",
+    "audio_duration_s": 1672.0,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2019_06/cet6_2019_06_2.txt",
+    "warnings": []
+  },
+  {
     "id": "2019_06_3",
     "level": "cet4",
     "title": "2019年6月大学英语四级真题（第3套）",
@@ -397,6 +1005,30 @@
     "has_ref_translation": false,
     "path": "cet4/2019_06/2019_06_3.txt",
     "warnings": []
+  },
+  {
+    "id": "cet6_2019_06_3",
+    "level": "cet6",
+    "title": "2019年6月大学英语六级真题（第3套）",
+    "session": "2019.06",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "32",
+    "bili_bvid": "BV1Zu411x7k4",
+    "audio_file": "papers/cet6/audio/2019_06/cet6_2019_06_3.mp3",
+    "audio_duration_s": 1458.4,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2019_06/cet6_2019_06_3.txt",
+    "warnings": [
+      "inherited_listening_from:2019_06_2"
+    ]
   },
   {
     "id": "2019_12_1",
@@ -418,6 +1050,30 @@
     "warnings": []
   },
   {
+    "id": "cet6_2019_12_1",
+    "level": "cet6",
+    "title": "2019年12月大学英语六级真题（第1套）",
+    "session": "2019.12",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "28",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2019_12/cet6_2019_12_1.mp3",
+    "audio_duration_s": 1691.8,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2019_12/cet6_2019_12_1.txt",
+    "warnings": [
+      "cloze_blanks=9/10"
+    ]
+  },
+  {
     "id": "2019_12_2",
     "level": "cet4",
     "title": "2019年12月大学英语四级真题（第2套）",
@@ -437,6 +1093,31 @@
     "warnings": []
   },
   {
+    "id": "cet6_2019_12_2",
+    "level": "cet6",
+    "title": "2019年12月大学英语六级真题（第2套）",
+    "session": "2019.12",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "29",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2019_12/cet6_2019_12_2.mp3",
+    "audio_duration_s": 1682.9,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2019_12/cet6_2019_12_2.txt",
+    "warnings": [
+      "cloze_blanks=6/10",
+      "cloze_bank=1/15"
+    ]
+  },
+  {
     "id": "2019_12_3",
     "level": "cet4",
     "title": "2019年12月大学英语四级真题（第3套）",
@@ -454,6 +1135,30 @@
     "has_ref_translation": false,
     "path": "cet4/2019_12/2019_12_3.txt",
     "warnings": []
+  },
+  {
+    "id": "cet6_2019_12_3",
+    "level": "cet6",
+    "title": "2019年12月大学英语六级真题（第3套）",
+    "session": "2019.12",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "29",
+    "bili_bvid": "BV1Zu411x7k4",
+    "audio_file": "papers/cet6/audio/2019_12/cet6_2019_12_3.mp3",
+    "audio_duration_s": 1626.1,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2019_12/cet6_2019_12_3.txt",
+    "warnings": [
+      "inherited_listening_from:2019_12_2"
+    ]
   },
   {
     "id": "2020_07_1",
@@ -476,6 +1181,30 @@
     "warnings": []
   },
   {
+    "id": "cet6_2020_07_1",
+    "level": "cet6",
+    "title": "2020年7月大学英语六级真题（全1套）",
+    "session": "2020.07",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "27",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2020_07/cet6_2020_07_1.mp3",
+    "audio_duration_s": 1611.2,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2020_07/cet6_2020_07_1.txt",
+    "warnings": [
+      "cloze_bank=14/15"
+    ]
+  },
+  {
     "id": "2020_09_1",
     "level": "cet4",
     "title": "2020年9月大学英语四级真题（第1套）",
@@ -492,6 +1221,28 @@
     "has_ref_writing": false,
     "has_ref_translation": false,
     "path": "cet4/2020_09/2020_09_1.txt",
+    "warnings": []
+  },
+  {
+    "id": "cet6_2020_09_1",
+    "level": "cet6",
+    "title": "2020年9月大学英语六级真题（第1套）",
+    "session": "2020.09",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "26",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2020_09/cet6_2020_09_1.mp3",
+    "audio_duration_s": 1565.6,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2020_09/cet6_2020_09_1.txt",
     "warnings": []
   },
   {
@@ -514,6 +1265,30 @@
     "warnings": []
   },
   {
+    "id": "cet6_2020_09_2",
+    "level": "cet6",
+    "title": "2020年9月大学英语六级真题（第2套）",
+    "session": "2020.09",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "26",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2020_09/cet6_2020_09_1.mp3",
+    "audio_duration_s": 1565.6,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2020_09/cet6_2020_09_2.txt",
+    "warnings": [
+      "inherited_listening_from:2020_09_1"
+    ]
+  },
+  {
     "id": "2020_09_3",
     "level": "cet4",
     "title": "2020年9月大学英语四级真题（第3套）",
@@ -531,6 +1306,31 @@
     "has_ref_translation": false,
     "path": "cet4/2020_09/2020_09_3.txt",
     "warnings": []
+  },
+  {
+    "id": "cet6_2020_09_3",
+    "level": "cet6",
+    "title": "2020年9月大学英语六级真题（第3套）",
+    "session": "2020.09",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "26",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2020_09/cet6_2020_09_1.mp3",
+    "audio_duration_s": 1565.6,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2020_09/cet6_2020_09_3.txt",
+    "warnings": [
+      "inherited_listening_from:2020_09_2",
+      "inherited_reading_from:2020_09_2"
+    ]
   },
   {
     "id": "2020_12_1",
@@ -552,6 +1352,30 @@
     "warnings": []
   },
   {
+    "id": "cet6_2020_12_1",
+    "level": "cet6",
+    "title": "2020年12月大学英语六级真题（第1套）",
+    "session": "2020.12",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "24",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2020_12/cet6_2020_12_1.mp3",
+    "audio_duration_s": 1540.5,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2020_12/cet6_2020_12_1.txt",
+    "warnings": [
+      "careful_questions=9/10"
+    ]
+  },
+  {
     "id": "2020_12_2",
     "level": "cet4",
     "title": "2020年12月大学英语四级真题（第2套）",
@@ -568,6 +1392,28 @@
     "has_ref_writing": false,
     "has_ref_translation": false,
     "path": "cet4/2020_12/2020_12_2.txt",
+    "warnings": []
+  },
+  {
+    "id": "cet6_2020_12_2",
+    "level": "cet6",
+    "title": "2020年12月大学英语六级真题（第2套）",
+    "session": "2020.12",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "25",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2020_12/cet6_2020_12_2.mp3",
+    "audio_duration_s": 1598.9,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2020_12/cet6_2020_12_2.txt",
     "warnings": []
   },
   {
@@ -590,6 +1436,30 @@
     "warnings": []
   },
   {
+    "id": "cet6_2020_12_3",
+    "level": "cet6",
+    "title": "2020年12月大学英语六级真题（第3套）",
+    "session": "2020.12",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "25",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2020_12/cet6_2020_12_2.mp3",
+    "audio_duration_s": 1598.9,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2020_12/cet6_2020_12_3.txt",
+    "warnings": [
+      "inherited_listening_from:2020_12_2"
+    ]
+  },
+  {
     "id": "2021_06_1",
     "level": "cet4",
     "title": "2021年6月大学英语四级真题（第1套）",
@@ -607,6 +1477,33 @@
     "has_ref_translation": false,
     "path": "cet4/2021_06/2021_06_1.txt",
     "warnings": []
+  },
+  {
+    "id": "cet6_2021_06_1",
+    "level": "cet6",
+    "title": "2021年6月大学英语六级真题（第1套）",
+    "session": "2021.06",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "22",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2021_06/cet6_2021_06_1.mp3",
+    "audio_duration_s": 1694.7,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2021_06/cet6_2021_06_1.txt",
+    "warnings": [
+      "listening_opts_complete=24/25",
+      "cloze_blanks=9/10",
+      "cloze_bank=14/15",
+      "careful_questions=9/10"
+    ]
   },
   {
     "id": "2021_06_2",
@@ -628,6 +1525,32 @@
     "warnings": []
   },
   {
+    "id": "cet6_2021_06_2",
+    "level": "cet6",
+    "title": "2021年6月大学英语六级真题（第2套）",
+    "session": "2021.06",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "23",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2021_06/cet6_2021_06_2.mp3",
+    "audio_duration_s": 1703.7,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2021_06/cet6_2021_06_2.txt",
+    "warnings": [
+      "listening_opts_complete=21/25",
+      "cloze_blanks=9/10",
+      "cloze_bank=14/15"
+    ]
+  },
+  {
     "id": "2021_06_3",
     "level": "cet4",
     "title": "2021年6月大学英语四级真题（第3套）",
@@ -645,6 +1568,32 @@
     "has_ref_translation": false,
     "path": "cet4/2021_06/2021_06_3.txt",
     "warnings": []
+  },
+  {
+    "id": "cet6_2021_06_3",
+    "level": "cet6",
+    "title": "2021年6月大学英语六级真题（第3套）",
+    "session": "2021.06",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "23",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2021_06/cet6_2021_06_2.mp3",
+    "audio_duration_s": 1703.7,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2021_06/cet6_2021_06_3.txt",
+    "warnings": [
+      "listening_opts_complete=21/25",
+      "match_statements=9/10",
+      "inherited_listening_from:2021_06_2"
+    ]
   },
   {
     "id": "2021_12_1",
@@ -723,6 +1672,28 @@
     "warnings": []
   },
   {
+    "id": "cet6_2022_06_1",
+    "level": "cet6",
+    "title": "2022年6月大学英语六级真题（第1套）",
+    "session": "2022.06",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "19",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2022_06/cet6_2022_06_1.mp3",
+    "audio_duration_s": 1707.4,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2022_06/cet6_2022_06_1.txt",
+    "warnings": []
+  },
+  {
     "id": "2022_06_2",
     "level": "cet4",
     "title": "2022年6月大学英语四级真题（第2套）",
@@ -740,6 +1711,30 @@
     "has_ref_translation": false,
     "path": "cet4/2022_06/2022_06_2.txt",
     "warnings": []
+  },
+  {
+    "id": "cet6_2022_06_2",
+    "level": "cet6",
+    "title": "2022年6月大学英语六级真题（第2套）",
+    "session": "2022.06",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "19",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2022_06/cet6_2022_06_1.mp3",
+    "audio_duration_s": 1707.4,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2022_06/cet6_2022_06_2.txt",
+    "warnings": [
+      "inherited_listening_from:2022_06_1"
+    ]
   },
   {
     "id": "2022_06_3",
@@ -761,6 +1756,31 @@
     "warnings": []
   },
   {
+    "id": "cet6_2022_06_3",
+    "level": "cet6",
+    "title": "2022年6月大学英语六级真题（第3套）",
+    "session": "2022.06",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "19",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2022_06/cet6_2022_06_1.mp3",
+    "audio_duration_s": 1707.4,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2022_06/cet6_2022_06_3.txt",
+    "warnings": [
+      "inherited_listening_from:2022_06_2",
+      "inherited_reading_from:2022_06_2"
+    ]
+  },
+  {
     "id": "2022_09_1",
     "level": "cet4",
     "title": "2022年9月大学英语四级真题（第1套）",
@@ -777,6 +1797,28 @@
     "has_ref_writing": false,
     "has_ref_translation": true,
     "path": "cet4/2022_09/2022_09_1.txt",
+    "warnings": []
+  },
+  {
+    "id": "cet6_2022_09_1",
+    "level": "cet6",
+    "title": "2022年9月大学英语六级真题（第1套）",
+    "session": "2022.09",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "pdf-merged",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "18",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2022_09/cet6_2022_09_1.mp3",
+    "audio_duration_s": 1623.7,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2022_09/cet6_2022_09_1.txt",
     "warnings": []
   },
   {
@@ -837,6 +1879,30 @@
     "warnings": []
   },
   {
+    "id": "cet6_2022_12_1",
+    "level": "cet6",
+    "title": "2022年12月大学英语六级真题（第1套）",
+    "session": "2022.12",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "ocr",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "16",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2022_12/cet6_2022_12_1.mp3",
+    "audio_duration_s": 1636.2,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2022_12/cet6_2022_12_1.txt",
+    "warnings": [
+      "cloze_blanks=9/10"
+    ]
+  },
+  {
     "id": "2022_12_2",
     "level": "cet4",
     "title": "2022年12月大学英语四级真题（第2套）",
@@ -853,6 +1919,28 @@
     "has_ref_writing": false,
     "has_ref_translation": false,
     "path": "cet4/2022_12/2022_12_2.txt",
+    "warnings": []
+  },
+  {
+    "id": "cet6_2022_12_2",
+    "level": "cet6",
+    "title": "2022年12月大学英语六级真题（第2套）",
+    "session": "2022.12",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "ocr",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "17",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2022_12/cet6_2022_12_2.mp3",
+    "audio_duration_s": 1586.5,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2022_12/cet6_2022_12_2.txt",
     "warnings": []
   },
   {
@@ -873,6 +1961,30 @@
     "has_ref_translation": false,
     "path": "cet4/2022_12/2022_12_3.txt",
     "warnings": []
+  },
+  {
+    "id": "cet6_2022_12_3",
+    "level": "cet6",
+    "title": "2022年12月大学英语六级真题（第3套）",
+    "session": "2022.12",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "ocr",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "17",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2022_12/cet6_2022_12_2.mp3",
+    "audio_duration_s": 1586.5,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2022_12/cet6_2022_12_3.txt",
+    "warnings": [
+      "inherited_listening_from:2022_12_2"
+    ]
   },
   {
     "id": "2023_03_1",
@@ -951,6 +2063,31 @@
     "warnings": []
   },
   {
+    "id": "cet6_2023_06_1",
+    "level": "cet6",
+    "title": "2023年6月大学英语六级真题（第1套）",
+    "session": "2023.06",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "ocr",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "13",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2023_06/cet6_2023_06_1.mp3",
+    "audio_duration_s": 1652.9,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2023_06/cet6_2023_06_1.txt",
+    "warnings": [
+      "listening_opts_complete=24/25",
+      "match_statements=9/10"
+    ]
+  },
+  {
     "id": "2023_06_2",
     "level": "cet4",
     "title": "2023年6月大学英语四级真题（第2套）",
@@ -967,6 +2104,28 @@
     "has_ref_writing": false,
     "has_ref_translation": false,
     "path": "cet4/2023_06/2023_06_2.txt",
+    "warnings": []
+  },
+  {
+    "id": "cet6_2023_06_2",
+    "level": "cet6",
+    "title": "2023年6月大学英语六级真题（第2套）",
+    "session": "2023.06",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "ocr",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "14",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2023_06/cet6_2023_06_2.mp3",
+    "audio_duration_s": 1652.9,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2023_06/cet6_2023_06_2.txt",
     "warnings": []
   },
   {
@@ -989,6 +2148,30 @@
     "warnings": []
   },
   {
+    "id": "cet6_2023_06_3",
+    "level": "cet6",
+    "title": "2023年6月大学英语六级真题（第3套）",
+    "session": "2023.06",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "ocr",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "14",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2023_06/cet6_2023_06_2.mp3",
+    "audio_duration_s": 1652.9,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2023_06/cet6_2023_06_3.txt",
+    "warnings": [
+      "inherited_listening_from:2023_06_2"
+    ]
+  },
+  {
     "id": "2023_12_1",
     "level": "cet4",
     "title": "2023年12月大学英语四级真题（第1套）",
@@ -1005,6 +2188,28 @@
     "has_ref_writing": false,
     "has_ref_translation": false,
     "path": "cet4/2023_12/2023_12_1.txt",
+    "warnings": []
+  },
+  {
+    "id": "cet6_2023_12_1",
+    "level": "cet6",
+    "title": "2023年12月大学英语六级真题（第1套）",
+    "session": "2023.12",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "pdf-merged",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "11",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2023_12/cet6_2023_12_1.mp3",
+    "audio_duration_s": 1593.7,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2023_12/cet6_2023_12_1.txt",
     "warnings": []
   },
   {
@@ -1027,6 +2232,28 @@
     "warnings": []
   },
   {
+    "id": "cet6_2023_12_2",
+    "level": "cet6",
+    "title": "2023年12月大学英语六级真题（第2套）",
+    "session": "2023.12",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "pdf-merged",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "12",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2023_12/cet6_2023_12_2.mp3",
+    "audio_duration_s": 1574.9,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2023_12/cet6_2023_12_2.txt",
+    "warnings": []
+  },
+  {
     "id": "2023_12_3",
     "level": "cet4",
     "title": "2023年12月大学英语四级真题（第3套）",
@@ -1044,6 +2271,30 @@
     "has_ref_translation": false,
     "path": "cet4/2023_12/2023_12_3.txt",
     "warnings": []
+  },
+  {
+    "id": "cet6_2023_12_3",
+    "level": "cet6",
+    "title": "2023年12月大学英语六级真题（第3套）",
+    "session": "2023.12",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "pdf-merged",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "12",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2023_12/cet6_2023_12_2.mp3",
+    "audio_duration_s": 1574.9,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2023_12/cet6_2023_12_3.txt",
+    "warnings": [
+      "inherited_listening_from:2023_12_2"
+    ]
   },
   {
     "id": "2024_06_1",
@@ -1065,6 +2316,31 @@
     "warnings": []
   },
   {
+    "id": "cet6_2024_06_1",
+    "level": "cet6",
+    "title": "2024年6月大学英语六级真题（第1套）",
+    "session": "2024.06",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "9",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2024_06/cet6_2024_06_1.mp3",
+    "audio_duration_s": 1619.5,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2024_06/cet6_2024_06_1.txt",
+    "warnings": [
+      "match_statements=9/10",
+      "careful_questions=7/10"
+    ]
+  },
+  {
     "id": "2024_06_2",
     "level": "cet4",
     "title": "2024年6月大学英语四级真题（第2套）",
@@ -1082,6 +2358,32 @@
     "has_ref_translation": true,
     "path": "cet4/2024_06/2024_06_2.txt",
     "warnings": []
+  },
+  {
+    "id": "cet6_2024_06_2",
+    "level": "cet6",
+    "title": "2024年6月大学英语六级真题（第2套）",
+    "session": "2024.06",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "10",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2024_06/cet6_2024_06_2.mp3",
+    "audio_duration_s": 1548.1,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2024_06/cet6_2024_06_2.txt",
+    "warnings": [
+      "cloze_bank=6/15",
+      "match_statements=9/10",
+      "careful_questions=6/10"
+    ]
   },
   {
     "id": "2024_06_3",
@@ -1103,6 +2405,32 @@
     "warnings": []
   },
   {
+    "id": "cet6_2024_06_3",
+    "level": "cet6",
+    "title": "2024年6月大学英语六级真题（第3套）",
+    "session": "2024.06",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "docx",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "10",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2024_06/cet6_2024_06_2.mp3",
+    "audio_duration_s": 1548.1,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2024_06/cet6_2024_06_3.txt",
+    "warnings": [
+      "match_statements=8/10",
+      "careful_questions=6/10",
+      "inherited_listening_from:2024_06_1"
+    ]
+  },
+  {
     "id": "2024_12_1",
     "level": "cet4",
     "title": "2024年12月大学英语四级真题（第1套）",
@@ -1119,6 +2447,28 @@
     "has_ref_writing": false,
     "has_ref_translation": false,
     "path": "cet4/2024_12/2024_12_1.txt",
+    "warnings": []
+  },
+  {
+    "id": "cet6_2024_12_1",
+    "level": "cet6",
+    "title": "2024年12月大学英语六级真题（第1套）",
+    "session": "2024.12",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "pdf-merged",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "7",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2024_12/cet6_2024_12_1.mp3",
+    "audio_duration_s": 1664.5,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2024_12/cet6_2024_12_1.txt",
     "warnings": []
   },
   {
@@ -1141,6 +2491,28 @@
     "warnings": []
   },
   {
+    "id": "cet6_2024_12_2",
+    "level": "cet6",
+    "title": "2024年12月大学英语六级真题（第2套）",
+    "session": "2024.12",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "pdf-merged",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "8",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2024_12/cet6_2024_12_2.mp3",
+    "audio_duration_s": 1696.2,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2024_12/cet6_2024_12_2.txt",
+    "warnings": []
+  },
+  {
     "id": "2024_12_3",
     "level": "cet4",
     "title": "2024年12月大学英语四级真题（第3套）",
@@ -1158,6 +2530,30 @@
     "has_ref_translation": false,
     "path": "cet4/2024_12/2024_12_3.txt",
     "warnings": []
+  },
+  {
+    "id": "cet6_2024_12_3",
+    "level": "cet6",
+    "title": "2024年12月大学英语六级真题（第3套）",
+    "session": "2024.12",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "pdf-merged",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "8",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2024_12/cet6_2024_12_2.mp3",
+    "audio_duration_s": 1696.2,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2024_12/cet6_2024_12_3.txt",
+    "warnings": [
+      "inherited_listening_from:2024_12_2"
+    ]
   },
   {
     "id": "2025_06_1",
@@ -1179,6 +2575,32 @@
     "warnings": []
   },
   {
+    "id": "cet6_2025_06_1",
+    "level": "cet6",
+    "title": "2025年6月大学英语六级真题（第1套）",
+    "session": "2025.06",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "ocr",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "5",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2025_06/cet6_2025_06_1.mp3",
+    "audio_duration_s": 1557.7,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2025_06/cet6_2025_06_1.txt",
+    "warnings": [
+      "listening_opts_complete=24/25",
+      "cloze_bank=7/15",
+      "inherited_listening_from:2025_06_2"
+    ]
+  },
+  {
     "id": "2025_06_2",
     "level": "cet4",
     "title": "2025年6月大学英语四级真题（第2套）",
@@ -1196,6 +2618,30 @@
     "has_ref_translation": false,
     "path": "cet4/2025_06/2025_06_2.txt",
     "warnings": []
+  },
+  {
+    "id": "cet6_2025_06_2",
+    "level": "cet6",
+    "title": "2025年6月大学英语六级真题（第2套）",
+    "session": "2025.06",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "ocr",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "6",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2025_06/cet6_2025_06_2.mp3",
+    "audio_duration_s": 1566.0,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2025_06/cet6_2025_06_2.txt",
+    "warnings": [
+      "listening_opts_complete=24/25"
+    ]
   },
   {
     "id": "2025_06_3",
@@ -1217,6 +2663,31 @@
     "warnings": []
   },
   {
+    "id": "cet6_2025_06_3",
+    "level": "cet6",
+    "title": "2025年6月大学英语六级真题（第3套）",
+    "session": "2025.06",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "ocr",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "6",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2025_06/cet6_2025_06_2.mp3",
+    "audio_duration_s": 1566.0,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2025_06/cet6_2025_06_3.txt",
+    "warnings": [
+      "listening_opts_complete=24/25",
+      "inherited_listening_from:2025_06_2"
+    ]
+  },
+  {
     "id": "2025_12_1",
     "level": "cet4",
     "title": "2025年12月大学英语四级真题（第1套）",
@@ -1233,6 +2704,28 @@
     "has_ref_writing": false,
     "has_ref_translation": false,
     "path": "cet4/2025_12/2025_12_1.txt",
+    "warnings": []
+  },
+  {
+    "id": "cet6_2025_12_1",
+    "level": "cet6",
+    "title": "2025年12月大学英语六级真题（第1套）",
+    "session": "2025.12",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "pdf-merged",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "3",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2025_12/cet6_2025_12_1.mp3",
+    "audio_duration_s": 1541.7,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2025_12/cet6_2025_12_1.txt",
     "warnings": []
   },
   {
@@ -1255,6 +2748,28 @@
     "warnings": []
   },
   {
+    "id": "cet6_2025_12_2",
+    "level": "cet6",
+    "title": "2025年12月大学英语六级真题（第2套）",
+    "session": "2025.12",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "pdf-merged",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "4",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2025_12/cet6_2025_12_2.mp3",
+    "audio_duration_s": 1554.3,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2025_12/cet6_2025_12_2.txt",
+    "warnings": []
+  },
+  {
     "id": "2025_12_3",
     "level": "cet4",
     "title": "2025年12月大学英语四级真题（第3套）",
@@ -1274,6 +2789,30 @@
     "warnings": []
   },
   {
+    "id": "cet6_2025_12_3",
+    "level": "cet6",
+    "title": "2025年12月大学英语六级真题（第3套）",
+    "session": "2025.12",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "pdf-merged",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "4",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2025_12/cet6_2025_12_2.mp3",
+    "audio_duration_s": 1554.3,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2025_12/cet6_2025_12_3.txt",
+    "warnings": [
+      "inherited_listening_from:2025_12_1"
+    ]
+  },
+  {
     "id": "2026_06_1",
     "level": "cet4",
     "title": "2026年6月大学英语四级真题（第1套）",
@@ -1290,6 +2829,28 @@
     "has_ref_writing": true,
     "has_ref_translation": true,
     "path": "cet4/2026_06/2026_06_1.txt",
+    "warnings": []
+  },
+  {
+    "id": "cet6_2026_06_1",
+    "level": "cet6",
+    "title": "2026年6月大学英语六级真题（第1套）",
+    "session": "2026.06",
+    "set": 1,
+    "format": "modern",
+    "source_mode": "pdf-merged",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "1",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2026_06/cet6_2026_06_1.mp3",
+    "audio_duration_s": 1548.5,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2026_06/cet6_2026_06_1.txt",
     "warnings": []
   },
   {
@@ -1312,6 +2873,28 @@
     "warnings": []
   },
   {
+    "id": "cet6_2026_06_2",
+    "level": "cet6",
+    "title": "2026年6月大学英语六级真题（第2套）",
+    "session": "2026.06",
+    "set": 2,
+    "format": "modern",
+    "source_mode": "pdf-merged",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "2",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2026_06/cet6_2026_06_2.mp3",
+    "audio_duration_s": 1568.9,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2026_06/cet6_2026_06_2.txt",
+    "warnings": []
+  },
+  {
     "id": "2026_06_3",
     "level": "cet4",
     "title": "2026年6月大学英语四级真题（第3套）",
@@ -1329,5 +2912,29 @@
     "has_ref_translation": true,
     "path": "cet4/2026_06/2026_06_3.txt",
     "warnings": []
+  },
+  {
+    "id": "cet6_2026_06_3",
+    "level": "cet6",
+    "title": "2026年6月大学英语六级真题（第3套）",
+    "session": "2026.06",
+    "set": 3,
+    "format": "modern",
+    "source_mode": "pdf-merged",
+    "listening_mode": "standard",
+    "shared_reading_from": null,
+    "bili_page": "2",
+    "bili_bvid": "BV1Ffz3Y6EMJ",
+    "audio_file": "papers/cet6/audio/2026_06/cet6_2026_06_2.mp3",
+    "audio_duration_s": 1568.9,
+    "answer_source": "missing",
+    "has_listening_keys": false,
+    "has_reading_keys": false,
+    "has_ref_writing": false,
+    "has_ref_translation": false,
+    "path": "cet6/2026_06/cet6_2026_06_3.txt",
+    "warnings": [
+      "inherited_listening_from:2026_06_2"
+    ]
   }
 ]

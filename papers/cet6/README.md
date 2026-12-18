@@ -1,0 +1,141 @@
+> **Merged layout.** Ids carry the `cet6_` prefix (for example
+> `cet6_2015_06_1`), the corpus lives in `papers/cet6/<session>/`, and
+> the entries are merged into the single `../papers_index.json`.
+
+# CET-6 corpus (六级) — `papers/cet6/`
+
+Machine-parseable text versions of the **CET-6 (大学英语六级) past papers**, laid out
+with the **same canonical `=== SECTION ===` schema** as the CET-4 corpus in
+`../papers/`, so one parser can read both levels.  The only added META field is
+`level: cet6`.
+
+```
+papers/cet6/
+  <YYYY_MM>/<YYYY_MM>_<set>.txt   # one canonical paper per set
+  papers_index.json               # machine index (same schema as ../papers/papers_index.json + level)
+  completeness.md / .json         # per-paper completeness table (this dir)
+  _meta/provenance.json           # upstream source URL / size per file
+  _audio_index.json               # per-paper bilibili audio mapping
+  raw/                            # (gitignored) downloaded sources, rebuilt via cet6_fetch.py
+```
+
+## Coverage
+
+Owner-scoped range: **2015.06 – 2026.06**.  Skipped on purpose: 2013.06, 2013.12,
+2014.06 (before the range); 2014.12 and 2021.12 do not exist upstream.
+
+| Source type | Sessions | Conversion path |
+|---|---|---|
+| `真题Word` (.docx/.doc) | 2015.06 … 2022.06, 2024.06 | DOCX text (legacy .doc via LibreOffice) |
+| `真题PDF` born-digital | 2024.12, 2025.12, 2026.06 | pymupdf **+** `pdftotext -layout`, merged per field |
+| `真题PDF` scanned (image) | 2022.09, 2022.12, 2023.06, 2023.12, 2025.06 | Tesseract OCR (`eng+chi_sim`, 300 dpi) |
+
+Multi-set papers: sets 2/3 that only carry the *differing* parts upstream are
+materialised by copying the shared Listening/Reading block from the sibling set
+(the source note "与第X套相同/听力与第1套一致" is honoured).  Caveat: option
+**order** in the listening section may differ between sets even when the audio is
+the same.
+
+## Audio mapping
+
+Listening audio is delivered through the two Bilibili videos requested by the
+owner; `bili_bvid` + `bili_page` in each paper's META point at the exact part.
+
+* `BV1Ffz3Y6EMJ` — 2016.06 – 2026.06 (includes **2020.07**).
+* `BV1Zu411x7k4` — 2015.06 – 2026.06 (missing 2020.07).
+
+Per-paper link is derived in `_audio_index.json`; a delta set with no dedicated
+part reuses the shared sibling's page.  The two videos also contain pages the
+corpus does not use (2023.03, 2021.12) — they are ignored.
+
+## Known defects (after the resume pass)
+
+The deterministic structural check confirms **question numbers 1-25 are present on
+all 68 papers**.  Remaining defects (see `completeness.md` per row):
+
+* **2015.06 / 2015.12, 2019.12 set 2** — the cloze word bank collapses to a
+  letterless concatenated string in the source (bank parsed 1/15), so the A-O
+  letter mapping cannot be recovered without guessing; left flagged.
+* **2019.12 set 3** — bank option H is fused in the source
+  (`consciousnessexclusivelyinnovated`); the other 14 options are clean.
+* **2018.06 set 2** — the source docx omits question numbers on careful
+  Q46-55; the build misnumbers them (Q48 stem missing).  Needs manual repair.
+* **2025.06 set 1** — OCR parses only 7/15 of the word bank; sets 1/2 have
+  24/25 option blocks (OCR).  Set 3's listening is deliberately omitted in the
+  source ("第三套听力试题同第一套或第二套试题一致") and inherited from set 2;
+  its reading is parsed correctly from set 3.
+* **2025.12** — translation/writing wrapper artifacts: a leading `【` lost on
+  set 3, a publisher boilerplate footer appended, and a heading leak in set 1's
+  writing field (content itself is faithful).
+* Minor: a handful of papers have 24/25 listening option blocks (e.g. 2017.06,
+  2018.06 set 1, 2021.06, 2023.06 set 1, 2025.06) or 8-9/10 matching
+  statements / 9/10 cloze blanks.
+
+Independent read-only verification (two reviewer agents) checked 2019_12_3,
+2025_12_3, 2018_06_2, 2025_12_1 and 2025_06_3 against the raw sources; the
+findings above are folded in.
+
+## Answers & transcripts — status
+
+**No content is fabricated.**  The upstream `答案解析` PDFs do contain answer
+keys and listening transcripts, but their layout is too irregular for a
+reliable automatic parse (tested: the quick-key extractor returns implausible
+all-`A` listening keys on some files).  Therefore in this pass:
+
+* `answer_source: missing` and the `=== KEYS:* ===` sections are empty for every
+  paper.  The keys live in the upstream `答案解析` PDFs and are a documented
+  remaining task.
+* A `=== TRANSCRIPT ===` section is emitted **only** when a clean listening
+  transcript (≥6 speaker turns, no Chinese explanation bleed) could be extracted
+  from an answer PDF; otherwise it is absent.
+
+See `completeness.md` for the per-paper truth.
+
+## Rebuild
+
+```bash
+python tools/paper-pipeline/cet6_fetch.py            # download Word/PDF sources
+python tools/paper-pipeline/cet6_build.py --answers-json papers/cet6/_audio_index.json
+python tools/paper-pipeline/cet6_report.py           # regenerate index + completeness
+```
+
+`cet6_fetch.py` reads `cet6_tree_snapshot.json` (an upstream tree snapshot) to
+build URLs, so no machine-specific paths are embedded.  Tesseract is resolved
+from `TESSERACT_CMD`, `PATH`, then `%PROGRAMFILES%\Tesseract-OCR`.
+## Status after resume (audio + proofreading)
+
+* **Text corpus**: 24 sessions / 68 papers.  `listening` 1-25 present on all 68;
+  reading fully structured on 47/68 (was 38 before the fixes below); 42/68 are
+  fully structured **and** have audio.
+* **Audio**: **downloaded** for all 52 unique BVID+page segments (68 papers map
+  onto them; delta sets reference the shared file).  Files live under
+  `papers/cet6/audio/<session>/<primary_id>.mp3` (gitignored, ~795 MB, 23.3 h);
+  `papers/cet6/audio/manifest.json` + `_audio_index.json` + `papers_index.json`
+  (`audio_file`, `audio_duration_s`) record the exact path/duration.  Every file
+  was ffprobe-verified against `audio_dur` (all 52 within 20 s).
+  *How*: Bilibili `playurl` DASH audio; the primary CDN host (`cn-jsnj-fx-*`)
+  is unreachable here, the backup `upos-sz-*` hosts work.  Re-download with
+  `python tools/paper-pipeline/cet6_audio.py --workers 7`.
+* **Proofreading (structural fixes applied in the pipeline)**:
+  - word-bank delimiter `A). word` / `Word Bank:` label + wrapped bank lines
+    (`reading_fixes.py`) -> fixed 2018.06 sets 2/3, 2025.12 sets 1/2/3, etc.
+  - cloze section anchored on `Questions 26 to 35` when Section A / cloze
+    Directions are missing (`build_corpus.py`) -> fixed 2019.12 set 3.
+  - Chinese part-heading regexes tightened so a stray `写作 30分钟 …` line no
+    longer hijacks the part split (`build_corpus.py`) -> fixed 2025.12 set 3.
+  - sets whose PDF omits the shared listening part (2025.12 set 3) are detected
+    instead of mis-parsing reading text as listening.
+  - 2026.06 matching statements (`1. 36. ...` prefix) -> 2026.06 sets 1-3.
+  - two independent read-only reviewer agents spot-checked 2019_12_3, 2025_12_3,
+    2018_06_2, 2025_12_1, 2025_06_3 against the raw sources.
+* **Still open / known defects** (see `completeness.md`):
+  - 2015.06 / 2015.12 + 2019.12 set 2: word bank collapsed to one letterless
+    concatenated string in the Word source — cannot be letter-mapped without
+    guessing, left flagged.
+  - 2025.06 (esp. set 3): scanned PDF OCR is weak — set 3 listening options are
+    empty.  Needs higher-quality re-OCR / manual repair.
+  - a few 24/25 option blocks, 8-9/10 matching statements, 9/10 cloze blanks.
+* **Answers / transcripts**: still `answer_source: missing`, empty `KEYS`
+  (never fabricated).
+* Source binaries (`papers/cet6/raw/`, ~185 MB) and audio are gitignored and not
+  committed.

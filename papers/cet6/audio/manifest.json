@@ -1,0 +1,746 @@
+{
+  "cet6_2026_06_1": {
+    "primary": "cet6_2026_06_1",
+    "pids": [
+      "cet6_2026_06_1"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 1,
+    "path": "papers/cet6/audio/2026_06/cet6_2026_06_1.mp3",
+    "duration_s": 1548.5,
+    "size": 17142141,
+    "source_host": "",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2025_12_2": {
+    "primary": "cet6_2025_12_2",
+    "pids": [
+      "cet6_2025_12_2",
+      "cet6_2025_12_3"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 4,
+    "path": "papers/cet6/audio/2025_12/cet6_2025_12_2.mp3",
+    "duration_s": 1554.3,
+    "size": 14102295,
+    "source_host": "upos-sz-mirrorhw.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2025_06_1": {
+    "primary": "cet6_2025_06_1",
+    "pids": [
+      "cet6_2025_06_1"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 5,
+    "path": "papers/cet6/audio/2025_06/cet6_2025_06_1.mp3",
+    "duration_s": 1557.7,
+    "size": 15707042,
+    "source_host": "upos-sz-mirrorcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2024_12_1": {
+    "primary": "cet6_2024_12_1",
+    "pids": [
+      "cet6_2024_12_1"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 7,
+    "path": "papers/cet6/audio/2024_12/cet6_2024_12_1.mp3",
+    "duration_s": 1664.5,
+    "size": 14645905,
+    "source_host": "upos-sz-mirrorcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2025_12_1": {
+    "primary": "cet6_2025_12_1",
+    "pids": [
+      "cet6_2025_12_1"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 3,
+    "path": "papers/cet6/audio/2025_12/cet6_2025_12_1.mp3",
+    "duration_s": 1541.7,
+    "size": 15672552,
+    "source_host": "upos-sz-mirrorcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2025_06_2": {
+    "primary": "cet6_2025_06_2",
+    "pids": [
+      "cet6_2025_06_2",
+      "cet6_2025_06_3"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 6,
+    "path": "papers/cet6/audio/2025_06/cet6_2025_06_2.mp3",
+    "duration_s": 1566.0,
+    "size": 14565168,
+    "source_host": "upos-sz-mirrorcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2024_12_2": {
+    "primary": "cet6_2024_12_2",
+    "pids": [
+      "cet6_2024_12_2",
+      "cet6_2024_12_3"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 8,
+    "path": "papers/cet6/audio/2024_12/cet6_2024_12_2.mp3",
+    "duration_s": 1696.2,
+    "size": 15651112,
+    "source_host": "upos-sz-mirrorcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2026_06_2": {
+    "primary": "cet6_2026_06_2",
+    "pids": [
+      "cet6_2026_06_2",
+      "cet6_2026_06_3"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 2,
+    "path": "papers/cet6/audio/2026_06/cet6_2026_06_2.mp3",
+    "duration_s": 1568.9,
+    "size": 15985250,
+    "source_host": "upos-sz-mirrorcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2024_06_1": {
+    "primary": "cet6_2024_06_1",
+    "pids": [
+      "cet6_2024_06_1"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 9,
+    "path": "papers/cet6/audio/2024_06/cet6_2024_06_1.mp3",
+    "duration_s": 1619.5,
+    "size": 13791512,
+    "source_host": "upos-sz-estghw.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2024_06_2": {
+    "primary": "cet6_2024_06_2",
+    "pids": [
+      "cet6_2024_06_2",
+      "cet6_2024_06_3"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 10,
+    "path": "papers/cet6/audio/2024_06/cet6_2024_06_2.mp3",
+    "duration_s": 1548.1,
+    "size": 13455466,
+    "source_host": "upos-sz-estgoss.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2023_12_2": {
+    "primary": "cet6_2023_12_2",
+    "pids": [
+      "cet6_2023_12_2",
+      "cet6_2023_12_3"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 12,
+    "path": "papers/cet6/audio/2023_12/cet6_2023_12_2.mp3",
+    "duration_s": 1574.9,
+    "size": 14477249,
+    "source_host": "upos-sz-estgcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2023_12_1": {
+    "primary": "cet6_2023_12_1",
+    "pids": [
+      "cet6_2023_12_1"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 11,
+    "path": "papers/cet6/audio/2023_12/cet6_2023_12_1.mp3",
+    "duration_s": 1593.7,
+    "size": 17017076,
+    "source_host": "upos-sz-estghw.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2022_12_2": {
+    "primary": "cet6_2022_12_2",
+    "pids": [
+      "cet6_2022_12_2",
+      "cet6_2022_12_3"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 17,
+    "path": "papers/cet6/audio/2022_12/cet6_2022_12_2.mp3",
+    "duration_s": 1586.5,
+    "size": 14640398,
+    "source_host": "upos-sz-mirrorbd.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2023_06_2": {
+    "primary": "cet6_2023_06_2",
+    "pids": [
+      "cet6_2023_06_2",
+      "cet6_2023_06_3"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 14,
+    "path": "papers/cet6/audio/2023_06/cet6_2023_06_2.mp3",
+    "duration_s": 1652.9,
+    "size": 17935964,
+    "source_host": "upos-sz-mirrorzos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2022_09_1": {
+    "primary": "cet6_2022_09_1",
+    "pids": [
+      "cet6_2022_09_1"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 18,
+    "path": "papers/cet6/audio/2022_09/cet6_2022_09_1.mp3",
+    "duration_s": 1623.7,
+    "size": 15529812,
+    "source_host": "upos-sz-estgcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2022_12_1": {
+    "primary": "cet6_2022_12_1",
+    "pids": [
+      "cet6_2022_12_1"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 16,
+    "path": "papers/cet6/audio/2022_12/cet6_2022_12_1.mp3",
+    "duration_s": 1636.2,
+    "size": 18092338,
+    "source_host": "upos-sz-estgcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2023_06_1": {
+    "primary": "cet6_2023_06_1",
+    "pids": [
+      "cet6_2023_06_1"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 13,
+    "path": "papers/cet6/audio/2023_06/cet6_2023_06_1.mp3",
+    "duration_s": 1652.9,
+    "size": 19433785,
+    "source_host": "upos-sz-mirrorhw.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2022_06_1": {
+    "primary": "cet6_2022_06_1",
+    "pids": [
+      "cet6_2022_06_1",
+      "cet6_2022_06_2",
+      "cet6_2022_06_3"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 19,
+    "path": "papers/cet6/audio/2022_06/cet6_2022_06_1.mp3",
+    "duration_s": 1707.4,
+    "size": 14714274,
+    "source_host": "upos-sz-estgcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2021_06_1": {
+    "primary": "cet6_2021_06_1",
+    "pids": [
+      "cet6_2021_06_1"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 22,
+    "path": "papers/cet6/audio/2021_06/cet6_2021_06_1.mp3",
+    "duration_s": 1694.7,
+    "size": 14083644,
+    "source_host": "upos-sz-estghw.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2020_12_1": {
+    "primary": "cet6_2020_12_1",
+    "pids": [
+      "cet6_2020_12_1"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 24,
+    "path": "papers/cet6/audio/2020_12/cet6_2020_12_1.mp3",
+    "duration_s": 1540.5,
+    "size": 13023816,
+    "source_host": "upos-sz-estgoss.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2020_12_2": {
+    "primary": "cet6_2020_12_2",
+    "pids": [
+      "cet6_2020_12_2",
+      "cet6_2020_12_3"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 25,
+    "path": "papers/cet6/audio/2020_12/cet6_2020_12_2.mp3",
+    "duration_s": 1598.9,
+    "size": 13539456,
+    "source_host": "upos-sz-estgcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2020_09_1": {
+    "primary": "cet6_2020_09_1",
+    "pids": [
+      "cet6_2020_09_1",
+      "cet6_2020_09_2",
+      "cet6_2020_09_3"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 26,
+    "path": "papers/cet6/audio/2020_09/cet6_2020_09_1.mp3",
+    "duration_s": 1565.6,
+    "size": 14747208,
+    "source_host": "upos-sz-estgcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2021_06_2": {
+    "primary": "cet6_2021_06_2",
+    "pids": [
+      "cet6_2021_06_2",
+      "cet6_2021_06_3"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 23,
+    "path": "papers/cet6/audio/2021_06/cet6_2021_06_2.mp3",
+    "duration_s": 1703.7,
+    "size": 16721668,
+    "source_host": "upos-sz-estgcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2020_07_1": {
+    "primary": "cet6_2020_07_1",
+    "pids": [
+      "cet6_2020_07_1"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 27,
+    "path": "papers/cet6/audio/2020_07/cet6_2020_07_1.mp3",
+    "duration_s": 1611.2,
+    "size": 16473723,
+    "source_host": "upos-sz-estgcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2019_12_1": {
+    "primary": "cet6_2019_12_1",
+    "pids": [
+      "cet6_2019_12_1"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 28,
+    "path": "papers/cet6/audio/2019_12/cet6_2019_12_1.mp3",
+    "duration_s": 1691.8,
+    "size": 16003368,
+    "source_host": "upos-sz-mirrorhw.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2019_06_2": {
+    "primary": "cet6_2019_06_2",
+    "pids": [
+      "cet6_2019_06_2"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 31,
+    "path": "papers/cet6/audio/2019_06/cet6_2019_06_2.mp3",
+    "duration_s": 1672.0,
+    "size": 15273000,
+    "source_host": "upos-sz-estghw.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2019_06_1": {
+    "primary": "cet6_2019_06_1",
+    "pids": [
+      "cet6_2019_06_1"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 30,
+    "path": "papers/cet6/audio/2019_06/cet6_2019_06_1.mp3",
+    "duration_s": 1653.5,
+    "size": 16808472,
+    "source_host": "upos-sz-estgcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2019_12_2": {
+    "primary": "cet6_2019_12_2",
+    "pids": [
+      "cet6_2019_12_2"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 29,
+    "path": "papers/cet6/audio/2019_12/cet6_2019_12_2.mp3",
+    "duration_s": 1682.9,
+    "size": 17063544,
+    "source_host": "upos-sz-mirrorcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2018_12_1": {
+    "primary": "cet6_2018_12_1",
+    "pids": [
+      "cet6_2018_12_1"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 32,
+    "path": "papers/cet6/audio/2018_12/cet6_2018_12_1.mp3",
+    "duration_s": 1616.4,
+    "size": 16061448,
+    "source_host": "upos-sz-mirrorcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2018_12_2": {
+    "primary": "cet6_2018_12_2",
+    "pids": [
+      "cet6_2018_12_2",
+      "cet6_2018_12_3"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 33,
+    "path": "papers/cet6/audio/2018_12/cet6_2018_12_2.mp3",
+    "duration_s": 1580.5,
+    "size": 17298336,
+    "source_host": "upos-sz-mirrorhw.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2018_06_2": {
+    "primary": "cet6_2018_06_2",
+    "pids": [
+      "cet6_2018_06_2",
+      "cet6_2018_06_3"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 35,
+    "path": "papers/cet6/audio/2018_06/cet6_2018_06_2.mp3",
+    "duration_s": 1666.0,
+    "size": 11199312,
+    "source_host": "upos-sz-estgcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2018_06_1": {
+    "primary": "cet6_2018_06_1",
+    "pids": [
+      "cet6_2018_06_1"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 34,
+    "path": "papers/cet6/audio/2018_06/cet6_2018_06_1.mp3",
+    "duration_s": 1662.3,
+    "size": 12838128,
+    "source_host": "upos-sz-estgoss.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2017_12_1": {
+    "primary": "cet6_2017_12_1",
+    "pids": [
+      "cet6_2017_12_1"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 36,
+    "path": "papers/cet6/audio/2017_12/cet6_2017_12_1.mp3",
+    "duration_s": 1615.6,
+    "size": 14463432,
+    "source_host": "upos-sz-mirrorhw.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2017_12_2": {
+    "primary": "cet6_2017_12_2",
+    "pids": [
+      "cet6_2017_12_2"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 37,
+    "path": "papers/cet6/audio/2017_12/cet6_2017_12_2.mp3",
+    "duration_s": 1638.4,
+    "size": 14083056,
+    "source_host": "upos-sz-estghw.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2017_12_3": {
+    "primary": "cet6_2017_12_3",
+    "pids": [
+      "cet6_2017_12_3"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 38,
+    "path": "papers/cet6/audio/2017_12/cet6_2017_12_3.mp3",
+    "duration_s": 1658.2,
+    "size": 13756056,
+    "source_host": "upos-sz-estgoss.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2017_06_1": {
+    "primary": "cet6_2017_06_1",
+    "pids": [
+      "cet6_2017_06_1"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 39,
+    "path": "papers/cet6/audio/2017_06/cet6_2017_06_1.mp3",
+    "duration_s": 1608.1,
+    "size": 12774504,
+    "source_host": "upos-sz-estgcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2017_06_2": {
+    "primary": "cet6_2017_06_2",
+    "pids": [
+      "cet6_2017_06_2"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 40,
+    "path": "papers/cet6/audio/2017_06/cet6_2017_06_2.mp3",
+    "duration_s": 1677.9,
+    "size": 12949464,
+    "source_host": "upos-sz-estgoss.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2017_06_3": {
+    "primary": "cet6_2017_06_3",
+    "pids": [
+      "cet6_2017_06_3"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 41,
+    "path": "papers/cet6/audio/2017_06/cet6_2017_06_3.mp3",
+    "duration_s": 1653.4,
+    "size": 12564312,
+    "source_host": "upos-sz-estghw.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2016_12_1": {
+    "primary": "cet6_2016_12_1",
+    "pids": [
+      "cet6_2016_12_1"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 42,
+    "path": "papers/cet6/audio/2016_12/cet6_2016_12_1.mp3",
+    "duration_s": 1617.4,
+    "size": 15819648,
+    "source_host": "upos-sz-mirrorcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2016_12_2": {
+    "primary": "cet6_2016_12_2",
+    "pids": [
+      "cet6_2016_12_2"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 43,
+    "path": "papers/cet6/audio/2016_12/cet6_2016_12_2.mp3",
+    "duration_s": 1675.5,
+    "size": 14537952,
+    "source_host": "upos-sz-estgoss.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2016_06_3": {
+    "primary": "cet6_2016_06_3",
+    "pids": [
+      "cet6_2016_06_3"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 46,
+    "path": "papers/cet6/audio/2016_06/cet6_2016_06_3.mp3",
+    "duration_s": 1597.8,
+    "size": 13345272,
+    "source_host": "upos-sz-mirrorhw.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2016_06_2": {
+    "primary": "cet6_2016_06_2",
+    "pids": [
+      "cet6_2016_06_2"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 45,
+    "path": "papers/cet6/audio/2016_06/cet6_2016_06_2.mp3",
+    "duration_s": 1626.0,
+    "size": 14425728,
+    "source_host": "upos-sz-estgcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2016_06_1": {
+    "primary": "cet6_2016_06_1",
+    "pids": [
+      "cet6_2016_06_1"
+    ],
+    "bvid": "BV1Ffz3Y6EMJ",
+    "page": 44,
+    "path": "papers/cet6/audio/2016_06/cet6_2016_06_1.mp3",
+    "duration_s": 1580.8,
+    "size": 16206360,
+    "source_host": "upos-sz-estgcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2019_06_3": {
+    "primary": "cet6_2019_06_3",
+    "pids": [
+      "cet6_2019_06_3"
+    ],
+    "bvid": "BV1Zu411x7k4",
+    "page": 32,
+    "path": "papers/cet6/audio/2019_06/cet6_2019_06_3.mp3",
+    "duration_s": 1458.4,
+    "size": 14643509,
+    "source_host": "upos-sz-estghw.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2019_12_3": {
+    "primary": "cet6_2019_12_3",
+    "pids": [
+      "cet6_2019_12_3"
+    ],
+    "bvid": "BV1Zu411x7k4",
+    "page": 29,
+    "path": "papers/cet6/audio/2019_12/cet6_2019_12_3.mp3",
+    "duration_s": 1626.1,
+    "size": 16528814,
+    "source_host": "upos-sz-estgcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2016_12_3": {
+    "primary": "cet6_2016_12_3",
+    "pids": [
+      "cet6_2016_12_3"
+    ],
+    "bvid": "BV1Zu411x7k4",
+    "page": 43,
+    "path": "papers/cet6/audio/2016_12/cet6_2016_12_3.mp3",
+    "duration_s": 1570.5,
+    "size": 16136837,
+    "source_host": "upos-sz-estghw.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2015_12_2": {
+    "primary": "cet6_2015_12_2",
+    "pids": [
+      "cet6_2015_12_2"
+    ],
+    "bvid": "BV1Zu411x7k4",
+    "page": 47,
+    "path": "papers/cet6/audio/2015_12/cet6_2015_12_2.mp3",
+    "duration_s": 1674.4,
+    "size": 16828930,
+    "source_host": "upos-sz-estgcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2015_12_3": {
+    "primary": "cet6_2015_12_3",
+    "pids": [
+      "cet6_2015_12_3"
+    ],
+    "bvid": "BV1Zu411x7k4",
+    "page": 48,
+    "path": "papers/cet6/audio/2015_12/cet6_2015_12_3.mp3",
+    "duration_s": 1633.6,
+    "size": 16154660,
+    "source_host": "upos-sz-estghw.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2015_12_1": {
+    "primary": "cet6_2015_12_1",
+    "pids": [
+      "cet6_2015_12_1"
+    ],
+    "bvid": "BV1Zu411x7k4",
+    "page": 49,
+    "path": "papers/cet6/audio/2015_12/cet6_2015_12_1.mp3",
+    "duration_s": 1635.4,
+    "size": 18256164,
+    "source_host": "upos-sz-estghw.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2015_06_2": {
+    "primary": "cet6_2015_06_2",
+    "pids": [
+      "cet6_2015_06_2"
+    ],
+    "bvid": "BV1Zu411x7k4",
+    "page": 50,
+    "path": "papers/cet6/audio/2015_06/cet6_2015_06_2.mp3",
+    "duration_s": 1511.7,
+    "size": 16157678,
+    "source_host": "upos-sz-mirrorcos.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2015_06_1": {
+    "primary": "cet6_2015_06_1",
+    "pids": [
+      "cet6_2015_06_1"
+    ],
+    "bvid": "BV1Zu411x7k4",
+    "page": 52,
+    "path": "papers/cet6/audio/2015_06/cet6_2015_06_1.mp3",
+    "duration_s": 1538.2,
+    "size": 15561824,
+    "source_host": "upos-sz-mirrorbd.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  },
+  "cet6_2015_06_3": {
+    "primary": "cet6_2015_06_3",
+    "pids": [
+      "cet6_2015_06_3"
+    ],
+    "bvid": "BV1Zu411x7k4",
+    "page": 51,
+    "path": "papers/cet6/audio/2015_06/cet6_2015_06_3.mp3",
+    "duration_s": 1521.8,
+    "size": 15636817,
+    "source_host": "upos-sz-estghw.bilivideo.com",
+    "status": "ok",
+    "error": ""
+  }
+}

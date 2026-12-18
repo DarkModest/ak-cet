@@ -36,7 +36,8 @@ def _level_session_dirs() -> list[Path]:
         if not level_dir.is_dir():
             continue
         for session_dir in sorted(level_dir.iterdir()):
-            if session_dir.is_dir():
+            # Only session directories hold papers; skip audio/, _meta/, etc.
+            if session_dir.is_dir() and any(session_dir.glob("*.txt")):
                 sessions.append(session_dir)
     return sessions
 

@@ -73,6 +73,9 @@ void main() {
       File('${papersDir.path}/papers_index.json').readAsStringSync();
   final List<PaperSummary> indexEntries =
       PaperCorpusParser.parseIndex(indexJson);
+  final List<PaperSummary> cet4Entries = indexEntries
+      .where((PaperSummary e) => e.examLevel == ExamLevel.cet4)
+      .toList(growable: false);
   final Map<PaperId, String> rawById = _loadRawById(papersDir);
   final Map<String, dynamic> baseline = _loadBaselineResults();
 
@@ -89,7 +92,7 @@ void main() {
 
     test('entries without own reading keys inherit complete keys and grade',
         () {
-      final List<PaperSummary> noOwnReadingKeys = indexEntries
+      final List<PaperSummary> noOwnReadingKeys = cet4Entries
           .where((PaperSummary entry) => !entry.hasReadingKeys)
           .toList(growable: false);
       expect(noOwnReadingKeys, hasLength(6));
