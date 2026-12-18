@@ -1,0 +1,698 @@
+{
+  "checked_at": "2026-12-18",
+  "source": "api.bilibili.com/x/player/pagelist",
+  "tolerance_s": 20,
+  "videos": {
+    "BV1Ffz3Y6EMJ": {
+      "pages": 46
+    },
+    "BV1Zu411x7k4": {
+      "pages": 52
+    }
+  },
+  "checked": 68,
+  "ok": 68,
+  "failed": 0,
+  "rows": [
+    {
+      "id": "cet6_2015_06_1",
+      "bvid": "BV1Zu411x7k4",
+      "page": 52,
+      "status": "ok",
+      "api_duration_s": 1539,
+      "fixture_duration_s": 1538.2,
+      "delta_s": 0.8,
+      "part": "2015年6月六级真题（第一套）"
+    },
+    {
+      "id": "cet6_2015_06_2",
+      "bvid": "BV1Zu411x7k4",
+      "page": 50,
+      "status": "ok",
+      "api_duration_s": 1512,
+      "fixture_duration_s": 1511.7,
+      "delta_s": 0.3,
+      "part": "2015年6月六级真题（第二套）"
+    },
+    {
+      "id": "cet6_2015_06_3",
+      "bvid": "BV1Zu411x7k4",
+      "page": 51,
+      "status": "ok",
+      "api_duration_s": 1522,
+      "fixture_duration_s": 1521.8,
+      "delta_s": 0.2,
+      "part": "2015年6月六级真题（第三套）"
+    },
+    {
+      "id": "cet6_2015_12_1",
+      "bvid": "BV1Zu411x7k4",
+      "page": 49,
+      "status": "ok",
+      "api_duration_s": 1636,
+      "fixture_duration_s": 1635.4,
+      "delta_s": 0.6,
+      "part": "2015年12月六级真题（第一套）"
+    },
+    {
+      "id": "cet6_2015_12_2",
+      "bvid": "BV1Zu411x7k4",
+      "page": 47,
+      "status": "ok",
+      "api_duration_s": 1675,
+      "fixture_duration_s": 1674.4,
+      "delta_s": 0.6,
+      "part": "2015年12月六级真题（第二套）"
+    },
+    {
+      "id": "cet6_2015_12_3",
+      "bvid": "BV1Zu411x7k4",
+      "page": 48,
+      "status": "ok",
+      "api_duration_s": 1634,
+      "fixture_duration_s": 1633.6,
+      "delta_s": 0.4,
+      "part": "2015年12月六级真题（第三套）"
+    },
+    {
+      "id": "cet6_2016_06_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 44,
+      "status": "ok",
+      "api_duration_s": 1581,
+      "fixture_duration_s": 1580.8,
+      "delta_s": 0.2,
+      "part": "2016 年 06 月六级真题（第 1 套）"
+    },
+    {
+      "id": "cet6_2016_06_2",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 45,
+      "status": "ok",
+      "api_duration_s": 1626,
+      "fixture_duration_s": 1626.0,
+      "delta_s": 0.0,
+      "part": "2016 年 06 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2016_06_3",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 46,
+      "status": "ok",
+      "api_duration_s": 1598,
+      "fixture_duration_s": 1597.8,
+      "delta_s": 0.2,
+      "part": "2016 年 06 月六级真题（第 3 套）"
+    },
+    {
+      "id": "cet6_2016_12_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 42,
+      "status": "ok",
+      "api_duration_s": 1618,
+      "fixture_duration_s": 1617.4,
+      "delta_s": 0.6,
+      "part": "2016 年 12 月六级真题（第 1 套）"
+    },
+    {
+      "id": "cet6_2016_12_2",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 43,
+      "status": "ok",
+      "api_duration_s": 1676,
+      "fixture_duration_s": 1675.5,
+      "delta_s": 0.5,
+      "part": "2016 年 12 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2016_12_3",
+      "bvid": "BV1Zu411x7k4",
+      "page": 43,
+      "status": "ok",
+      "api_duration_s": 1571,
+      "fixture_duration_s": 1570.5,
+      "delta_s": 0.5,
+      "part": "2016年12月六级真题（第三套）"
+    },
+    {
+      "id": "cet6_2017_06_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 39,
+      "status": "ok",
+      "api_duration_s": 1609,
+      "fixture_duration_s": 1608.1,
+      "delta_s": 0.9,
+      "part": "2017 年 06 月六级真题（第 1 套）"
+    },
+    {
+      "id": "cet6_2017_06_2",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 40,
+      "status": "ok",
+      "api_duration_s": 1678,
+      "fixture_duration_s": 1677.9,
+      "delta_s": 0.1,
+      "part": "2017 年 06 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2017_06_3",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 41,
+      "status": "ok",
+      "api_duration_s": 1654,
+      "fixture_duration_s": 1653.4,
+      "delta_s": 0.6,
+      "part": "2017 年 06 月六级真题（第 3 套）"
+    },
+    {
+      "id": "cet6_2017_12_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 36,
+      "status": "ok",
+      "api_duration_s": 1616,
+      "fixture_duration_s": 1615.6,
+      "delta_s": 0.4,
+      "part": "2017 年 12 月六级真题（第 1 套）"
+    },
+    {
+      "id": "cet6_2017_12_2",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 37,
+      "status": "ok",
+      "api_duration_s": 1639,
+      "fixture_duration_s": 1638.4,
+      "delta_s": 0.6,
+      "part": "2017 年 12 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2017_12_3",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 38,
+      "status": "ok",
+      "api_duration_s": 1659,
+      "fixture_duration_s": 1658.2,
+      "delta_s": 0.8,
+      "part": "2017 年 12 月六级真题（第 3 套）"
+    },
+    {
+      "id": "cet6_2018_06_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 34,
+      "status": "ok",
+      "api_duration_s": 1663,
+      "fixture_duration_s": 1662.3,
+      "delta_s": 0.7,
+      "part": "2018 年 06 月六级真题（第 1 套）"
+    },
+    {
+      "id": "cet6_2018_06_2",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 35,
+      "status": "ok",
+      "api_duration_s": 1666,
+      "fixture_duration_s": 1666.0,
+      "delta_s": 0.0,
+      "part": "2018 年 06 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2018_06_3",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 35,
+      "status": "ok",
+      "api_duration_s": 1666,
+      "fixture_duration_s": 1666.0,
+      "delta_s": 0.0,
+      "part": "2018 年 06 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2018_12_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 32,
+      "status": "ok",
+      "api_duration_s": 1617,
+      "fixture_duration_s": 1616.4,
+      "delta_s": 0.6,
+      "part": "2018 年 12 月六级真题（第 1 套）"
+    },
+    {
+      "id": "cet6_2018_12_2",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 33,
+      "status": "ok",
+      "api_duration_s": 1581,
+      "fixture_duration_s": 1580.5,
+      "delta_s": 0.5,
+      "part": "2018 年 12 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2018_12_3",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 33,
+      "status": "ok",
+      "api_duration_s": 1581,
+      "fixture_duration_s": 1580.5,
+      "delta_s": 0.5,
+      "part": "2018 年 12 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2019_06_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 30,
+      "status": "ok",
+      "api_duration_s": 1654,
+      "fixture_duration_s": 1653.5,
+      "delta_s": 0.5,
+      "part": "2019 年 06 月六级真题（第 1 套）"
+    },
+    {
+      "id": "cet6_2019_06_2",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 31,
+      "status": "ok",
+      "api_duration_s": 1673,
+      "fixture_duration_s": 1672.0,
+      "delta_s": 1.0,
+      "part": "2019 年 06 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2019_06_3",
+      "bvid": "BV1Zu411x7k4",
+      "page": 32,
+      "status": "ok",
+      "api_duration_s": 1459,
+      "fixture_duration_s": 1458.4,
+      "delta_s": 0.6,
+      "part": "2019年6月六级真题（第三套）"
+    },
+    {
+      "id": "cet6_2019_12_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 28,
+      "status": "ok",
+      "api_duration_s": 1692,
+      "fixture_duration_s": 1691.8,
+      "delta_s": 0.2,
+      "part": "2019 年 12 月六级真题（第 1 套）"
+    },
+    {
+      "id": "cet6_2019_12_2",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 29,
+      "status": "ok",
+      "api_duration_s": 1683,
+      "fixture_duration_s": 1682.9,
+      "delta_s": 0.1,
+      "part": "2019 年 12 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2019_12_3",
+      "bvid": "BV1Zu411x7k4",
+      "page": 29,
+      "status": "ok",
+      "api_duration_s": 1627,
+      "fixture_duration_s": 1626.1,
+      "delta_s": 0.9,
+      "part": "2019年12月六级真题（第三套）"
+    },
+    {
+      "id": "cet6_2020_07_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 27,
+      "status": "ok",
+      "api_duration_s": 1612,
+      "fixture_duration_s": 1611.2,
+      "delta_s": 0.8,
+      "part": "2020 年 07 月六级真题"
+    },
+    {
+      "id": "cet6_2020_09_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 26,
+      "status": "ok",
+      "api_duration_s": 1566,
+      "fixture_duration_s": 1565.6,
+      "delta_s": 0.4,
+      "part": "2020 年 09 月六级真题"
+    },
+    {
+      "id": "cet6_2020_09_2",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 26,
+      "status": "ok",
+      "api_duration_s": 1566,
+      "fixture_duration_s": 1565.6,
+      "delta_s": 0.4,
+      "part": "2020 年 09 月六级真题"
+    },
+    {
+      "id": "cet6_2020_09_3",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 26,
+      "status": "ok",
+      "api_duration_s": 1566,
+      "fixture_duration_s": 1565.6,
+      "delta_s": 0.4,
+      "part": "2020 年 09 月六级真题"
+    },
+    {
+      "id": "cet6_2020_12_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 24,
+      "status": "ok",
+      "api_duration_s": 1541,
+      "fixture_duration_s": 1540.5,
+      "delta_s": 0.5,
+      "part": "2020 年 12 月六级真题（第 1 套）"
+    },
+    {
+      "id": "cet6_2020_12_2",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 25,
+      "status": "ok",
+      "api_duration_s": 1599,
+      "fixture_duration_s": 1598.9,
+      "delta_s": 0.1,
+      "part": "2020 年 12 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2020_12_3",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 25,
+      "status": "ok",
+      "api_duration_s": 1599,
+      "fixture_duration_s": 1598.9,
+      "delta_s": 0.1,
+      "part": "2020 年 12 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2021_06_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 22,
+      "status": "ok",
+      "api_duration_s": 1695,
+      "fixture_duration_s": 1694.7,
+      "delta_s": 0.3,
+      "part": "2021 年 06 月六级真题（第 1 套）"
+    },
+    {
+      "id": "cet6_2021_06_2",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 23,
+      "status": "ok",
+      "api_duration_s": 1704,
+      "fixture_duration_s": 1703.7,
+      "delta_s": 0.3,
+      "part": "2021 年 06 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2021_06_3",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 23,
+      "status": "ok",
+      "api_duration_s": 1704,
+      "fixture_duration_s": 1703.7,
+      "delta_s": 0.3,
+      "part": "2021 年 06 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2022_06_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 19,
+      "status": "ok",
+      "api_duration_s": 1708,
+      "fixture_duration_s": 1707.4,
+      "delta_s": 0.6,
+      "part": "2022 年 06 月六级真题（全 1 套）"
+    },
+    {
+      "id": "cet6_2022_06_2",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 19,
+      "status": "ok",
+      "api_duration_s": 1708,
+      "fixture_duration_s": 1707.4,
+      "delta_s": 0.6,
+      "part": "2022 年 06 月六级真题（全 1 套）"
+    },
+    {
+      "id": "cet6_2022_06_3",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 19,
+      "status": "ok",
+      "api_duration_s": 1708,
+      "fixture_duration_s": 1707.4,
+      "delta_s": 0.6,
+      "part": "2022 年 06 月六级真题（全 1 套）"
+    },
+    {
+      "id": "cet6_2022_09_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 18,
+      "status": "ok",
+      "api_duration_s": 1624,
+      "fixture_duration_s": 1623.7,
+      "delta_s": 0.3,
+      "part": "2022 年 09 月六级真题（全1 套）"
+    },
+    {
+      "id": "cet6_2022_12_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 16,
+      "status": "ok",
+      "api_duration_s": 1637,
+      "fixture_duration_s": 1636.2,
+      "delta_s": 0.8,
+      "part": "2022 年 12 月六级真题（第 1 套）"
+    },
+    {
+      "id": "cet6_2022_12_2",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 17,
+      "status": "ok",
+      "api_duration_s": 1587,
+      "fixture_duration_s": 1586.5,
+      "delta_s": 0.5,
+      "part": "2022 年 12 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2022_12_3",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 17,
+      "status": "ok",
+      "api_duration_s": 1587,
+      "fixture_duration_s": 1586.5,
+      "delta_s": 0.5,
+      "part": "2022 年 12 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2023_06_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 13,
+      "status": "ok",
+      "api_duration_s": 1653,
+      "fixture_duration_s": 1652.9,
+      "delta_s": 0.1,
+      "part": "2023 年 06 月六级真题（第 1 套）"
+    },
+    {
+      "id": "cet6_2023_06_2",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 14,
+      "status": "ok",
+      "api_duration_s": 1653,
+      "fixture_duration_s": 1652.9,
+      "delta_s": 0.1,
+      "part": "2023 年 06 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2023_06_3",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 14,
+      "status": "ok",
+      "api_duration_s": 1653,
+      "fixture_duration_s": 1652.9,
+      "delta_s": 0.1,
+      "part": "2023 年 06 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2023_12_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 11,
+      "status": "ok",
+      "api_duration_s": 1594,
+      "fixture_duration_s": 1593.7,
+      "delta_s": 0.3,
+      "part": "2023 年 12 月六级真题（第 1 套）"
+    },
+    {
+      "id": "cet6_2023_12_2",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 12,
+      "status": "ok",
+      "api_duration_s": 1576,
+      "fixture_duration_s": 1574.9,
+      "delta_s": 1.1,
+      "part": "2023 年 12 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2023_12_3",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 12,
+      "status": "ok",
+      "api_duration_s": 1576,
+      "fixture_duration_s": 1574.9,
+      "delta_s": 1.1,
+      "part": "2023 年 12 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2024_06_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 9,
+      "status": "ok",
+      "api_duration_s": 1620,
+      "fixture_duration_s": 1619.5,
+      "delta_s": 0.5,
+      "part": "2024 年 06 月六级真题（第 1 套）"
+    },
+    {
+      "id": "cet6_2024_06_2",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 10,
+      "status": "ok",
+      "api_duration_s": 1549,
+      "fixture_duration_s": 1548.1,
+      "delta_s": 0.9,
+      "part": "2024 年 06 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2024_06_3",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 10,
+      "status": "ok",
+      "api_duration_s": 1549,
+      "fixture_duration_s": 1548.1,
+      "delta_s": 0.9,
+      "part": "2024 年 06 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2024_12_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 7,
+      "status": "ok",
+      "api_duration_s": 1665,
+      "fixture_duration_s": 1664.5,
+      "delta_s": 0.5,
+      "part": "2024年 12 月六级真题（第 1 套）"
+    },
+    {
+      "id": "cet6_2024_12_2",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 8,
+      "status": "ok",
+      "api_duration_s": 1697,
+      "fixture_duration_s": 1696.2,
+      "delta_s": 0.8,
+      "part": "2024年 12 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2024_12_3",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 8,
+      "status": "ok",
+      "api_duration_s": 1697,
+      "fixture_duration_s": 1696.2,
+      "delta_s": 0.8,
+      "part": "2024年 12 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2025_06_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 5,
+      "status": "ok",
+      "api_duration_s": 1558,
+      "fixture_duration_s": 1557.7,
+      "delta_s": 0.3,
+      "part": "2025 年 6 月六级真题（第 1 套）"
+    },
+    {
+      "id": "cet6_2025_06_2",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 6,
+      "status": "ok",
+      "api_duration_s": 1567,
+      "fixture_duration_s": 1566.0,
+      "delta_s": 1.0,
+      "part": "2025 年 6 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2025_06_3",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 6,
+      "status": "ok",
+      "api_duration_s": 1567,
+      "fixture_duration_s": 1566.0,
+      "delta_s": 1.0,
+      "part": "2025 年 6 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2025_12_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 3,
+      "status": "ok",
+      "api_duration_s": 1542,
+      "fixture_duration_s": 1541.7,
+      "delta_s": 0.3,
+      "part": "2025 年 12 月六级真题（第 1 套）"
+    },
+    {
+      "id": "cet6_2025_12_2",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 4,
+      "status": "ok",
+      "api_duration_s": 1555,
+      "fixture_duration_s": 1554.3,
+      "delta_s": 0.7,
+      "part": "2025 年 12 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2025_12_3",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 4,
+      "status": "ok",
+      "api_duration_s": 1555,
+      "fixture_duration_s": 1554.3,
+      "delta_s": 0.7,
+      "part": "2025 年 12 月六级真题（第 2 套）"
+    },
+    {
+      "id": "cet6_2026_06_1",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 1,
+      "status": "ok",
+      "api_duration_s": 1549,
+      "fixture_duration_s": 1548.5,
+      "delta_s": 0.5,
+      "part": "2026年6月六级真题（第1套）"
+    },
+    {
+      "id": "cet6_2026_06_2",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 2,
+      "status": "ok",
+      "api_duration_s": 1569,
+      "fixture_duration_s": 1568.9,
+      "delta_s": 0.1,
+      "part": "2026年06月六级真题（第2套）"
+    },
+    {
+      "id": "cet6_2026_06_3",
+      "bvid": "BV1Ffz3Y6EMJ",
+      "page": 2,
+      "status": "ok",
+      "api_duration_s": 1569,
+      "fixture_duration_s": 1568.9,
+      "delta_s": 0.1,
+      "part": "2026年06月六级真题（第2套）"
+    }
+  ]
+}

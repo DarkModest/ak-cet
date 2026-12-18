@@ -1,3 +1,7 @@
+> **Audio check.** All 68 papers' `bili_bvid` + `bili_page` were checked against
+> the Bilibili page list on 2026-12-18: 68/68 resolve and match the recorded
+> duration within +/-20 s. Details in `audio/verification.md`.
+
 > **Merged layout.** Ids carry the `cet6_` prefix (for example
 > `cet6_2015_06_1`), the corpus lives in `papers/cet6/<session>/`, and
 > the entries are merged into the single `../papers_index.json`.

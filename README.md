@@ -1,6 +1,6 @@
-# AK-CET4
+# AK-CET
 
-AK-CET4 是一个基于 Dart 与 Flutter 的跨平台原生大学英语四级模拟考试应用（当前原生版本 `v1.0.0`），覆盖 Windows、macOS、Linux、Android、iOS 与 iPadOS。仓库同时在根目录保留 v1.3.1 单文件网页版 `ak-cet4.html`。
+AK-CET 是一个基于 Dart 与 Flutter 的跨平台原生大学英语四、六级（CET-4 / CET-6）模拟考试应用（当前原生版本 `v1.0.0`），覆盖 Windows、macOS、Linux、Android、iOS 与 iPadOS。仓库同时在根目录保留 v1.3.1 单文件网页版 `ak-cet4.html`。
 
 ## 界面预览
 
@@ -17,18 +17,18 @@ AK-CET4 是一个基于 Dart 与 Flutter 的跨平台原生大学英语四级模
 工程将纯 Dart 领域核心与 Flutter 多端壳层分离，并配套语料校验脚本与本地验证工具。
 
 - `packages/cet4_core` 是纯 Dart 领域核心，不依赖 Flutter 与平台接口。内部包含题库解析器 `PaperCorpusParser`、考试状态机 `ExamReducer`、客观题评分器 `ExamGrader`、AI 评分契约解析器 `AiGradeParser`、分项得分合成器 `SectionScorecard` 与 Markdown 报告生成器 `MarkdownReportBuilder`。
-- `apps/ak_cet4` 是 Flutter 原生应用（`pubspec.yaml` 版本 `1.0.0+1`，[app_version.dart](apps/ak_cet4/lib/app/app_version.dart) 导出 `v1.0.0`）。应用集成 `material_ui` 界面组件、中英双语字符串表 `AppStrings`、Drift SQLite（Schema v4）本地持久化、B 站音频流拉取器 `BiliAudioFetcher`、`media_kit` 音频播放器与原生文件导出适配层。
-- `papers/` 保存 70 份经过严格格式校验的规范 `.txt` 真题文本及索引 `papers/papers_index.json`。同步脚本 `tools/sync_assets.py` 会将其镜像至 `apps/ak_cet4/assets/papers/` 并打入安装包。
+- `apps/ak_cet4` 是 Flutter 原生应用（`pubspec.yaml` 版本 `1.0.0+1`，[app_version.dart](apps/ak_cet4/lib/app/app_version.dart) 导出 `v1.0.0`）。应用集成 `material_ui` 界面组件、中英双语字符串表 `AppStrings`、Drift SQLite（Schema v5）本地持久化、B 站音频流拉取器 `BiliAudioFetcher`、`media_kit` 音频播放器与原生文件导出适配层。
+- `papers/` 保存两级语料：`papers/cet4/` 70 份与 `papers/cet6/` 68 份经严格格式校验的规范 `.txt` 真题文本，索引 `papers/papers_index.json` 共 138 条。同步脚本 `tools/sync_assets.py` 会将其镜像至 `apps/ak_cet4/assets/papers/` 并打入安装包。
 - `tools/paper-pipeline/` 提供离线语料构建、清洗与严格校验脚本，并附带 `unittest` 测试套件。
 - `.agents/skills/` 包含本地验证技能 `verify-ak-cet4`（含六份功能说明文档与隔离 SQLite 驱动脚本 `verify.ps1`）与 TLA+/TLC 状态机形式化验证技能 `verify-exam-engine`。
 - `ak-cet4.html` 为 v1.3.1 单文件纯前端基线版本，保留在仓库根目录供离线浏览器直接使用。
 
 ## 题库与功能
 
-应用内置 `2016.06` 至 `2026.06` 共 24 个考次、70 份规范 `.txt` 真题。当前语料通过严格模式检验且保持 0 错误，LF 归一化后的 zip 压缩体积为 `658,908 bytes`（`0.628 MB`，见 [proofread_report.md](papers/proofread_report.md)）。`2014` 至 `2015` 早期旧题型考次尚未纳入当前内置语料，可通过 `ak-cet4.html` 本地导入 PDF 使用。
+应用内置 CET-4 `2016.06` 至 `2026.06` 共 24 个考次 70 份、CET-6 `2015.06` 至 `2026.06` 共 24 个考次 68 份规范 `.txt` 真题。CET-4 语料通过严格模式检验且保持 0 错误，按级别计算的 zip 压缩体积为 `658,920 bytes`（见 [proofread_report.md](papers/proofread_report.md)）；CET-6 语料结构、索引与音频映射已校验，但**尚无官方答案键**，因此暂不能客观计分，校验报告见 [papers/cet6/proofread_report.md](papers/cet6/proofread_report.md)。CET-4 `2014` 至 `2015` 早期旧题型考次尚未纳入当前内置语料，可通过 `ak-cet4.html` 本地导入 PDF 使用。
 
 - **级联选卷与模式启动。** `Papers` 标签页默认折叠全部列表，提供 `YEAR`、`MONTH`、`NO.` 三级联下拉选择（最大宽度 580 dp），选中试卷后展示元数据徽标（`legacy`、`No Listening`/`Standard Audio`、`No Keys`/`No Listening Keys`/`Answer Keys`、警告数）、`Start Strict Mock`、`Pre-fetch Audio` 与可勾选科目和阅读子题型的 `Practice Builder`。
-- **全真模考（`StrictMockMode`）。** 按真实考场顺序推进写作（30 分钟）、听力（25 分钟）、阅读（40 分钟）与翻译（30 分钟）四节。单节超时自动提交并切入下一节，已提交章节不可回退修改。
+- **全真模考（`StrictMockMode`）。** 按真实考场顺序推进写作（30 分钟）、听力（CET-4 25 分钟 / CET-6 30 分钟）、阅读（40 分钟）与翻译（30 分钟）四节。单节超时自动提交并切入下一节，已提交章节不可回退修改。
 - **自由练习（`PracticeMode`）。** 支持自选作答科目与阅读子题型（选词填空 `Cloze`、段落匹配 `Match`、仔细阅读 `Careful`），支持开启或隐藏计时器及即时核对答案。
 - **中英双语与设置面板（`SettingsDialog`）。** 试卷库顶栏与考试顶栏均提供设置按钮，支持实时切换 `English` 与 `中文` 界面、深浅色主题、`75%` 至 `200%` 字体缩放、练习计时器与即时答案开关，以及默认听力倍速（`0.8x`、`1.0x`、`1.2x`、`1.5x`）。所有偏好通过 Drift `preferences` 表持久化。
 - **断点续考与错题本。** 应用通过 Drift SQLite 持久化作答快照 `active_sessions`、历史成绩 `attempts`、错题本 `mistakes` 与自定义答案键 `user_keys`。意外退出后重新打开试卷库时，顶部横幅提示一键恢复或丢弃未完成场次；`Mistakes` 标签页仅统计未掌握错题并支持切换已掌握状态。
@@ -112,7 +112,7 @@ flutter analyze
 flutter test --timeout 45s
 ```
 
-当前仓库测试覆盖 `126` 项 `cet4_core` 核心单元测试、`88` 项 `ak_cet4` Flutter 测试与 `18` 项 Python 语料管线测试。若需重新生成 README 截图，可在 `apps/ak_cet4` 设置 `AK_CET4_SCREENSHOT_DIR` 后运行 `flutter test --timeout 45s tool/capture_readme_screenshots_test.dart`。
+当前仓库测试覆盖 `186` 项 `cet4_core` 核心单元测试、`101` 项 `ak_cet4` Flutter 测试与 `56` 项 Python 语料管线测试。若需重新生成 README 截图，可在 `apps/ak_cet4` 设置 `AK_CET4_SCREENSHOT_DIR` 后运行 `flutter test --timeout 45s tool/capture_readme_screenshots_test.dart`。
 
 ### Windows 端到端隔离验证（`verify.ps1`）
 
@@ -125,7 +125,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File $Verify drive -RunId $Ru
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File $Verify cleanup -RunId $RunId
 ```
 
-该脚本验证 `70` 份真实打包试卷的选卷、Strict Mock 开考、写作输入、返回重进恢复以及 Drift SQLite Schema v4 六表落盘快照。
+该脚本验证 `70` 份 CET-4 真实打包试卷的选卷、Strict Mock 开考、写作输入、返回重进恢复以及 Drift SQLite Schema v5 六表落盘快照。
 
 ### B 站音频拉取与播放验证
 
@@ -148,7 +148,7 @@ dart test test/engine_test.dart
 
 ### 架构决策与审查记录
 
-- **[docs/architecture/adr/](docs/architecture/adr/)** 按 ADR 记录了核心与壳层分离、`ExamReducer` 状态机、AI 回填评分、710 分制合成、Drift Schema v4 持久化、语料管线与 B 站音频拉取这些承重决策及其后果。
+- **[docs/architecture/adr/](docs/architecture/adr/)** 按 ADR 记录了核心与壳层分离、`ExamReducer` 状态机、AI 回填评分、710 分制合成、Drift Schema v5 持久化、语料管线与 B 站音频拉取这些承重决策及其后果。
 - **[docs/architecture/defect-backlog.md](docs/architecture/defect-backlog.md)** 是 2026-12-13 全仓正确性审查（三组并行审查加一名独立复核者）的按严重度排序缺陷与回归测试清单。
 
 ### 发布与 CI 工作流
