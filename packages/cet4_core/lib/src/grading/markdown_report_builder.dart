@@ -472,7 +472,7 @@ abstract final class MarkdownReportBuilder {
             : '（无听力实得 ${scorecard.rawSubtotalText} / ${profile.noListeningMax710Text}）';
         buf.write(
           '- 总分: $total / ${profile.max710Text} '
-          '($tier，及格线 ${profile.passLine710})$noAudioNote\n',
+          '($tier，${profile.passLineLabel})$noAudioNote\n',
         );
       }
     } else {
@@ -622,6 +622,7 @@ abstract final class MarkdownReportBuilder {
       template
           .replaceAll('{{max710}}', profile.max710Text)
           .replaceAll('{{passLine}}', '${profile.passLine710}')
+          .replaceAll('{{passLineNote}}', profile.passLineNote)
           .replaceAll('{{shortTitle}}', profile.shortTitle);
 
   static String _adviceRequirements(ReportScope scope, ExamProfile profile) {

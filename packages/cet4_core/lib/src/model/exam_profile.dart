@@ -260,6 +260,18 @@ final class ExamProfile {
 
   /// [noListeningMax710] as the report shows it.
   String get noListeningMax710Text => _formatMax(noListeningMax710);
+
+  /// How the report names the reference line in a score sentence.
+  ///
+  /// CET-4 keeps the historical "425 及格线" wording so its prompt stays
+  /// byte-identical; CET-6 says "425+（参考通过线）" because 425 is a reference
+  /// line there, not an official pass mark.
+  String get passLineNote =>
+      level == ExamLevel.cet6 ? '425+（参考通过线）' : '$passLine710 及格线';
+
+  /// The same reference line in the "总分 (档位，…)" label position.
+  String get passLineLabel =>
+      level == ExamLevel.cet6 ? '425+（参考通过线）' : '及格线 $passLine710';
 }
 
 String _formatMax(double value) => value == value.roundToDouble()

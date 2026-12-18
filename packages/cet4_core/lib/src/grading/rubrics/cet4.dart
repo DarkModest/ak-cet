@@ -63,7 +63,7 @@ const ExamRubric cet4Rubric = ExamRubric(
 );
 
 String cet4PracticeOverviewRequirements(ReportScope scope) => '''
-- 本次为专项练习，只涉及${scope.label}；不要按 {{max710}} 总分或 {{passLine}} 及格线评价学生水平，用已练习部分的得分率判断本次练习表现
+- 本次为专项练习，只涉及${scope.label}；不要按 {{max710}} 总分或 {{passLineNote}} 评价学生水平，用已练习部分的得分率判断本次练习表现
 - 指出已练习题型中得分率最高和最低的项，分析专项强项和短板
 - 关注各 Section 的实际用时，判断在所练题型上是否存在时间分配不合理的问题
 
