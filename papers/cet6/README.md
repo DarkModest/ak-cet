@@ -52,7 +52,7 @@ Per-paper link is derived in `_audio_index.json`; a delta set with no dedicated
 part reuses the shared sibling's page.  The two videos also contain pages the
 corpus does not use (2023.03, 2021.12) — they are ignored.
 
-## Known defects (after the resume pass)
+## Historical defects (before the 2026-12-18 repair; superseded below)
 
 The deterministic structural check confirms **question numbers 1-25 are present on
 all 68 papers**.  Remaining defects (see `completeness.md` per row):
@@ -78,6 +78,21 @@ all 68 papers**.  Remaining defects (see `completeness.md` per row):
 Independent read-only verification (two reviewer agents) checked 2019_12_3,
 2025_12_3, 2018_06_2, 2025_12_1 and 2025_06_3 against the raw sources; the
 findings above are folded in.
+
+## Structural repair pass (2026-12-18)
+
+Structural defects were repaired from the downloadable Word/PDF sources where
+the source itself was unambiguous; no content was invented.  The strict
+validator now reports **20 passing papers** (up from 14), and structural errors
+fell from 82 to 48: READING 26 -> 15, Match 22 -> 16, ClozeBank 13 -> 1,
+Listening option blocks 10 -> 10, Cloze blanks 6 -> 3, WRITING 4 -> 3, and one
+whole-paper LISTENING layout error.  Repairs cover all 2015.06 sets, 2015.12
+sets, 2018.06 reading structure, 2019.12 set 1/2, 2020.07 set 1, 2021.06 set 2/3,
+2022.09 set 1, 2024.06 sets 1-3 and several matching-section gaps.  Remaining
+unfixable defects are concentrated in scanned OCR sources (2022.12, 2023.06,
+2024.12, 2025.06) and a few source pages where a question or paragraph is
+physically absent.  The 10 previously skipped matching-key letters remain
+skipped unless the corresponding missing paragraph letter is recoverable.
 
 ## Answers & transcripts — status (2026-12-18)
 

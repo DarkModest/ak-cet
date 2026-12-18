@@ -10,11 +10,11 @@
     "listening_count": 25,
     "listening_nums_ok": true,
     "listening_opts_complete": 25,
-    "cloze_bank": 1,
+    "cloze_bank": 15,
     "cloze_blanks": 10,
-    "match_statements": 0,
+    "match_statements": 10,
     "match_passages": 12,
-    "careful_questions": 0,
+    "careful_questions": 10,
     "translation": true,
     "answers": false,
     "answer_source": "missing",
@@ -27,10 +27,7 @@
     "audio_file": "papers/cet6/audio/2015_06/cet6_2015_06_1.mp3",
     "audio_actual_dur": 1538.2,
     "audio_size": 15561824,
-    "flags": [
-      "cloze_bank=1/15",
-      "careful_questions=0/10"
-    ],
+    "flags": [],
     "listening_keys_count": 0,
     "reading_keys_count": 0
   },
@@ -45,10 +42,10 @@
     "listening_count": 25,
     "listening_nums_ok": true,
     "listening_opts_complete": 25,
-    "cloze_bank": 1,
+    "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
-    "match_passages": 15,
+    "match_passages": 16,
     "careful_questions": 10,
     "translation": true,
     "answers": false,
@@ -62,9 +59,7 @@
     "audio_file": "papers/cet6/audio/2015_06/cet6_2015_06_2.mp3",
     "audio_actual_dur": 1511.7,
     "audio_size": 16157678,
-    "flags": [
-      "cloze_bank=1/15"
-    ],
+    "flags": [],
     "listening_keys_count": 0,
     "reading_keys_count": 0
   },
@@ -79,7 +74,7 @@
     "listening_count": 25,
     "listening_nums_ok": true,
     "listening_opts_complete": 25,
-    "cloze_bank": 1,
+    "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
     "match_passages": 15,
@@ -96,9 +91,7 @@
     "audio_file": "papers/cet6/audio/2015_06/cet6_2015_06_3.mp3",
     "audio_actual_dur": 1521.8,
     "audio_size": 15636817,
-    "flags": [
-      "cloze_bank=1/15"
-    ],
+    "flags": [],
     "listening_keys_count": 0,
     "reading_keys_count": 0
   },
@@ -113,11 +106,11 @@
     "listening_count": 25,
     "listening_nums_ok": true,
     "listening_opts_complete": 25,
-    "cloze_bank": 1,
+    "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 8,
     "match_passages": 12,
-    "careful_questions": 5,
+    "careful_questions": 10,
     "translation": true,
     "answers": false,
     "answer_source": "missing",
@@ -131,9 +124,7 @@
     "audio_actual_dur": 1635.4,
     "audio_size": 18256164,
     "flags": [
-      "cloze_bank=1/15",
-      "match_statements=8/10",
-      "careful_questions=5/10"
+      "match_statements=8/10"
     ],
     "listening_keys_count": 0,
     "reading_keys_count": 0
@@ -149,7 +140,7 @@
     "listening_count": 25,
     "listening_nums_ok": true,
     "listening_opts_complete": 25,
-    "cloze_bank": 1,
+    "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
     "match_passages": 15,
@@ -166,9 +157,7 @@
     "audio_file": "papers/cet6/audio/2015_12/cet6_2015_12_2.mp3",
     "audio_actual_dur": 1674.4,
     "audio_size": 16828930,
-    "flags": [
-      "cloze_bank=1/15"
-    ],
+    "flags": [],
     "listening_keys_count": 0,
     "reading_keys_count": 0
   },
@@ -183,11 +172,11 @@
     "listening_count": 25,
     "listening_nums_ok": true,
     "listening_opts_complete": 25,
-    "cloze_bank": 1,
+    "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
-    "match_passages": 15,
-    "careful_questions": 5,
+    "match_passages": 16,
+    "careful_questions": 10,
     "translation": true,
     "answers": false,
     "answer_source": "missing",
@@ -200,10 +189,7 @@
     "audio_file": "papers/cet6/audio/2015_12/cet6_2015_12_3.mp3",
     "audio_actual_dur": 1633.6,
     "audio_size": 16154660,
-    "flags": [
-      "cloze_bank=1/15",
-      "careful_questions=5/10"
-    ],
+    "flags": [],
     "listening_keys_count": 0,
     "reading_keys_count": 0
   },
@@ -253,10 +239,10 @@
     "listening_count": 25,
     "listening_nums_ok": true,
     "listening_opts_complete": 25,
-    "cloze_bank": 8,
+    "cloze_bank": 15,
     "cloze_blanks": 10,
-    "match_statements": 0,
-    "match_passages": 0,
+    "match_statements": 10,
+    "match_passages": 12,
     "careful_questions": 10,
     "translation": true,
     "answers": false,
@@ -270,9 +256,7 @@
     "audio_file": "papers/cet6/audio/2016_06/cet6_2016_06_2.mp3",
     "audio_actual_dur": 1626.0,
     "audio_size": 14425728,
-    "flags": [
-      "cloze_bank=8/15"
-    ],
+    "flags": [],
     "listening_keys_count": 0,
     "reading_keys_count": 0
   },
@@ -290,7 +274,7 @@
     "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
-    "match_passages": 15,
+    "match_passages": 16,
     "careful_questions": 10,
     "translation": true,
     "answers": true,
@@ -305,8 +289,6 @@
     "audio_actual_dur": 1597.8,
     "audio_size": 13345272,
     "flags": [
-      "inherited_listening_from:2016_06_2",
-      "keys_listening=0/25",
       "keys_reading=10/30"
     ],
     "listening_keys_count": 0,
@@ -390,7 +372,7 @@
     "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
-    "match_passages": 15,
+    "match_passages": 16,
     "careful_questions": 10,
     "translation": true,
     "answers": false,
@@ -404,9 +386,7 @@
     "audio_file": "papers/cet6/audio/2016_12/cet6_2016_12_3.mp3",
     "audio_actual_dur": 1570.5,
     "audio_size": 16136837,
-    "flags": [
-      "inherited_listening_from:2016_12_2"
-    ],
+    "flags": [],
     "listening_keys_count": 0,
     "reading_keys_count": 0
   },
@@ -490,7 +470,7 @@
     "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
-    "match_passages": 15,
+    "match_passages": 16,
     "careful_questions": 10,
     "translation": true,
     "answers": false,
@@ -505,8 +485,7 @@
     "audio_actual_dur": 1653.4,
     "audio_size": 12564312,
     "flags": [
-      "listening_opts_complete=24/25",
-      "inherited_listening_from:2017_06_2"
+      "listening_opts_complete=24/25"
     ],
     "listening_keys_count": 0,
     "reading_keys_count": 0
@@ -557,7 +536,7 @@
     "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
-    "match_passages": 15,
+    "match_passages": 16,
     "careful_questions": 10,
     "translation": true,
     "answers": false,
@@ -589,7 +568,7 @@
     "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
-    "match_passages": 15,
+    "match_passages": 16,
     "careful_questions": 10,
     "translation": true,
     "answers": false,
@@ -603,9 +582,7 @@
     "audio_file": "papers/cet6/audio/2017_12/cet6_2017_12_3.mp3",
     "audio_actual_dur": 1658.2,
     "audio_size": 13756056,
-    "flags": [
-      "inherited_listening_from:2017_12_2"
-    ],
+    "flags": [],
     "listening_keys_count": 0,
     "reading_keys_count": 0
   },
@@ -703,9 +680,7 @@
     "audio_file": "papers/cet6/audio/2018_06/cet6_2018_06_2.mp3",
     "audio_actual_dur": 1666.0,
     "audio_size": 11199312,
-    "flags": [
-      "inherited_listening_from:2018_06_2"
-    ],
+    "flags": [],
     "listening_keys_count": 0,
     "reading_keys_count": 0
   },
@@ -755,7 +730,7 @@
     "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
-    "match_passages": 15,
+    "match_passages": 16,
     "careful_questions": 10,
     "translation": true,
     "answers": false,
@@ -785,7 +760,7 @@
     "listening_nums_ok": true,
     "listening_opts_complete": 25,
     "cloze_bank": 15,
-    "cloze_blanks": 9,
+    "cloze_blanks": 10,
     "match_statements": 10,
     "match_passages": 13,
     "careful_questions": 10,
@@ -801,10 +776,7 @@
     "audio_file": "papers/cet6/audio/2018_12/cet6_2018_12_2.mp3",
     "audio_actual_dur": 1580.5,
     "audio_size": 17298336,
-    "flags": [
-      "cloze_blanks=9/10",
-      "inherited_listening_from:2018_12_2"
-    ],
+    "flags": [],
     "listening_keys_count": 0,
     "reading_keys_count": 0
   },
@@ -900,9 +872,7 @@
     "audio_file": "papers/cet6/audio/2019_06/cet6_2019_06_3.mp3",
     "audio_actual_dur": 1458.4,
     "audio_size": 14643509,
-    "flags": [
-      "inherited_listening_from:2019_06_2"
-    ],
+    "flags": [],
     "listening_keys_count": 0,
     "reading_keys_count": 0
   },
@@ -918,7 +888,7 @@
     "listening_nums_ok": true,
     "listening_opts_complete": 25,
     "cloze_bank": 15,
-    "cloze_blanks": 9,
+    "cloze_blanks": 10,
     "match_statements": 10,
     "match_passages": 10,
     "careful_questions": 10,
@@ -935,7 +905,6 @@
     "audio_actual_dur": 1691.8,
     "audio_size": 16003368,
     "flags": [
-      "cloze_blanks=9/10",
       "keys_listening=25/25",
       "keys_reading=30/30"
     ],
@@ -953,8 +922,8 @@
     "listening_count": 25,
     "listening_nums_ok": true,
     "listening_opts_complete": 25,
-    "cloze_bank": 1,
-    "cloze_blanks": 6,
+    "cloze_bank": 15,
+    "cloze_blanks": 10,
     "match_statements": 10,
     "match_passages": 14,
     "careful_questions": 10,
@@ -971,8 +940,6 @@
     "audio_actual_dur": 1682.9,
     "audio_size": 17063544,
     "flags": [
-      "cloze_blanks=6/10",
-      "cloze_bank=1/15",
       "keys_listening=25/25",
       "keys_reading=27/30"
     ],
@@ -1008,7 +975,6 @@
     "audio_actual_dur": 1626.1,
     "audio_size": 16528814,
     "flags": [
-      "inherited_listening_from:2019_12_2",
       "keys_listening=25/25",
       "keys_reading=29/30"
     ],
@@ -1026,7 +992,7 @@
     "listening_count": 25,
     "listening_nums_ok": true,
     "listening_opts_complete": 25,
-    "cloze_bank": 14,
+    "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
     "match_passages": 13,
@@ -1044,7 +1010,6 @@
     "audio_actual_dur": 1611.2,
     "audio_size": 16473723,
     "flags": [
-      "cloze_bank=14/15",
       "keys_listening=25/25",
       "keys_reading=30/30"
     ],
@@ -1065,7 +1030,7 @@
     "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
-    "match_passages": 15,
+    "match_passages": 16,
     "careful_questions": 10,
     "translation": true,
     "answers": true,
@@ -1115,7 +1080,6 @@
     "audio_actual_dur": 1565.6,
     "audio_size": 14747208,
     "flags": [
-      "inherited_listening_from:2020_09_1",
       "keys_listening=25/25",
       "keys_reading=25/30"
     ],
@@ -1151,8 +1115,6 @@
     "audio_actual_dur": 1565.6,
     "audio_size": 14747208,
     "flags": [
-      "inherited_listening_from:2020_09_2",
-      "inherited_reading_from:2020_09_2",
       "keys_listening=25/25",
       "keys_reading=25/30"
     ],
@@ -1173,7 +1135,7 @@
     "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
-    "match_passages": 15,
+    "match_passages": 16,
     "careful_questions": 9,
     "translation": true,
     "answers": true,
@@ -1244,7 +1206,7 @@
     "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
-    "match_passages": 15,
+    "match_passages": 16,
     "careful_questions": 10,
     "translation": true,
     "answers": true,
@@ -1259,7 +1221,6 @@
     "audio_actual_dur": 1598.9,
     "audio_size": 13539456,
     "flags": [
-      "inherited_listening_from:2020_12_2",
       "keys_listening=25/25",
       "keys_reading=30/30"
     ],
@@ -1277,7 +1238,7 @@
     "listening_count": 25,
     "listening_nums_ok": true,
     "listening_opts_complete": 24,
-    "cloze_bank": 14,
+    "cloze_bank": 15,
     "cloze_blanks": 9,
     "match_statements": 10,
     "match_passages": 11,
@@ -1297,7 +1258,6 @@
     "flags": [
       "listening_opts_complete=24/25",
       "cloze_blanks=9/10",
-      "cloze_bank=14/15",
       "careful_questions=9/10",
       "keys_listening=24/25",
       "keys_reading=29/30"
@@ -1312,11 +1272,11 @@
     "set_num": 2,
     "level": "cet6",
     "txt_path": "papers/cet6/2021_06/cet6_2021_06_2.txt",
-    "writing": false,
+    "writing": true,
     "listening_count": 25,
     "listening_nums_ok": true,
     "listening_opts_complete": 21,
-    "cloze_bank": 14,
+    "cloze_bank": 15,
     "cloze_blanks": 9,
     "match_statements": 10,
     "match_passages": 11,
@@ -1336,7 +1296,6 @@
     "flags": [
       "listening_opts_complete=21/25",
       "cloze_blanks=9/10",
-      "cloze_bank=14/15",
       "keys_listening=24/25",
       "keys_reading=29/30"
     ],
@@ -1374,7 +1333,6 @@
     "flags": [
       "listening_opts_complete=21/25",
       "match_statements=9/10",
-      "inherited_listening_from:2021_06_2",
       "keys_listening=25/25",
       "keys_reading=30/30"
     ],
@@ -1445,7 +1403,6 @@
     "audio_actual_dur": 1707.4,
     "audio_size": 14714274,
     "flags": [
-      "inherited_listening_from:2022_06_1",
       "keys_listening=25/25",
       "keys_reading=30/30"
     ],
@@ -1481,8 +1438,6 @@
     "audio_actual_dur": 1707.4,
     "audio_size": 14714274,
     "flags": [
-      "inherited_listening_from:2022_06_2",
-      "inherited_reading_from:2022_06_2",
       "keys_listening=25/25",
       "keys_reading=30/30"
     ],
@@ -1574,7 +1529,7 @@
     "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
-    "match_passages": 15,
+    "match_passages": 16,
     "careful_questions": 10,
     "translation": true,
     "answers": true,
@@ -1609,7 +1564,7 @@
     "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
-    "match_passages": 14,
+    "match_passages": 15,
     "careful_questions": 10,
     "translation": true,
     "answers": true,
@@ -1624,10 +1579,8 @@
     "audio_actual_dur": 1586.5,
     "audio_size": 14640398,
     "flags": [
-      "inherited_listening_from:2022_12_2",
       "keys_listening=25/25",
-      "keys_reading=29/30",
-      "keys_skipped=q36:E"
+      "keys_reading=29/30"
     ],
     "listening_keys_count": 25,
     "reading_keys_count": 29
@@ -1699,8 +1652,7 @@
     "audio_size": 17935964,
     "flags": [
       "keys_listening=25/25",
-      "keys_reading=29/30",
-      "keys_skipped=q42:I"
+      "keys_reading=29/30"
     ],
     "listening_keys_count": 25,
     "reading_keys_count": 29
@@ -1734,10 +1686,8 @@
     "audio_actual_dur": 1652.9,
     "audio_size": 17935964,
     "flags": [
-      "inherited_listening_from:2023_06_2",
       "keys_listening=25/25",
-      "keys_reading=28/30",
-      "keys_skipped=q38:J;q41:I"
+      "keys_reading=28/30"
     ],
     "listening_keys_count": 25,
     "reading_keys_count": 28
@@ -1841,7 +1791,6 @@
     "audio_actual_dur": 1574.9,
     "audio_size": 14477249,
     "flags": [
-      "inherited_listening_from:2023_12_2",
       "keys_listening=25/25",
       "keys_reading=30/30"
     ],
@@ -1861,9 +1810,9 @@
     "listening_opts_complete": 25,
     "cloze_bank": 15,
     "cloze_blanks": 10,
-    "match_statements": 9,
+    "match_statements": 10,
     "match_passages": 15,
-    "careful_questions": 7,
+    "careful_questions": 10,
     "translation": true,
     "answers": true,
     "answer_source": "drhm_repo+exam_db+quiz_js+repo_pdf",
@@ -1877,8 +1826,6 @@
     "audio_actual_dur": 1619.5,
     "audio_size": 13791512,
     "flags": [
-      "match_statements=9/10",
-      "careful_questions=7/10",
       "keys_listening=25/25",
       "keys_reading=30/30"
     ],
@@ -1896,11 +1843,11 @@
     "listening_count": 25,
     "listening_nums_ok": true,
     "listening_opts_complete": 25,
-    "cloze_bank": 6,
+    "cloze_bank": 15,
     "cloze_blanks": 10,
-    "match_statements": 9,
+    "match_statements": 10,
     "match_passages": 12,
-    "careful_questions": 6,
+    "careful_questions": 10,
     "translation": true,
     "answers": true,
     "answer_source": "exam_db+quiz_js+repo_pdf",
@@ -1914,9 +1861,6 @@
     "audio_actual_dur": 1548.1,
     "audio_size": 13455466,
     "flags": [
-      "cloze_bank=6/15",
-      "match_statements=9/10",
-      "careful_questions=6/10",
       "keys_listening=25/25",
       "keys_reading=30/30"
     ],
@@ -1936,9 +1880,9 @@
     "listening_opts_complete": 25,
     "cloze_bank": 15,
     "cloze_blanks": 10,
-    "match_statements": 8,
+    "match_statements": 10,
     "match_passages": 14,
-    "careful_questions": 6,
+    "careful_questions": 10,
     "translation": true,
     "answers": true,
     "answer_source": "drhm_repo+exam_db+quiz_js",
@@ -1952,9 +1896,6 @@
     "audio_actual_dur": 1548.1,
     "audio_size": 13455466,
     "flags": [
-      "match_statements=8/10",
-      "careful_questions=6/10",
-      "inherited_listening_from:2024_06_1",
       "keys_listening=25/25",
       "keys_reading=30/30"
     ],
@@ -2026,8 +1967,7 @@
     "audio_size": 15651112,
     "flags": [
       "keys_listening=25/25",
-      "keys_reading=29/30",
-      "keys_skipped=q39:B"
+      "keys_reading=29/30"
     ],
     "listening_keys_count": 25,
     "reading_keys_count": 29
@@ -2061,7 +2001,6 @@
     "audio_actual_dur": 1696.2,
     "audio_size": 15651112,
     "flags": [
-      "inherited_listening_from:2024_12_2",
       "keys_listening=25/25",
       "keys_reading=30/30"
     ],
@@ -2099,7 +2038,6 @@
     "flags": [
       "listening_opts_complete=24/25",
       "cloze_bank=7/15",
-      "inherited_listening_from:2025_06_2",
       "keys_listening=25/25",
       "keys_reading=30/30"
     ],
@@ -2120,7 +2058,7 @@
     "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
-    "match_passages": 12,
+    "match_passages": 13,
     "careful_questions": 10,
     "translation": true,
     "answers": true,
@@ -2137,8 +2075,7 @@
     "flags": [
       "listening_opts_complete=24/25",
       "keys_listening=25/25",
-      "keys_reading=27/30",
-      "keys_skipped=q42:O;q44:G;q45:N"
+      "keys_reading=27/30"
     ],
     "listening_keys_count": 25,
     "reading_keys_count": 27
@@ -2173,7 +2110,6 @@
     "audio_size": 14565168,
     "flags": [
       "listening_opts_complete=24/25",
-      "inherited_listening_from:2025_06_2",
       "keys_listening=25/25",
       "keys_reading=30/30"
     ],
@@ -2194,7 +2130,7 @@
     "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
-    "match_passages": 15,
+    "match_passages": 16,
     "careful_questions": 10,
     "translation": true,
     "answers": true,
@@ -2229,7 +2165,7 @@
     "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
-    "match_passages": 15,
+    "match_passages": 16,
     "careful_questions": 10,
     "translation": true,
     "answers": true,
@@ -2264,7 +2200,7 @@
     "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
-    "match_passages": 15,
+    "match_passages": 16,
     "careful_questions": 10,
     "translation": true,
     "answers": true,
@@ -2279,10 +2215,8 @@
     "audio_actual_dur": 1554.3,
     "audio_size": 14102295,
     "flags": [
-      "inherited_listening_from:2025_12_1",
       "keys_listening=25/25",
-      "keys_reading=28/30",
-      "keys_skipped=q36:Q;q40:R"
+      "keys_reading=28/30"
     ],
     "listening_keys_count": 25,
     "reading_keys_count": 28
@@ -2371,7 +2305,7 @@
     "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
-    "match_passages": 15,
+    "match_passages": 16,
     "careful_questions": 10,
     "translation": true,
     "answers": true,
@@ -2386,7 +2320,6 @@
     "audio_actual_dur": 1568.9,
     "audio_size": 15985250,
     "flags": [
-      "inherited_listening_from:2026_06_2",
       "keys_listening=25/25",
       "keys_reading=30/30"
     ],

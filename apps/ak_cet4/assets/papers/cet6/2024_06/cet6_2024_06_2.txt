@@ -12,8 +12,7 @@ bili_page: 10
 answer_source: exam_db+quiz_js+repo_pdf
 
 === WRITING ===
-For this part,you are allowed 30 minutes to write an essay that begins with the sentence"Nowadays more and more college students have come to realize social practice and academic learning are equally important. "You can make comments,cite examples or use your personal experiences to develop your essay.You should write at least 150 words but no more than 200 words. You should copy the sentence given in quotes at the beginning of your essay.
-
+For this part,you are allowed 30 minutes to write an essay that begins with the sentence"Nowadays more and more college students have come to realize social practice and academic learning are equally important. "You can make comments,cite examples or use your personal experiences to develop your essay.You should write at least 150 words but no more than 200 words. You should copy the sentence given in quotes at the beginning of your essay. Part II Listening Comprehension (30 minutes)
 === LISTENING:Section A ===
 1.
 A) Read numerous comments users put online.
@@ -55,7 +54,6 @@ A) They have helped boost the local economy.
 B) They have made the residents unusually proud.
 C) They have contributed considerably to its popularity.
 D) They have brought happiness to everyone in the village.
-
 === LISTENING:Section B ===
 9.
 A) They have created the smallest remote-controlled walking robot in the world.
@@ -92,7 +90,6 @@ A) It is in fact quite possible to nurture a passion for sleep.
 B) Babies can severelydisrupt their parents'sleep patterns
 C) Being forced to rise early differs from being an early bird.
 D) New parents are forced to jump out of bed at the crack of dawn
-
 === LISTENING:Section C ===
 16.
 A) We have poor awareness of how manycontroversial issues are being debated.
@@ -144,11 +141,18 @@ A) The root cause for misinterpretations of scientific findings
 B) The difficulty in understanding what's actually happening.
 C) The steps to be taken in arriving at any conclusion with certainty.
 D) The necessity of continually re-examining and challenging findings.
-
 === READING:Cloze ===
 The Sun Is Also a Star is a truly lovely story of love,romance,fate,and destiny. Natasha is a Jamaican-born immigrant living [26] in America,not by choice exactly.Her parents brought her over and created the situation she [27] to be out of. Daniel is an American born of Korean immigrants.He believes in true love,fate,and all that other nonsense thatNatasha [28] through scientific reasoning. Daniel and Natasha meet by [29] on the streets of New York on the day that she is to be [30] .She doesn't tll him that but does allow him to keep her company while he tries to get her to fall in love with him over the course of the day. Natasha is me.I found her so similar to myself.She's scientifically-minded,practical,somewhat cynical, and always [31].Her obsession with the universe through a scientific lens is infectious and I [32] Daniel seeing that too Daniel is charming and passionate and has a way with words that even [33] Natasha's tough outer shell By the end of the book I fell in love with both of them I used to find romance stories to always be cheap or laughable.I think now I can see the value in escaping into a story of pure optimism.I got [34] in The Sun Is Also a Star and finishedit cover to cover in a weekend.I couldn't wait to get to what I hoped would be a happy ending. It's nice every once in a while to give in to magic.It doesn't have to be a hard fantasy novel with actual spells,it can be the magic found between two people who just have that special something.That [35] that causes them to react and spark when they're near each other A)adore B)appraise C)assaults D)chemistry E)coincidence F)cracks G)deported H)dismisses ID)illegally
-
 === READING:ClozeBank ===
+A) adore
+B) appraise
+C) assaults
+D) chemistry
+E) coincidence
+F) cracks
+G) deported
+H) dismisses
+I) illegally
 J) lost
 K) perpetually
 L) prescribed
@@ -169,7 +173,6 @@ I) The fourth one to avoid is not forgiving ourselves for slipping up.Of course,
 J) The final one to avoid is discounting small progress.There's a habit that many perfectionists tend to fall into when they try to establish a behavior change.They focus too much on the big goal and don't take the time to celebrate the small progress they make in the process.Your brain responds to rewards.The basal ganglia, the brain region linked to our performance of habits,is most active at the beginning of a behavior,when the habit is cued,and at the end,when it's rewarded.Say your goal is to run five miles three times a week,and this week you ran one mile on Monday,Wednesday,and Friday.Rather than  focusing  on how  far you've gone toward your goal,think about how you can reward yourself for the progress you've made.It doesn't have to be big or expensive;it can be something as simple as making your favorite fruit juice after your run. Whatever yourreward,it has to be more than just the activity itself to get you going.
 K) Initiating a new behavior usually seems like the hardest part of the process of change.However,people often fail to adequately prepare for maintaining it.One of the reasons for this is because we mistakenly believe the strategies we used to initiate the change will be equally effective in helping us continue the change.But they won't.Where changing a strongly deep-rooted habit requires changing our belief about that habit that penetrates deeply into our lives,continually manifesting that wisdom requires that we maintain a positive outlook.If our mood is low,the wisdom to behave differently seems to disappear and we go back to eating more and exercising less.The key,then,to maintaining new behaviors is to be happy!Which is why it's so hard to maintain new behaviors.
 L) Remember,overcoming the behavioral inertia that prevents us from implementing new changes,like eating a healthy diet or exercising,can benefit us in the long run and can improve our physical and mental health.No one  was  born  with  habits.They  were  all  learned,and  can  all,therefore,be  unlearned.The  question  is:how badly do you really want to change?
-
 === READING:Match:Statements ===
 36. There is general consensus among experts that willpower alone cannot guarantee one's success in changing and maintaining a habit.
 37. One need not abandon their goals completely just because they missed their target temporarily;they can start anew.
@@ -179,10 +182,10 @@ L) Remember,overcoming the behavioral inertia that prevents us from implementing
 41. One should introduce something new to replace an old habit instead of simply kicking it
 42. Perfectionists focus too much on their big target and neglect celebrating the small gains they make in the process. 编者注："长阅读"题型Directions规定：You may choose a paragraph more than once,即同一个段落可能不止针对一道题，故会出现本套题第39题和第45题同选K段的情况，请读者知悉。
 43. It is of great benefit to us in the long term to conquer the inertia that stops usfrom making behavioral changes.
-44. The strategy that successfully changed one of your behaviors may not work for some other behavior of yours. 45.Without a happy mood,it seems that our wisdom to adopt a different behavior vanishes
-
+44. The strategy that successfully changed one of your behaviors may not work for some other behavior of yours.
+45. Without a happy mood,it seems that our wisdom to adopt a different behavior vanishes
 === READING:Careful:Passage 1 ===
-The"American Dream"promises that in the Land of Opportunity,any individual can climb the economic ladder and prosper through hard work and ambition alone.And yet,young Americans today are struggling to earn more thantheir parents did at the same age,and upward mobility in the US actuallycompares unfavourably tothat of other industrialised nations. So why does the idea of the American Dream persist?A new study in the American Journal of Political Science identifies one factor that has been overlooked:the influence of reality TV. Realityshows have come to dominate US television over the past 20 years,notes Eunji Kimfrom Vanderbilt University.And the overwhelming majority of these have a"rags-to-riches"storyline:they feature ordinary Americans whowork hard to achieve great economic success.And while these programmes are regularly among the most-watched shows,news broadcasts—which paint amore realistic view of the economic hardship faced by millions of Americans—get a much smaller proportion of the viewership Rags-to-riches stories are wbiquitous(无处不在的)on TV—but does watching these programmes actually convince people that economic mobility is easily attainable?To find out,Kim's team had participants watch a 5-minute clip from a reality show with a rags-to-riches storyline.Control participants watched a clip from a reality show that didn't have a rags-to-riches story.After watching the shows,participants rated how much they agreed with four statements relating to the American Dream The results showed that those who'd watched a rags-to-riches clip did indeed have a significantly greater belief in theAmerican Dream.Interestingly,when participants were separated by party affliation,this effect was significant among Republicans but not Democrats,suggesting that the kind of messages implicit in these TV shows may play into people's existing socioeconomic beliefs. Kim also conducted a survey of 3,000 US residents.They also rated the extent to which they believed success in life is related to various internal factors (such as ambition)and external factors (such as family wealth).Finally,they read a list of TV programmes and indicated which they regularly watched. Participants whowere heavy viewers of rags-to-riches programmes or frequent viewers had a stronger belief in the American Dream than those who never watched such shows. Kim concludes that "rags-to-riches entertainment media are an important cultural force that promotes and perpetuates beliefs in upward mobility".And here's the problem:if people mistakenly believe that hard work is all that is needed for individuals to make a better life for themselves,they may be less supportive of policies that could actually combat inequality. "In this era of choice,entertainment media are what captures hearts and minds,"Kim writes."Its political consequences are anythingbut trivial".
+Directions: There are 2 passages in this section.Each passage is followed by some questions or unfinished statements.For each of them there are four choices marked A),B),C)and D).You should decide on the best choice and markthe corresponding letter on AnswerSheet 2 with a single line through the centre. Questions 46 to 50 are based on the following passage. The"American Dream"promises that in the Land of Opportunity,any individual can climb the economic ladder and prosper through hard work and ambition alone.And yet,young Americans today are struggling to earn more thantheir parents did at the same age,and upward mobility in the US actuallycompares unfavourably tothat of other industrialised nations. So why does the idea of the American Dream persist?A new study in the American Journal of Political Science identifies one factor that has been overlooked:the influence of reality TV. Realityshows have come to dominate US television over the past 20 years,notes Eunji Kimfrom Vanderbilt University.And the overwhelming majority of these have a"rags-to-riches"storyline:they feature ordinary Americans whowork hard to achieve great economic success.And while these programmes are regularly among the most-watched shows,news broadcasts—which paint amore realistic view of the economic hardship faced by millions of Americans—get a much smaller proportion of the viewership Rags-to-riches stories are wbiquitous(无处不在的)on TV—but does watching these programmes actually convince people that economic mobility is easily attainable?To find out,Kim's team had participants watch a 5-minute clip from a reality show with a rags-to-riches storyline.Control participants watched a clip from a reality show that didn't have a rags-to-riches story.After watching the shows,participants rated how much they agreed with four statements relating to the American Dream The results showed that those who'd watched a rags-to-riches clip did indeed have a significantly greater belief in theAmerican Dream.Interestingly,when participants were separated by party affliation,this effect was significant among Republicans but not Democrats,suggesting that the kind of messages implicit in these TV shows may play into people's existing socioeconomic beliefs. Kim also conducted a survey of 3,000 US residents.They also rated the extent to which they believed success in life is related to various internal factors (such as ambition)and external factors (such as family wealth).Finally,they read a list of TV programmes and indicated which they regularly watched. Participants whowere heavy viewers of rags-to-riches programmes or frequent viewers had a stronger belief in the American Dream than those who never watched such shows. Kim concludes that "rags-to-riches entertainment media are an important cultural force that promotes and perpetuates beliefs in upward mobility".And here's the problem:if people mistakenly believe that hard work is all that is needed for individuals to make a better life for themselves,they may be less supportive of policies that could actually combat inequality. "In this era of choice,entertainment media are what captures hearts and minds,"Kim writes."Its political consequences are anythingbut trivial".
 
 46. What do we learn from the passage about young Americans of today?
 A) They have greater ambitions than their parents.
@@ -195,30 +198,48 @@ B) They urge people to achieve economic success through hard work.
 C) They help strengthen people's conviction in the American Dream.
 D) They feature ordinary Americans striving for social recognition
 48. What does the author say about news broadcasts in America?
-A) They attract far fewer viewers than reality TV. They believe strongly in the American Dream.
-B) They are bent on reporting the dark side of life. They strive to climb the socio-economic ladder
-C) They stand in striking contrast with reality TV. They have a very strong affiliation with their party.
-D) They focus on Americans'economic hardships. 49.What can we infer from the passage about Republicans in general? They tend to watch more rags-to-riches TV shows.
+A) They attract far fewer viewers than reality TV.
+C) They stand in striking contrast with reality TV.
+B) They are bent on reporting the dark side of life.
+D) They focus on Americans'economic hardships.
+49. What can we infer from the passage about Republicans in general?
+A) They believe strongly in the American Dream.
+B) They strive to climb the socio-economic ladder
+C) They have a very strong affiliation with their party.
+D) They tend to watch more rags-to-riches TV shows.
 50. What is stated about people who believe in upward mobility?
 A) They are likely to blame the government for their plight.
 B) They regard political consequences as anything but trivial.
 C) They respect individuals striving to climb the social ladder
 D) They are less likely to approve of policies to fight inequality.
-
 === READING:Careful:Passage 2 ===
-When someone asks us 'what do you do?'we nearly always reply with our occupation.Work,for many of us,is much more than a job.It is the defining aspect of our identity.For many of us it is through our job that we can define ourselves. "Without myjob I don't know who I am,"is a sentence that has been uttered on more than a handful of occasions from my office chair.Indeed,it can be one of the most challenging aspects I work on with clients who have lost or been forced into changing their jobs.This loss provokes an identity crisis much greater than the loss of thejob itself. One of the things I have come to understand,however,is that our identity is much more complex than we recognise at first glance.If we take the time to reflect we might recognise that as well as our work we can also identify as a friend,a spouse,a sonor daughter,a parent,a member of a sports team or religious community.We may recognise that we feel and act differently in these roles and relationships than we do at work.The passive daughter becomes an assertive leader at work.Furthermore,our identities at work are not static.They change over time.I myself have been a shop assistant,a waitress,a student,a graduate,and a clinical psychologist.At each stage my ability to adapt to and develop my career identity has been crucial to my wellbeing.Whilst we like to eliminate uncertainty in our lives at some level we have to manage uncertainty,especially in today's volatile and ever-shifting job market. How we see ourselves is central to the issue ofour identity.When we tell ourselves "I'm good at starting projects but not so great at seeing them through"it can become part ofour belief system.But if you have the unfortunate experience of an enforced job change you will need to examine those beliefs to see how grounded in reality they are.You will be required to ask yourself how helpful these beliefs are and consider personal change We can change our beliefs,behaviours and emotional experience at any time through experimentation,practice and conscious self-discipline.In an age where career progression may lead us into new sectors it is ever more important to challenge our sense of self and explore whether you can create a new experience ofyour identity by changing the beliefs you hold about yourself in orderto expand your career options.Ultimately it is you who define who you are.You are only your job ifyou let it be so.
+Questions 51 to 55 are based on the following passage. When someone asks us 'what do you do?'we nearly always reply with our occupation.Work,for many of us,is much more than a job.It is the defining aspect of our identity.For many of us it is through our job that we can define ourselves. "Without myjob I don't know who I am,"is a sentence that has been uttered on more than a handful of occasions from my office chair.Indeed,it can be one of the most challenging aspects I work on with clients who have lost or been forced into changing their jobs.This loss provokes an identity crisis much greater than the loss of thejob itself. One of the things I have come to understand,however,is that our identity is much more complex than we recognise at first glance.If we take the time to reflect we might recognise that as well as our work we can also identify as a friend,a spouse,a sonor daughter,a parent,a member of a sports team or religious community.We may recognise that we feel and act differently in these roles and relationships than we do at work.The passive daughter becomes an assertive leader at work.Furthermore,our identities at work are not static.They change over time.I myself have been a shop assistant,a waitress,a student,a graduate,and a clinical psychologist.At each stage my ability to adapt to and develop my career identity has been crucial to my wellbeing.Whilst we like to eliminate uncertainty in our lives at some level we have to manage uncertainty,especially in today's volatile and ever-shifting job market. How we see ourselves is central to the issue ofour identity.When we tell ourselves "I'm good at starting projects but not so great at seeing them through"it can become part ofour belief system.But if you have the unfortunate experience of an enforced job change you will need to examine those beliefs to see how grounded in reality they are.You will be required to ask yourself how helpful these beliefs are and consider personal change We can change our beliefs,behaviours and emotional experience at any time through experimentation,practice and conscious self-discipline.In an age where career progression may lead us into new sectors it is ever more important to challenge our sense of self and explore whether you can create a new experience ofyour identity by changing the beliefs you hold about yourself in orderto expand your career options.Ultimately it is you who define who you are.You are only your job ifyou let it be so.
 
 51. What do we learn from the passage about one's loss of a job?
-A) It compels them to visit a clinical psychologist. It is crucial to our emotional wellbeing. They are essential to our self-esteem Strive to develop our social identity.
-B) It offers them a chance to play different roles. Itplays a big role in many facets of life They evolve with the passage of time. Prepare for different career paths.
-C) It renders them puzzled about who they are. It reflects our changing status in society. They overrule all other self-perceptions. Try to be assertive at all times.
-D) It forces them to redefine their life's goals. 52.What has the author come to understand about our identity? It is more complicated than it appears 53.What does thepassage say about our identities at work? They are key to understanding ourselves. 54.What do we have to do in today's ever-changing job market? Learn to manage uncertainty.
+A) It compels them to visit a clinical psychologist.
+C) It renders them puzzled about who they are.
+B) It offers them a chance to play different roles.
+D) It forces them to redefine their life's goals.
+52. What has the author come to understand about our identity?
+A) It is crucial to our emotional wellbeing.
+C) It reflects our changing status in society.
+B) Itplays a big role in many facets of life
+D) It is more complicated than it appears
+53. What does thepassage say about our identities at work?
+A) They are essential to our self-esteem
+C) They overrule all other self-perceptions.
+B) They evolve with the passage of time.
+D) They are key to understanding ourselves.
+54. What do we have to do in today's ever-changing job market?
+A) Strive to develop our social identity.
+C) Try to be assertive at all times.
+B) Prepare for different career paths.
+D) Learn to manage uncertainty.
 55. What should we do to expand our career options?
 A) Alter our perceptions of ourselves.
-B) Compare various job opportunities.
 C) Look into newly emerging sectors
+B) Compare various job opportunities.
 D) Exercise self-discipline consciously.
-
 === TRANSLATION ===
 中国盛产竹子，是最早开发利用竹资源的国家。竹子在中国分布广泛，品种丰富。竹子实用性强， 用于生产和生活的许多方面，如筷子、桌椅的制作和桥梁、房屋的建造。中国人爱竹，自古以来就有无数文人以竹为主题，创作了绚丽多彩的文学和绘画作品。竹子主干(stem) 笔直，象征正直的品格。竹子具有强大的生命力和适应能力，无论环境多么恶劣，都能够顽强生存，因而寓意坚韧不拔的精神。几千年来，竹子一直被视为中华民族品格的象征。
 
