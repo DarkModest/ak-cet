@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,7 +19,7 @@ class ExamScreen extends StatefulWidget {
     required this.controller,
   });
 
-  final AkCet4Controller controller;
+  final AkCetController controller;
 
   @override
   State<ExamScreen> createState() => _ExamScreenState();
@@ -90,7 +90,7 @@ class _ExamScreenState extends State<ExamScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final AkCet4Tokens tokens = AkCet4Tokens.of(context);
+    final AkCetTokens tokens = AkCetTokens.of(context);
     final ExamState? state = widget.controller.examState;
     final ExamPaper? paper = state?.paper;
     if (state == null || paper == null) {
@@ -153,7 +153,7 @@ class _ExamScreenState extends State<ExamScreen> {
 
   Widget _buildSectionBody(
     BuildContext context,
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     ExamState state,
     RunningPhase running,
     ExamPaper paper,
@@ -216,7 +216,7 @@ class _ExamScreenState extends State<ExamScreen> {
 
   Widget _buildDraftWorkspace(
     BuildContext context,
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     AppStrings s, {
     required ExamState state,
     required ExamPaper paper,
@@ -258,7 +258,7 @@ class _ExamScreenState extends State<ExamScreen> {
                 ),
                 child: Text(
                   prompt.isEmpty ? s.noPromptText : prompt,
-                  style: AkCet4Theme.passageStyle(
+                  style: AkCetTheme.passageStyle(
                     tokens,
                     scale: widget.controller.fontScale,
                   ),
@@ -308,7 +308,7 @@ class _ExamScreenState extends State<ExamScreen> {
                     ),
                     child: Text(
                       s.wordCountLabel(wordCount),
-                      style: AkCet4Theme.tabularStyle(
+                      style: AkCetTheme.tabularStyle(
                         (Theme.of(context).textTheme.labelMedium ??
                                 const TextStyle(fontSize: 13))
                             .copyWith(
@@ -334,8 +334,8 @@ class _ExamScreenState extends State<ExamScreen> {
                       ? const SpellCheckConfiguration.disabled()
                       : null,
                   style: TextStyle(
-                    fontFamily: AkCet4Theme.uiFontFamily,
-                    fontFamilyFallback: AkCet4Theme.cjkFontFallback,
+                    fontFamily: AkCetTheme.uiFontFamily,
+                    fontFamilyFallback: AkCetTheme.cjkFontFallback,
                     fontSize: 15 * widget.controller.fontScale,
                     height: 1.6,
                     color: tokens.textPrimary,
@@ -381,7 +381,7 @@ class _ExamScreenState extends State<ExamScreen> {
 
   Widget _buildListeningWorkspace(
     BuildContext context,
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     ExamState state,
     RunningPhase running,
     ExamPaper paper,
@@ -441,7 +441,7 @@ class _ExamScreenState extends State<ExamScreen> {
                               ),
                               child: Text(
                                 sec.rawText,
-                                style: AkCet4Theme.passageStyle(
+                                style: AkCetTheme.passageStyle(
                                   tokens,
                                   scale: widget.controller.fontScale,
                                 ),
@@ -536,7 +536,7 @@ class _ExamScreenState extends State<ExamScreen> {
 
   Widget _buildListeningQuestionCard(
     BuildContext context,
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     ExamState state,
     RunningPhase running,
     ExamPaper paper,
@@ -576,7 +576,7 @@ class _ExamScreenState extends State<ExamScreen> {
                   ),
                   child: Text(
                     'Q${q.num.value}',
-                    style: AkCet4Theme.tabularStyle(
+                    style: AkCetTheme.tabularStyle(
                       (Theme.of(context).textTheme.labelMedium ??
                               const TextStyle(fontSize: 13))
                           .copyWith(
@@ -646,7 +646,7 @@ class _ExamScreenState extends State<ExamScreen> {
 
   Future<void> _promptLocalAudioFile(
     BuildContext context,
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
   ) async {
     final TextEditingController pathCtrl = TextEditingController();
     try {
@@ -738,7 +738,7 @@ class _PausedVeilOverlay extends StatelessWidget {
 
   final String paperTitle;
   final SectionKind section;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
   final VoidCallback onResume;
 
   @override
@@ -814,7 +814,7 @@ class _ReferenceSampleCard extends StatelessWidget {
   final String referenceText;
   final bool expanded;
   final double fontScale;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
   final VoidCallback onToggle;
 
   @override
@@ -877,7 +877,7 @@ class _ReferenceSampleCard extends StatelessWidget {
               padding: const EdgeInsets.all(14),
               child: Text(
                 referenceText,
-                style: AkCet4Theme.passageStyle(tokens, scale: fontScale),
+                style: AkCetTheme.passageStyle(tokens, scale: fontScale),
               ),
             ),
           ],
@@ -895,9 +895,9 @@ class _ListeningAudioBar extends StatelessWidget {
     required this.onLoadLocalFile,
   });
 
-  final AkCet4Controller controller;
+  final AkCetController controller;
   final PaperSummary summary;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
   final VoidCallback onLoadLocalFile;
 
   @override
@@ -938,7 +938,7 @@ class _ListeningAudioBar extends StatelessWidget {
               ),
               Text(
                 '${_formatMs(posMs)} / ${_formatMs(durationMs)}',
-                style: AkCet4Theme.tabularStyle(
+                style: AkCetTheme.tabularStyle(
                   (Theme.of(context).textTheme.labelMedium ??
                           const TextStyle(fontSize: 13))
                       .copyWith(
@@ -1073,7 +1073,7 @@ class _SpeedChip extends StatelessWidget {
 
   final double speed;
   final bool selected;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
   final VoidCallback onTap;
 
   @override
@@ -1093,7 +1093,7 @@ class _SpeedChip extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
           child: Text(
             '${speed.toStringAsFixed(1)}x',
-            style: AkCet4Theme.tabularStyle(
+            style: AkCetTheme.tabularStyle(
               (Theme.of(context).textTheme.labelMedium ??
                       const TextStyle(fontSize: 12))
                   .copyWith(
@@ -1119,13 +1119,13 @@ class _ListeningRevealRow extends StatelessWidget {
     required this.tokens,
   });
 
-  final AkCet4Controller controller;
+  final AkCetController controller;
   final ExamState state;
   final PracticeMode practiceMode;
   final ExamPaper paper;
   final QuestionNum questionNum;
   final String userAnswer;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
 
   @override
   Widget build(BuildContext context) {

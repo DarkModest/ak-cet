@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -18,7 +18,7 @@ class ReadingWorkspace extends StatefulWidget {
     required this.paper,
   });
 
-  final AkCet4Controller controller;
+  final AkCetController controller;
   final ExamState state;
   final RunningPhase running;
   final ExamPaper paper;
@@ -58,7 +58,7 @@ class _ReadingWorkspaceState extends State<ReadingWorkspace> {
 
   @override
   Widget build(BuildContext context) {
-    final AkCet4Tokens tokens = AkCet4Tokens.of(context);
+    final AkCetTokens tokens = AkCetTokens.of(context);
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         final double maxWidth = constraints.maxWidth;
@@ -159,7 +159,7 @@ class _ReadingWorkspaceState extends State<ReadingWorkspace> {
     return upper;
   }
 
-  Widget _buildClozePassagePane(BuildContext context, AkCet4Tokens tokens) {
+  Widget _buildClozePassagePane(BuildContext context, AkCetTokens tokens) {
     final AppStrings s = AppStrings.of(context);
     final ClozeSection? cloze = widget.paper.cloze;
     if (cloze == null) {
@@ -167,7 +167,7 @@ class _ReadingWorkspaceState extends State<ReadingWorkspace> {
     }
 
     final QuestionNum? activeBlank = _activeClozeBlank(cloze);
-    final TextStyle baseStyle = AkCet4Theme.passageStyle(
+    final TextStyle baseStyle = AkCetTheme.passageStyle(
       tokens,
       scale: widget.controller.fontScale,
     );
@@ -243,7 +243,7 @@ class _ReadingWorkspaceState extends State<ReadingWorkspace> {
     );
   }
 
-  Widget _buildClozeBankPane(BuildContext context, AkCet4Tokens tokens) {
+  Widget _buildClozeBankPane(BuildContext context, AkCetTokens tokens) {
     final AppStrings s = AppStrings.of(context);
     final ClozeSection? cloze = widget.paper.cloze;
     if (cloze == null) {
@@ -404,7 +404,7 @@ class _ReadingWorkspaceState extends State<ReadingWorkspace> {
 
   Widget _buildMatchPassagePane(
     BuildContext context,
-    AkCet4Tokens tokens, {
+    AkCetTokens tokens, {
     required bool showStickyBanner,
   }) {
     final AppStrings s = AppStrings.of(context);
@@ -477,7 +477,7 @@ class _ReadingWorkspaceState extends State<ReadingWorkspace> {
                 ),
                 child: Text.rich(
                   TextSpan(
-                    style: AkCet4Theme.passageStyle(
+                    style: AkCetTheme.passageStyle(
                       tokens,
                       scale: widget.controller.fontScale,
                     ).copyWith(
@@ -542,7 +542,7 @@ class _ReadingWorkspaceState extends State<ReadingWorkspace> {
     );
   }
 
-  Widget _buildMatchStatementsPane(BuildContext context, AkCet4Tokens tokens) {
+  Widget _buildMatchStatementsPane(BuildContext context, AkCetTokens tokens) {
     final AppStrings s = AppStrings.of(context);
     final MatchSection? match = widget.paper.match;
     if (match == null) {
@@ -636,7 +636,7 @@ class _ReadingWorkspaceState extends State<ReadingWorkspace> {
                             ),
                             child: Text(
                               '${stmt.num.value}',
-                              style: AkCet4Theme.tabularStyle(
+                              style: AkCetTheme.tabularStyle(
                                 (Theme.of(context).textTheme.labelMedium ??
                                         const TextStyle(fontSize: 13))
                                     .copyWith(
@@ -715,7 +715,7 @@ class _ReadingWorkspaceState extends State<ReadingWorkspace> {
   // Careful Reading (Passages 1 & 2)
   // ---------------------------------------------------------------------------
 
-  Widget _buildCarefulPassagePane(BuildContext context, AkCet4Tokens tokens) {
+  Widget _buildCarefulPassagePane(BuildContext context, AkCetTokens tokens) {
     final AppStrings s = AppStrings.of(context);
     final CarefulSection? careful = widget.paper.careful;
     if (careful == null || careful.passages.isEmpty) {
@@ -794,7 +794,7 @@ class _ReadingWorkspaceState extends State<ReadingWorkspace> {
                       children: <Widget>[
                         Text(
                           '¶${paraIdx + 1}',
-                          style: AkCet4Theme.tabularStyle(
+                          style: AkCetTheme.tabularStyle(
                             (Theme.of(context).textTheme.labelSmall ??
                                     const TextStyle(fontSize: 12))
                                 .copyWith(
@@ -853,7 +853,7 @@ class _ReadingWorkspaceState extends State<ReadingWorkspace> {
                     const SizedBox(height: 6),
                     Text(
                       paraText,
-                      style: AkCet4Theme.passageStyle(
+                      style: AkCetTheme.passageStyle(
                         tokens,
                         scale: widget.controller.fontScale,
                       ),
@@ -868,7 +868,7 @@ class _ReadingWorkspaceState extends State<ReadingWorkspace> {
     );
   }
 
-  Widget _buildCarefulQuestionsPane(BuildContext context, AkCet4Tokens tokens) {
+  Widget _buildCarefulQuestionsPane(BuildContext context, AkCetTokens tokens) {
     final AppStrings s = AppStrings.of(context);
     final CarefulSection? careful = widget.paper.careful;
     if (careful == null || careful.passages.isEmpty) {
@@ -946,7 +946,7 @@ class _ReadingWorkspaceState extends State<ReadingWorkspace> {
                         children: <Widget>[
                           Text(
                             '${q.num.value}. ',
-                            style: AkCet4Theme.tabularStyle(
+                            style: AkCetTheme.tabularStyle(
                               (Theme.of(context).textTheme.titleSmall ??
                                       const TextStyle(fontSize: 15))
                                   .copyWith(
@@ -1027,7 +1027,7 @@ class _ReadingWorkspaceState extends State<ReadingWorkspace> {
 
   Widget _emptyPane(
     BuildContext context,
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     String message,
   ) {
     return Center(
@@ -1045,7 +1045,7 @@ class _ReadingWorkspaceState extends State<ReadingWorkspace> {
 
   void _openNoteDialog(
     BuildContext context,
-    AkCet4Tokens tokens, {
+    AkCetTokens tokens, {
     required String title,
     required String paraKey,
     required String initialText,
@@ -1115,7 +1115,7 @@ class _ClozeBlankPill extends StatelessWidget {
   final String word;
   final bool isSelected;
   final bool isFlagged;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
   final double fontScale;
   final VoidCallback onTap;
 
@@ -1149,10 +1149,10 @@ class _ClozeBlankPill extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: AkCet4Theme.tabularStyle(
+          style: AkCetTheme.tabularStyle(
             TextStyle(
-              fontFamily: AkCet4Theme.uiFontFamily,
-              fontFamilyFallback: AkCet4Theme.cjkFontFallback,
+              fontFamily: AkCetTheme.uiFontFamily,
+              fontFamilyFallback: AkCetTheme.cjkFontFallback,
               fontSize: 14 * fontScale,
               fontWeight: FontWeight.w700,
               color: fg,
@@ -1179,7 +1179,7 @@ class _ClozeWordTile extends StatelessWidget {
   final QuestionNum? usedByBlank;
   final bool isPickedForActive;
   final bool isEliminated;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
   final VoidCallback? onTap;
   final VoidCallback? onEliminate;
 
@@ -1254,7 +1254,7 @@ class _ClozeWordTile extends StatelessWidget {
                     ),
                     child: Text(
                       '${usedByBlank!.value}',
-                      style: AkCet4Theme.tabularStyle(
+                      style: AkCetTheme.tabularStyle(
                         TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
@@ -1285,7 +1285,7 @@ class _StickyMatchBanner extends StatelessWidget {
 
   final MatchStatement statement;
   final String assignedLetter;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
   final VoidCallback onPrev;
   final VoidCallback onNext;
 
@@ -1344,7 +1344,7 @@ class _ParagraphAssignChip extends StatelessWidget {
   final String letter;
   final bool isAssigned;
   final bool isEliminated;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
 
@@ -1393,7 +1393,7 @@ class _ReverseQuestionBadge extends StatelessWidget {
 
   final QuestionNum num;
   final bool isActive;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
   final VoidCallback onTap;
 
   @override
@@ -1411,7 +1411,7 @@ class _ReverseQuestionBadge extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
           child: Text(
             '[Q${num.value}]',
-            style: AkCet4Theme.tabularStyle(
+            style: AkCetTheme.tabularStyle(
               TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
@@ -1440,7 +1440,7 @@ class _LetterChoiceChip extends StatelessWidget {
   final String letter;
   final bool isSelected;
   final bool isEliminated;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
   final VoidCallback onTap;
   final VoidCallback onEliminate;
 
@@ -1504,7 +1504,7 @@ class _PassageTabButton extends StatelessWidget {
 
   final String label;
   final bool selected;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
   final VoidCallback onTap;
 
   @override
@@ -1548,14 +1548,14 @@ class _PracticeRevealBlock extends StatelessWidget {
     this.extraDisplay = '',
   });
 
-  final AkCet4Controller controller;
+  final AkCetController controller;
   final ExamState state;
   final ExamPaper paper;
   final QuestionNum questionNum;
   final bool isListening;
   final String userAnswer;
   final String extraDisplay;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
 
   @override
   Widget build(BuildContext context) {
@@ -1650,7 +1650,7 @@ class _SectionPaneHeader extends StatelessWidget {
 
   final String title;
   final String subtitle;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
 
   @override
   Widget build(BuildContext context) {
@@ -1685,7 +1685,7 @@ class _StatusBanner extends StatelessWidget {
 
   final String message;
   final bool isWarning;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
 
   @override
   Widget build(BuildContext context) {
@@ -1713,7 +1713,7 @@ class _InlineNoteChip extends StatelessWidget {
   });
 
   final String note;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
 
   @override
   Widget build(BuildContext context) {

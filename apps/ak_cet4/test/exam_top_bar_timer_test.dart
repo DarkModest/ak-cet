@@ -5,7 +5,7 @@ import 'package:ak_cet4/adapters/memory/in_memory_ports.dart';
 import 'package:ak_cet4/app/ak_cet4_app.dart';
 import 'package:ak_cet4/app/ak_cet4_controller.dart';
 import 'package:ak_cet4/ui/exam/exam_top_bar.dart';
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -114,8 +114,8 @@ final class _TestAssetBundle extends CachingAssetBundle {
   }
 }
 
-Future<AkCet4Controller> _buildController() async {
-  final AkCet4Controller controller = AkCet4Controller(
+Future<AkCetController> _buildController() async {
+  final AkCetController controller = AkCetController(
     FlutterPaperAssetSource(
       bundle: _TestAssetBundle(const <String, String>{
         'assets/papers/papers_index.json': _fixtureIndexJson,
@@ -141,7 +141,7 @@ void _configureViewport(WidgetTester tester, Size size) {
 
 Future<void> _dispatchAndPump(
   WidgetTester tester,
-  AkCet4Controller controller,
+  AkCetController controller,
   ExamCommand command,
 ) async {
   controller.dispatch(command);
@@ -159,7 +159,7 @@ void main() {
         Size(390, 844),
       ]) {
         _configureViewport(tester, size);
-        final AkCet4Controller controller = await _buildController();
+        final AkCetController controller = await _buildController();
         addTearDown(controller.dispose);
         await controller.startExam(
           controller.papers.single,
@@ -167,7 +167,7 @@ void main() {
         );
 
         await tester.pumpWidget(const SizedBox.shrink());
-        await tester.pumpWidget(AkCet4App(controller: controller));
+        await tester.pumpWidget(AkCetApp(controller: controller));
         await tester.pumpAndSettle();
 
         await _dispatchAndPump(
@@ -219,14 +219,14 @@ void main() {
     'ExamTopBar displays unified 70:00 Reading+Translation countdown in StrictMockMode',
     (WidgetTester tester) async {
       _configureViewport(tester, const Size(1440, 900));
-      final AkCet4Controller controller = await _buildController();
+      final AkCetController controller = await _buildController();
       addTearDown(controller.dispose);
       await controller.startExam(
         controller.papers.single,
         const StrictMockMode(),
       );
 
-      await tester.pumpWidget(AkCet4App(controller: controller));
+      await tester.pumpWidget(AkCetApp(controller: controller));
       await tester.pumpAndSettle();
 
       await _dispatchAndPump(
@@ -263,7 +263,7 @@ void main() {
     'ExamTopBar displays unified Reading+Translation count-up timer in PracticeMode',
     (WidgetTester tester) async {
       _configureViewport(tester, const Size(1440, 900));
-      final AkCet4Controller controller = await _buildController();
+      final AkCetController controller = await _buildController();
       addTearDown(controller.dispose);
       await controller.startExam(
         controller.papers.single,
@@ -276,7 +276,7 @@ void main() {
         ),
       );
 
-      await tester.pumpWidget(AkCet4App(controller: controller));
+      await tester.pumpWidget(AkCetApp(controller: controller));
       await tester.pumpAndSettle();
 
       expect(find.text('00:00'), findsOneWidget);
@@ -308,7 +308,7 @@ void main() {
     'ExamTopBar displays unified Reading+Translation countdown in PracticeMode',
     (WidgetTester tester) async {
       _configureViewport(tester, const Size(1440, 900));
-      final AkCet4Controller controller = await _buildController();
+      final AkCetController controller = await _buildController();
       addTearDown(controller.dispose);
       await controller.startExam(
         controller.papers.single,
@@ -321,7 +321,7 @@ void main() {
         ),
       );
 
-      await tester.pumpWidget(AkCet4App(controller: controller));
+      await tester.pumpWidget(AkCetApp(controller: controller));
       await tester.pumpAndSettle();
 
       expect(find.text('70:00'), findsOneWidget);

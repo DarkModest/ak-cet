@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:ak_cet4/adapters/assets/flutter_paper_asset_source.dart';
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -5,7 +5,7 @@ import 'dart:typed_data';
 
 import 'package:ak_cet4/adapters/audio/bili_audio_fetcher.dart';
 import 'package:ak_cet4/adapters/audio/media_kit_audio_engine.dart';
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:media_kit/media_kit.dart';
 

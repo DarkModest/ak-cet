@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:test/test.dart';
 
 /// CET-6 has no official answer keys in this corpus yet, so every key and
@@ -75,7 +75,7 @@ Directory _locatePapersDir() {
 }
 
 File _locateTestFile(String relative) {
-  for (final String prefix in <String>['test/', 'packages/cet4_core/test/']) {
+  for (final String prefix in <String>['test/', 'packages/cet_core/test/']) {
     final File file = File('$prefix$relative');
     if (file.existsSync() || file.parent.existsSync()) {
       return file;

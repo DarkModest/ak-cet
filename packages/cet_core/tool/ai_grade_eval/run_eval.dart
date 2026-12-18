@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 
 import 'corpus.dart';
 import 'exam_prompt.dart';
@@ -49,7 +49,7 @@ Future<void> _runReplyFixtures(_Args args) async {
   final String path = args.flag('fixtures') ??
       _resolvePath(<String>[
         'test/fixtures/ai_grade_replies.jsonl',
-        'packages/cet4_core/test/fixtures/ai_grade_replies.jsonl',
+        'packages/cet_core/test/fixtures/ai_grade_replies.jsonl',
       ]);
   final List<ReplyFixture> fixtures = ReplyFixture.load(path);
   final Map<String, int> outcomes = <String, int>{};
@@ -81,7 +81,7 @@ Future<void> _runEval(_Args args) async {
   final String corpusPath = args.flag('corpus') ??
       _resolvePath(<String>[
         'test/fixtures/ai_grade_corpus.jsonl',
-        'packages/cet4_core/test/fixtures/ai_grade_corpus.jsonl',
+        'packages/cet_core/test/fixtures/ai_grade_corpus.jsonl',
       ]);
   final String papersPath = args.flag('papers') ??
       _resolveDir(<String>['papers', '../../papers', '../papers']);

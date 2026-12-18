@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:test/test.dart';
 
 const String _writingEssay =
@@ -50,7 +50,7 @@ Map<PaperId, String> _loadRawById(Directory papersDir) {
 File _goldenFile() {
   for (final String path in <String>[
     'test/goldens/$_goldenName',
-    'packages/cet4_core/test/goldens/$_goldenName',
+    'packages/cet_core/test/goldens/$_goldenName',
   ]) {
     final File file = File(path);
     if (file.existsSync() || file.parent.parent.existsSync()) {

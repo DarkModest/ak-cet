@@ -4,7 +4,7 @@ import 'package:ak_cet4/adapters/assets/flutter_paper_asset_source.dart';
 import 'package:ak_cet4/adapters/memory/in_memory_ports.dart';
 import 'package:ak_cet4/app/ak_cet4_app.dart';
 import 'package:ak_cet4/app/ak_cet4_controller.dart';
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -18,7 +18,7 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      final AkCet4Controller controller = AkCet4Controller(
+      final AkCetController controller = AkCetController(
         FlutterPaperAssetSource(),
         InMemoryAppStoragePort(),
         InMemoryBiliAudioFetcherPort(),
@@ -32,7 +32,7 @@ void main() {
       });
 
       await tester.runAsync(controller.initialize);
-      await tester.pumpWidget(AkCet4App(controller: controller));
+      await tester.pumpWidget(AkCetApp(controller: controller));
       await tester.pumpAndSettle();
 
       final PaperSummary summary = controller.papers.firstWhere(

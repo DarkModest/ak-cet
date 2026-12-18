@@ -1,4 +1,4 @@
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:flutter/services.dart';
 
 final class FlutterPaperAssetSource implements PaperAssetSource {

@@ -1,6 +1,6 @@
-import 'package:cet4_core/src/engine/engine.dart';
-import 'package:cet4_core/src/grading/grading.dart';
-import 'package:cet4_core/src/model/models.dart';
+import 'package:cet_core/src/engine/engine.dart';
+import 'package:cet_core/src/grading/grading.dart';
+import 'package:cet_core/src/model/models.dart';
 import 'package:test/test.dart';
 
 ExamPaper _buildTestPaper({

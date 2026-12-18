@@ -5,13 +5,13 @@ description: "Verify ak-cet4's Flutter desktop-style UI, bundled CET-4 paper ass
 
 # ak-cet4 verification
 
-This skill verifies the primary user surface: the Flutter `AkCet4App` paper library, exam workspaces, and results screens. The repository also contains the separate `cet4_core` package and asset-sync tooling; this run does not replace their independent unit-test coverage. The runnable Windows surface here is a headless `flutter test` harness (`verify_ak_cet4_test.dart` sets a 45s per-test `Timeout`, since `--timeout 45s` applies only to non-widget tests while `testWidgets` requires `timeout:` or `defaultTestTimeout`), not a native desktop executable.
+This skill verifies the primary user surface: the Flutter `AkCetApp` paper library, exam workspaces, and results screens. The repository also contains the separate `cet_core` package and asset-sync tooling; this run does not replace their independent unit-test coverage. The runnable Windows surface here is a headless `flutter test` harness (`verify_ak_cet4_test.dart` sets a 45s per-test `Timeout`, since `--timeout 45s` applies only to non-widget tests while `testWidgets` requires `timeout:` or `defaultTestTimeout`), not a native desktop executable.
 
 ## Isolation and prerequisites
 
 - Run from the repository root in Windows PowerShell. Use a unique alphanumeric `-RunId` for every run. The helper refuses to reuse an active run ID.
 - Each run gets an empty `%TEMP%\ak-cet4-verify-<RunId>\data\` directory and its own `ak_cet4.sqlite`; evidence is stored separately at `%TEMP%\ak-cet4-verify-proof\<RunId>\` and must survive cleanup.
-- Never drive an app instance or database not created by this run. The widget test constructs its own `AkCet4App`; it does not use or mutate the user's default application-support database.
+- Never drive an app instance or database not created by this run. The widget test constructs its own `AkCetApp`; it does not use or mutate the user's default application-support database.
 - Keep `FLUTTER_STORAGE_BASE_URL=https://mirrors.cloud.tencent.com/flutter` and `PUB_HOSTED_URL=https://mirrors.tuna.tsinghua.edu.cn/dart-pub` set for every Flutter/Dart invocation.
 - One-time worktree setup, from `apps/ak_cet4`: `flutter.bat pub get` with those environment variables. The dependency resolver can complete before Flutter reports Windows Developer Mode symlink support missing; `.dart_tool/package_config.json` must exist before the test harness can resolve packages. Do not run this if dependencies are already resolved.
 
@@ -25,7 +25,7 @@ $Verify = '.agents/skills/verify-ak-cet4/scripts/verify.ps1'
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File $Verify launch -RunId $RunId
 ```
 
-`launch` refuses existing state/evidence for that ID; creates the empty temp data directory, isolated SQLite file path (the file is initially absent), proof directory, and stdout transcript; and runs `python tools/sync_assets.py --check`. A successful launch reports 70 indexed papers and `SYNC OK: 71 files`. The actual usable app launch occurs in `drive`: the Flutter widget harness loads the real `AkCet4App`, `FlutterPaperAssetSource`, bundled index and paper text, then renders the library. A rendered `AK CET-4` library with the centered `YEAR` / `MONTH` / `NO.` cascading dropdown selector is the ready state.
+`launch` refuses existing state/evidence for that ID; creates the empty temp data directory, isolated SQLite file path (the file is initially absent), proof directory, and stdout transcript; and runs `python tools/sync_assets.py --check`. A successful launch reports 70 indexed papers and `SYNC OK: 71 files`. The actual usable app launch occurs in `drive`: the Flutter widget harness loads the real `AkCetApp`, `FlutterPaperAssetSource`, bundled index and paper text, then renders the library. A rendered `AK CET-4` library with the centered `YEAR` / `MONTH` / `NO.` cascading dropdown selector is the ready state.
 
 ## Doctor
 

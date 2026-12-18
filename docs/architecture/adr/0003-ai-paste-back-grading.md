@@ -31,6 +31,6 @@ section shows `awaitingAi` and no total is shown.
   assistant produces an acceptable block, which is the failure mode this design
   accepts.
 
-Evidence: `packages/cet4_core/lib/src/grading/ai_grade_parser.dart`,
+Evidence: `packages/cet_core/lib/src/grading/ai_grade_parser.dart`,
 `lib/src/model/ai_grade.dart`, `lib/src/grading/markdown_report_builder.dart`,
 and the grammar-checker removal recorded in `decisions.tsv` (2026-12-10).

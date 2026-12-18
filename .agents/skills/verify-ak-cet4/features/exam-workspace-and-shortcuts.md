@@ -23,7 +23,7 @@ The exam workspace presents the active paper section, text editors or objective 
 Preconditions:
 
 - Run the focused widget tests from `apps/ak_cet4` with package dependencies resolved.
-- The existing tests start `AkCet4App` with paper fixtures and in-memory ports; these are behavior tests for their described fixtures rather than a native Windows run.
+- The existing tests start `AkCetApp` with paper fixtures and in-memory ports; these are behavior tests for their described fixtures rather than a native Windows run.
 
 - **Listen answer/step/flag/clear/pause.** Run `flutter test --timeout 45s test/shortcuts_focus_test.dart --plain-name 'listening shortcuts pick, eliminate, clear, step, and pause'`. It sends digit and letter keys, arrows, Shift modifiers, Backspace/Delete, and `P`, then checks answer, elimination, flag, question, and pause state.
 - **Editor focus guard.** Run the same file with `--plain-name 'focused writing editor isolates exam shortcuts'`. It focuses the visible `TextField`, sends exam keys and verifies the draft and running section are not stolen.

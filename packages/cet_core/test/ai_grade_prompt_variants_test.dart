@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:test/test.dart';
 
 import '../tool/ai_grade_eval/corpus.dart';
@@ -70,7 +70,7 @@ String _contractTail(String prompt) {
 String _goldenPrompt() {
   for (final String path in <String>[
     'test/goldens/ai_prompt_2026_06_1.md',
-    'packages/cet4_core/test/goldens/ai_prompt_2026_06_1.md',
+    'packages/cet_core/test/goldens/ai_prompt_2026_06_1.md',
   ]) {
     final File file = File(path);
     if (file.existsSync()) {

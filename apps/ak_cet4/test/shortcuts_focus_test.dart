@@ -4,7 +4,7 @@ import 'package:ak_cet4/adapters/assets/flutter_paper_asset_source.dart';
 import 'package:ak_cet4/adapters/memory/in_memory_ports.dart';
 import 'package:ak_cet4/app/ak_cet4_app.dart';
 import 'package:ak_cet4/app/ak_cet4_controller.dart';
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,7 +12,7 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   testWidgets('listening shortcuts pick, eliminate, clear, step, and pause',
       (WidgetTester tester) async {
-    final AkCet4Controller controller = await _pumpExam(tester);
+    final AkCetController controller = await _pumpExam(tester);
 
     controller.dispatch(const JumpToSection(SectionKind.listening));
     await tester.pump();
@@ -92,7 +92,7 @@ void main() {
 
   testWidgets('careful reading shortcuts mirror the listening shortcuts',
       (WidgetTester tester) async {
-    final AkCet4Controller controller = await _pumpExam(tester);
+    final AkCetController controller = await _pumpExam(tester);
 
     controller.dispatch(const JumpToSection(SectionKind.reading));
     await tester.pump();
@@ -140,7 +140,7 @@ void main() {
 
   testWidgets('cloze F picks a word-bank option and Shift+F flags instead',
       (WidgetTester tester) async {
-    final AkCet4Controller controller = await _pumpExam(tester);
+    final AkCetController controller = await _pumpExam(tester);
 
     controller.dispatch(const JumpToSection(SectionKind.reading));
     await tester.pump();
@@ -177,7 +177,7 @@ void main() {
 
   testWidgets('focused writing editor isolates exam shortcuts',
       (WidgetTester tester) async {
-    final AkCet4Controller controller = await _pumpExam(tester);
+    final AkCetController controller = await _pumpExam(tester);
     expect(_state(controller).phase, isA<RunningPhase>());
     expect(
       (_state(controller).phase as RunningPhase).section,
@@ -210,7 +210,7 @@ void main() {
 
   testWidgets('strict mock disables spellcheck in writing and translation',
       (WidgetTester tester) async {
-    final AkCet4Controller controller = await _pumpExam(tester);
+    final AkCetController controller = await _pumpExam(tester);
 
     _expectStrictSpellCheckDisabled(tester);
 
@@ -226,13 +226,13 @@ void main() {
   });
 }
 
-Future<AkCet4Controller> _pumpExam(WidgetTester tester) async {
+Future<AkCetController> _pumpExam(WidgetTester tester) async {
   tester.view.physicalSize = const Size(1440, 1000);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
 
-  final AkCet4Controller controller = AkCet4Controller(
+  final AkCetController controller = AkCetController(
     FlutterPaperAssetSource(bundle: _TestAssetBundle()),
     InMemoryAppStoragePort(),
     InMemoryBiliAudioFetcherPort(),
@@ -250,7 +250,7 @@ Future<AkCet4Controller> _pumpExam(WidgetTester tester) async {
   );
   expect(controller.examState?.paper, isNotNull);
 
-  await tester.pumpWidget(AkCet4App(controller: controller));
+  await tester.pumpWidget(AkCetApp(controller: controller));
   await tester.pump();
   return controller;
 }
@@ -312,9 +312,9 @@ EditableText? _focusedEditableText() {
   return focusContext.findAncestorWidgetOfExactType<EditableText>();
 }
 
-ExamState _state(AkCet4Controller controller) => controller.examState!;
+ExamState _state(AkCetController controller) => controller.examState!;
 
-QuestionNum? _activeQuestion(AkCet4Controller controller) {
+QuestionNum? _activeQuestion(AkCetController controller) {
   final ExamPhase phase = _state(controller).phase;
   return phase is RunningPhase ? phase.activeQuestion : null;
 }

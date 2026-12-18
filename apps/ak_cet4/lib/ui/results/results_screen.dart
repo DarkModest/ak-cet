@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/ak_cet4_controller.dart';
@@ -13,7 +13,7 @@ enum _ReviewFilter { all, wrongOnly, flaggedOnly }
 class ResultsScreen extends StatefulWidget {
   const ResultsScreen({super.key, required this.controller});
 
-  final AkCet4Controller controller;
+  final AkCetController controller;
 
   @override
   State<ResultsScreen> createState() => _ResultsScreenState();
@@ -56,11 +56,11 @@ class _ResultsScreenState extends State<ResultsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final AkCet4Tokens tokens = AkCet4Tokens.of(context);
+    final AkCetTokens tokens = AkCetTokens.of(context);
     return ListenableBuilder(
       listenable: widget.controller,
       builder: (BuildContext context, Widget? _) {
-        final AkCet4Controller controller = widget.controller;
+        final AkCetController controller = widget.controller;
         final AppStrings s = AppStrings.of(context);
         final ExamState? state = controller.examState;
         final ExamPaper? paper = controller.currentPaper;
@@ -197,8 +197,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
 
   Widget _buildTopBar(
     BuildContext context,
-    AkCet4Tokens tokens,
-    AkCet4Controller controller,
+    AkCetTokens tokens,
+    AkCetController controller,
     ExamPaper paper,
     AppStrings s,
   ) {
@@ -263,7 +263,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
 
   Future<void> _handleExport(
     BuildContext context,
-    AkCet4Controller controller,
+    AkCetController controller,
     AppStrings s,
   ) async {
     final ExportOutcome outcome = await controller.exportCurrentReport();
@@ -281,7 +281,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
 
   Future<void> _handleCopyPrompt(
     BuildContext context,
-    AkCet4Controller controller,
+    AkCetController controller,
     AppStrings s,
   ) async {
     await controller.copyCurrentReport();
@@ -299,7 +299,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
   /// total, no tier, and no pass/fail colour: it did not sit the exam, so a
   /// verdict would be a claim it never earned.
   Widget _buildScoreBreakdownCard(
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     ExamState state,
     GradingResult result,
     ReportScope scope,
@@ -392,7 +392,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                   scorecard.total710Text!,
                   scorecard.profile.noListeningMax710,
                 ),
-                style: AkCet4Theme.tabularStyle(
+                style: AkCetTheme.tabularStyle(
                   TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
@@ -467,7 +467,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
   /// No total is shown before the AI grading exists: the app cannot prove the
   /// writing and translation points, so a number there would be invented.
   Widget _buildTotal710Headline(
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     SectionScorecard scorecard,
     AppStrings s,
   ) {
@@ -512,7 +512,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
             children: <Widget>[
               Text(
                 totalText,
-                style: AkCet4Theme.tabularStyle(
+                style: AkCetTheme.tabularStyle(
                   TextStyle(
                     fontSize: 36,
                     fontWeight: FontWeight.w800,
@@ -522,7 +522,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
               ),
               Text(
                 '/ 710',
-                style: AkCet4Theme.tabularStyle(
+                style: AkCetTheme.tabularStyle(
                   TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -545,7 +545,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
 
   /// The practice headline: the practised scope, and no 710 anywhere.
   Widget _buildPracticeHeadline(
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     ReportScope scope,
     AppStrings s,
   ) {
@@ -568,7 +568,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
 
   /// One practised section's own result, or why it earned none.
   Widget _buildSectionScoreTile(
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     SectionScore score,
     AppStrings s,
   ) {
@@ -613,7 +613,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
   }
 
   Widget _buildMetricPill(
-    AkCet4Tokens tokens, {
+    AkCetTokens tokens, {
     required String label,
     required String value,
   }) {
@@ -630,7 +630,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
           Text(label, style: TextStyle(fontSize: 11, color: tokens.textMuted)),
           Text(
             value,
-            style: AkCet4Theme.tabularStyle(
+            style: AkCetTheme.tabularStyle(
               TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
@@ -644,7 +644,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
   }
 
   Widget _buildSubScoreTile(
-    AkCet4Tokens tokens, {
+    AkCetTokens tokens, {
     required String title,
     required String score,
     required String detail,
@@ -670,7 +670,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
           const SizedBox(height: 4),
           Text(
             score,
-            style: AkCet4Theme.tabularStyle(
+            style: AkCetTheme.tabularStyle(
               TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
@@ -681,7 +681,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
           const SizedBox(height: 2),
           Text(
             detail,
-            style: AkCet4Theme.tabularStyle(
+            style: AkCetTheme.tabularStyle(
               TextStyle(fontSize: 11, color: tokens.textMuted),
             ),
           ),
@@ -691,8 +691,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
   }
 
   Widget _buildUserKeysCard(
-    AkCet4Tokens tokens,
-    AkCet4Controller controller,
+    AkCetTokens tokens,
+    AkCetController controller,
     ExamPaper paper,
     List<_EditableKeyTarget> missingTargets,
     bool expanded,
@@ -727,7 +727,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                         : s.userKeyOverridesHeader(
                             controller.activeUserKeys.length,
                           ),
-                    style: AkCet4Theme.tabularStyle(
+                    style: AkCetTheme.tabularStyle(
                       TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -773,8 +773,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
   }
 
   Widget _buildSingleKeyEditor(
-    AkCet4Tokens tokens,
-    AkCet4Controller controller,
+    AkCetTokens tokens,
+    AkCetController controller,
     _EditableKeyTarget target,
   ) {
     final String currentVal =
@@ -800,7 +800,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
               children: <Widget>[
                 Text(
                   'Q${target.num.value}',
-                  style: AkCet4Theme.tabularStyle(
+                  style: AkCetTheme.tabularStyle(
                     TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -848,8 +848,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
   /// only way those sections earn points. A reply that does not carry a usable
   /// contract block leaves the attempt exactly as it was and shows why.
   Widget _buildAiGradingCard(
-    AkCet4Tokens tokens,
-    AkCet4Controller controller,
+    AkCetTokens tokens,
+    AkCetController controller,
     AppStrings s,
   ) {
     final AiGrade? grade = controller.activeAiGrade;
@@ -1006,7 +1006,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
     );
   }
 
-  Future<void> _applyAiGrade(AkCet4Controller controller, AppStrings s) async {
+  Future<void> _applyAiGrade(AkCetController controller, AppStrings s) async {
     setState(() {
       _applyingAiGrade = true;
       _aiGradeError = null;
@@ -1041,7 +1041,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
   /// One writing or translation section: its draft, its reference, and the AI
   /// score and feedback once they exist.
   Widget _buildSubjectiveCard({
-    required AkCet4Tokens tokens,
+    required AkCetTokens tokens,
     required AppStrings s,
     required SectionKind section,
     required SubjectiveGrade? grade,
@@ -1193,7 +1193,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
   }
 
   Widget _buildComparisonPane(
-    AkCet4Tokens tokens, {
+    AkCetTokens tokens, {
     required String label,
     required String text,
     bool highlightAccent = false,
@@ -1221,7 +1221,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
           const SizedBox(height: 6),
           SelectableText(
             text,
-            style: AkCet4Theme.passageStyle(tokens, scale: 0.9),
+            style: AkCetTheme.passageStyle(tokens, scale: 0.9),
           ),
         ],
       ),
@@ -1229,7 +1229,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
   }
 
   Widget _buildObjectiveReviewSection(
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     ExamPaper paper,
     ExamState state,
     GradingResult result,
@@ -1369,7 +1369,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
   }
 
   Widget _buildReviewGroup({
-    required AkCet4Tokens tokens,
+    required AkCetTokens tokens,
     required ExamPaper paper,
     required ExamState state,
     required String groupTitle,
@@ -1422,7 +1422,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
   }
 
   Widget _buildQuestionReviewTile(
-    AkCet4Tokens tokens, {
+    AkCetTokens tokens, {
     required ExamPaper paper,
     required ExamState state,
     required QuestionGradeDetail detail,
@@ -1488,7 +1488,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                     children: <Widget>[
                       Text(
                         'Q${detail.num.value}',
-                        style: AkCet4Theme.tabularStyle(
+                        style: AkCetTheme.tabularStyle(
                           TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
@@ -1510,7 +1510,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                     children: <Widget>[
                       Text(
                         s.youLabel(userStr),
-                        style: AkCet4Theme.tabularStyle(
+                        style: AkCetTheme.tabularStyle(
                           TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
@@ -1521,7 +1521,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                       const SizedBox(width: 12),
                       Text(
                         s.keyLabel(keyStr),
-                        style: AkCet4Theme.tabularStyle(
+                        style: AkCetTheme.tabularStyle(
                           TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
@@ -1562,7 +1562,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
   }
 
   Widget _buildQuestionStemPreview({
-    required AkCet4Tokens tokens,
+    required AkCetTokens tokens,
     required ExamPaper paper,
     required QuestionGradeDetail detail,
     required bool isListening,
@@ -1643,7 +1643,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
     }
   }
 
-  Widget _buildMcqPreview(AkCet4Tokens tokens, McqQuestion q) {
+  Widget _buildMcqPreview(AkCetTokens tokens, McqQuestion q) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[

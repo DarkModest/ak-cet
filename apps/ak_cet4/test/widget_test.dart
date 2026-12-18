@@ -6,9 +6,9 @@ import 'package:ak_cet4/app/ak_cet4_app.dart';
 import 'package:ak_cet4/app/ak_cet4_controller.dart';
 
 void main() {
-  testWidgets('AkCet4App renders library empty/loading state without crashing',
+  testWidgets('AkCetApp renders library empty/loading state without crashing',
       (WidgetTester tester) async {
-    final AkCet4Controller controller = AkCet4Controller(
+    final AkCetController controller = AkCetController(
       FlutterPaperAssetSource(),
       InMemoryAppStoragePort(),
       InMemoryBiliAudioFetcherPort(),
@@ -17,7 +17,7 @@ void main() {
       enableTicker: false,
     );
 
-    await tester.pumpWidget(AkCet4App(controller: controller));
+    await tester.pumpWidget(AkCetApp(controller: controller));
     expect(find.text('AK CET'), findsOneWidget);
     controller.dispose();
   });

@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:ak_cet4/adapters/storage/app_database.dart';
 import 'package:ak_cet4/adapters/storage/drift_app_storage_port.dart';
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;

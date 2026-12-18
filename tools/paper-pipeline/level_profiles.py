@@ -1,7 +1,7 @@
 """Single source of per-level paper-pipeline rules.
 
 The Dart domain layer keeps the same numbers in
-``packages/cet4_core/lib/src/model/exam_profile.dart``.  Anything the Python
+``packages/cet_core/lib/src/model/exam_profile.dart``.  Anything the Python
 side needs to tell CET-4 from CET-6 lives here so the validator, the CET-6
 builder, and the migration script cannot drift apart; ``test_level_profiles.py``
 parses the Dart profile and fails when the two copies disagree.

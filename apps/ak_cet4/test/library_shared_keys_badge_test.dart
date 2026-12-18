@@ -118,7 +118,7 @@ Future<void> _pumpLibrary(WidgetTester tester) async {
     }),
   );
   final InMemoryAudioEnginePort audioEngine = InMemoryAudioEnginePort();
-  final AkCet4Controller controller = AkCet4Controller(
+  final AkCetController controller = AkCetController(
     source,
     InMemoryAppStoragePort(),
     InMemoryBiliAudioFetcherPort(),
@@ -130,7 +130,7 @@ Future<void> _pumpLibrary(WidgetTester tester) async {
   addTearDown(audioEngine.dispose);
 
   await controller.initialize();
-  await tester.pumpWidget(AkCet4App(controller: controller));
+  await tester.pumpWidget(AkCetApp(controller: controller));
   await tester.pumpAndSettle();
 }
 

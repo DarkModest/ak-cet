@@ -205,7 +205,7 @@ class PipelinePathsTests(unittest.TestCase):
             r"\n  sqlite3:\n(?:.*\n)*?    version: \"3\.9\.2\"",
         )
         self.assertTrue(
-            (repo / "packages" / "cet4_core" / "pubspec.lock").is_file()
+            (repo / "packages" / "cet_core" / "pubspec.lock").is_file()
         )
 
     def test_partial_build_keeps_entries_outside_its_sessions(self) -> None:

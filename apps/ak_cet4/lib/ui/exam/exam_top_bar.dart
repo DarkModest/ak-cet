@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/ak_cet4_controller.dart';
@@ -15,12 +15,12 @@ class ExamTopBar extends StatelessWidget {
     required this.state,
   });
 
-  final AkCet4Controller controller;
+  final AkCetController controller;
   final ExamState state;
 
   @override
   Widget build(BuildContext context) {
-    final AkCet4Tokens tokens = AkCet4Tokens.of(context);
+    final AkCetTokens tokens = AkCetTokens.of(context);
     final AppStrings s = AppStrings.of(context);
     final RunningPhase? running = switch (state.phase) {
       final RunningPhase r => r,
@@ -53,7 +53,7 @@ class ExamTopBar extends StatelessWidget {
 
   Widget _buildWideBar(
     BuildContext context,
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     AppStrings s,
     RunningPhase? running,
     bool isPaused,
@@ -149,7 +149,7 @@ class ExamTopBar extends StatelessWidget {
 
   Widget _buildCompactBar(
     BuildContext context,
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     AppStrings s,
     RunningPhase? running,
     bool isPaused,
@@ -248,7 +248,7 @@ class ExamTopBar extends StatelessWidget {
   }
 
   Widget _buildSectionChips(
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     AppStrings s,
     RunningPhase? running, {
     bool compact = false,
@@ -277,7 +277,7 @@ class ExamTopBar extends StatelessWidget {
   }
 
   Widget _buildReadingSubChips(
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     AppStrings s, {
     bool compact = false,
   }) {
@@ -415,7 +415,7 @@ class _TopPill extends StatelessWidget {
   final bool submitted;
   final bool disabled;
   final bool compact;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
   final VoidCallback onTap;
 
   @override
@@ -482,7 +482,7 @@ class _TimerBadge extends StatelessWidget {
 
   final String text;
   final bool isPaused;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
   final bool compact;
 
   @override
@@ -505,7 +505,7 @@ class _TimerBadge extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: AkCet4Theme.tabularStyle(
+        style: AkCetTheme.tabularStyle(
           base.copyWith(
             color: isPaused ? tokens.statusFlag : tokens.textPrimary,
             fontWeight: FontWeight.w600,
@@ -524,8 +524,8 @@ class _FontScaleButtons extends StatelessWidget {
     this.compact = false,
   });
 
-  final AkCet4Controller controller;
-  final AkCet4Tokens tokens;
+  final AkCetController controller;
+  final AkCetTokens tokens;
   final AppStrings s;
   final bool compact;
 
@@ -570,7 +570,7 @@ class _ScaleStepButton extends StatelessWidget {
   final String label;
   final String tooltip;
   final bool compact;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
   final VoidCallback onTap;
 
   @override
@@ -613,8 +613,8 @@ class _DarkModeButton extends StatelessWidget {
     this.compact = false,
   });
 
-  final AkCet4Controller controller;
-  final AkCet4Tokens tokens;
+  final AkCetController controller;
+  final AkCetTokens tokens;
   final AppStrings s;
   final bool compact;
 
@@ -647,8 +647,8 @@ class _SettingsButton extends StatelessWidget {
     this.compact = false,
   });
 
-  final AkCet4Controller controller;
-  final AkCet4Tokens tokens;
+  final AkCetController controller;
+  final AkCetTokens tokens;
   final AppStrings s;
   final bool compact;
 
@@ -682,7 +682,7 @@ class _PauseButton extends StatelessWidget {
   });
 
   final bool isPaused;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
   final AppStrings s;
   final VoidCallback onPressed;
   final bool compact;

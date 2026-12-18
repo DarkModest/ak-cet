@@ -10,7 +10,7 @@ import 'package:ak_cet4/app/app_version.dart';
 import 'package:ak_cet4/ui/library/library_screen.dart';
 import 'package:ak_cet4/ui/results/results_screen.dart';
 import 'package:ak_cet4/ui/settings/settings_dialog.dart';
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -133,7 +133,7 @@ final class _Harness {
     required this.assetSource,
   });
 
-  final AkCet4Controller controller;
+  final AkCetController controller;
   final InMemoryAppStoragePort storage;
   final InMemoryAudioEnginePort audioEngine;
   final FlutterPaperAssetSource assetSource;
@@ -157,7 +157,7 @@ Future<_Harness> _createHarness({
   final FlutterPaperAssetSource assetSource = FlutterPaperAssetSource(
     bundle: _TestAssetBundle(),
   );
-  final AkCet4Controller controller = AkCet4Controller(
+  final AkCetController controller = AkCetController(
     assetSource,
     effectiveStorage,
     InMemoryBiliAudioFetcherPort(),
@@ -268,7 +268,7 @@ void main() {
       final _Harness harness = await _createHarness(tester: tester);
       addTearDown(harness.controller.dispose);
 
-      await tester.pumpWidget(AkCet4App(controller: harness.controller));
+      await tester.pumpWidget(AkCetApp(controller: harness.controller));
       await tester.pumpAndSettle();
 
       expect(find.text('Papers (1)'), findsOneWidget);
@@ -353,7 +353,7 @@ void main() {
       );
       expect(find.text('客观题逐题解析'), findsOneWidget);
 
-      final AkCet4Controller reloadedController = AkCet4Controller(
+      final AkCetController reloadedController = AkCetController(
         harness.assetSource,
         harness.storage,
         InMemoryBiliAudioFetcherPort(),
@@ -374,7 +374,7 @@ void main() {
       final _Harness harness = await _createHarness(tester: tester);
       addTearDown(harness.controller.dispose);
 
-      await tester.pumpWidget(AkCet4App(controller: harness.controller));
+      await tester.pumpWidget(AkCetApp(controller: harness.controller));
       await tester.pumpAndSettle();
 
       await tester.tap(find.byTooltip('Settings'));
@@ -453,7 +453,7 @@ void main() {
       final _Harness harness = await _createHarness(tester: tester);
       addTearDown(harness.controller.dispose);
 
-      await tester.pumpWidget(AkCet4App(controller: harness.controller));
+      await tester.pumpWidget(AkCetApp(controller: harness.controller));
       await tester.pumpAndSettle();
       await _selectPaperFromDropdowns(
         tester,
@@ -504,7 +504,7 @@ void main() {
       );
       addTearDown(harness.controller.dispose);
 
-      await tester.pumpWidget(AkCet4App(controller: harness.controller));
+      await tester.pumpWidget(AkCetApp(controller: harness.controller));
       await tester.pumpAndSettle();
       expect(find.byType(LibraryScreen), findsOneWidget);
       expect(errors, isEmpty, reason: 'LibraryScreen zh @ 390x844');
@@ -582,7 +582,7 @@ void main() {
           addTearDown(harness.controller.dispose);
 
           await tester.pumpWidget(const SizedBox.shrink());
-          await tester.pumpWidget(AkCet4App(controller: harness.controller));
+          await tester.pumpWidget(AkCetApp(controller: harness.controller));
           await tester.pumpAndSettle();
 
           expect(find.text('AK CET'), findsOneWidget);
@@ -667,7 +667,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    final AkCet4Controller controller = AkCet4Controller(
+    final AkCetController controller = AkCetController(
       FlutterPaperAssetSource(),
       InMemoryAppStoragePort(),
       InMemoryBiliAudioFetcherPort(),
@@ -682,7 +682,7 @@ void main() {
     await tester.pumpWidget(
       RepaintBoundary(
         key: boundaryKey,
-        child: AkCet4App(controller: controller),
+        child: AkCetApp(controller: controller),
       ),
     );
     await tester.pumpAndSettle();

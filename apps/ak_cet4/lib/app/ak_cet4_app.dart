@@ -1,4 +1,4 @@
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_strings.dart';
@@ -9,13 +9,13 @@ import '../ui/library/library_screen.dart';
 import '../ui/results/results_screen.dart';
 import 'ak_cet4_controller.dart';
 
-class AkCet4App extends StatelessWidget {
-  const AkCet4App({
+class AkCetApp extends StatelessWidget {
+  const AkCetApp({
     super.key,
     required this.controller,
   });
 
-  final AkCet4Controller controller;
+  final AkCetController controller;
 
   @override
   Widget build(BuildContext context) {
@@ -31,8 +31,8 @@ class AkCet4App extends StatelessWidget {
             locale: Locale(controller.language.code),
             supportedLocales: const <Locale>[Locale('en'), Locale('zh')],
             localizationsDelegates: GlobalMaterialLocalizations.delegates,
-            theme: AkCet4Theme.light(),
-            darkTheme: AkCet4Theme.dark(),
+            theme: AkCetTheme.light(),
+            darkTheme: AkCetTheme.dark(),
             themeMode: controller.isDarkMode ? ThemeMode.dark : ThemeMode.light,
             home: _buildHome(),
           ),

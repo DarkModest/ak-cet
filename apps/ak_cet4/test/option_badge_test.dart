@@ -6,7 +6,7 @@ import 'package:ak_cet4/app/ak_cet4_app.dart';
 import 'package:ak_cet4/app/ak_cet4_controller.dart';
 import 'package:ak_cet4/ui/exam/option_badge.dart';
 import 'package:ak_cet4/ui/results/results_screen.dart';
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -31,12 +31,12 @@ Future<void> _withOpenedReadingSubTypes(
   WidgetTester tester,
   Size viewportSize,
   Set<ReadingSubType> subTypes,
-  Future<void> Function(AkCet4Controller controller) body,
+  Future<void> Function(AkCetController controller) body,
 ) async {
   tester.view.physicalSize = viewportSize;
   tester.view.devicePixelRatio = 1.0;
 
-  final AkCet4Controller controller = AkCet4Controller(
+  final AkCetController controller = AkCetController(
     _sharedAssetSource,
     InMemoryAppStoragePort(),
     InMemoryBiliAudioFetcherPort(),
@@ -51,8 +51,8 @@ Future<void> _withOpenedReadingSubTypes(
       await controller.initialize();
     });
     await tester.pumpWidget(
-      AkCet4App(
-        key: ValueKey<AkCet4Controller>(controller),
+      AkCetApp(
+        key: ValueKey<AkCetController>(controller),
         controller: controller,
       ),
     );
@@ -114,7 +114,7 @@ void main() {
           tester,
           size,
           const <ReadingSubType>{ReadingSubType.careful},
-          (AkCet4Controller _) async {
+          (AkCetController _) async {
             expect(find.byType(McqOptionRow), findsWidgets);
             expect(find.byType(OptionLetterBadge), findsWidgets);
             for (final String letter in <String>['A', 'B', 'C', 'D']) {
@@ -154,7 +154,7 @@ void main() {
           tester,
           size,
           const <ReadingSubType>{ReadingSubType.cloze},
-          (AkCet4Controller _) async {
+          (AkCetController _) async {
             expect(find.byType(OptionLetterBadge), findsNWidgets(15));
             for (final String letter in letters) {
               expect(
@@ -191,7 +191,7 @@ void main() {
             ReadingSubType.cloze,
             ReadingSubType.careful,
           },
-          (AkCet4Controller controller) async {
+          (AkCetController controller) async {
             controller.dispatch(
               const PickOption(num: QuestionNum(26), option: 'A'),
             );

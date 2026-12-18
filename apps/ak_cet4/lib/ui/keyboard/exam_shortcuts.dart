@@ -1,4 +1,4 @@
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,7 +11,7 @@ class ExamShortcuts extends StatelessWidget {
     required this.child,
   });
 
-  final AkCet4Controller controller;
+  final AkCetController controller;
   final Widget child;
 
   static const List<(LogicalKeyboardKey, String)> _letterKeys =

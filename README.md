@@ -16,7 +16,7 @@ AK-CET 是一个基于 Dart 与 Flutter 的跨平台原生大学英语四、六�
 
 工程将纯 Dart 领域核心与 Flutter 多端壳层分离，并配套语料校验脚本与本地验证工具。
 
-- `packages/cet4_core` 是纯 Dart 领域核心，不依赖 Flutter 与平台接口。内部包含题库解析器 `PaperCorpusParser`、考试状态机 `ExamReducer`、客观题评分器 `ExamGrader`、AI 评分契约解析器 `AiGradeParser`、分项得分合成器 `SectionScorecard` 与 Markdown 报告生成器 `MarkdownReportBuilder`。
+- `packages/cet_core` 是纯 Dart 领域核心，不依赖 Flutter 与平台接口。内部包含题库解析器 `PaperCorpusParser`、考试状态机 `ExamReducer`、客观题评分器 `ExamGrader`、AI 评分契约解析器 `AiGradeParser`、分项得分合成器 `SectionScorecard` 与 Markdown 报告生成器 `MarkdownReportBuilder`。
 - `apps/ak_cet4` 是 Flutter 原生应用（`pubspec.yaml` 版本 `1.0.0+1`，[app_version.dart](apps/ak_cet4/lib/app/app_version.dart) 导出 `v1.0.0`）。应用集成 `material_ui` 界面组件、中英双语字符串表 `AppStrings`、Drift SQLite（Schema v5）本地持久化、B 站音频流拉取器 `BiliAudioFetcher`、`media_kit` 音频播放器与原生文件导出适配层。
 - `papers/` 保存两级语料：`papers/cet4/` 70 份与 `papers/cet6/` 68 份经严格格式校验的规范 `.txt` 真题文本，索引 `papers/papers_index.json` 共 138 条。同步脚本 `tools/sync_assets.py` 会将其镜像至 `apps/ak_cet4/assets/papers/` 并打入安装包。
 - `tools/paper-pipeline/` 提供离线语料构建、清洗与严格校验脚本，并附带 `unittest` 测试套件。
@@ -37,7 +37,7 @@ AK-CET 是一个基于 Dart 与 Flutter 的跨平台原生大学英语四、六�
 
 ## 响应式断点与主题
 
-应用内置日光纸面（`AkCet4Tokens.light`，页面底色 `#F4F6F9`）与夜间护眼（`AkCet4Tokens.dark`，页面底色 `#0F172A`）两套主题，正文采用 `Newsreader` 字体，界面采用 `PlusJakartaSans` 字体，并支持 `A-` / `A+` 字号缩放。
+应用内置日光纸面（`AkCetTokens.light`，页面底色 `#F4F6F9`）与夜间护眼（`AkCetTokens.dark`，页面底色 `#0F172A`）两套主题，正文采用 `Newsreader` 字体，界面采用 `PlusJakartaSans` 字体，并支持 `A-` / `A+` 字号缩放。
 
 | 界面区域 | 宽度断点 | 布局行为 |
 |---|---|---|
@@ -100,7 +100,7 @@ python tools/paper-pipeline/validate_corpus.py --level cet6 --papers-dir <cet6 �
 ### Dart 核心包与 Flutter 应用测试
 
 ```bash
-cd packages/cet4_core
+cd packages/cet_core
 dart analyze
 dart test
 ```
@@ -112,7 +112,7 @@ flutter analyze
 flutter test --timeout 45s
 ```
 
-当前仓库测试覆盖 `186` 项 `cet4_core` 核心单元测试、`101` 项 `ak_cet4` Flutter 测试与 `56` 项 Python 语料管线测试。若需重新生成 README 截图，可在 `apps/ak_cet4` 设置 `AK_CET4_SCREENSHOT_DIR` 后运行 `flutter test --timeout 45s tool/capture_readme_screenshots_test.dart`。
+当前仓库测试覆盖 `186` 项 `cet_core` 核心单元测试、`101` 项 `ak_cet4` Flutter 测试与 `56` 项 Python 语料管线测试。若需重新生成 README 截图，可在 `apps/ak_cet4` 设置 `AK_CET4_SCREENSHOT_DIR` 后运行 `flutter test --timeout 45s tool/capture_readme_screenshots_test.dart`。
 
 ### Windows 端到端隔离验证（`verify.ps1`）
 
@@ -142,7 +142,7 @@ flutter test tool/verify_bili_playback.dart
 
 ```bash
 java -XX:+UseParallelGC -cp <path-to-tla2tools.jar> tlc2.TLC -config .agents/skills/verify-exam-engine/model/ExamReducer.cfg .agents/skills/verify-exam-engine/model/ExamReducer.tla
-cd packages/cet4_core
+cd packages/cet_core
 dart test test/engine_test.dart
 ```
 

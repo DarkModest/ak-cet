@@ -10,7 +10,7 @@ const List<String> _bands = <String>['blank', 'weak', 'fair', 'good'];
 List<Map<String, Object?>> _load() {
   for (final String path in <String>[
     'test/fixtures/ai_grade_corpus_cet6.jsonl',
-    'packages/cet4_core/test/fixtures/ai_grade_corpus_cet6.jsonl',
+    'packages/cet_core/test/fixtures/ai_grade_corpus_cet6.jsonl',
   ]) {
     final File file = File(path);
     if (!file.existsSync()) {

@@ -12,7 +12,7 @@ keep their own limits.
 
 ## Decision
 
-`ExamReducer` in `packages/cet4_core/lib/src/engine/exam_reducer.dart` is the
+`ExamReducer` in `packages/cet_core/lib/src/engine/exam_reducer.dart` is the
 only place that changes exam state. Commands in, immutable `ExamState` and
 events out. Every section submission is idempotent, a timeout submits the
 current pool section and then the other unsubmitted pool section in the same

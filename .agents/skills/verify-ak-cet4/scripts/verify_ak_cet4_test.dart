@@ -9,7 +9,7 @@ import 'package:ak_cet4/adapters/storage/drift_app_storage_port.dart';
 import 'package:ak_cet4/app/ak_cet4_app.dart';
 import 'package:ak_cet4/app/ak_cet4_controller.dart';
 import 'package:crypto/crypto.dart';
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:drift/drift.dart' show QueryRow;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -153,7 +153,7 @@ void main() {
     final DriftAppStoragePort storage = DriftAppStoragePort(database);
     final InMemoryAudioEnginePort audioEngine = InMemoryAudioEnginePort();
     final FlutterPaperAssetSource assetSource = FlutterPaperAssetSource();
-    final AkCet4Controller controller = AkCet4Controller(
+    final AkCetController controller = AkCetController(
       assetSource,
       storage,
       InMemoryBiliAudioFetcherPort(),
@@ -186,7 +186,7 @@ void main() {
 
     final List<String> actions = <String>[];
     final List<String> visibleStates = <String>[];
-    await tester.pumpWidget(AkCet4App(controller: controller));
+    await tester.pumpWidget(AkCetApp(controller: controller));
     await tester.pumpAndSettle();
     expect(find.text('AK CET-4'), findsOneWidget);
     expect(find.text('Select year'), findsOneWidget);
@@ -355,7 +355,7 @@ void main() {
       'result': 'passed',
       'recordedAtUtc': DateTime.now().toUtc().toIso8601String(),
       'surface':
-          'AkCet4App via flutter test WidgetTester; rootBundle asset source',
+          'AkCetApp via flutter test WidgetTester; rootBundle asset source',
       'paper': <String, Object?>{
         'id': _paperId,
         'title': _paperTitle,

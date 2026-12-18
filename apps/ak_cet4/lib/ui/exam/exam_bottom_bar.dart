@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/ak_cet4_controller.dart';
@@ -14,12 +14,12 @@ class ExamBottomBar extends StatelessWidget {
     required this.state,
   });
 
-  final AkCet4Controller controller;
+  final AkCetController controller;
   final ExamState state;
 
   @override
   Widget build(BuildContext context) {
-    final AkCet4Tokens tokens = AkCet4Tokens.of(context);
+    final AkCetTokens tokens = AkCetTokens.of(context);
     final AppStrings s = AppStrings.of(context);
     final RunningPhase? running = switch (state.phase) {
       final RunningPhase r => r,
@@ -250,7 +250,7 @@ class ExamBottomBar extends StatelessWidget {
 
   void _openJumpSheet(
     BuildContext context,
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     AppStrings s,
     SectionKind section,
     List<QuestionNum> nums,
@@ -319,7 +319,7 @@ class _BarActionButton extends StatelessWidget {
   final IconData icon;
   final String? label;
   final String tooltip;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
   final VoidCallback? onPressed;
   final bool iconTrailing;
   final Color? activeColor;
@@ -392,7 +392,7 @@ class _QuestionBadgeButton extends StatelessWidget {
   final QuestionNum? activeQ;
   final int activeIndex;
   final int total;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
   final VoidCallback? onPressed;
 
   @override
@@ -419,7 +419,7 @@ class _QuestionBadgeButton extends StatelessWidget {
               children: <Widget>[
                 Text(
                   '$qText$posText',
-                  style: AkCet4Theme.tabularStyle(
+                  style: AkCetTheme.tabularStyle(
                     (Theme.of(context).textTheme.labelMedium ??
                             const TextStyle(fontSize: 13))
                         .copyWith(
@@ -453,7 +453,7 @@ class _QuestionJumpPill extends StatelessWidget {
   final bool isActive;
   final bool isAnswered;
   final bool isFlagged;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
   final VoidCallback onPressed;
 
   @override
@@ -488,7 +488,7 @@ class _QuestionJumpPill extends StatelessWidget {
             child: Center(
               child: Text(
                 '${num.value}',
-                style: AkCet4Theme.tabularStyle(
+                style: AkCetTheme.tabularStyle(
                   (Theme.of(context).textTheme.labelMedium ??
                           const TextStyle(fontSize: 13))
                       .copyWith(

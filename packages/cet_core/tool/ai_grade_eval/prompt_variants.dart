@@ -1,4 +1,4 @@
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 
 /// The grading-contract section of the prompt, as one of the variants the
 /// calibration eval measures.

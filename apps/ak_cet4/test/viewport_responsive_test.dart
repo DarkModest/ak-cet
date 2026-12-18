@@ -8,7 +8,7 @@ import 'package:ak_cet4/l10n/app_strings.dart';
 import 'package:ak_cet4/theme/ak_cet4_theme.dart';
 import 'package:ak_cet4/ui/library/library_screen.dart';
 import 'package:ak_cet4/ui/results/results_screen.dart';
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -168,8 +168,8 @@ final class _TestAssetBundle extends CachingAssetBundle {
   }
 }
 
-Future<AkCet4Controller> _buildInitializedController() async {
-  final AkCet4Controller controller = AkCet4Controller(
+Future<AkCetController> _buildInitializedController() async {
+  final AkCetController controller = AkCetController(
     FlutterPaperAssetSource(
       bundle: _TestAssetBundle(const <String, String>{
         'assets/papers/papers_index.json': _fixtureIndexJson,
@@ -188,7 +188,7 @@ Future<AkCet4Controller> _buildInitializedController() async {
   return controller;
 }
 
-Future<void> _startFixtureExam(AkCet4Controller controller) async {
+Future<void> _startFixtureExam(AkCetController controller) async {
   await controller.startExam(
     controller.papers.single,
     const StrictMockMode(),
@@ -219,7 +219,7 @@ void _expectNoFlutterErrors(
 
 Future<void> _dispatchAndPump(
   WidgetTester tester,
-  AkCet4Controller controller,
+  AkCetController controller,
   ExamCommand command,
 ) async {
   controller.dispatch(command);
@@ -238,11 +238,11 @@ void main() {
         final String viewportLabel =
             '${size.width.toStringAsFixed(0)}x${size.height.toStringAsFixed(0)}';
         _setViewport(tester, size);
-        final AkCet4Controller controller = await _buildInitializedController();
+        final AkCetController controller = await _buildInitializedController();
         addTearDown(controller.dispose);
 
         await tester.pumpWidget(const SizedBox.shrink());
-        await tester.pumpWidget(AkCet4App(controller: controller));
+        await tester.pumpWidget(AkCetApp(controller: controller));
         await tester.pumpAndSettle();
 
         expect(find.byType(LibraryScreen), findsOneWidget);
@@ -292,12 +292,12 @@ void main() {
         final String viewportLabel =
             '${size.width.toStringAsFixed(0)}x${size.height.toStringAsFixed(0)}';
         _setViewport(tester, size);
-        final AkCet4Controller controller = await _buildInitializedController();
+        final AkCetController controller = await _buildInitializedController();
         addTearDown(controller.dispose);
         await _startFixtureExam(controller);
 
         await tester.pumpWidget(const SizedBox.shrink());
-        await tester.pumpWidget(AkCet4App(controller: controller));
+        await tester.pumpWidget(AkCetApp(controller: controller));
         await tester.pumpAndSettle();
 
         expect(find.text('Part I · Writing'), findsOneWidget);
@@ -388,11 +388,11 @@ void main() {
       _configureViewport(tester);
       final List<FlutterErrorDetails> errors = _captureFlutterErrors();
       _setViewport(tester, _mobileSize);
-      final AkCet4Controller controller = await _buildInitializedController();
+      final AkCetController controller = await _buildInitializedController();
       addTearDown(controller.dispose);
       await _startFixtureExam(controller);
 
-      await tester.pumpWidget(AkCet4App(controller: controller));
+      await tester.pumpWidget(AkCetApp(controller: controller));
       await tester.pumpAndSettle();
       await _dispatchAndPump(
         tester,
@@ -431,11 +431,11 @@ void main() {
       _configureViewport(tester);
       final List<FlutterErrorDetails> errors = _captureFlutterErrors();
       _setViewport(tester, _mobileSize);
-      final AkCet4Controller controller = await _buildInitializedController();
+      final AkCetController controller = await _buildInitializedController();
       addTearDown(controller.dispose);
       await _startFixtureExam(controller);
 
-      await tester.pumpWidget(AkCet4App(controller: controller));
+      await tester.pumpWidget(AkCetApp(controller: controller));
       await tester.pumpAndSettle();
       await _dispatchAndPump(
         tester,
@@ -510,30 +510,30 @@ void main() {
   );
 
   testWidgets(
-    'Theme switching moves AkCet4Tokens from light paperless theme to dark '
+    'Theme switching moves AkCetTokens from light paperless theme to dark '
     'slate and back',
     (WidgetTester tester) async {
       _configureViewport(tester);
       final List<FlutterErrorDetails> errors = _captureFlutterErrors();
       _setViewport(tester, _desktopSize);
-      final AkCet4Controller controller = await _buildInitializedController();
+      final AkCetController controller = await _buildInitializedController();
       addTearDown(controller.dispose);
 
-      await tester.pumpWidget(AkCet4App(controller: controller));
+      await tester.pumpWidget(AkCetApp(controller: controller));
       await tester.pumpAndSettle();
 
       BuildContext context = tester.element(find.byType(LibraryScreen));
       expect(Theme.of(context).brightness, Brightness.light);
-      expect(AkCet4Tokens.of(context).bgPage, AkCet4Tokens.light.bgPage);
-      expect(AkCet4Tokens.of(context).bgPage, const Color(0xFFF4F6F9));
+      expect(AkCetTokens.of(context).bgPage, AkCetTokens.light.bgPage);
+      expect(AkCetTokens.of(context).bgPage, const Color(0xFFF4F6F9));
 
       await controller.toggleDarkMode();
       await tester.pumpAndSettle();
 
       context = tester.element(find.byType(LibraryScreen));
       expect(Theme.of(context).brightness, Brightness.dark);
-      expect(AkCet4Tokens.of(context).bgPage, AkCet4Tokens.dark.bgPage);
-      expect(AkCet4Tokens.of(context).bgPage, const Color(0xFF0F172A));
+      expect(AkCetTokens.of(context).bgPage, AkCetTokens.dark.bgPage);
+      expect(AkCetTokens.of(context).bgPage, const Color(0xFF0F172A));
       expect(controller.isDarkMode, isTrue);
 
       await controller.toggleDarkMode();
@@ -541,7 +541,7 @@ void main() {
 
       context = tester.element(find.byType(LibraryScreen));
       expect(Theme.of(context).brightness, Brightness.light);
-      expect(AkCet4Tokens.of(context).bgPage, AkCet4Tokens.light.bgPage);
+      expect(AkCetTokens.of(context).bgPage, AkCetTokens.light.bgPage);
       expect(controller.isDarkMode, isFalse);
       _expectNoFlutterErrors(errors, 'Theme switching');
       errors.clear();
@@ -558,12 +558,12 @@ void main() {
         final String viewportLabel =
             '${size.width.toStringAsFixed(0)}x${size.height.toStringAsFixed(0)}';
         _setViewport(tester, size);
-        final AkCet4Controller controller = await _buildInitializedController();
+        final AkCetController controller = await _buildInitializedController();
         addTearDown(controller.dispose);
         await _startFixtureExam(controller);
 
         await tester.pumpWidget(const SizedBox.shrink());
-        await tester.pumpWidget(AkCet4App(controller: controller));
+        await tester.pumpWidget(AkCetApp(controller: controller));
         await tester.pumpAndSettle();
 
         for (int index = 0; index < 4; index++) {
@@ -591,12 +591,12 @@ void main() {
       _configureViewport(tester);
       _setViewport(tester, const Size(1440, 6000));
 
-      final AkCet4Controller controller = await _buildInitializedController();
+      final AkCetController controller = await _buildInitializedController();
       addTearDown(controller.dispose);
       await _startFixtureExam(controller);
 
       await tester.pumpWidget(const SizedBox.shrink());
-      await tester.pumpWidget(AkCet4App(controller: controller));
+      await tester.pumpWidget(AkCetApp(controller: controller));
       await tester.pumpAndSettle();
 
       for (int index = 0; index < 4; index++) {

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/ak_cet4_controller.dart';
@@ -10,7 +10,7 @@ import '../../theme/ak_cet4_theme.dart';
 
 Future<void> showSettingsDialog(
   BuildContext context,
-  AkCet4Controller controller,
+  AkCetController controller,
 ) {
   return showDialog<void>(
     context: context,
@@ -28,14 +28,14 @@ class SettingsDialog extends StatelessWidget {
 
   static const List<double> _speedOptions = <double>[0.8, 1.0, 1.2, 1.5];
 
-  final AkCet4Controller controller;
+  final AkCetController controller;
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: controller,
       builder: (BuildContext context, Widget? _) {
-        final AkCet4Tokens tokens = AkCet4Tokens.of(context);
+        final AkCetTokens tokens = AkCetTokens.of(context);
         final AppStrings s = controller.strings;
         final UserPreferences prefs = controller.prefs;
         final int scalePct = (prefs.fontScale * 100).round();
@@ -177,7 +177,7 @@ class SettingsDialog extends StatelessWidget {
                         ),
                         child: Text(
                           '$scalePct%',
-                          style: AkCet4Theme.tabularStyle(
+                          style: AkCetTheme.tabularStyle(
                             TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
@@ -258,7 +258,7 @@ class SettingsDialog extends StatelessWidget {
                         ChoiceChip(
                           label: Text(
                             '${speed.toStringAsFixed(1)}x',
-                            style: AkCet4Theme.tabularStyle(const TextStyle()),
+                            style: AkCetTheme.tabularStyle(const TextStyle()),
                           ),
                           selected:
                               (prefs.defaultPlaybackSpeed - speed).abs() < 0.05,
@@ -274,7 +274,7 @@ class SettingsDialog extends StatelessWidget {
                       Expanded(
                         child: Text(
                           s.versionText(AppVersion.label),
-                          style: AkCet4Theme.tabularStyle(
+                          style: AkCetTheme.tabularStyle(
                             TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
@@ -307,7 +307,7 @@ class _SectionLabel extends StatelessWidget {
   });
 
   final String title;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
 
   @override
   Widget build(BuildContext context) {

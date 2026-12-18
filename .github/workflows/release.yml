@@ -41,8 +41,8 @@ jobs:
           channel: "stable"
           cache: true
 
-      - name: Analyze and test cet4_core
-        run: cd packages/cet4_core && dart pub get && dart analyze && dart test
+      - name: Analyze and test cet_core
+        run: cd packages/cet_core && dart pub get && dart analyze && dart test
 
       - name: Analyze and test ak_cet4
         run: cd apps/ak_cet4 && flutter pub get && flutter analyze && flutter test

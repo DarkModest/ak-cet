@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:cet4_core/src/grading/grading.dart';
-import 'package:cet4_core/src/model/models.dart';
+import 'package:cet_core/src/grading/grading.dart';
+import 'package:cet_core/src/model/models.dart';
 import 'package:test/test.dart';
 
 Map<String, dynamic> _loadBaselineResults() {
@@ -10,7 +10,7 @@ Map<String, dynamic> _loadBaselineResults() {
   if (fromPackage.existsSync()) {
     return jsonDecode(fromPackage.readAsStringSync()) as Map<String, dynamic>;
   }
-  final File fromRoot = File('packages/cet4_core/test/baseline_results.json');
+  final File fromRoot = File('packages/cet_core/test/baseline_results.json');
   if (fromRoot.existsSync()) {
     return jsonDecode(fromRoot.readAsStringSync()) as Map<String, dynamic>;
   }

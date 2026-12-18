@@ -1,8 +1,8 @@
 import 'dart:io';
 
-import 'package:cet4_core/src/grading/ai_grade_parser.dart';
-import 'package:cet4_core/src/model/models.dart';
-import 'package:cet4_core/src/parser/parser.dart';
+import 'package:cet_core/src/grading/ai_grade_parser.dart';
+import 'package:cet_core/src/model/models.dart';
+import 'package:cet_core/src/parser/parser.dart';
 import 'package:test/test.dart';
 
 Directory _locatePapersDir() {

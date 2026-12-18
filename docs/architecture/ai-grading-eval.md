@@ -33,7 +33,7 @@ accepted calls, with the acceptance rate next to it.
 
 ## Corpus
 
-`packages/cet4_core/test/fixtures/ai_grade_corpus.jsonl` holds 240 answers:
+`packages/cet_core/test/fixtures/ai_grade_corpus.jsonl` holds 240 answers:
 
 | section | blank_short 0-3 | weak 4-6 | mid 7-9 | good 10-12 | excellent 13-15 | total |
 |---|---|---|---|---|---|---|
@@ -88,13 +88,13 @@ tokens spent on report prose.
 
 ## Harness
 
-`packages/cet4_core/tool/ai_grade_eval/` builds the real prompt per item, calls
+`packages/cet_core/tool/ai_grade_eval/` builds the real prompt per item, calls
 each judge through an OpenAI-compatible gateway that serves
 `POST /v1/chat/completions`, parses the reply with the shipped
 `AiGradeParser`, and writes `rows.jsonl`, `summary.json` and `tables.md`.
 
 ```bash
-cd packages/cet4_core
+cd packages/cet_core
 dart run tool/ai_grade_eval/run_eval.dart reply-fixtures   # parser fuzz table
 dart run tool/ai_grade_eval/run_eval.dart run --limit 60 --concurrency 16 \
   --judges '<model>@<effort>,<model>@<effort>'
@@ -364,7 +364,7 @@ under `.cache/ai-grade-eval/`, which is git-ignored; the corpus, fixtures, harne
 and this report are the committed artifacts.
 
 ```bash
-cd packages/cet4_core
+cd packages/cet_core
 dart run tool/ai_grade_eval/run_eval.dart reply-fixtures
 dart run tool/ai_grade_eval/run_eval.dart run \
           --judges '<model>@<effort>,<model>@<effort>' \

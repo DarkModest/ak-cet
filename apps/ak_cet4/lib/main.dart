@@ -19,7 +19,7 @@ Future<void> main() async {
   try {
     final AppDatabase database = await AppDatabase.openDefault();
     final DriftAppStoragePort storage = DriftAppStoragePort(database);
-    final AkCet4Controller controller = AkCet4Controller(
+    final AkCetController controller = AkCetController(
       FlutterPaperAssetSource(),
       storage,
       BiliAudioFetcher(),
@@ -27,12 +27,12 @@ Future<void> main() async {
       const PlatformExportPort(),
     );
     unawaited(controller.initialize());
-    runApp(AkCet4App(controller: controller));
+    runApp(AkCetApp(controller: controller));
   } catch (error) {
     runApp(
       MaterialApp(
         debugShowCheckedModeBanner: false,
-        theme: AkCet4Theme.light(),
+        theme: AkCetTheme.light(),
         home: Scaffold(
           body: Center(
             child: Padding(

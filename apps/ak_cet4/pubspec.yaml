@@ -32,8 +32,8 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  cet4_core:
-    path: ../../packages/cet4_core
+  cet_core:
+    path: ../../packages/cet_core
   cupertino_icons: ^1.0.8
   dio: ^5.11.1
   crypto: ^3.0.8

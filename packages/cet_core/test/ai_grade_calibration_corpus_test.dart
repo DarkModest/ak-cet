@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:test/test.dart';
 
 import '../tool/ai_grade_eval/corpus.dart';
@@ -22,7 +22,7 @@ void main() {
     final List<CalibrationItem> items = CalibrationCorpus.load(
       _resolve(<String>[
         'test/fixtures/ai_grade_corpus.jsonl',
-        'packages/cet4_core/test/fixtures/ai_grade_corpus.jsonl',
+        'packages/cet_core/test/fixtures/ai_grade_corpus.jsonl',
       ]),
     );
 
@@ -104,7 +104,7 @@ void main() {
       final File file = File(
         _resolve(<String>[
           'test/fixtures/ai_grade_corpus.jsonl',
-          'packages/cet4_core/test/fixtures/ai_grade_corpus.jsonl',
+          'packages/cet_core/test/fixtures/ai_grade_corpus.jsonl',
         ]),
       );
       expect(file.lengthSync(), lessThan(512 * 1024));
@@ -115,7 +115,7 @@ void main() {
     final List<ReplyFixture> fixtures = ReplyFixture.load(
       _resolve(<String>[
         'test/fixtures/ai_grade_replies.jsonl',
-        'packages/cet4_core/test/fixtures/ai_grade_replies.jsonl',
+        'packages/cet_core/test/fixtures/ai_grade_replies.jsonl',
       ]),
     );
 

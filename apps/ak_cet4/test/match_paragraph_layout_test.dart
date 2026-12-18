@@ -5,21 +5,21 @@ import 'package:ak_cet4/adapters/memory/in_memory_ports.dart';
 import 'package:ak_cet4/app/ak_cet4_app.dart';
 import 'package:ak_cet4/app/ak_cet4_controller.dart';
 import 'package:ak_cet4/l10n/app_strings.dart';
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 const Size _desktopSize = Size(1440, 900);
 const Size _mobileSize = Size(390, 844);
 
-Future<AkCet4Controller> _openMatchSection(
+Future<AkCetController> _openMatchSection(
   WidgetTester tester,
   Size viewportSize,
 ) async {
   tester.view.physicalSize = viewportSize;
   tester.view.devicePixelRatio = 1.0;
 
-  final AkCet4Controller controller = AkCet4Controller(
+  final AkCetController controller = AkCetController(
     FlutterPaperAssetSource(),
     InMemoryAppStoragePort(),
     InMemoryBiliAudioFetcherPort(),
@@ -33,7 +33,7 @@ Future<AkCet4Controller> _openMatchSection(
   });
 
   await tester.runAsync(controller.initialize);
-  await tester.pumpWidget(AkCet4App(controller: controller));
+  await tester.pumpWidget(AkCetApp(controller: controller));
   await tester.pumpAndSettle();
 
   final PaperSummary summary = controller.papers.firstWhere(
@@ -67,11 +67,11 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
 
       for (final Size size in <Size>[_desktopSize, _mobileSize]) {
-        final AkCet4Controller controller = await _openMatchSection(tester, size);
+        final AkCetController controller = await _openMatchSection(tester, size);
         final MatchSection match = controller.currentPaper!.match!;
         final String paraAText = match.paragraphs.first.text;
 
-        final BuildContext context = tester.element(find.byType(AkCet4App));
+        final BuildContext context = tester.element(find.byType(AkCetApp));
         final AppStrings strings = AppStrings.of(context);
 
         expect(find.byTooltip(strings.highlightParagraphTooltip), findsNothing);

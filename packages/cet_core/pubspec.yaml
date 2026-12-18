@@ -1,4 +1,4 @@
-name: cet4_core
+name: cet_core
 description: Pure Dart 3 domain core for AK-CET4.
 version: 0.1.0
 publish_to: none

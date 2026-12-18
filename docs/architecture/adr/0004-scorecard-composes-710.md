@@ -27,6 +27,6 @@ each maximum through `displayScore`; the stored grade is not rewritten.
 - Every score the UI prints goes through one clamp, so 107 / 106.5 cannot recur.
 - Practice runs show points but never a mock total or a pass line.
 
-Evidence: `packages/cet4_core/lib/src/grading/exam_grader.dart`,
-`section_scorecard.dart`, `packages/cet4_core/lib/src/model/grading.dart`, and
+Evidence: `packages/cet_core/lib/src/grading/exam_grader.dart`,
+`section_scorecard.dart`, `packages/cet_core/lib/src/model/grading.dart`, and
 `decisions.tsv` rows for 2026-12-10.

@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 @immutable
-final class AkCet4Tokens extends ThemeExtension<AkCet4Tokens> {
-  const AkCet4Tokens({
+final class AkCetTokens extends ThemeExtension<AkCetTokens> {
+  const AkCetTokens({
     required this.bgPage,
     required this.bgSurface,
     required this.bgSubtle,
@@ -21,7 +21,7 @@ final class AkCet4Tokens extends ThemeExtension<AkCet4Tokens> {
     required this.statusErrorBg,
   });
 
-  static const AkCet4Tokens light = AkCet4Tokens(
+  static const AkCetTokens light = AkCetTokens(
     bgPage: Color(0xFFF4F6F9),
     bgSurface: Color(0xFFFFFFFF),
     bgSubtle: Color(0xFFEAEFF5),
@@ -40,7 +40,7 @@ final class AkCet4Tokens extends ThemeExtension<AkCet4Tokens> {
     statusErrorBg: Color(0xFFFEE2E2),
   );
 
-  static const AkCet4Tokens dark = AkCet4Tokens(
+  static const AkCetTokens dark = AkCetTokens(
     bgPage: Color(0xFF0F172A),
     bgSurface: Color(0xFF162032),
     bgSubtle: Color(0xFF1E293B),
@@ -76,14 +76,14 @@ final class AkCet4Tokens extends ThemeExtension<AkCet4Tokens> {
   final Color statusError;
   final Color statusErrorBg;
 
-  static AkCet4Tokens of(BuildContext context) {
+  static AkCetTokens of(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    return theme.extension<AkCet4Tokens>() ??
+    return theme.extension<AkCetTokens>() ??
         (theme.brightness == Brightness.dark ? dark : light);
   }
 
   @override
-  AkCet4Tokens copyWith({
+  AkCetTokens copyWith({
     Color? bgPage,
     Color? bgSurface,
     Color? bgSubtle,
@@ -101,7 +101,7 @@ final class AkCet4Tokens extends ThemeExtension<AkCet4Tokens> {
     Color? statusError,
     Color? statusErrorBg,
   }) {
-    return AkCet4Tokens(
+    return AkCetTokens(
       bgPage: bgPage ?? this.bgPage,
       bgSurface: bgSurface ?? this.bgSurface,
       bgSubtle: bgSubtle ?? this.bgSubtle,
@@ -122,11 +122,11 @@ final class AkCet4Tokens extends ThemeExtension<AkCet4Tokens> {
   }
 
   @override
-  AkCet4Tokens lerp(ThemeExtension<AkCet4Tokens>? other, double t) {
-    if (other is! AkCet4Tokens) {
+  AkCetTokens lerp(ThemeExtension<AkCetTokens>? other, double t) {
+    if (other is! AkCetTokens) {
       return this;
     }
-    return AkCet4Tokens(
+    return AkCetTokens(
       bgPage: Color.lerp(bgPage, other.bgPage, t) ?? bgPage,
       bgSurface: Color.lerp(bgSurface, other.bgSurface, t) ?? bgSurface,
       bgSubtle: Color.lerp(bgSubtle, other.bgSubtle, t) ?? bgSubtle,
@@ -152,7 +152,7 @@ final class AkCet4Tokens extends ThemeExtension<AkCet4Tokens> {
   }
 }
 
-abstract final class AkCet4Theme {
+abstract final class AkCetTheme {
   static const String uiFontFamily = 'PlusJakartaSans';
   static const String passageFontFamily = 'Newsreader';
   static const List<String> cjkFontFallback = <String>[
@@ -164,15 +164,15 @@ abstract final class AkCet4Theme {
 
   static ThemeData light() => _buildTheme(
         brightness: Brightness.light,
-        tokens: AkCet4Tokens.light,
+        tokens: AkCetTokens.light,
       );
 
   static ThemeData dark() => _buildTheme(
         brightness: Brightness.dark,
-        tokens: AkCet4Tokens.dark,
+        tokens: AkCetTokens.dark,
       );
 
-  static TextStyle passageStyle(AkCet4Tokens tokens, {double scale = 1.0}) {
+  static TextStyle passageStyle(AkCetTokens tokens, {double scale = 1.0}) {
     return TextStyle(
       fontFamily: passageFontFamily,
       fontFamilyFallback: cjkFontFallback,
@@ -190,7 +190,7 @@ abstract final class AkCet4Theme {
 
   static ThemeData _buildTheme({
     required Brightness brightness,
-    required AkCet4Tokens tokens,
+    required AkCetTokens tokens,
   }) {
     final BorderSide hairlineSide = BorderSide(
       color: tokens.borderHairline,

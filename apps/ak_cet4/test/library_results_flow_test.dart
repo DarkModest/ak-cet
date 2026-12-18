@@ -5,7 +5,7 @@ import 'package:ak_cet4/adapters/assets/flutter_paper_asset_source.dart';
 import 'package:ak_cet4/adapters/memory/in_memory_ports.dart';
 import 'package:ak_cet4/app/ak_cet4_app.dart';
 import 'package:ak_cet4/app/ak_cet4_controller.dart';
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -349,7 +349,7 @@ final class _FlowHarness {
     required this.audioEngine,
   });
 
-  final AkCet4Controller controller;
+  final AkCetController controller;
   final InMemoryAppStoragePort storage;
   final InMemoryExportPort exporter;
   final AudioEnginePort audioEngine;
@@ -460,7 +460,7 @@ _FlowHarness _createHarness({
   final FlutterPaperAssetSource source = FlutterPaperAssetSource(
     bundle: _buildAssetBundle(includeCet6: includeCet6),
   );
-  final AkCet4Controller controller = AkCet4Controller(
+  final AkCetController controller = AkCetController(
     source,
     storage,
     InMemoryBiliAudioFetcherPort(),
@@ -482,7 +482,7 @@ _FlowHarness _createHarnessWithAudio(AudioEnginePort audioEngine) {
   final FlutterPaperAssetSource source = FlutterPaperAssetSource(
     bundle: _buildAssetBundle(),
   );
-  final AkCet4Controller controller = AkCet4Controller(
+  final AkCetController controller = AkCetController(
     source,
     storage,
     InMemoryBiliAudioFetcherPort(),
@@ -505,8 +505,8 @@ void _configureDesktopView(WidgetTester tester) {
   addTearDown(tester.view.resetDevicePixelRatio);
 }
 
-Future<void> _pumpApp(WidgetTester tester, AkCet4Controller controller) async {
-  await tester.pumpWidget(AkCet4App(controller: controller));
+Future<void> _pumpApp(WidgetTester tester, AkCetController controller) async {
+  await tester.pumpWidget(AkCetApp(controller: controller));
   await tester.pumpAndSettle();
 }
 
@@ -527,16 +527,16 @@ Future<_FlowHarness> _initializeHarness(
   return harness;
 }
 
-PaperSummary _findSummary(AkCet4Controller controller, String id) {
+PaperSummary _findSummary(AkCetController controller, String id) {
   return controller.papers.firstWhere(
     (PaperSummary summary) => summary.id.value == id,
   );
 }
 
-GradingResult _liveResult(AkCet4Controller controller) =>
+GradingResult _liveResult(AkCetController controller) =>
     controller.currentReport()!.result;
 
-SectionScorecard _liveScorecard(AkCet4Controller controller) =>
+SectionScorecard _liveScorecard(AkCetController controller) =>
     controller.currentAttemptView()!.scorecard;
 
 /// A reply that carries the grading contract, built with a real JSON encoder so
@@ -732,7 +732,7 @@ void main() {
       final InMemoryAppStoragePort storage = InMemoryAppStoragePort();
       final InMemoryAudioEnginePort audio = InMemoryAudioEnginePort();
       addTearDown(audio.dispose);
-      final AkCet4Controller controller = AkCet4Controller(
+      final AkCetController controller = AkCetController(
         FlutterPaperAssetSource(bundle: _buildAssetBundle()),
         storage,
         fetcher,
@@ -768,7 +768,7 @@ void main() {
         addTearDown(fetcher.controller.close);
         final InMemoryAudioEnginePort audio = InMemoryAudioEnginePort();
         addTearDown(audio.dispose);
-        final AkCet4Controller controller = AkCet4Controller(
+        final AkCetController controller = AkCetController(
           FlutterPaperAssetSource(bundle: _buildAssetBundle()),
           InMemoryAppStoragePort(),
           fetcher,
@@ -807,7 +807,7 @@ void main() {
       WidgetTester tester,
     ) async {
       final _FlowHarness harness = await _initializeHarness(tester);
-      final AkCet4Controller controller = harness.controller;
+      final AkCetController controller = harness.controller;
       final PaperSummary earlier = _findSummary(
         controller,
         'no_listen_2022_12_1',
@@ -838,7 +838,7 @@ void main() {
         final _FailingCommitStorage storage = _FailingCommitStorage();
         final InMemoryAudioEnginePort audio = InMemoryAudioEnginePort();
         addTearDown(audio.dispose);
-        final AkCet4Controller controller = AkCet4Controller(
+        final AkCetController controller = AkCetController(
           FlutterPaperAssetSource(bundle: _buildAssetBundle()),
           storage,
           InMemoryBiliAudioFetcherPort(),
@@ -920,7 +920,7 @@ void main() {
       'panel',
       (WidgetTester tester) async {
         final _FlowHarness harness = await _initializeHarness(tester);
-        final AkCet4Controller controller = harness.controller;
+        final AkCetController controller = harness.controller;
 
         await _selectPaperFromDropdowns(
           tester,
@@ -1092,7 +1092,7 @@ void main() {
       WidgetTester tester,
     ) async {
       final _FlowHarness harness = await _initializeHarness(tester);
-      final AkCet4Controller controller = harness.controller;
+      final AkCetController controller = harness.controller;
       final PaperSummary summary = _findSummary(controller, 'modern_2024_06_1');
 
       await controller.startExam(
@@ -1276,7 +1276,7 @@ void main() {
       'a no-listening practice run drops the 461.5 to 710 scale note',
       (WidgetTester tester) async {
         final _FlowHarness harness = await _initializeHarness(tester);
-        final AkCet4Controller controller = harness.controller;
+        final AkCetController controller = harness.controller;
         final PaperSummary summary = _findSummary(
           controller,
           'no_listen_2022_12_1',
@@ -1327,7 +1327,7 @@ void main() {
       'a no-listening strict mock waits for AI, then shows the 461.5 note',
       (WidgetTester tester) async {
         final _FlowHarness harness = await _initializeHarness(tester);
-        final AkCet4Controller controller = harness.controller;
+        final AkCetController controller = harness.controller;
         final PaperSummary summary = _findSummary(
           controller,
           'no_listen_2022_12_1',
@@ -1448,7 +1448,7 @@ void main() {
         ]);
         final _RecordingBiliAudioFetcher fetcher = _RecordingBiliAudioFetcher();
         final InMemoryAudioEnginePort audioEngine = InMemoryAudioEnginePort();
-        final AkCet4Controller controller = AkCet4Controller(
+        final AkCetController controller = AkCetController(
           FlutterPaperAssetSource(
             bundle: _TestAssetBundle(<String, String>{
               'assets/papers/papers_index.json': customIndex,
@@ -1537,7 +1537,7 @@ void main() {
         ]);
         final _RecordingBiliAudioFetcher fetcher = _RecordingBiliAudioFetcher();
         final InMemoryAudioEnginePort audioEngine = InMemoryAudioEnginePort();
-        final AkCet4Controller controller = AkCet4Controller(
+        final AkCetController controller = AkCetController(
           FlutterPaperAssetSource(
             bundle: _TestAssetBundle(<String, String>{
               'assets/papers/papers_index.json': customIndex,
@@ -1578,7 +1578,7 @@ void main() {
       WidgetTester tester,
     ) async {
       final _FlowHarness harness = await _initializeHarness(tester);
-      final AkCet4Controller controller = harness.controller;
+      final AkCetController controller = harness.controller;
       final PaperSummary summary = _findSummary(controller, 'modern_2024_06_1');
 
       await controller.startExam(
@@ -1622,7 +1622,7 @@ void main() {
       'an answer key edited on the results screen reaches copy and export',
       (WidgetTester tester) async {
         final _FlowHarness harness = await _initializeHarness(tester);
-        final AkCet4Controller controller = harness.controller;
+        final AkCetController controller = harness.controller;
         final PaperSummary summary = _findSummary(
           controller,
           'modern_2024_06_1',
@@ -1689,7 +1689,7 @@ void main() {
       WidgetTester tester,
     ) async {
       final _FlowHarness harness = await _initializeHarness(tester);
-      final AkCet4Controller controller = harness.controller;
+      final AkCetController controller = harness.controller;
       final PaperSummary summary = _findSummary(
         controller,
         'no_listen_2022_12_1',
@@ -1744,7 +1744,7 @@ void main() {
       WidgetTester tester,
     ) async {
       final _FlowHarness harness = await _initializeHarness(tester);
-      final AkCet4Controller controller = harness.controller;
+      final AkCetController controller = harness.controller;
       final PaperSummary summary = _findSummary(controller, 'modern_2024_06_1');
 
       await controller.startExam(
@@ -1780,7 +1780,7 @@ void main() {
       'an untouched strict mock waits for the AI grade, then totals',
       (WidgetTester tester) async {
         final _FlowHarness harness = await _initializeHarness(tester);
-        final AkCet4Controller controller = harness.controller;
+        final AkCetController controller = harness.controller;
         final PaperSummary summary = _findSummary(
           controller,
           'no_listen_2022_12_1',
@@ -1847,7 +1847,7 @@ void main() {
       WidgetTester tester,
     ) async {
       final _FlowHarness harness = await _initializeHarness(tester);
-      final AkCet4Controller controller = harness.controller;
+      final AkCetController controller = harness.controller;
       final PaperSummary summary = _findSummary(
         controller,
         'no_listen_2022_12_1',
@@ -1919,7 +1919,7 @@ void main() {
       WidgetTester tester,
     ) async {
       final _FlowHarness harness = await _initializeHarness(tester);
-      final AkCet4Controller controller = harness.controller;
+      final AkCetController controller = harness.controller;
       final PaperSummary summary = _findSummary(controller, 'modern_2024_06_1');
 
       await controller.startExam(
@@ -1957,7 +1957,7 @@ void main() {
       'a perfect AI grade lands each subjective section on its maximum',
       (WidgetTester tester) async {
         final _FlowHarness harness = await _initializeHarness(tester);
-        final AkCet4Controller controller = harness.controller;
+        final AkCetController controller = harness.controller;
         final PaperSummary summary = _findSummary(
           controller,
           'modern_2024_06_1',
@@ -2053,7 +2053,7 @@ void main() {
       WidgetTester tester,
     ) async {
       final _FlowHarness harness = await _initializeHarness(tester);
-      final AkCet4Controller controller = harness.controller;
+      final AkCetController controller = harness.controller;
       final PaperSummary summary = _findSummary(controller, 'modern_2024_06_1');
 
       await controller.startExam(
@@ -2099,7 +2099,7 @@ void main() {
       WidgetTester tester,
     ) async {
       final _FlowHarness harness = await _initializeHarness(tester);
-      final AkCet4Controller controller = harness.controller;
+      final AkCetController controller = harness.controller;
       final PaperSummary summary = _findSummary(controller, 'modern_2024_06_1');
 
       await controller.startExam(
@@ -2164,7 +2164,7 @@ void main() {
       WidgetTester tester,
     ) async {
       final _FlowHarness harness = await _initializeHarness(tester);
-      final AkCet4Controller controller = harness.controller;
+      final AkCetController controller = harness.controller;
       final PaperSummary summary = _findSummary(controller, 'modern_2024_06_1');
 
       await controller.startExam(
@@ -2280,7 +2280,7 @@ void main() {
           tester,
           includeCet6: true,
         );
-        final AkCet4Controller controller = harness.controller;
+        final AkCetController controller = harness.controller;
 
         await tester.tap(find.text('CET-6'));
         await tester.pumpAndSettle();

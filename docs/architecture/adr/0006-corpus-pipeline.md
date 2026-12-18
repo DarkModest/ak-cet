@@ -27,7 +27,7 @@ silently.
   enforced. The 2026-12-13 review found several such gaps and recorded them in
   the defect backlog.
 - Scores and grammar expectations in tests come from
-  `packages/cet4_core/test/baseline_results.json`, not from literals.
+  `packages/cet_core/test/baseline_results.json`, not from literals.
 
 Evidence: `papers/papers_index.json`, `tools/paper-pipeline/validate_corpus.py`,
 `tools/sync_assets.py`, `.github/workflows/ci.yml`, and `AGENTS.md`.

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/ak_cet4_controller.dart';
@@ -14,7 +14,7 @@ enum _LibraryTab { papers, mistakes, history }
 class LibraryScreen extends StatefulWidget {
   const LibraryScreen({super.key, required this.controller});
 
-  final AkCet4Controller controller;
+  final AkCetController controller;
 
   @override
   State<LibraryScreen> createState() => _LibraryScreenState();
@@ -38,7 +38,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
   ExamLevel get _level =>
       _selectedLevelOverride ?? widget.controller.prefs.defaultExamLevel;
 
-  List<PaperSummary> _levelPapers(AkCet4Controller controller) {
+  List<PaperSummary> _levelPapers(AkCetController controller) {
     return <PaperSummary>[
       for (final PaperSummary summary in controller.papers)
         if (summary.examLevel == _level) summary,
@@ -91,11 +91,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final AkCet4Tokens tokens = AkCet4Tokens.of(context);
+    final AkCetTokens tokens = AkCetTokens.of(context);
     return ListenableBuilder(
       listenable: widget.controller,
       builder: (BuildContext context, Widget? _) {
-        final AkCet4Controller controller = widget.controller;
+        final AkCetController controller = widget.controller;
         final AppStrings s = AppStrings.of(context);
         _scheduleAttemptViews(controller);
         return Scaffold(
@@ -153,8 +153,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   Widget _buildHeader(
     BuildContext context,
-    AkCet4Tokens tokens,
-    AkCet4Controller controller,
+    AkCetTokens tokens,
+    AkCetController controller,
     AppStrings s,
   ) {
     return Container(
@@ -199,7 +199,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 ),
                 child: Text(
                   AppVersion.label,
-                  style: AkCet4Theme.tabularStyle(
+                  style: AkCetTheme.tabularStyle(
                     TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
@@ -263,8 +263,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   Widget _buildHeaderControls(
     BuildContext context,
-    AkCet4Tokens tokens,
-    AkCet4Controller controller,
+    AkCetTokens tokens,
+    AkCetController controller,
     AppStrings s,
   ) {
     final int scalePct = (controller.fontScale * 100).round();
@@ -321,7 +321,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 6),
                 child: Text(
                   '$scalePct%',
-                  style: AkCet4Theme.tabularStyle(
+                  style: AkCetTheme.tabularStyle(
                     TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w500,
@@ -393,7 +393,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
     );
   }
 
-  Widget _buildLevelSwitcher(AkCet4Tokens tokens, AppStrings s) {
+  Widget _buildLevelSwitcher(AkCetTokens tokens, AppStrings s) {
     return Container(
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
@@ -412,7 +412,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
   }
 
   Widget _buildLevelButton(
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     AppStrings s,
     ExamLevel level,
   ) {
@@ -440,8 +440,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
   }
 
   Widget _buildTabSwitcher(
-    AkCet4Tokens tokens,
-    AkCet4Controller controller,
+    AkCetTokens tokens,
+    AkCetController controller,
     AppStrings s,
   ) {
     final int unmasteredCount = controller.mistakes
@@ -487,7 +487,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
   }
 
   Widget _buildTabButton({
-    required AkCet4Tokens tokens,
+    required AkCetTokens tokens,
     required _LibraryTab tab,
     required String label,
     required IconData icon,
@@ -514,7 +514,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
             const SizedBox(width: 6),
             Text(
               label,
-              style: AkCet4Theme.tabularStyle(
+              style: AkCetTheme.tabularStyle(
                 TextStyle(
                   fontSize: 13,
                   fontWeight: active ? FontWeight.w600 : FontWeight.w500,
@@ -528,7 +528,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
     );
   }
 
-  Widget _buildErrorBanner(AkCet4Tokens tokens, String message) {
+  Widget _buildErrorBanner(AkCetTokens tokens, String message) {
     return Container(
       color: tokens.statusErrorBg,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -549,8 +549,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   Widget _buildResumeBanner(
     BuildContext context,
-    AkCet4Tokens tokens,
-    AkCet4Controller controller,
+    AkCetTokens tokens,
+    AkCetController controller,
     ActiveSessionSnapshot snap,
     AppStrings s,
   ) {
@@ -593,7 +593,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                       const SizedBox(height: 2),
                       Text(
                         s.sessionMeta(sectionLabel, savedLabel),
-                        style: AkCet4Theme.tabularStyle(
+                        style: AkCetTheme.tabularStyle(
                           TextStyle(fontSize: 12, color: tokens.textSecondary),
                         ),
                       ),
@@ -624,8 +624,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   Widget _buildPapersTab(
     BuildContext context,
-    AkCet4Tokens tokens,
-    AkCet4Controller controller,
+    AkCetTokens tokens,
+    AkCetController controller,
     AppStrings s,
   ) {
     final List<PaperSummary> levelPapers = _levelPapers(controller);
@@ -698,7 +698,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
   }
 
   Widget _buildCascadeSelectorBar(
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     _PaperCascadeIndex index,
     AppStrings s, {
     required bool isHorizontal,
@@ -825,8 +825,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   Widget _buildMistakesTab(
     BuildContext context,
-    AkCet4Tokens tokens,
-    AkCet4Controller controller,
+    AkCetTokens tokens,
+    AkCetController controller,
     AppStrings s,
   ) {
     final Iterable<MistakeEntry> levelMistakes = controller.mistakes.where(
@@ -884,7 +884,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
   }
 
   Widget _buildLevelBadge(
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     AppStrings s,
     ExamLevel level,
   ) {
@@ -896,8 +896,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
   }
 
   Widget _buildMistakeCard(
-    AkCet4Tokens tokens,
-    AkCet4Controller controller,
+    AkCetTokens tokens,
+    AkCetController controller,
     MistakeEntry entry,
     AppStrings s,
   ) {
@@ -926,7 +926,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   children: <Widget>[
                     Text(
                       'Q${entry.questionNum.value}',
-                      style: AkCet4Theme.tabularStyle(
+                      style: AkCetTheme.tabularStyle(
                         TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
@@ -1006,8 +1006,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   Widget _buildHistoryTab(
     BuildContext context,
-    AkCet4Tokens tokens,
-    AkCet4Controller controller,
+    AkCetTokens tokens,
+    AkCetController controller,
     AppStrings s,
   ) {
     final List<AttemptRecord> attempts = <AttemptRecord>[
@@ -1058,8 +1058,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   Widget _buildAttemptCard(
     BuildContext context,
-    AkCet4Tokens tokens,
-    AkCet4Controller controller,
+    AkCetTokens tokens,
+    AkCetController controller,
     AttemptRecord record,
     AttemptView? view,
     AppStrings s,
@@ -1120,7 +1120,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     _buildLevelBadge(tokens, s, record.examLevel),
                     Text(
                       '$dateLabel  •  $durationLabel',
-                      style: AkCet4Theme.tabularStyle(
+                      style: AkCetTheme.tabularStyle(
                         TextStyle(fontSize: 12, color: tokens.textSecondary),
                       ),
                     ),
@@ -1140,7 +1140,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   if (isMock && totalText != null)
                     Text(
                       '$totalText / 710',
-                      style: AkCet4Theme.tabularStyle(
+                      style: AkCetTheme.tabularStyle(
                         TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
@@ -1176,7 +1176,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   if (isMock && totalText != null && !result.hasAudio)
                     Text(
                       s.noAudioRawSubtotal(view!.scorecard.rawSubtotalText),
-                      style: AkCet4Theme.tabularStyle(
+                      style: AkCetTheme.tabularStyle(
                         TextStyle(fontSize: 11, color: tokens.textMuted),
                       ),
                     ),
@@ -1240,7 +1240,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
   }
 
   /// Regrades the stored attempts into live views, once per stored set.
-  void _scheduleAttemptViews(AkCet4Controller controller) {
+  void _scheduleAttemptViews(AkCetController controller) {
     final List<AttemptRecord> attempts = controller.attempts;
     final String key = <String>[
       'rev:${controller.keysRevision}',
@@ -1261,7 +1261,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
   }
 
   Future<String> _buildAttemptMarkdown(
-    AkCet4Controller controller,
+    AkCetController controller,
     AttemptRecord record,
   ) async {
     final GradingReport report = await controller.reportForAttempt(record);
@@ -1270,7 +1270,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   Future<void> _copyAttemptMarkdown(
     BuildContext context,
-    AkCet4Controller controller,
+    AkCetController controller,
     AttemptRecord record,
     AppStrings s,
   ) async {
@@ -1293,7 +1293,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   Future<void> _viewAttemptMarkdown(
     BuildContext context,
-    AkCet4Controller controller,
+    AkCetController controller,
     AttemptRecord record,
     AppStrings s,
   ) async {
@@ -1302,7 +1302,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
       if (!context.mounted) {
         return;
       }
-      final AkCet4Tokens tokens = AkCet4Tokens.of(context);
+      final AkCetTokens tokens = AkCetTokens.of(context);
       await showDialog<void>(
         context: context,
         builder: (BuildContext dialogContext) {
@@ -1381,7 +1381,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
   }
 
   Widget _buildEmptyState(
-    AkCet4Tokens tokens, {
+    AkCetTokens tokens, {
     required IconData icon,
     required String title,
     required String subtitle,
@@ -1417,7 +1417,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
     );
   }
 
-  PaperSummary? _findPaper(AkCet4Controller controller, PaperId id) {
+  PaperSummary? _findPaper(AkCetController controller, PaperId id) {
     for (final PaperSummary summary in controller.papers) {
       if (summary.id == id) {
         return summary;
@@ -1588,7 +1588,7 @@ class _AkDropdownFieldState<T> extends State<_AkDropdownField<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final AkCet4Tokens tokens = AkCet4Tokens.of(context);
+    final AkCetTokens tokens = AkCetTokens.of(context);
     final bool isEnabled = widget.enabled && widget.items.isNotEmpty;
     final T? current = widget.value;
     final bool hasValue = current != null;
@@ -1630,7 +1630,7 @@ class _AkDropdownFieldState<T> extends State<_AkDropdownField<T>> {
                     Expanded(
                       child: Text(
                         widget.itemLabel(item),
-                        style: AkCet4Theme.tabularStyle(
+                        style: AkCetTheme.tabularStyle(
                           TextStyle(
                             fontSize: 13,
                             fontWeight: item == widget.value
@@ -1687,7 +1687,7 @@ class _AkDropdownFieldState<T> extends State<_AkDropdownField<T>> {
                       displayText,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AkCet4Theme.tabularStyle(
+                      style: AkCetTheme.tabularStyle(
                         TextStyle(
                           fontSize: 13,
                           fontWeight: hasValue
@@ -1727,7 +1727,7 @@ class _SelectedPaperPanel extends StatefulWidget {
     required this.summary,
   });
 
-  final AkCet4Controller controller;
+  final AkCetController controller;
   final PaperSummary summary;
 
   @override
@@ -1764,7 +1764,7 @@ class _SelectedPaperPanelState extends State<_SelectedPaperPanel> {
 
   @override
   Widget build(BuildContext context) {
-    final AkCet4Tokens tokens = AkCet4Tokens.of(context);
+    final AkCetTokens tokens = AkCetTokens.of(context);
     final PaperSummary summary = widget.summary;
 
     return ListenableBuilder(
@@ -1799,7 +1799,7 @@ class _SelectedPaperPanelState extends State<_SelectedPaperPanel> {
                 const SizedBox(height: 4),
                 Text(
                   s.sessionSetLabel(summary.session, summary.setNumber),
-                  style: AkCet4Theme.tabularStyle(
+                  style: AkCetTheme.tabularStyle(
                     TextStyle(fontSize: 13, color: tokens.textSecondary),
                   ),
                 ),
@@ -1969,7 +1969,7 @@ class _SelectedPaperPanelState extends State<_SelectedPaperPanel> {
   }
 
   Widget _buildMetadataBadges(
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     PaperSummary summary,
     AppStrings s,
   ) {
@@ -2027,7 +2027,7 @@ class _SelectedPaperPanelState extends State<_SelectedPaperPanel> {
   }
 
   Widget _buildAudioPrefetchRow(
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     PaperSummary summary,
     AppStrings s,
   ) {
@@ -2074,7 +2074,7 @@ class _SelectedPaperPanelState extends State<_SelectedPaperPanel> {
   }
 
   Widget _buildSectionCheckbox(
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     SectionKind section,
     String label,
     AppStrings s, {
@@ -2099,7 +2099,7 @@ class _SelectedPaperPanelState extends State<_SelectedPaperPanel> {
   }
 
   Widget _buildReadingSubCheckbox(
-    AkCet4Tokens tokens,
+    AkCetTokens tokens,
     ReadingSubType subType,
     String label,
   ) {
@@ -2121,7 +2121,7 @@ class _SelectedPaperPanelState extends State<_SelectedPaperPanel> {
   }
 
   Widget _buildCheckboxChip({
-    required AkCet4Tokens tokens,
+    required AkCetTokens tokens,
     required String label,
     required bool checked,
     required ValueChanged<bool> onToggle,

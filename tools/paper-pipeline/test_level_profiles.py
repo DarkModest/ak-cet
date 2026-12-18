@@ -18,7 +18,7 @@ if str(PIPELINE_DIR) not in sys.path:
 from level_profiles import CET4_PROFILE, CET6_PROFILE  # noqa: E402
 
 REPO_ROOT = PIPELINE_DIR.parents[1]
-DART_PROFILE = REPO_ROOT / "packages" / "cet4_core" / "lib" / "src" / "model" / "exam_profile.dart"
+DART_PROFILE = REPO_ROOT / "packages" / "cet_core" / "lib" / "src" / "model" / "exam_profile.dart"
 
 
 def _dart_block(name: str) -> str:

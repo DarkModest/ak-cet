@@ -105,10 +105,10 @@ packages:
       url: "https://mirrors.tuna.tsinghua.edu.cn/dart-pub/"
     source: hosted
     version: "8.13.1"
-  cet4_core:
+  cet_core:
     dependency: "direct main"
     description:
-      path: "../../packages/cet4_core"
+      path: "../../packages/cet_core"
       relative: true
     source: path
     version: "0.1.0"

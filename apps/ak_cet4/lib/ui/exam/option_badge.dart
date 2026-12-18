@@ -18,7 +18,7 @@ class OptionLetterBadge extends StatelessWidget {
   final String letter;
   final bool isSelected;
   final bool isEliminated;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
   final double size;
   final double? fontSize;
   final Color? idleBackgroundColor;
@@ -96,7 +96,7 @@ class McqOptionRow extends StatelessWidget {
   final bool isSelected;
   final bool isEliminated;
   final double fontScale;
-  final AkCet4Tokens tokens;
+  final AkCetTokens tokens;
   final VoidCallback onTap;
   final VoidCallback onEliminate;
   final double? textHeight;

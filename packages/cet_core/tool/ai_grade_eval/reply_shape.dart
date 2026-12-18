@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 
 /// What shape a raw judge reply had, as tags the report can count.
 ///

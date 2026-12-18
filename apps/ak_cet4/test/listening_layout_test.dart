@@ -5,7 +5,7 @@ import 'package:ak_cet4/adapters/memory/in_memory_ports.dart';
 import 'package:ak_cet4/app/ak_cet4_app.dart';
 import 'package:ak_cet4/app/ak_cet4_controller.dart';
 import 'package:ak_cet4/ui/exam/option_badge.dart';
-import 'package:cet4_core/cet4_core.dart';
+import 'package:cet_core/cet_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -100,14 +100,14 @@ final class _TestAssetBundle extends CachingAssetBundle {
   }
 }
 
-Future<AkCet4Controller> _startListeningExam(
+Future<AkCetController> _startListeningExam(
   WidgetTester tester,
   Size viewportSize,
 ) async {
   tester.view.physicalSize = viewportSize;
   tester.view.devicePixelRatio = 1.0;
 
-  final AkCet4Controller controller = AkCet4Controller(
+  final AkCetController controller = AkCetController(
     FlutterPaperAssetSource(
       bundle: _TestAssetBundle(const <String, String>{
         'assets/papers/papers_index.json': _fixtureIndexJson,
@@ -128,7 +128,7 @@ Future<AkCet4Controller> _startListeningExam(
   );
   controller.dispatch(const JumpToSection(SectionKind.listening));
 
-  await tester.pumpWidget(AkCet4App(controller: controller));
+  await tester.pumpWidget(AkCetApp(controller: controller));
   await tester.pumpAndSettle();
   return controller;
 }
