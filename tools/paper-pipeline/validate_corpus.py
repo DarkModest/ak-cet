@@ -19,8 +19,14 @@ import tempfile
 import zipfile
 
 
+from level_profiles import (  # noqa: E402  (same-directory module)
+    CET4_PROFILE,
+    CET6_PROFILE,
+    profile_for,
+)
+
+
 DEFAULT_PAPERS_DIR = Path(__file__).resolve().parents[2] / "papers"
-MAX_ZIP_BYTES = int(0.7 * 1024 * 1024)
 REQUIRED_META_FIELDS = (
     "id",
     "title",
@@ -34,42 +40,14 @@ REQUIRED_META_FIELDS = (
 )
 
 
-# Per-level structure. Reading, writing and translation rules are identical
-# across levels and stay shared in the validators; only the listening section
-# layout and the required META level marker vary, so they are the only fields
-# here. Keeping them in one table avoids scattered level if/else branches.
-@dataclass(frozen=True)
-class ExamProfile:
-    level: str
-    listening_sections: tuple[tuple[str, int, int], ...]
-    listening_q_range: tuple[int, int]
-    extra_required_meta: tuple[str, ...] = ()
-    level_meta_key: str | None = None
-
-
-CET4_PROFILE = ExamProfile(
-    level="cet4",
-    listening_sections=(
-        ("LISTENING:Section A", 1, 7),
-        ("LISTENING:Section B", 8, 15),
-        ("LISTENING:Section C", 16, 25),
-    ),
-    listening_q_range=(1, 26),
-)
-
-CET6_PROFILE = ExamProfile(
-    level="cet6",
-    listening_sections=(
-        ("LISTENING:Section A", 1, 8),
-        ("LISTENING:Section B", 9, 15),
-        ("LISTENING:Section C", 16, 25),
-    ),
-    listening_q_range=(1, 26),
-    extra_required_meta=("level",),
-    level_meta_key="level",
-)
-
-EXAM_PROFILES = {"cet4": CET4_PROFILE, "cet6": CET6_PROFILE}
+# Per-level rules live in level_profiles.py so this validator, the CET-6
+# builder, and the migration script read the same numbers.  Only the fields
+# that differ between levels are there; the shared reading/score rules stay in
+# this module.
+EXAM_PROFILES = {
+    "cet4": CET4_PROFILE,
+    "cet6": CET6_PROFILE,
+}
 
 
 def detect_level(
@@ -379,7 +357,7 @@ def validate_paper_file(
                 )
 
     # 1. META & legacy check
-    for req in REQUIRED_META_FIELDS + profile.extra_required_meta:
+    for req in REQUIRED_META_FIELDS + profile.required_meta:
         if not meta.get(req):
             res.errors.append(f"META missing field: {req}")
     if profile.level_meta_key:
@@ -390,8 +368,10 @@ def validate_paper_file(
             )
     if meta.get("format") != "modern":
         res.errors.append(f"Invalid format={meta.get('format')!r} (legacy excluded)")
-    if session < "2016.06" or session > "2026.06":
-        res.errors.append(f"Session out of range (2016.06-2026.06): {session!r}")
+    if session < profile.session_min or session > profile.session_max:
+        res.errors.append(
+            f"Session out of range ({profile.session_min}-{profile.session_max}): {session!r}"
+        )
 
     if l_mode not in ("standard", "none"):
         res.errors.append(f"Invalid listening_mode: {l_mode!r}")
@@ -434,18 +414,43 @@ def read_normalized_bytes(path: Path) -> bytes:
     return path.read_bytes().replace(b"\r\n", b"\n")
 
 
-def compute_zip_bytes(papers_dir: Path) -> int:
+def compute_zip_bytes(
+    papers_dir: Path,
+    *,
+    entries: list[dict[str, object]] | None = None,
+    level: str | None = None,
+) -> int:
+    """Size of the deployable bundle.
+
+    When ``entries`` is given, only those index entries (and, when ``level`` is
+    set, only that level's text) are packed, and the level directory prefix is
+    dropped from entry names so the number reflects content, not layout.
+    """
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        idx_file = papers_dir / "papers_index.json"
-        if idx_file.exists():
-            zf.writestr("papers_index.json", read_normalized_bytes(idx_file))
+        if entries is not None:
+            payload = json.dumps(entries, ensure_ascii=False, indent=2) + "\n"
+            zf.writestr("papers_index.json", payload.encode("utf-8"))
+        else:
+            idx_file = papers_dir / "papers_index.json"
+            if idx_file.exists():
+                zf.writestr("papers_index.json", read_normalized_bytes(idx_file))
         for p in sorted(papers_dir.rglob("*.txt")):
-            zf.writestr(str(p.relative_to(papers_dir)), read_normalized_bytes(p))
+            rel = p.relative_to(papers_dir).as_posix()
+            if level and not rel.startswith(f"{level}/"):
+                continue
+            if level:
+                rel = rel[len(level) + 1 :]
+            zf.writestr(rel, read_normalized_bytes(p))
     return len(buf.getvalue())
 
 
-def render_report(results: list[ValidationResult], zip_bytes: int, index_errors: list[str]) -> str:
+def render_report(
+    results: list[ValidationResult],
+    zip_bytes: int,
+    index_errors: list[str],
+    zip_limit: int,
+) -> str:
     total = len(results)
     passed = sum(1 for r in results if not r.errors)
     failed = total - passed
@@ -461,7 +466,7 @@ def render_report(results: list[ValidationResult], zip_bytes: int, index_errors:
         f"- **Total papers validated**: {total}",
         f"- **Passed strict schema**: {passed}",
         f"- **With errors**: {failed}",
-        f"- **Zip-compressed bundle size**: {zip_bytes:,} bytes ({zip_bytes / (1024 * 1024):.3f} MB / limit 0.700 MB)",
+        f"- **Zip-compressed bundle size**: {zip_bytes:,} bytes ({zip_bytes / (1024 * 1024):.3f} MB / limit {zip_limit / (1024 * 1024):.3f} MB)",
         "",
     ]
     if index_errors:
@@ -575,8 +580,16 @@ def run_validation(args: argparse.Namespace) -> int:
         by_id[pid] = entry
         if entry.get("format") != "modern":
             index_errors.append(f"Index contains non-modern entry: {pid}")
-        if str(entry.get("session", "")) < "2016.06":
-            index_errors.append(f"Index contains pre-2016.06 session: {pid}")
+        entry_level = (
+            level
+            if level in EXAM_PROFILES
+            else str(entry.get("level") or "cet4").strip().lower()
+        )
+        entry_profile = profile_for(entry_level)
+        if str(entry.get("session", "")) < entry_profile.session_min:
+            index_errors.append(
+                f"Index contains pre-{entry_profile.session_min} session: {pid}"
+            )
         for field in ("title", "session", "set", "listening_mode"):
             if entry.get(field) in (None, ""):
                 index_errors.append(f"Index entry {pid} missing required field: {field}")
@@ -598,8 +611,18 @@ def run_validation(args: argparse.Namespace) -> int:
                 txt_path.read_text(encoding="utf-8")
             )
 
+    # An explicit level lets a mixed-directory index be validated one level at a
+    # time; a flat fixture with no level directories is validated whole.
+    multi_level = any(
+        str(e.get("path", "")).startswith(("cet4/", "cet6/")) for e in index_data
+    )
+
     results: list[ValidationResult] = []
     for entry in index_data:
+        if level in EXAM_PROFILES and multi_level and not str(
+            entry.get("path", "")
+        ).startswith(f"{level}/"):
+            continue
         pid = str(entry.get("id", "")).strip()
         rel_path = str(entry.get("path", "")).strip()
         txt_path = _contained_paper_path(papers_dir, rel_path)
@@ -631,14 +654,33 @@ def run_validation(args: argparse.Namespace) -> int:
 
     for txt_path in sorted(papers_dir.rglob("*.txt")):
         rel = txt_path.relative_to(papers_dir).as_posix()
+        if level in EXAM_PROFILES and multi_level and not rel.startswith(f"{level}/"):
+            continue
         if rel not in indexed_paths:
             index_errors.append(f"Unindexed paper text: {rel}")
 
-    zip_bytes = compute_zip_bytes(papers_dir)
-    if zip_bytes >= MAX_ZIP_BYTES:
-        index_errors.append(f"Compressed size {zip_bytes} >= {MAX_ZIP_BYTES} bytes")
+    run_profile = EXAM_PROFILES.get(level)
+    if run_profile is None:
+        zip_limit = max(p.max_zip_bytes for p in EXAM_PROFILES.values())
+        zip_bytes = compute_zip_bytes(papers_dir)
+    else:
+        scope_entries = [
+            e
+            for e in index_data
+            if str(e.get("level") or "cet4").strip().lower() == level
+            or (
+                not multi_level
+                and str(e.get("path", "")).startswith(f"{level}/")
+            )
+        ]
+        zip_limit = run_profile.max_zip_bytes
+        zip_bytes = compute_zip_bytes(
+            papers_dir, entries=scope_entries, level=level
+        )
+    if zip_bytes >= zip_limit:
+        index_errors.append(f"Compressed size {zip_bytes} >= {zip_limit} bytes")
 
-    report = render_report(results, zip_bytes, index_errors)
+    report = render_report(results, zip_bytes, index_errors, zip_limit)
     atomic_write_text(papers_dir / "proofread_report.md", report)
 
     total_errors = len(index_errors) + sum(len(r.errors) for r in results)

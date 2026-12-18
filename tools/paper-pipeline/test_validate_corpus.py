@@ -615,3 +615,51 @@ class CET6ValidationTests(unittest.TestCase):
             self._write_index(root, [entry])
             self.assertEqual(self._run(root, level="auto"), 0)
             self.assertIn("AK-CET4 Phase 1", self._report(root))
+
+
+class LevelProfileGateTests(unittest.TestCase):
+    """Session window and bundle ceiling follow the level, not CET-4's defaults."""
+
+    def _run(self, root: Path, level: str) -> int:
+        return validate_corpus.run_validation(
+            argparse.Namespace(papers_dir=str(root), strict=True, level=level)
+        )
+
+    def _write_2015_paper(self, root: Path) -> dict[str, object]:
+        entry = _cet6_entry(
+            paper_id="cet6_2015_06_1",
+            path="2015_06/cet6_2015_06_1.txt",
+        )
+        entry["session"] = "2015.06"
+        text = _cet6_paper(paper_id="cet6_2015_06_1").replace(
+            "session: 2025.12", "session: 2015.06", 1
+        )
+        path = root / str(entry["path"])
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        (root / "papers_index.json").write_text(json.dumps([entry]), encoding="utf-8")
+        return entry
+
+    def test_cet6_accepts_2015_sessions(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._write_2015_paper(root)
+            self.assertEqual(self._run(root, "cet6"), 0)
+            report = (root / "proofread_report.md").read_text(encoding="utf-8")
+            self.assertNotIn("Session out of range", report)
+
+    def test_cet4_rejects_2015_sessions(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._write_2015_paper(root)
+            self.assertEqual(self._run(root, "cet4"), 1)
+            report = (root / "proofread_report.md").read_text(encoding="utf-8")
+            self.assertIn("pre-2016.06", report)
+
+    def test_zip_ceiling_is_per_level(self) -> None:
+        from level_profiles import CET4_PROFILE, CET6_PROFILE
+
+        self.assertEqual(CET4_PROFILE.max_zip_bytes, int(0.7 * 1024 * 1024))
+        self.assertGreaterEqual(CET6_PROFILE.max_zip_bytes, 1.5 * 1024 * 1024 - 1)
+        self.assertEqual(CET6_PROFILE.session_min, "2015.06")
+        self.assertEqual(CET4_PROFILE.session_min, "2016.06")
