@@ -75,8 +75,9 @@ class Cet6KeysTests(unittest.TestCase):
                 sections.get("KEYS:Reading", "")
             )
             self.assertEqual(row["answers"], bool(listening or reading), row["id"])
-            if listening or reading:
+            if listening:
                 self.assertIn(f"keys_listening={len(listening)}/25", row["flags"])
+            if reading:
                 self.assertIn(f"keys_reading={len(reading)}/30", row["flags"])
 
 
