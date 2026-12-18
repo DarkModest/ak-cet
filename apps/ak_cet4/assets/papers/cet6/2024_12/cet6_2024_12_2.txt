@@ -164,7 +164,8 @@ M) tentatively
 N) typically
 O) vigorous
 === READING:Match:Passages ===
-A) Blue moons, rose moons, supermoons. For some reason all the websites seem to think you really want to know all about these moons. "Catch This Weekend's AMAZING SUPERMOON," one headline will announce. "The Supermoon Isn't Actually A Big Deal And You're All Ruining Astronomy," another will complain. ) The latest example is the super blood wolf moon eclipse which sounds like the name of an emotional song I would have performed a modern dance routine to in 9th grade, but is, in fact, an astronomical event set to occur on January 20. As we'll explain below, there is nothing truly mysterious or otherwise special about this moon, and it will not look like a bloody wolf head in the sky or anything wild like that. We get these super lunar events by smashing together all the qualifiers we've historically used to keep track of full moons throughout the year, and in the age of the internet we can get a little too enthusiastic.
+A) Blue moons, rose moons, supermoons. For some reason all the websites seem to think you really want to know all about these moons. "Catch This Weekend's AMAZING SUPERMOON," one headline will announce. "The Supermoon Isn't Actually A Big Deal And You're All Ruining Astronomy," another will complain. 
+B) The latest example is the super blood wolf moon eclipse which sounds like the name of an emotional song I would have performed a modern dance routine to in 9th grade, but is, in fact, an astronomical event set to occur on January 20. As we'll explain below, there is nothing truly mysterious or otherwise special about this moon, and it will not look like a bloody wolf head in the sky or anything wild like that. We get these super lunar events by smashing together all the qualifiers we've historically used to keep track of full moons throughout the year, and in the age of the internet we can get a little too enthusiastic.
 C) Consider this your go-to resource for all moon-gazing news. Here's what you need to know about the latest lunar event.
 D) Look, it's okay if you don't know. There are probably loads of folks who walk around pretending they totally know why that thing in the sky seems to get bigger and smaller at regular intervals but who totally do not. 2024 12 2 4 9
 E) The moon orbits Earth, and it's tidally locked--that means it always shows us the same face, instead of spinning around like our planet does. That's why you can always see the man on the moon (or the moon rabbit, depending on your cultural preferences) even as it spins around us. But while the moon is big and bright in the sky when it's full, that's only because it's reflecting light from the sun. But the moon is always moving, so it's getting hit with sunlight at different angles. It's invisible to us during the new moon, because our satellite is parked right between us and the sun; the so-called dark side of the moon is lit up like Las Vegas, but the side we can see is in shadow. A full moon happens when the earth is right between the sun and the moon, so sunlight hits the part we can see. And all the other phases are just the transition from one of those extremes to the other.
@@ -288,6 +289,7 @@ D) Their creators interpret the universal principle of beauty each in their pref
 36: E
 37: K
 38: G
+39: B
 40: H
 41: M
 42: F

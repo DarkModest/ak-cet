@@ -1671,7 +1671,7 @@
     "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
-    "match_passages": 12,
+    "match_passages": 14,
     "careful_questions": 10,
     "translation": true,
     "answers": true,
@@ -1687,10 +1687,10 @@
     "audio_size": 17935964,
     "flags": [
       "keys_listening=25/25",
-      "keys_reading=28/30"
+      "keys_reading=30/30"
     ],
     "listening_keys_count": 25,
-    "reading_keys_count": 28
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2023_12_1",
@@ -1916,7 +1916,7 @@
     "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
-    "match_passages": 14,
+    "match_passages": 15,
     "careful_questions": 10,
     "translation": true,
     "answers": true,
@@ -1951,7 +1951,7 @@
     "cloze_bank": 15,
     "cloze_blanks": 10,
     "match_statements": 10,
-    "match_passages": 13,
+    "match_passages": 14,
     "careful_questions": 10,
     "translation": true,
     "answers": true,
@@ -1967,10 +1967,10 @@
     "audio_size": 15651112,
     "flags": [
       "keys_listening=25/25",
-      "keys_reading=29/30"
+      "keys_reading=30/30"
     ],
     "listening_keys_count": 25,
-    "reading_keys_count": 29
+    "reading_keys_count": 30
   },
   {
     "id": "cet6_2024_12_3",

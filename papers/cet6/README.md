@@ -83,10 +83,9 @@ findings above are folded in.
 
 Structural defects were repaired from the downloadable Word/PDF sources where
 the source itself was unambiguous; no content was invented.  The strict
-validator now reports **20 passing papers** (up from 14), and structural errors
-fell from 82 to 48: READING 26 -> 15, Match 22 -> 16, ClozeBank 13 -> 1,
-Listening option blocks 10 -> 10, Cloze blanks 6 -> 3, WRITING 4 -> 3, and one
-whole-paper LISTENING layout error.  Repairs cover all 2015.06 sets, 2015.12
+validator now reports **23 passing papers** (up from 14), and structural errors
+fell from 82 to 45: READING 26 -> 15, Match 22 -> 13, ClozeBank 13 -> 1,
+Listening option blocks 10 -> 10, Cloze blanks 6 -> 3 and WRITING 4 -> 3.  Repairs cover all 2015.06 sets, 2015.12
 sets, 2018.06 reading structure, 2019.12 set 1/2, 2020.07 set 1, 2021.06 set 2/3,
 2022.09 set 1, 2024.06 sets 1-3 and several matching-section gaps.  Remaining
 unfixable defects are concentrated in scanned OCR sources (2022.12, 2023.06,
@@ -94,14 +93,20 @@ unfixable defects are concentrated in scanned OCR sources (2022.12, 2023.06,
 physically absent.  The 10 previously skipped matching-key letters remain
 skipped unless the corresponding missing paragraph letter is recoverable.
 
+A second pass repaired the lost paragraph-B marker in 2024.12 set 1 and set 2
+matching passages, restored 2023.06 set 3 matching paragraphs A-N from a
+300-dpi OCR pass, and wrote the now-valid matching keys for 2023.06 set 3 and
+2024.12 set 2.  This raised strict passing papers from 20 to 23 without
+altering the answer-key set for any other paper.
+
 ## Answers & transcripts — status (2026-12-18)
 
 **No content is fabricated.**  Answer keys were sourced from the upstream
 `答案解析` PDFs plus at least one independent public source and checked with
 question-content alignment; only consensus answers were written.
 
-* **26/68 papers have complete dual-source keys** (listening 1–25 + reading
-  26–55), **17/68 have partial keys**, and **25/68 remain missing**.  Per-paper
+* **28/68 papers have complete dual-source keys** (listening 1–25 + reading
+  26–55), **15/68 have partial keys**, and **25/68 remain missing**.  Per-paper
   counts and `keys_*` / `keys_skipped` flags are in `completeness.md/.json`.
 * Source families recorded in `answer_source`: `exam_db` (practice-question
   database), `repo_pdf` (0609x/CET46-Resources official answer PDFs, including
