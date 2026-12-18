@@ -1,0 +1,753 @@
+{
+  "note": "Synthetic answer fixture for CET-6: the key is \"A\" for every question. These are NOT official answer keys.",
+  "papers": [
+    {
+      "id": "cet6_2016_06_1",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2016_06_3",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2016_12_1",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2016_12_2",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2016_12_3",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2017_06_1",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2017_12_1",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2017_12_2",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2017_12_3",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2018_06_3",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2018_12_1",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2018_12_2",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2019_06_1",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2019_06_2",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2019_06_3",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2019_12_3",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2020_09_1",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2020_09_2",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2020_09_3",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2020_12_2",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2020_12_3",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2022_06_1",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2022_06_2",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2022_06_3",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2023_12_1",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2023_12_2",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2023_12_3",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2024_12_3",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2025_12_1",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2025_12_2",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2025_12_3",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2026_06_1",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2026_06_2",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    },
+    {
+      "id": "cet6_2026_06_3",
+      "listeningQuestions": 25,
+      "readingQuestions": 30,
+      "allCorrect": {
+        "lCorrect": 25,
+        "rCorrect": 30,
+        "l710": 249,
+        "r710": 249
+      },
+      "allWrong": {
+        "lCorrect": 0,
+        "rCorrect": 0,
+        "l710": 0,
+        "r710": 0
+      },
+      "fullMockWithAi": {
+        "writing15": 10,
+        "translation15": 8,
+        "total710": 626
+      }
+    }
+  ]
+}
