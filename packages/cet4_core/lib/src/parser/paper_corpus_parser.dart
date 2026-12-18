@@ -419,13 +419,17 @@ abstract final class PaperCorpusParser {
     return level;
   }
 
+  /// A paper id becomes a file name, an index key, and an export name, so it
+  /// is restricted to lower-case ASCII letters, digits, and underscores.
+  // ignore: prefer_const_constructors — RegExp has no const constructor here.
+  static final RegExp _paperIdPattern = RegExp(r'^[a-z0-9_]+$');
+
   static void _validateId(String id, String fieldName) {
-    for (final String illegal in const <String>[':', '/', '\\']) {
-      if (id.contains(illegal)) {
-        throw FormatException(
-          'Illegal character "$illegal" in $fieldName: $id.',
-        );
-      }
+    if (!_paperIdPattern.hasMatch(id)) {
+      // ignore: prefer_const_constructors — message interpolates runtime values.
+      throw FormatException(
+        'Invalid \$fieldName "\$id": ids must match ^[a-z0-9_]+\$.',
+      );
     }
   }
 

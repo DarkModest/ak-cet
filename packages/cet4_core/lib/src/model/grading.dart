@@ -14,12 +14,6 @@ final class QuestionGradeDetail {
   final bool? isCorrect;
 }
 
-/// The 710 scale's own maximum.
-const double max710Scale = 710;
-
-/// What a run without listening can earn: writing, reading, and translation.
-const double noListeningMax710 = 461.5;
-
 /// A score as displayed against the maximum it is shown against.
 ///
 /// The scale's maxima are fractional (106.5, 248.5, 461.5), and each section's

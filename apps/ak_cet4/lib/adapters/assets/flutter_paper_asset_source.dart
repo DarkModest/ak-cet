@@ -54,6 +54,10 @@ final class FlutterPaperAssetSource implements PaperAssetSource {
     final ExamPaper resolved = PaperCorpusParser.resolvePaper(
       id: id,
       rawById: _rawTextCache,
+      indexLevels: <PaperId, ExamLevel>{
+        for (final PaperSummary summary in byId.values)
+          summary.id: summary.examLevel,
+      },
     );
     _resolvedCache[id] = resolved;
     return resolved;

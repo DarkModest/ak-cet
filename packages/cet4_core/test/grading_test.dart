@@ -568,7 +568,8 @@ void main() {
       expect(scorecard.rawSubtotalText, '${(subtotal)}');
       expect(
         scorecard.total710,
-        (subtotal / noListeningMax710 * max710Scale).round(),
+        (subtotal / ExamProfile.cet4.noListeningMax710 * ExamProfile.cet4.max710)
+            .round(),
       );
     });
 
