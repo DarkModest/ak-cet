@@ -153,7 +153,7 @@ void main() {
       setField: 'NO.',
       setLabel: 'Set 1',
     );
-    expect(find.text('2026年6月大学英语四级真题（第1套）'), findsOneWidget);
+    expect(find.text('June 2026 · Paper 1'), findsOneWidget);
     expect(find.text('v1.0.1'), findsOneWidget);
     expect(find.text('Start Strict Mock'), findsOneWidget);
     expect(find.text('Pre-fetch Audio'), findsOneWidget);

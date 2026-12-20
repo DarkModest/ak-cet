@@ -264,8 +264,45 @@ void main() {
     expect(en.setOptionLabel(1), 'Set 1');
     expect(zh.setOptionLabel(1), '第1套');
 
-    expect(en.sessionSetLabel('2026.06', 1), '2026.06  •  Set 1');
-    expect(zh.sessionSetLabel('2026.06', 1), '2026.06  •  第1套');
+    const PaperSummary cet4Summary = PaperSummary(
+      id: PaperId('2026_06_1'),
+      title: '2026年6月大学英语四级真题（第1套）',
+      session: '2026.06',
+      setNumber: 1,
+      format: PaperFormat.modern,
+      sourceMode: 'pdf',
+      listeningSource: NoListening(),
+      sharedReadingFrom: null,
+      answerSource: 'test',
+      hasListeningKeys: true,
+      hasReadingKeys: true,
+      hasRefWriting: true,
+      hasRefTranslation: true,
+      path: 'cet4/2026_06/2026_06_1.txt',
+      warnings: <String>[],
+    );
+    const PaperSummary cet6Summary = PaperSummary(
+      id: PaperId('cet6_2025_12_2'),
+      examLevel: ExamLevel.cet6,
+      title: '2025年12月大学英语六级真题（第2套）',
+      session: '2025.12',
+      setNumber: 2,
+      format: PaperFormat.modern,
+      sourceMode: 'pdf',
+      listeningSource: NoListening(),
+      sharedReadingFrom: null,
+      answerSource: 'test',
+      hasListeningKeys: true,
+      hasReadingKeys: true,
+      hasRefWriting: true,
+      hasRefTranslation: true,
+      path: 'cet6/2025_12/cet6_2025_12_2.txt',
+      warnings: <String>[],
+    );
+    expect(en.paperTitle(cet4Summary), 'June 2026 · Paper 1');
+    expect(en.paperTitle(cet6Summary), 'December 2025 · Paper 2');
+    expect(zh.paperTitle(cet4Summary), '四级 · 2026-06 · 第1套');
+    expect(zh.paperTitle(cet6Summary), '六级 · 2025-12 · 第2套');
 
     expect(en.warningCountBadge(1), '1 warning');
     expect(en.warningCountBadge(3), '3 warnings');
@@ -336,7 +373,7 @@ void main() {
         setField: '套卷',
         setLabel: '第1套',
       );
-      expect(find.text('2025年6月大学英语四级真题（第1套）'), findsOneWidget);
+      expect(find.text('四级 · 2025-06 · 第1套'), findsOneWidget);
       expect(find.text('开始严格模考'), findsOneWidget);
       expect(find.text('自定义练习'), findsOneWidget);
       expect(find.text('开始练习'), findsOneWidget);
@@ -558,7 +595,7 @@ void main() {
         setField: '套卷',
         setLabel: '第1套',
       );
-      expect(find.text('2025年6月大学英语四级真题（第1套）'), findsOneWidget);
+      expect(find.text('四级 · 2025-06 · 第1套'), findsOneWidget);
       expect(errors, isEmpty, reason: 'SelectedPaperPanel zh @ 390x844');
 
       await tester.ensureVisible(find.text('开始严格模考'));

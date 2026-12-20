@@ -844,13 +844,41 @@ final class AppStrings {
       ? '当前部分：$sectionLabel  •  保存于 $savedLabel'
       : 'Section: $sectionLabel  •  Saved $savedLabel';
 
-  String sessionSetLabel(String session, int setNumber, {bool legacy = false}) {
-    final String base =
-        isZh ? '$session  •  第$setNumber套' : '$session  •  Set $setNumber';
-    if (!legacy) {
-      return base;
+  static const List<String> _englishMonths = <String>[
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ];
+
+  static final RegExp _sessionPattern = RegExp(r'^(\d{4})[.\-](\d{1,2})$');
+
+  String paperTitle(PaperSummary summary) {
+    final RegExpMatch? match =
+        _sessionPattern.firstMatch(summary.session.trim());
+    if (match == null) {
+      return summary.title;
     }
-    return isZh ? '$base  •  旧题型' : '$base  •  Legacy';
+    final String year = match.group(1)!;
+    final int? monthNum = int.tryParse(match.group(2)!);
+    if (monthNum == null || monthNum < 1 || monthNum > 12) {
+      return summary.title;
+    }
+    if (isZh) {
+      final String levelZh =
+          summary.examLevel == ExamLevel.cet6 ? '六级' : '四级';
+      final String monthPadded = monthNum.toString().padLeft(2, '0');
+      return '$levelZh · $year-$monthPadded · 第${summary.setNumber}套';
+    }
+    return '${_englishMonths[monthNum - 1]} $year · Paper ${summary.setNumber}';
   }
 
   String monthOptionLabel(String month) {

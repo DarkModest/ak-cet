@@ -247,7 +247,7 @@ void main() {
 
         expect(find.byType(LibraryScreen), findsOneWidget);
         expect(find.text('AK CET'), findsOneWidget);
-        expect(find.text('Viewport Fixture Paper'), findsOneWidget);
+        expect(find.text('June 2026 · Paper 1'), findsOneWidget);
         _expectNoFlutterErrors(
           errors,
           'LibraryScreen pre-selected @ $viewportLabel',
@@ -269,7 +269,7 @@ void main() {
         await tester.tap(find.text('Set 1').last);
         await tester.pumpAndSettle();
 
-        expect(find.text('Viewport Fixture Paper'), findsOneWidget);
+        expect(find.text('June 2026 · Paper 1'), findsOneWidget);
         expect(find.text('Start Strict Mock'), findsOneWidget);
         expect(find.text('Practice Builder'), findsOneWidget);
         _expectNoFlutterErrors(

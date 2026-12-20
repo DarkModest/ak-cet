@@ -655,8 +655,8 @@ void main() {
         // The newest CET-4 paper is pre-selected, so the tab lands on a paper
         // instead of an empty cascade.
         expect(find.text('Select year'), findsNothing);
-        expect(find.text('2024 Modern Flow Paper'), findsOneWidget);
-        expect(find.text('2014 Legacy No Listening Paper'), findsNothing);
+        expect(find.text('June 2024 · Paper 1'), findsOneWidget);
+        expect(find.text('June 2014 · Paper 1'), findsNothing);
         expect(find.text('2022 No Listening Paper'), findsNothing);
         expect(find.text('Start Strict Mock'), findsOneWidget);
         expect(find.text('Practice Builder'), findsOneWidget);
@@ -676,8 +676,8 @@ void main() {
           setLabel: 'Set 1',
         );
 
-        expect(find.text('2014 Legacy No Listening Paper'), findsOneWidget);
-        expect(find.text('2014.06  •  Set 1'), findsOneWidget);
+        expect(find.text('June 2014 · Paper 1'), findsOneWidget);
+        expect(find.text('2014.06  •  Set 1'), findsNothing);
         expect(find.text('Legacy'), findsOneWidget);
         expect(find.text('No Listening'), findsOneWidget);
         expect(find.text('Answer Keys'), findsOneWidget);
@@ -691,7 +691,7 @@ void main() {
         await tester.tap(find.text('2024').last);
         await tester.pumpAndSettle();
 
-        expect(find.text('2014 Legacy No Listening Paper'), findsNothing);
+        expect(find.text('June 2014 · Paper 1'), findsNothing);
         expect(find.text('Start Strict Mock'), findsNothing);
         expect(find.text('Month'), findsOneWidget);
         expect(find.text('Set NO.'), findsOneWidget);
@@ -705,8 +705,8 @@ void main() {
         await tester.tap(find.text('Set 1').last);
         await tester.pumpAndSettle();
 
-        expect(find.text('2024 Modern Flow Paper'), findsOneWidget);
-        expect(find.text('2024.06  •  Set 1'), findsOneWidget);
+        expect(find.text('June 2024 · Paper 1'), findsOneWidget);
+        expect(find.text('2024.06  •  Set 1'), findsNothing);
         expect(find.text('Standard Audio'), findsOneWidget);
         expect(find.text('Answer Keys'), findsOneWidget);
         expect(find.text('Pre-fetch Audio'), findsOneWidget);
@@ -716,7 +716,7 @@ void main() {
         await tester.tap(find.byTooltip('Clear selection'));
         await tester.pumpAndSettle();
 
-        expect(find.text('2024 Modern Flow Paper'), findsNothing);
+        expect(find.text('June 2024 · Paper 1'), findsNothing);
         expect(find.text('Start Strict Mock'), findsNothing);
         expect(find.text('Practice Builder'), findsNothing);
         expect(find.text('Select year'), findsOneWidget);
@@ -957,7 +957,7 @@ void main() {
           monthLabel: '12',
           setLabel: 'Set 1',
         );
-        expect(find.text('2022 No Listening Paper'), findsOneWidget);
+        expect(find.text('December 2022 · Paper 1'), findsOneWidget);
 
         await tester.ensureVisible(find.text('Instant Answer Reveal'));
         await tester.tap(find.text('Instant Answer Reveal'));
@@ -1016,7 +1016,7 @@ void main() {
       await _pumpApp(tester, harness.controller);
 
       expect(
-        find.textContaining('In-progress session: 2024 Modern Flow Paper'),
+        find.textContaining('In-progress session: June 2024 · Paper 1'),
         findsOneWidget,
       );
       expect(find.text('Resume'), findsOneWidget);
@@ -1067,7 +1067,7 @@ void main() {
       await _pumpApp(tester, harness.controller);
 
       expect(
-        find.textContaining('In-progress session: 2022 No Listening Paper'),
+        find.textContaining('In-progress session: December 2022 · Paper 1'),
         findsOneWidget,
       );
 
@@ -1076,7 +1076,7 @@ void main() {
 
       expect(harness.controller.pendingResume, isNull);
       expect(
-        find.textContaining('In-progress session: 2022 No Listening Paper'),
+        find.textContaining('In-progress session: December 2022 · Paper 1'),
         findsNothing,
       );
       expect(
@@ -1250,7 +1250,7 @@ void main() {
       await tester.tap(find.text('History (1)'));
       await tester.pumpAndSettle();
       expect(find.text('Attempt History'), findsOneWidget);
-      expect(find.text('2024 Modern Flow Paper'), findsOneWidget);
+      expect(find.text('June 2024 · Paper 1'), findsOneWidget);
 
       await tester.tap(find.text('Mistakes (2)'));
       await tester.pumpAndSettle();
@@ -2239,7 +2239,7 @@ void main() {
 
         expect(find.text('CET-4'), findsOneWidget);
         expect(find.text('CET-6'), findsOneWidget);
-        expect(find.text('2024 Modern Flow Paper'), findsOneWidget);
+        expect(find.text('June 2024 · Paper 1'), findsOneWidget);
 
         await tester.tap(find.text('CET-6'));
         await tester.pumpAndSettle();
@@ -2248,7 +2248,7 @@ void main() {
           find.text('No CET-6 papers yet — stay tuned.'),
           findsOneWidget,
         );
-        expect(find.text('2024 Modern Flow Paper'), findsNothing);
+        expect(find.text('June 2024 · Paper 1'), findsNothing);
         // With no papers the cascade itself is gone, so no stale CET-4 year
         // can remain selected.
         expect(find.text('YEAR'), findsNothing);
@@ -2256,7 +2256,7 @@ void main() {
         await tester.tap(find.text('CET-4'));
         await tester.pumpAndSettle();
 
-        expect(find.text('2024 Modern Flow Paper'), findsOneWidget);
+        expect(find.text('June 2024 · Paper 1'), findsOneWidget);
         expect(find.text('No CET-6 papers yet — stay tuned.'), findsNothing);
       },
     );
@@ -2270,8 +2270,8 @@ void main() {
         preferences: const UserPreferences(defaultExamLevel: ExamLevel.cet6),
       );
 
-      expect(find.text('2025 CET-6 Synthetic Paper'), findsOneWidget);
-      expect(find.text('2024 Modern Flow Paper'), findsNothing);
+      expect(find.text('June 2025 · Paper 1'), findsOneWidget);
+      expect(find.text('June 2024 · Paper 1'), findsNothing);
     });
 
     testWidgets(
@@ -2285,7 +2285,7 @@ void main() {
 
         await tester.tap(find.text('CET-6'));
         await tester.pumpAndSettle();
-        expect(find.text('2025 CET-6 Synthetic Paper'), findsOneWidget);
+        expect(find.text('June 2025 · Paper 1'), findsOneWidget);
 
         final PaperSummary summary = _findSummary(
           controller,
@@ -2344,13 +2344,13 @@ void main() {
         await tester.tap(find.text('History (1)'));
         await tester.pumpAndSettle();
 
-        expect(find.text('2025 CET-6 Synthetic Paper'), findsOneWidget);
+        expect(find.text('June 2025 · Paper 1'), findsOneWidget);
         expect(find.text('CET-6'), findsWidgets);
 
         await tester.tap(find.text('CET-4'));
         await tester.pumpAndSettle();
         expect(find.text('No completed attempts yet'), findsOneWidget);
-        expect(find.text('2025 CET-6 Synthetic Paper'), findsNothing);
+        expect(find.text('June 2025 · Paper 1'), findsNothing);
       },
     );
 
