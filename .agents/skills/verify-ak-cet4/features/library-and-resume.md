@@ -1,6 +1,6 @@
 # Library and resume
 
-The library selects a paper through a centered cascading Year / Month / NO. dropdown bar (empty by default), displays inline paper metadata and launch options, and offers resume or discard when a persisted active session is available.
+The library selects a paper through a centered cascading Year / Month / NO. dropdown bar (pre-selected to the newest paper by default), displays inline paper metadata and launch options, and offers resume or discard when a persisted active session is available.
 
 ## Sub-features
 
@@ -12,8 +12,8 @@ The library selects a paper through a centered cascading Year / Month / NO. drop
 
 ## How to get to it (user POV)
 
-- Open the `Papers (N)` tab (empty by default with `Select year`, `Month`, and `Set NO.` placeholders); choose a year from `YEAR`, then a month from `MONTH`, then a set from `NO.`, or tap tooltip `Clear selection` to reset.
-- Choose the `Papers (N)`, `Mistakes (N)`, or `History (N)` tab, verify the `v1.0.0` badge beside `AK CET-4`, or adjust `A-`, `<N>%`, `A+`, light/dark theme, and the `Settings` icon button in the top bar (which opens `SettingsDialog` for `English`/`中文`, `Version v1.0.0`, and preferences).
+- Open the `Papers (N)` tab (newest paper pre-selected by default); choose a year from `YEAR`, then a month from `MONTH`, then a set from `NO.`, or tap tooltip `Clear selection` to reset.
+- Choose the `Papers (N)`, `Mistakes (N)`, or `History (N)` tab, verify the `v1.0.0` badge beside `AK CET`, or adjust `A-`, `<N>%`, `A+`, light/dark theme, and the `Settings` icon button in the top bar (which opens `SettingsDialog` for `Exam level`, `English`/`中文`, `Version v1.0.0`, and preferences).
 - Once a paper is selected, inspect its inline metadata badges and warnings, choose `Start Strict Mock`, optionally tap `Pre-fetch Audio`, or configure `Practice Builder` and choose `Start Practice`.
 - Leave an active exam using the header tooltip `Back to Library`; choose `Resume` or `Discard` in the in-progress banner.
 

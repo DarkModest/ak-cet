@@ -1,6 +1,6 @@
 # Settings and localization
 
-`SettingsDialog` edits user preferences (`AppLanguage`, dark mode, font scale, practice timer/instant-reveal defaults, and default audio playback speed) and persists them via `AppStoragePort` (`DriftAppStoragePort` schema v2 `preferences` table). Switching language updates the UI live across Library, Exam, and Results via `AppStringsScope`.
+`SettingsDialog` edits user preferences (`defaultExamLevel`, `AppLanguage`, dark mode, font scale, practice timer/instant-reveal defaults, and default audio playback speed) and persists them via `AppStoragePort` (`DriftAppStoragePort` schema v6 `preferences` table). Switching language updates the UI live across Library, Exam, and Results via `AppStringsScope`.
 
 ## Sub-features
 
@@ -25,6 +25,6 @@ Preconditions:
 
 ## Gotchas
 
-- `MarkdownReportBuilder` output and `GrammarErrorType.label` chips stay Chinese regardless of the active UI `AppLanguage`.
+- `MarkdownReportBuilder` output stays Chinese regardless of the active UI `AppLanguage`.
 - `ExamReducer` Cloze-duplicate and Match-assignment `statusMessage` banners remain Chinese in both locales.
 - Default `UserPreferences` on a fresh database use `AppLanguage.en`, `darkMode: false`, `fontScale: 1.0`, `defaultPlaybackSpeed: 1.0`, `showTimerInPractice: true`, and `instantRevealInPractice: false`.

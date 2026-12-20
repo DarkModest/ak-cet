@@ -110,7 +110,7 @@ void main() {
       final List<QueryRow> versionRows = await database
           .customSelect('PRAGMA user_version')
           .get();
-      expect(versionRows.single.read<int>('user_version'), 4);
+      expect(versionRows.single.read<int>('user_version'), 6);
 
       final List<QueryRow> tableRows = await database
           .customSelect("SELECT name FROM sqlite_master WHERE type = 'table'")
@@ -126,9 +126,9 @@ void main() {
           'mistakes',
           'user_keys',
           'preferences',
-          'audio_cache',
         }),
       );
+      expect(tables, isNot(contains('audio_cache')));
       expect(await databaseFile.exists(), isTrue);
       stdout.writeln(
         'DOCTOR SQLITE OK: ${databaseFile.path}; tables=${tables.length}; '
@@ -172,7 +172,7 @@ void main() {
 
     await _runRealAsync(tester, controller.initialize);
     final int indexedPaperCount = controller.papers.length;
-    expect(indexedPaperCount, 70);
+    expect(indexedPaperCount, 138);
     final PaperSummary summary = controller.papers.singleWhere(
       (PaperSummary paper) => paper.id.value == _paperId,
     );
@@ -188,12 +188,10 @@ void main() {
     final List<String> visibleStates = <String>[];
     await tester.pumpWidget(AkCetApp(controller: controller));
     await tester.pumpAndSettle();
-    expect(find.text('AK CET-4'), findsOneWidget);
-    expect(find.text('Select year'), findsOneWidget);
-    expect(find.text(_paperTitle), findsNothing);
-    expect(find.text('Start Strict Mock'), findsNothing);
+    expect(find.text('AK CET'), findsOneWidget);
+    expect(find.text('Start Strict Mock'), findsOneWidget);
     visibleStates.add(
-      'Library rendered empty by default with Year, Month, and NO. dropdowns.',
+      'Library rendered with default pre-selected paper and Year, Month, and NO. dropdowns.',
     );
 
     await tester.tap(find.text('YEAR'));
