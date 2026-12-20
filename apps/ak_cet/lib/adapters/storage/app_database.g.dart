@@ -2963,6 +2963,42 @@ class $PreferencesTable extends Preferences
     requiredDuringInsert: false,
     defaultValue: const Constant<String>('cet4'),
   );
+  static const VerificationMeta _aiBaseUrlMeta = const VerificationMeta(
+    'aiBaseUrl',
+  );
+  @override
+  late final GeneratedColumn<String> aiBaseUrl = GeneratedColumn<String>(
+    'ai_base_url',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant<String>(''),
+  );
+  static const VerificationMeta _aiApiKeyMeta = const VerificationMeta(
+    'aiApiKey',
+  );
+  @override
+  late final GeneratedColumn<String> aiApiKey = GeneratedColumn<String>(
+    'ai_api_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant<String>(''),
+  );
+  static const VerificationMeta _aiModelMeta = const VerificationMeta(
+    'aiModel',
+  );
+  @override
+  late final GeneratedColumn<String> aiModel = GeneratedColumn<String>(
+    'ai_model',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant<String>(''),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -2973,6 +3009,9 @@ class $PreferencesTable extends Preferences
     instantRevealInPractice,
     language,
     defaultExamLevel,
+    aiBaseUrl,
+    aiApiKey,
+    aiModel,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -3053,6 +3092,24 @@ class $PreferencesTable extends Preferences
         ),
       );
     }
+    if (data.containsKey('ai_base_url')) {
+      context.handle(
+        _aiBaseUrlMeta,
+        aiBaseUrl.isAcceptableOrUnknown(data['ai_base_url']!, _aiBaseUrlMeta),
+      );
+    }
+    if (data.containsKey('ai_api_key')) {
+      context.handle(
+        _aiApiKeyMeta,
+        aiApiKey.isAcceptableOrUnknown(data['ai_api_key']!, _aiApiKeyMeta),
+      );
+    }
+    if (data.containsKey('ai_model')) {
+      context.handle(
+        _aiModelMeta,
+        aiModel.isAcceptableOrUnknown(data['ai_model']!, _aiModelMeta),
+      );
+    }
     return context;
   }
 
@@ -3094,6 +3151,18 @@ class $PreferencesTable extends Preferences
         DriftSqlType.string,
         data['${effectivePrefix}default_exam_level'],
       )!,
+      aiBaseUrl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ai_base_url'],
+      )!,
+      aiApiKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ai_api_key'],
+      )!,
+      aiModel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ai_model'],
+      )!,
     );
   }
 
@@ -3114,6 +3183,11 @@ class Preference extends DataClass implements Insertable<Preference> {
 
   /// The level the library preselects; rows older than v5 read CET-4.
   final String defaultExamLevel;
+
+  /// Optional OpenAI-compatible AI grading provider; rows older than v7 read ''.
+  final String aiBaseUrl;
+  final String aiApiKey;
+  final String aiModel;
   const Preference({
     required this.id,
     required this.darkMode,
@@ -3123,6 +3197,9 @@ class Preference extends DataClass implements Insertable<Preference> {
     required this.instantRevealInPractice,
     required this.language,
     required this.defaultExamLevel,
+    required this.aiBaseUrl,
+    required this.aiApiKey,
+    required this.aiModel,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -3135,6 +3212,9 @@ class Preference extends DataClass implements Insertable<Preference> {
     map['instant_reveal_in_practice'] = Variable<bool>(instantRevealInPractice);
     map['language'] = Variable<String>(language);
     map['default_exam_level'] = Variable<String>(defaultExamLevel);
+    map['ai_base_url'] = Variable<String>(aiBaseUrl);
+    map['ai_api_key'] = Variable<String>(aiApiKey);
+    map['ai_model'] = Variable<String>(aiModel);
     return map;
   }
 
@@ -3148,6 +3228,9 @@ class Preference extends DataClass implements Insertable<Preference> {
       instantRevealInPractice: Value(instantRevealInPractice),
       language: Value(language),
       defaultExamLevel: Value(defaultExamLevel),
+      aiBaseUrl: Value(aiBaseUrl),
+      aiApiKey: Value(aiApiKey),
+      aiModel: Value(aiModel),
     );
   }
 
@@ -3171,6 +3254,9 @@ class Preference extends DataClass implements Insertable<Preference> {
       ),
       language: serializer.fromJson<String>(json['language']),
       defaultExamLevel: serializer.fromJson<String>(json['defaultExamLevel']),
+      aiBaseUrl: serializer.fromJson<String>(json['aiBaseUrl']),
+      aiApiKey: serializer.fromJson<String>(json['aiApiKey']),
+      aiModel: serializer.fromJson<String>(json['aiModel']),
     );
   }
   @override
@@ -3187,6 +3273,9 @@ class Preference extends DataClass implements Insertable<Preference> {
       ),
       'language': serializer.toJson<String>(language),
       'defaultExamLevel': serializer.toJson<String>(defaultExamLevel),
+      'aiBaseUrl': serializer.toJson<String>(aiBaseUrl),
+      'aiApiKey': serializer.toJson<String>(aiApiKey),
+      'aiModel': serializer.toJson<String>(aiModel),
     };
   }
 
@@ -3199,6 +3288,9 @@ class Preference extends DataClass implements Insertable<Preference> {
     bool? instantRevealInPractice,
     String? language,
     String? defaultExamLevel,
+    String? aiBaseUrl,
+    String? aiApiKey,
+    String? aiModel,
   }) => Preference(
     id: id ?? this.id,
     darkMode: darkMode ?? this.darkMode,
@@ -3209,6 +3301,9 @@ class Preference extends DataClass implements Insertable<Preference> {
         instantRevealInPractice ?? this.instantRevealInPractice,
     language: language ?? this.language,
     defaultExamLevel: defaultExamLevel ?? this.defaultExamLevel,
+    aiBaseUrl: aiBaseUrl ?? this.aiBaseUrl,
+    aiApiKey: aiApiKey ?? this.aiApiKey,
+    aiModel: aiModel ?? this.aiModel,
   );
   Preference copyWithCompanion(PreferencesCompanion data) {
     return Preference(
@@ -3228,6 +3323,9 @@ class Preference extends DataClass implements Insertable<Preference> {
       defaultExamLevel: data.defaultExamLevel.present
           ? data.defaultExamLevel.value
           : this.defaultExamLevel,
+      aiBaseUrl: data.aiBaseUrl.present ? data.aiBaseUrl.value : this.aiBaseUrl,
+      aiApiKey: data.aiApiKey.present ? data.aiApiKey.value : this.aiApiKey,
+      aiModel: data.aiModel.present ? data.aiModel.value : this.aiModel,
     );
   }
 
@@ -3241,7 +3339,10 @@ class Preference extends DataClass implements Insertable<Preference> {
           ..write('showTimerInPractice: $showTimerInPractice, ')
           ..write('instantRevealInPractice: $instantRevealInPractice, ')
           ..write('language: $language, ')
-          ..write('defaultExamLevel: $defaultExamLevel')
+          ..write('defaultExamLevel: $defaultExamLevel, ')
+          ..write('aiBaseUrl: $aiBaseUrl, ')
+          ..write('aiApiKey: $aiApiKey, ')
+          ..write('aiModel: $aiModel')
           ..write(')'))
         .toString();
   }
@@ -3256,6 +3357,9 @@ class Preference extends DataClass implements Insertable<Preference> {
     instantRevealInPractice,
     language,
     defaultExamLevel,
+    aiBaseUrl,
+    aiApiKey,
+    aiModel,
   );
   @override
   bool operator ==(Object other) =>
@@ -3268,7 +3372,10 @@ class Preference extends DataClass implements Insertable<Preference> {
           other.showTimerInPractice == this.showTimerInPractice &&
           other.instantRevealInPractice == this.instantRevealInPractice &&
           other.language == this.language &&
-          other.defaultExamLevel == this.defaultExamLevel);
+          other.defaultExamLevel == this.defaultExamLevel &&
+          other.aiBaseUrl == this.aiBaseUrl &&
+          other.aiApiKey == this.aiApiKey &&
+          other.aiModel == this.aiModel);
 }
 
 class PreferencesCompanion extends UpdateCompanion<Preference> {
@@ -3280,6 +3387,9 @@ class PreferencesCompanion extends UpdateCompanion<Preference> {
   final Value<bool> instantRevealInPractice;
   final Value<String> language;
   final Value<String> defaultExamLevel;
+  final Value<String> aiBaseUrl;
+  final Value<String> aiApiKey;
+  final Value<String> aiModel;
   const PreferencesCompanion({
     this.id = const Value.absent(),
     this.darkMode = const Value.absent(),
@@ -3289,6 +3399,9 @@ class PreferencesCompanion extends UpdateCompanion<Preference> {
     this.instantRevealInPractice = const Value.absent(),
     this.language = const Value.absent(),
     this.defaultExamLevel = const Value.absent(),
+    this.aiBaseUrl = const Value.absent(),
+    this.aiApiKey = const Value.absent(),
+    this.aiModel = const Value.absent(),
   });
   PreferencesCompanion.insert({
     this.id = const Value.absent(),
@@ -3299,6 +3412,9 @@ class PreferencesCompanion extends UpdateCompanion<Preference> {
     required bool instantRevealInPractice,
     this.language = const Value.absent(),
     this.defaultExamLevel = const Value.absent(),
+    this.aiBaseUrl = const Value.absent(),
+    this.aiApiKey = const Value.absent(),
+    this.aiModel = const Value.absent(),
   }) : darkMode = Value(darkMode),
        fontScale = Value(fontScale),
        defaultPlaybackSpeed = Value(defaultPlaybackSpeed),
@@ -3313,6 +3429,9 @@ class PreferencesCompanion extends UpdateCompanion<Preference> {
     Expression<bool>? instantRevealInPractice,
     Expression<String>? language,
     Expression<String>? defaultExamLevel,
+    Expression<String>? aiBaseUrl,
+    Expression<String>? aiApiKey,
+    Expression<String>? aiModel,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -3326,6 +3445,9 @@ class PreferencesCompanion extends UpdateCompanion<Preference> {
         'instant_reveal_in_practice': instantRevealInPractice,
       if (language != null) 'language': language,
       if (defaultExamLevel != null) 'default_exam_level': defaultExamLevel,
+      if (aiBaseUrl != null) 'ai_base_url': aiBaseUrl,
+      if (aiApiKey != null) 'ai_api_key': aiApiKey,
+      if (aiModel != null) 'ai_model': aiModel,
     });
   }
 
@@ -3338,6 +3460,9 @@ class PreferencesCompanion extends UpdateCompanion<Preference> {
     Value<bool>? instantRevealInPractice,
     Value<String>? language,
     Value<String>? defaultExamLevel,
+    Value<String>? aiBaseUrl,
+    Value<String>? aiApiKey,
+    Value<String>? aiModel,
   }) {
     return PreferencesCompanion(
       id: id ?? this.id,
@@ -3349,6 +3474,9 @@ class PreferencesCompanion extends UpdateCompanion<Preference> {
           instantRevealInPractice ?? this.instantRevealInPractice,
       language: language ?? this.language,
       defaultExamLevel: defaultExamLevel ?? this.defaultExamLevel,
+      aiBaseUrl: aiBaseUrl ?? this.aiBaseUrl,
+      aiApiKey: aiApiKey ?? this.aiApiKey,
+      aiModel: aiModel ?? this.aiModel,
     );
   }
 
@@ -3383,6 +3511,15 @@ class PreferencesCompanion extends UpdateCompanion<Preference> {
     if (defaultExamLevel.present) {
       map['default_exam_level'] = Variable<String>(defaultExamLevel.value);
     }
+    if (aiBaseUrl.present) {
+      map['ai_base_url'] = Variable<String>(aiBaseUrl.value);
+    }
+    if (aiApiKey.present) {
+      map['ai_api_key'] = Variable<String>(aiApiKey.value);
+    }
+    if (aiModel.present) {
+      map['ai_model'] = Variable<String>(aiModel.value);
+    }
     return map;
   }
 
@@ -3396,7 +3533,10 @@ class PreferencesCompanion extends UpdateCompanion<Preference> {
           ..write('showTimerInPractice: $showTimerInPractice, ')
           ..write('instantRevealInPractice: $instantRevealInPractice, ')
           ..write('language: $language, ')
-          ..write('defaultExamLevel: $defaultExamLevel')
+          ..write('defaultExamLevel: $defaultExamLevel, ')
+          ..write('aiBaseUrl: $aiBaseUrl, ')
+          ..write('aiApiKey: $aiApiKey, ')
+          ..write('aiModel: $aiModel')
           ..write(')'))
         .toString();
   }
@@ -4782,6 +4922,9 @@ typedef $$PreferencesTableCreateCompanionBuilder =
       required bool instantRevealInPractice,
       Value<String> language,
       Value<String> defaultExamLevel,
+      Value<String> aiBaseUrl,
+      Value<String> aiApiKey,
+      Value<String> aiModel,
     });
 typedef $$PreferencesTableUpdateCompanionBuilder =
     PreferencesCompanion Function({
@@ -4793,6 +4936,9 @@ typedef $$PreferencesTableUpdateCompanionBuilder =
       Value<bool> instantRevealInPractice,
       Value<String> language,
       Value<String> defaultExamLevel,
+      Value<String> aiBaseUrl,
+      Value<String> aiApiKey,
+      Value<String> aiModel,
     });
 
 class $$PreferencesTableFilterComposer
@@ -4841,6 +4987,21 @@ class $$PreferencesTableFilterComposer
 
   ColumnFilters<String> get defaultExamLevel => $composableBuilder(
     column: $table.defaultExamLevel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get aiBaseUrl => $composableBuilder(
+    column: $table.aiBaseUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get aiApiKey => $composableBuilder(
+    column: $table.aiApiKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get aiModel => $composableBuilder(
+    column: $table.aiModel,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -4893,6 +5054,21 @@ class $$PreferencesTableOrderingComposer
     column: $table.defaultExamLevel,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get aiBaseUrl => $composableBuilder(
+    column: $table.aiBaseUrl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get aiApiKey => $composableBuilder(
+    column: $table.aiApiKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get aiModel => $composableBuilder(
+    column: $table.aiModel,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$PreferencesTableAnnotationComposer
@@ -4935,6 +5111,15 @@ class $$PreferencesTableAnnotationComposer
     column: $table.defaultExamLevel,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get aiBaseUrl =>
+      $composableBuilder(column: $table.aiBaseUrl, builder: (column) => column);
+
+  GeneratedColumn<String> get aiApiKey =>
+      $composableBuilder(column: $table.aiApiKey, builder: (column) => column);
+
+  GeneratedColumn<String> get aiModel =>
+      $composableBuilder(column: $table.aiModel, builder: (column) => column);
 }
 
 class $$PreferencesTableTableManager
@@ -4976,6 +5161,9 @@ class $$PreferencesTableTableManager
                 Value<bool> instantRevealInPractice = const Value.absent(),
                 Value<String> language = const Value.absent(),
                 Value<String> defaultExamLevel = const Value.absent(),
+                Value<String> aiBaseUrl = const Value.absent(),
+                Value<String> aiApiKey = const Value.absent(),
+                Value<String> aiModel = const Value.absent(),
               }) => PreferencesCompanion(
                 id: id,
                 darkMode: darkMode,
@@ -4985,6 +5173,9 @@ class $$PreferencesTableTableManager
                 instantRevealInPractice: instantRevealInPractice,
                 language: language,
                 defaultExamLevel: defaultExamLevel,
+                aiBaseUrl: aiBaseUrl,
+                aiApiKey: aiApiKey,
+                aiModel: aiModel,
               ),
           createCompanionCallback:
               ({
@@ -4996,6 +5187,9 @@ class $$PreferencesTableTableManager
                 required bool instantRevealInPractice,
                 Value<String> language = const Value.absent(),
                 Value<String> defaultExamLevel = const Value.absent(),
+                Value<String> aiBaseUrl = const Value.absent(),
+                Value<String> aiApiKey = const Value.absent(),
+                Value<String> aiModel = const Value.absent(),
               }) => PreferencesCompanion.insert(
                 id: id,
                 darkMode: darkMode,
@@ -5005,6 +5199,9 @@ class $$PreferencesTableTableManager
                 instantRevealInPractice: instantRevealInPractice,
                 language: language,
                 defaultExamLevel: defaultExamLevel,
+                aiBaseUrl: aiBaseUrl,
+                aiApiKey: aiApiKey,
+                aiModel: aiModel,
               ),
           withReferenceMapper: (p0) => p0
               .map(

@@ -34,6 +34,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
   bool _showTranslationRef = false;
   bool _showAiReply = false;
   bool _applyingAiGrade = false;
+  bool _autoGrading = false;
   String? _aiGradeError;
 
   @override
@@ -394,12 +395,40 @@ class _ResultsScreenState extends State<ResultsScreen> {
                 icon: const Icon(Icons.download_rounded, size: 16),
                 label: Text(s.exportMdLabel),
               ),
-              FilledButton.icon(
-                onPressed: () =>
-                    unawaited(_handleCopyPrompt(context, controller, s)),
-                icon: const Icon(Icons.copy_rounded, size: 16),
-                label: Text(s.copyAiPromptLabel),
-              ),
+              if (controller.prefs.hasCustomAiProvider &&
+                  (controller.currentAttemptView()?.scope.hasSubjective ??
+                      false)) ...<Widget>[
+                FilledButton.icon(
+                  key: const Key('topGradeWithAiButton'),
+                  onPressed: _autoGrading || _applyingAiGrade
+                      ? null
+                      : () => unawaited(
+                            _handleAutoGrade(context, controller, s),
+                          ),
+                  icon: _autoGrading
+                      ? const SizedBox(
+                          width: 14,
+                          height: 14,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.auto_awesome_rounded, size: 16),
+                  label: Text(
+                    _autoGrading ? s.gradingWithAiLabel : s.gradeWithAiLabel,
+                  ),
+                ),
+                OutlinedButton.icon(
+                  onPressed: () =>
+                      unawaited(_handleCopyPrompt(context, controller, s)),
+                  icon: const Icon(Icons.copy_rounded, size: 16),
+                  label: Text(s.copyAiPromptLabel),
+                ),
+              ] else
+                FilledButton.icon(
+                  onPressed: () =>
+                      unawaited(_handleCopyPrompt(context, controller, s)),
+                  icon: const Icon(Icons.copy_rounded, size: 16),
+                  label: Text(s.copyAiPromptLabel),
+                ),
             ],
           ),
         ],
@@ -1071,6 +1100,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
   ) {
     final AiGrade? grade = controller.activeAiGrade;
     final String? rawReply = controller.activeAiReply;
+    final bool hasCustomProvider = controller.prefs.hasCustomAiProvider;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -1087,49 +1117,98 @@ class _ResultsScreenState extends State<ResultsScreen> {
             alignment: WrapAlignment.spaceBetween,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: <Widget>[
-              Row(
-                mainAxisSize: MainAxisSize.min,
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: <Widget>[
-                  Icon(
-                    Icons.auto_awesome_outlined,
-                    size: 18,
-                    color: tokens.accent,
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Icon(
+                        Icons.auto_awesome_outlined,
+                        size: 18,
+                        color: tokens.accent,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        s.aiGradingTitle,
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: tokens.textPrimary,
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 8),
-                  Text(
-                    s.aiGradingTitle,
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      color: tokens.textPrimary,
+                  if (hasCustomProvider)
+                    _buildTag(
+                      label: s.aiModelReady(controller.prefs.aiModel.trim()),
+                      fg: tokens.accent,
+                      bg: tokens.accentTint,
                     ),
-                  ),
                 ],
               ),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 children: <Widget>[
-                  OutlinedButton.icon(
-                    onPressed: () =>
-                        unawaited(_handleCopyPrompt(context, controller, s)),
-                    icon: const Icon(Icons.copy_rounded, size: 16),
-                    label: Text(s.copyAiPromptLabel),
-                  ),
-                  FilledButton.icon(
-                    onPressed: _applyingAiGrade
-                        ? null
-                        : () => unawaited(_applyAiGrade(controller, s)),
-                    icon: const Icon(Icons.check_rounded, size: 16),
-                    label: Text(s.applyAiGradeLabel),
-                  ),
+                  if (hasCustomProvider) ...<Widget>[
+                    FilledButton.icon(
+                      key: const Key('cardGradeWithAiButton'),
+                      onPressed: _autoGrading || _applyingAiGrade
+                          ? null
+                          : () => unawaited(
+                                _handleAutoGrade(context, controller, s),
+                              ),
+                      icon: _autoGrading
+                          ? const SizedBox(
+                              width: 14,
+                              height: 14,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.auto_awesome_rounded, size: 16),
+                      label: Text(
+                        _autoGrading
+                            ? s.gradingWithAiLabel
+                            : s.gradeWithAiLabel,
+                      ),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () =>
+                          unawaited(_handleCopyPrompt(context, controller, s)),
+                      icon: const Icon(Icons.copy_rounded, size: 16),
+                      label: Text(s.copyAiPromptLabel),
+                    ),
+                    FilledButton.tonalIcon(
+                      onPressed: _applyingAiGrade || _autoGrading
+                          ? null
+                          : () => unawaited(_applyAiGrade(controller, s)),
+                      icon: const Icon(Icons.check_rounded, size: 16),
+                      label: Text(s.applyReplyLabel),
+                    ),
+                  ] else ...<Widget>[
+                    OutlinedButton.icon(
+                      onPressed: () =>
+                          unawaited(_handleCopyPrompt(context, controller, s)),
+                      icon: const Icon(Icons.copy_rounded, size: 16),
+                      label: Text(s.copyAiPromptLabel),
+                    ),
+                    FilledButton.icon(
+                      onPressed: _applyingAiGrade
+                          ? null
+                          : () => unawaited(_applyAiGrade(controller, s)),
+                      icon: const Icon(Icons.check_rounded, size: 16),
+                      label: Text(s.applyAiGradeLabel),
+                    ),
+                  ],
                 ],
               ),
             ],
           ),
           const SizedBox(height: 10),
           Text(
-            s.aiGradingIntro,
+            hasCustomProvider ? s.aiGradingAutoIntro : s.aiGradingIntro,
             style: TextStyle(fontSize: 12, color: tokens.textSecondary),
           ),
           const SizedBox(height: 12),
@@ -1139,7 +1218,9 @@ class _ResultsScreenState extends State<ResultsScreen> {
             minLines: 4,
             maxLines: 10,
             decoration: InputDecoration(
-              hintText: s.aiReplyPlaceholder,
+              hintText: hasCustomProvider
+                  ? s.aiReplyOptionalPlaceholder
+                  : s.aiReplyPlaceholder,
               border: const OutlineInputBorder(),
               isDense: true,
             ),
@@ -1235,6 +1316,49 @@ class _ResultsScreenState extends State<ResultsScreen> {
         ],
       ),
     );
+  }
+
+  Future<void> _handleAutoGrade(
+    BuildContext context,
+    AkCetController controller,
+    AppStrings s,
+  ) async {
+    setState(() {
+      _autoGrading = true;
+      _aiGradeError = null;
+    });
+    final AiAutoGradeOutcome outcome =
+        await controller.gradeCurrentAttemptWithAi();
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _autoGrading = false;
+      switch (outcome) {
+        case AiAutoGradeAccepted():
+          _aiGradeError = null;
+        case AiAutoGradeRejected(
+          :final String reply,
+          :final AiGradeRejected rejection,
+        ):
+          _aiReplyController.text = reply;
+          _aiGradeError = s.aiGradeRejected(
+            rejection.reason,
+            rejection.field,
+            rejection.detail,
+            schema:
+                widget.controller.currentPaper?.profile.aiSchema ??
+                ExamProfile.cet4.aiSchema,
+          );
+        case AiAutoGradeFailed(:final String message):
+          _aiGradeError = message;
+      }
+    });
+    if (outcome is AiAutoGradeAccepted && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(s.aiAutoGradeSuccess(outcome.elapsedMs))),
+      );
+    }
   }
 
   Future<void> _applyAiGrade(AkCetController controller, AppStrings s) async {

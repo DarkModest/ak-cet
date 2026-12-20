@@ -253,7 +253,7 @@ void main() {
         final versionRows = await migratedDb
             .customSelect('PRAGMA user_version')
             .get();
-        expect(versionRows.single.read<int>('user_version'), 6);
+        expect(versionRows.single.read<int>('user_version'), 7);
 
         final UserPreferences loaded = await migratedPort.loadPreferences();
 
@@ -421,7 +421,7 @@ void main() {
         final versionRows = await migratedDb
             .customSelect('PRAGMA user_version')
             .get();
-        expect(versionRows.single.read<int>('user_version'), 6);
+        expect(versionRows.single.read<int>('user_version'), 7);
         final audioCacheTable = await migratedDb
             .customSelect(
               "SELECT name FROM sqlite_master WHERE type='table' AND name='audio_cache'",
@@ -437,6 +437,9 @@ void main() {
           ExamLevel.cet4,
           reason: 'a v4 preferences row predates levels and reads as CET-4',
         );
+        expect(prefs.aiBaseUrl, '');
+        expect(prefs.aiApiKey, '');
+        expect(prefs.aiModel, '');
 
         final List<AttemptRecord> attempts = await migratedPort.listAttempts();
         expect(attempts, hasLength(1));
@@ -466,7 +469,12 @@ void main() {
         );
 
         await migratedPort.savePreferences(
-          prefs.copyWith(defaultExamLevel: ExamLevel.cet6),
+          prefs.copyWith(
+            defaultExamLevel: ExamLevel.cet6,
+            aiBaseUrl: 'https://api.example.com/v1',
+            aiApiKey: 'sk-test-key',
+            aiModel: 'gpt-4.1-mini',
+          ),
         );
         await migratedPort.saveAttempt(
           attempts.single.copyWith(examLevel: ExamLevel.cet6),
@@ -475,8 +483,11 @@ void main() {
           mistakes.single.copyWith(examLevel: ExamLevel.cet6),
         );
 
-        expect((await migratedPort.loadPreferences()).defaultExamLevel,
-            ExamLevel.cet6);
+        final UserPreferences savedPrefs = await migratedPort.loadPreferences();
+        expect(savedPrefs.defaultExamLevel, ExamLevel.cet6);
+        expect(savedPrefs.aiBaseUrl, 'https://api.example.com/v1');
+        expect(savedPrefs.aiApiKey, 'sk-test-key');
+        expect(savedPrefs.aiModel, 'gpt-4.1-mini');
         expect(
           (await migratedPort.listAttempts()).single.examLevel,
           ExamLevel.cet6,

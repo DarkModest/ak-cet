@@ -146,6 +146,16 @@ class Preferences extends Table {
   TextColumn get defaultExamLevel =>
       text().withDefault(const Constant<String>('cet4'))();
 
+  /// Optional OpenAI-compatible AI grading provider; rows older than v7 read ''.
+  TextColumn get aiBaseUrl =>
+      text().withDefault(const Constant<String>(''))();
+
+  TextColumn get aiApiKey =>
+      text().withDefault(const Constant<String>(''))();
+
+  TextColumn get aiModel =>
+      text().withDefault(const Constant<String>(''))();
+
   @override
   Set<Column<Object>> get primaryKey => <Column<Object>>{id};
 }
@@ -179,7 +189,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -204,6 +214,11 @@ class AppDatabase extends _$AppDatabase {
             await m.database.customStatement(
               'DROP TABLE IF EXISTS audio_cache',
             );
+          }
+          if (from < 7) {
+            await m.addColumn(preferences, preferences.aiBaseUrl);
+            await m.addColumn(preferences, preferences.aiApiKey);
+            await m.addColumn(preferences, preferences.aiModel);
           }
         },
       );

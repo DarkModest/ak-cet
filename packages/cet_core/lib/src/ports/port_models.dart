@@ -205,6 +205,9 @@ final class UserPreferences {
     this.instantRevealInPractice = false,
     this.language = AppLanguage.en,
     this.defaultExamLevel = ExamLevel.cet4,
+    this.aiBaseUrl = '',
+    this.aiApiKey = '',
+    this.aiModel = '',
   });
 
   final bool darkMode;
@@ -217,6 +220,17 @@ final class UserPreferences {
   /// The level a fresh library screen preselects.
   final ExamLevel defaultExamLevel;
 
+  /// Optional OpenAI-compatible endpoint for one-click AI grading.
+  final String aiBaseUrl;
+  final String aiApiKey;
+  final String aiModel;
+
+  /// True only when all three custom AI provider fields are populated.
+  bool get hasCustomAiProvider =>
+      aiBaseUrl.trim().isNotEmpty &&
+      aiApiKey.trim().isNotEmpty &&
+      aiModel.trim().isNotEmpty;
+
   UserPreferences copyWith({
     bool? darkMode,
     double? fontScale,
@@ -225,6 +239,9 @@ final class UserPreferences {
     bool? instantRevealInPractice,
     AppLanguage? language,
     ExamLevel? defaultExamLevel,
+    String? aiBaseUrl,
+    String? aiApiKey,
+    String? aiModel,
   }) {
     return UserPreferences(
       darkMode: darkMode ?? this.darkMode,
@@ -235,6 +252,9 @@ final class UserPreferences {
           instantRevealInPractice ?? this.instantRevealInPractice,
       language: language ?? this.language,
       defaultExamLevel: defaultExamLevel ?? this.defaultExamLevel,
+      aiBaseUrl: aiBaseUrl ?? this.aiBaseUrl,
+      aiApiKey: aiApiKey ?? this.aiApiKey,
+      aiModel: aiModel ?? this.aiModel,
     );
   }
 }
