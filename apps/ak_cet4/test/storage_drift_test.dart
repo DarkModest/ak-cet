@@ -1127,7 +1127,7 @@ void main() {
       expect(loaded.defaultPlaybackSpeed, 0.5);
     });
 
-    test('corrupt active session JSON fields do not crash loadActiveSession',
+    test('corrupt non-core active session JSON fields do not crash loadActiveSession',
         () async {
       await database.customStatement(
         '''
@@ -1140,11 +1140,11 @@ void main() {
           eliminations_json, flagged_questions_json, revealed_questions_json,
           saved_at
         ) VALUES (
-          'corrupt-session', '{bad', 'writing', NULL,
+          'corrupt-session', '{"kind":"strictMock"}', 'writing', NULL,
           'cloze', 0,
           '["writing"]', '{}', '{}',
           'kept draft', '',
-          '{"bad":"A","1":123,"2":"B"}', 'not-json',
+          '{"bad":"A","1":123,"2":"B"}', '{"26":"A"}',
           '{"bad":["A"],"3":["C",42]}', '[1,"x",2]', '{oops}',
           1700000000000000
         )
@@ -1159,7 +1159,9 @@ void main() {
       expect(loaded.listeningAnswers, const <QuestionNum, String>{
         QuestionNum(2): 'B',
       });
-      expect(loaded.readingAnswers, isEmpty);
+      expect(loaded.readingAnswers, const <QuestionNum, String>{
+        QuestionNum(26): 'A',
+      });
       expect(loaded.eliminations, const <QuestionNum, Set<String>>{
         QuestionNum(3): <String>{'C'},
       });
@@ -1168,6 +1170,61 @@ void main() {
         QuestionNum(2),
       });
       expect(loaded.revealedQuestions, isEmpty);
+    });
+
+    test(
+        'corrupt core JSON in active session skips the row instead of shadowing older rows',
+        () async {
+      await database.customStatement(
+        '''
+        INSERT INTO active_sessions (
+          paper_id, mode_json, current_section, active_question,
+          active_reading_sub_type, active_careful_passage,
+          section_order_json, section_elapsed_json, section_submitted_json,
+          writing_draft, translation_draft,
+          listening_answers_json, reading_answers_json,
+          eliminations_json, flagged_questions_json, revealed_questions_json,
+          saved_at
+        ) VALUES (
+          'intact-older', '{"kind":"strictMock"}', 'writing', NULL,
+          'cloze', 0,
+          '["writing"]', '{}', '{}',
+          'intact draft', '', '{}', '{}', '{}', '[]', '[]',
+          1700000000000001
+        ), (
+          'bad-mode', '{bad', 'writing', NULL,
+          'cloze', 0,
+          '["writing"]', '{}', '{}',
+          'bad mode', '', '{}', '{}', '{}', '[]', '[]',
+          1700000000000009
+        ), (
+          'bad-listening-root', '{"kind":"strictMock"}', 'writing', NULL,
+          'cloze', 0,
+          '["writing"]', '{}', '{}',
+          'bad listening', '', '[]', '{}', '{}', '[]', '[]',
+          1700000000000008
+        ), (
+          'bad-reading-json', '{"kind":"strictMock"}', 'writing', NULL,
+          'cloze', 0,
+          '["writing"]', '{}', '{}',
+          'bad reading', '', '{}', 'not-json', '{}', '[]', '[]',
+          1700000000000007
+        )
+        ''',
+      );
+
+      expect(await port.loadActiveSession(const PaperId('bad-mode')), isNull);
+      expect(
+        await port.loadActiveSession(const PaperId('bad-listening-root')),
+        isNull,
+      );
+      expect(
+        await port.loadActiveSession(const PaperId('bad-reading-json')),
+        isNull,
+      );
+      final ActiveSessionSnapshot? latest =
+          await port.loadLatestActiveSession();
+      expect(latest?.paperId.value, 'intact-older');
     });
 
     test('listAttempts skips corrupt rows and keeps readable attempts',
@@ -1236,6 +1293,17 @@ void main() {
       final ActiveSessionSnapshot? latest =
           await port.loadLatestActiveSession();
       expect(latest?.paperId.value, 'newer');
+
+      final ActiveSessionSnapshot? filtered =
+          await port.loadLatestActiveSession(
+            validPaperIds: const <String>{'older'},
+          );
+      expect(filtered?.paperId.value, 'older');
+
+      final ActiveSessionSnapshot? empty = await port.loadLatestActiveSession(
+        validPaperIds: const <String>{},
+      );
+      expect(empty, isNull);
     });
   });
 }

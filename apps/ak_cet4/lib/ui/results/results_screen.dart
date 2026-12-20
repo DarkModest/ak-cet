@@ -23,8 +23,10 @@ class ResultsScreen extends StatefulWidget {
 class _ResultsScreenState extends State<ResultsScreen> {
   final Map<int, TextEditingController> _keyControllers =
       <int, TextEditingController>{};
+  final Map<int, FocusNode> _keyFocusNodes = <int, FocusNode>{};
   final Set<int> _expandedQuestions = <int>{};
   final TextEditingController _aiReplyController = TextEditingController();
+  int _lastKeysRevision = -1;
   _ReviewFilter _reviewFilter = _ReviewFilter.all;
   bool? _showUserKeysOverride;
   bool _defaultShowUserKeys = false;
@@ -38,6 +40,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
   void initState() {
     super.initState();
     final AkCetController controller = widget.controller;
+    _lastKeysRevision = controller.keysRevision;
+    controller.addListener(_onControllerChanged);
     final ExamPaper? paper = controller.currentPaper;
     final AttemptView? view = controller.currentAttemptView();
     if (paper != null && view != null) {
@@ -51,13 +55,88 @@ class _ResultsScreenState extends State<ResultsScreen> {
   }
 
   @override
+  void didUpdateWidget(covariant ResultsScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.controller != widget.controller) {
+      oldWidget.controller.removeListener(_onControllerChanged);
+      widget.controller.addListener(_onControllerChanged);
+      _lastKeysRevision = widget.controller.keysRevision;
+      _syncKeyControllers();
+    }
+  }
+
+  @override
   void dispose() {
+    widget.controller.removeListener(_onControllerChanged);
     for (final TextEditingController c in _keyControllers.values) {
       c.dispose();
     }
     _keyControllers.clear();
+    for (final FocusNode node in _keyFocusNodes.values) {
+      node.dispose();
+    }
+    _keyFocusNodes.clear();
     _aiReplyController.dispose();
     super.dispose();
+  }
+
+  void _onControllerChanged() {
+    final AkCetController controller = widget.controller;
+    if (controller.keysRevision == _lastKeysRevision) {
+      return;
+    }
+    _lastKeysRevision = controller.keysRevision;
+    _syncKeyControllers();
+  }
+
+  void _syncKeyControllers() {
+    final AkCetController controller = widget.controller;
+    final ExamPaper? paper = controller.currentPaper;
+    if (paper == null) {
+      return;
+    }
+    for (final MapEntry<int, TextEditingController> entry
+        in _keyControllers.entries) {
+      _syncSingleKeyController(entry.key, paper, entry.value);
+    }
+  }
+
+  void _syncSingleKeyController(
+    int questionNum,
+    ExamPaper paper,
+    TextEditingController textController,
+  ) {
+    final FocusNode? focusNode = _keyFocusNodes[questionNum];
+    if (focusNode != null && focusNode.hasFocus) {
+      return;
+    }
+    final QuestionNum num = QuestionNum(questionNum);
+    final String expected =
+        widget.controller.activeUserKeys[num] ?? _builtInKeyFor(paper, num);
+    if (textController.text != expected) {
+      textController.value = TextEditingValue(
+        text: expected,
+        selection: TextSelection.collapsed(offset: expected.length),
+      );
+    }
+  }
+
+  FocusNode _focusNodeForKey(QuestionNum num) {
+    return _keyFocusNodes.putIfAbsent(num.value, () {
+      final FocusNode node = FocusNode();
+      node.addListener(() {
+        if (!mounted || node.hasFocus) {
+          return;
+        }
+        final ExamPaper? paper = widget.controller.currentPaper;
+        final TextEditingController? textController =
+            _keyControllers[num.value];
+        if (paper != null && textController != null) {
+          _syncSingleKeyController(num.value, paper, textController);
+        }
+      });
+      return node;
+    });
   }
 
   TextEditingController _controllerForKey(QuestionNum num, String initialText) {
@@ -114,7 +193,12 @@ class _ResultsScreenState extends State<ResultsScreen> {
               children: <Widget>[
                 _buildTopBar(context, tokens, controller, paper, s),
                 if (controller.errorMessage != null)
-                  _buildErrorBanner(tokens, controller.errorMessage!),
+                  _buildErrorBanner(
+                    tokens,
+                    controller,
+                    controller.errorMessage!,
+                    s,
+                  ),
                 Expanded(
                   child: Center(
                     child: ConstrainedBox(
@@ -224,7 +308,12 @@ class _ResultsScreenState extends State<ResultsScreen> {
     );
   }
 
-  Widget _buildErrorBanner(AkCetTokens tokens, String message) {
+  Widget _buildErrorBanner(
+    AkCetTokens tokens,
+    AkCetController controller,
+    String message,
+    AppStrings s,
+  ) {
     return Container(
       color: tokens.statusErrorBg,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -237,6 +326,15 @@ class _ResultsScreenState extends State<ResultsScreen> {
               message,
               style: TextStyle(fontSize: 13, color: tokens.statusError),
             ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.close, size: 16),
+            color: tokens.statusError,
+            tooltip: s.closeTooltip,
+            visualDensity: VisualDensity.compact,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+            onPressed: controller.clearError,
           ),
         ],
       ),
@@ -831,6 +929,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
       target.num,
       currentVal,
     );
+    final FocusNode focusNode = _focusNodeForKey(target.num);
 
     return Container(
       width: 136,
@@ -868,11 +967,12 @@ class _ResultsScreenState extends State<ResultsScreen> {
             child: TextField(
               key: Key('userKeyField-${target.num.value}'),
               controller: textController,
+              focusNode: focusNode,
               textAlign: TextAlign.center,
               maxLength: 1,
               textCapitalization: TextCapitalization.characters,
               inputFormatters: <TextInputFormatter>[
-                FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z]')),
+                FilteringTextInputFormatter.allow(target.allowedPattern),
                 LengthLimitingTextInputFormatter(1),
                 TextInputFormatter.withFunction(
                   (TextEditingValue oldValue, TextEditingValue newValue) =>
@@ -1790,30 +1890,41 @@ class _ResultsScreenState extends State<ResultsScreen> {
             num: q.num,
             sectionLabel: s.sectionName(SectionKind.listening),
             builtInKey: paper.listeningKeys[q.num] ?? '',
+            allowedPattern: _mcqAllowedPattern(q.options.length),
           ),
         );
       }
     }
     final ClozeSection? cloze = paper.cloze;
     if (cloze != null) {
+      final RegExp clozePattern = _letterSetPattern(
+        cloze.wordBank.map((ClozeWordItem item) => item.letter),
+        fallback: 'A-O',
+      );
       for (final QuestionNum q in cloze.blankNums) {
         targets.add(
           _EditableKeyTarget(
             num: q,
             sectionLabel: s.readingSubTypeName(ReadingSubType.cloze),
             builtInKey: paper.readingKeys[q] ?? '',
+            allowedPattern: clozePattern,
           ),
         );
       }
     }
     final MatchSection? match = paper.match;
     if (match != null) {
+      final RegExp matchPattern = _letterSetPattern(
+        match.paragraphs.map((MatchParagraph p) => p.letter),
+        fallback: 'A-Q',
+      );
       for (final MatchStatement st in match.statements) {
         targets.add(
           _EditableKeyTarget(
             num: st.num,
             sectionLabel: s.readingSubTypeName(ReadingSubType.match),
             builtInKey: paper.readingKeys[st.num] ?? '',
+            allowedPattern: matchPattern,
           ),
         );
       }
@@ -1827,6 +1938,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
               num: q.num,
               sectionLabel: s.readingSubTypeName(ReadingSubType.careful),
               builtInKey: paper.readingKeys[q.num] ?? '',
+              allowedPattern: _mcqAllowedPattern(q.options.length),
             ),
           );
         }
@@ -1837,6 +1949,40 @@ class _ResultsScreenState extends State<ResultsScreen> {
           a.num.value.compareTo(b.num.value),
     );
     return targets;
+  }
+
+  static String _builtInKeyFor(ExamPaper paper, QuestionNum num) {
+    if (paper.listeningQuestions.any((McqQuestion q) => q.num == num)) {
+      return paper.listeningKeys[num] ?? '';
+    }
+    return paper.readingKeys[num] ?? '';
+  }
+
+  static RegExp _mcqAllowedPattern(int optionCount) {
+    final int count = optionCount > 0 ? optionCount.clamp(1, 26) : 4;
+    final String lastUpper = String.fromCharCode(64 + count);
+    final String lastLower = String.fromCharCode(96 + count);
+    return RegExp('[A-${lastUpper}a-$lastLower]');
+  }
+
+  static RegExp _letterSetPattern(
+    Iterable<String> rawLetters, {
+    required String fallback,
+  }) {
+    final StringBuffer buf = StringBuffer();
+    final Set<String> seen = <String>{};
+    final RegExp singleLetter = RegExp(r'^[A-Z]$');
+    for (final String raw in rawLetters) {
+      final String upper = raw.trim().toUpperCase();
+      if (singleLetter.hasMatch(upper) && seen.add(upper)) {
+        buf.write(upper);
+        buf.write(upper.toLowerCase());
+      }
+    }
+    if (buf.isEmpty) {
+      return RegExp('[$fallback${fallback.toLowerCase()}]');
+    }
+    return RegExp('[${buf.toString()}]');
   }
 
   static McqQuestion? _findListeningQuestion(ExamPaper paper, QuestionNum num) {
@@ -1887,9 +2033,11 @@ final class _EditableKeyTarget {
     required this.num,
     required this.sectionLabel,
     required this.builtInKey,
+    required this.allowedPattern,
   });
 
   final QuestionNum num;
   final String sectionLabel;
   final String builtInKey;
+  final RegExp allowedPattern;
 }

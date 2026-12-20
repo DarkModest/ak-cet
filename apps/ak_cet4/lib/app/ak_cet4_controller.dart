@@ -94,6 +94,14 @@ final class AkCetController extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
 
+  void clearError() {
+    if (_disposed || _errorMessage == null) {
+      return;
+    }
+    _errorMessage = null;
+    notifyListeners();
+  }
+
   Map<String, String> get paragraphNotes =>
       Map<String, String>.unmodifiable(_paragraphNotes);
   Set<String> get highlights => Set<String>.unmodifiable(_highlights);
@@ -182,7 +190,10 @@ final class AkCetController extends ChangeNotifier {
 
     final AppStoragePort port = storage;
     if (port is DriftAppStoragePort) {
-      return port.loadLatestActiveSession();
+      final Set<String> validPaperIds = <String>{
+        for (final PaperSummary summary in summaries) summary.id.value,
+      };
+      return port.loadLatestActiveSession(validPaperIds: validPaperIds);
     }
 
     final List<ActiveSessionSnapshot?> snaps = await Future.wait(
@@ -412,6 +423,7 @@ final class AkCetController extends ChangeNotifier {
     ++_audioFetchEpoch;
     _isLoading = false;
     _isFetchingAudio = false;
+    _errorMessage = null;
     final ExamController? prev = _examController;
     final ExamState? state = prev?.state;
     final PaperId? activeId = state?.paper?.summary.id;

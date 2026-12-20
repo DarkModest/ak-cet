@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -174,17 +175,23 @@ void main() {
           _headerValue(audioRequest, HttpHeaders.refererHeader),
           'https://www.bilibili.com/video/$bvid?p=1',
         );
-        final String cookie = _headerValue(
-          audioRequest,
-          HttpHeaders.cookieHeader,
+        expect(
+          _headerValue(audioRequest, HttpHeaders.cookieHeader),
+          isEmpty,
+          reason: 'SESSDATA/cookies must not be sent to CDN hosts',
         );
-        expect(cookie, contains('buvid3=mock-buvid3'));
-        expect(cookie, contains('SESSDATA=sess-token-123'));
 
         final RequestOptions wbiRequest = backend.requests.singleWhere(
           (RequestOptions request) =>
               request.uri.path == '/x/player/wbi/playurl',
         );
+        expect(wbiRequest.followRedirects, isFalse);
+        final String apiCookie = _headerValue(
+          wbiRequest,
+          HttpHeaders.cookieHeader,
+        );
+        expect(apiCookie, contains('buvid3=mock-buvid3'));
+        expect(apiCookie, contains('SESSDATA=sess-token-123'));
         expect(
           wbiRequest.uri.queryParameters['w_rid'],
           matches(RegExp(r'^[0-9a-f]{32}$')),
@@ -279,6 +286,17 @@ void main() {
         isTrue,
       );
 
+      final RequestOptions mobileRequest = backend.requests.singleWhere(
+        (RequestOptions request) =>
+            request.uri.host == 'm.bilibili.com' &&
+            request.uri.path == '/video/$bvid',
+      );
+      expect(mobileRequest.followRedirects, isFalse);
+      expect(
+        _headerValue(mobileRequest, HttpHeaders.cookieHeader),
+        contains('SESSDATA=mobile-session'),
+      );
+
       final RequestOptions audioRequest = backend.audioRequests.single;
       expect(audioRequest.uri.path, '/audio/mobile.m4a');
       expect(
@@ -291,7 +309,8 @@ void main() {
       );
       expect(
         _headerValue(audioRequest, HttpHeaders.cookieHeader),
-        contains('SESSDATA=mobile-session'),
+        isEmpty,
+        reason: 'SESSDATA/cookies must not be sent to CDN hosts',
       );
     });
 
@@ -311,6 +330,11 @@ void main() {
         final String finalPath = _cacheFilePath(tempRoot, bvid, 1);
         final File partFile = File('$finalPath.part');
         await partFile.writeAsBytes(<int>[1, 2, 3, 4, 5]);
+        await File('$finalPath.part.meta').writeAsString(
+          jsonEncode(<String, String>{
+            'url': 'https://cdn.example.com/audio/range.m4a',
+          }),
+        );
 
         backend.audioAttempts.add(
           const _AudioAttempt(
@@ -373,6 +397,11 @@ void main() {
         final String finalPath = _cacheFilePath(tempRoot, bvid, 1);
         final File partFile = File('$finalPath.part');
         await partFile.writeAsBytes(<int>[1, 2, 3, 4, 5]);
+        await File('$finalPath.part.meta').writeAsString(
+          jsonEncode(<String, String>{
+            'url': 'https://cdn.example.com/audio/range-bad.m4a',
+          }),
+        );
 
         backend.audioAttempts.add(
           const _AudioAttempt(
@@ -409,6 +438,11 @@ void main() {
       final String finalPath = _cacheFilePath(tempRoot, bvid, 1);
       final File partFile = File('$finalPath.part');
       await partFile.writeAsBytes(<int>[1, 2, 3, 4, 5]);
+      await File('$finalPath.part.meta').writeAsString(
+        jsonEncode(<String, String>{
+          'url': 'https://cdn.example.com/audio/stale.m4a',
+        }),
+      );
 
       backend.audioAttempts.add(
         const _AudioAttempt(statusCode: 416, body: <int>[]),
@@ -464,6 +498,11 @@ void main() {
         final String finalPath = _cacheFilePath(tempRoot, bvid, 1);
         final File partFile = File('$finalPath.part');
         await partFile.writeAsBytes(<int>[9, 9, 9]);
+        await File('$finalPath.part.meta').writeAsString(
+          jsonEncode(<String, String>{
+            'url': 'https://cdn.example.com/audio/fail.m4a',
+          }),
+        );
 
         backend.audioAttempts.add(
           const _AudioAttempt(statusCode: 500, body: <int>[]),
@@ -500,6 +539,11 @@ void main() {
         final String finalPath = _cacheFilePath(tempRoot, bvid, 1);
         final File partFile = File('$finalPath.part');
         await partFile.writeAsBytes(<int>[9, 9, 9]);
+        await File('$finalPath.part.meta').writeAsString(
+          jsonEncode(<String, String>{
+            'url': 'https://cdn.example.com/audio/empty.m4a',
+          }),
+        );
 
         backend.audioAttempts.add(
           const _AudioAttempt(statusCode: 200, body: <int>[]),
@@ -858,6 +902,145 @@ void main() {
       expect(await File(finalPath).readAsBytes(), _defaultAudioBytes);
       expect(await File('$finalPath.part.meta').exists(), isFalse);
     });
+
+    test('deletes orphan .part without .part.meta and starts from byte zero',
+        () async {
+      const String bvid = 'BV1orphan001';
+      const String url = 'https://cdn.example.com/audio/orphan.m4a';
+      backend.wbiPlayurlPayload = _playinfoPayload(<Map<String, dynamic>>[
+        <String, dynamic>{'bandwidth': 32000, 'baseUrl': url},
+      ]);
+
+      final Directory cacheDir = _cacheDirectory(tempRoot);
+      await cacheDir.create(recursive: true);
+      final String finalPath = _cacheFilePath(tempRoot, bvid, 1);
+      await File('$finalPath.part').writeAsBytes(<int>[1, 2, 3, 4]);
+
+      final List<AudioFetchEvent> events = await fetcher
+          .fetchAudio(bvid, 1)
+          .toList();
+
+      expect(events.whereType<AudioFetchCompleted>(), hasLength(1));
+      expect(
+        _headerValue(backend.audioRequests.single, HttpHeaders.rangeHeader),
+        isEmpty,
+      );
+      expect(await File(finalPath).readAsBytes(), _defaultAudioBytes);
+    });
+
+    test('does not preserve stale ETag after HTTP 416 resets the download',
+        () async {
+      const String bvid = 'BV1etag00001';
+      const String url = 'https://cdn.example.com/audio/etag-reset.m4a';
+      backend.wbiPlayurlPayload = _playinfoPayload(<Map<String, dynamic>>[
+        <String, dynamic>{'bandwidth': 32000, 'baseUrl': url},
+      ]);
+
+      final Directory cacheDir = _cacheDirectory(tempRoot);
+      await cacheDir.create(recursive: true);
+      final String finalPath = _cacheFilePath(tempRoot, bvid, 1);
+      final File metaFile = File('$finalPath.part.meta');
+      await File('$finalPath.part').writeAsBytes(<int>[1, 2, 3, 4, 5]);
+      await metaFile.writeAsString(
+        jsonEncode(<String, String>{'url': url, 'etag': '"stale-etag"'}),
+      );
+
+      backend.audioAttempts.add(
+        const _AudioAttempt(statusCode: 416, body: <int>[]),
+      );
+      backend.audioAttempts.add(
+        const _AudioAttempt(statusCode: 200, body: _defaultAudioBytes),
+      );
+
+      Map<String, dynamic>? metaDuring200;
+      await for (final AudioFetchEvent event in fetcher.fetchAudio(bvid, 1)) {
+        if (event is AudioFetchProgress &&
+            event.receivedBytes > 0 &&
+            metaFile.existsSync()) {
+          metaDuring200 =
+              jsonDecode(metaFile.readAsStringSync()) as Map<String, dynamic>;
+        }
+      }
+
+      expect(metaDuring200, isNotNull);
+      expect(metaDuring200!.containsKey('etag'), isFalse);
+      expect(await File(finalPath).readAsBytes(), _defaultAudioBytes);
+    });
+
+    test('cancels response streams on redirects and disallowed content types',
+        () async {
+      const String bvid = 'BV1stream001';
+      const String redirUrl = 'https://cdn.example.com/audio/redir-cancel.m4a';
+      const String htmlUrl = 'https://cdn.example.com/audio/html-cancel.m4a';
+      backend.wbiPlayurlPayload = _playinfoPayload(<Map<String, dynamic>>[
+        <String, dynamic>{
+          'bandwidth': 32000,
+          'baseUrl': redirUrl,
+          'backupUrl': <String>[htmlUrl],
+        },
+      ]);
+      int canceledStreams = 0;
+      backend.customAudioResponses[redirUrl] = () {
+        final Stream<Uint8List> stream = Stream<Uint8List>.multi((
+          MultiStreamController<Uint8List> controller,
+        ) {
+          controller.onCancel = () {
+            canceledStreams++;
+          };
+        });
+        return ResponseBody(
+          stream,
+          302,
+          headers: <String, List<String>>{
+            HttpHeaders.locationHeader: <String>[
+              'https://evil.example.org/steal.m4a',
+            ],
+          },
+        );
+      };
+      backend.customAudioResponses[htmlUrl] = () {
+        final Stream<Uint8List> stream = Stream<Uint8List>.multi((
+          MultiStreamController<Uint8List> controller,
+        ) {
+          controller.onCancel = () {
+            canceledStreams++;
+          };
+        });
+        return ResponseBody(
+          stream,
+          200,
+          headers: <String, List<String>>{
+            HttpHeaders.contentTypeHeader: <String>['text/html'],
+          },
+        );
+      };
+
+      final List<AudioFetchEvent> events = await fetcher
+          .fetchAudio(bvid, 1)
+          .toList();
+
+      expect(events.last, isA<AudioFetchFailed>());
+      expect(canceledStreams, 2);
+    });
+
+    test('cancelling during SPI cookie fetch aborts without tier requests',
+        () async {
+      backend.cancelSpi = true;
+
+      final List<Object> errors = <Object>[];
+      final StreamSubscription<AudioFetchEvent> sub = fetcher
+          .fetchAudio('BV1cancel001', 1, sessData: 'sess')
+          .listen((_) {}, onError: errors.add);
+      await backend.spiStarted.future;
+      await sub.cancel();
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+
+      expect(errors, isEmpty);
+      expect(
+        backend.requests.map((RequestOptions r) => r.uri.path),
+        <String>['/x/frontend/finger/spi'],
+      );
+    });
   });
 }
 
@@ -884,6 +1067,10 @@ final class _FakeBili implements HttpClientAdapter {
       <String, DioExceptionType>{};
   final Map<String, _AudioAttempt> audioUrlResponses =
       <String, _AudioAttempt>{};
+  final Map<String, ResponseBody Function()> customAudioResponses =
+      <String, ResponseBody Function()>{};
+  final Completer<void> spiStarted = Completer<void>();
+  bool cancelSpi = false;
 
   Map<String, dynamic> spiPayload = _spiPayload();
   Map<String, dynamic> viewPayload = _viewPayload(1001);
@@ -916,6 +1103,18 @@ final class _FakeBili implements HttpClientAdapter {
 
     switch (uri.path) {
       case '/x/frontend/finger/spi':
+        if (cancelSpi) {
+          if (!spiStarted.isCompleted) {
+            spiStarted.complete();
+          }
+          if (cancelFuture != null) {
+            await cancelFuture;
+          }
+          throw DioException.requestCancelled(
+            requestOptions: options,
+            reason: 'cancelled',
+          );
+        }
         return _jsonResponse(spiPayload);
       case '/x/web-interface/view':
         return _jsonResponse(viewPayload);
@@ -935,6 +1134,10 @@ final class _FakeBili implements HttpClientAdapter {
     }
     if (uri.host.endsWith('cdn.example.com')) {
       final String url = uri.toString();
+      final ResponseBody Function()? custom = customAudioResponses[url];
+      if (custom != null) {
+        return custom();
+      }
       final DioExceptionType? errorType = audioExceptions[url];
       if (errorType != null) {
         throw DioException(requestOptions: options, type: errorType);

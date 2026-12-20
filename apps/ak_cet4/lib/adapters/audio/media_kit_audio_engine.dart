@@ -379,12 +379,19 @@ final class MediaKitAudioEngine implements AudioEnginePort {
 
   @override
   Future<void> seek(Millis position) async {
-    if (_disposed || _sourcePath == null) {
+    if (_disposed || _sourcePath == null || _isLoadingFile) {
       return;
     }
     final int clampedMs = position.value < 0 ? 0 : position.value;
     final Player player = _ensurePlayer();
-    await player.seek(Duration(milliseconds: clampedMs));
+    try {
+      await player.seek(Duration(milliseconds: clampedMs));
+    } catch (error) {
+      if (!_disposed) {
+        _lastError = error.toString();
+        _emitComputedState();
+      }
+    }
   }
 
   @override

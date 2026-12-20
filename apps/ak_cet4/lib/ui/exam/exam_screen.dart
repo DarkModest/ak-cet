@@ -71,6 +71,10 @@ class _ExamScreenState extends State<ExamScreen> {
     TextEditingController controller,
     String nextText,
   ) {
+    final TextRange composing = controller.value.composing;
+    if (composing.isValid && !composing.isCollapsed) {
+      return;
+    }
     if (controller.text == nextText) {
       return;
     }
@@ -91,7 +95,11 @@ class _ExamScreenState extends State<ExamScreen> {
     );
   }
 
-  Widget _buildErrorBanner(AkCetTokens tokens, String message) {
+  Widget _buildErrorBanner(
+    AkCetTokens tokens,
+    String message,
+    AppStrings s,
+  ) {
     return Container(
       color: tokens.statusErrorBg,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -104,6 +112,15 @@ class _ExamScreenState extends State<ExamScreen> {
               message,
               style: TextStyle(fontSize: 13, color: tokens.statusError),
             ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.close, size: 16),
+            color: tokens.statusError,
+            tooltip: s.closeTooltip,
+            visualDensity: VisualDensity.compact,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+            onPressed: widget.controller.clearError,
           ),
         ],
       ),
@@ -133,6 +150,7 @@ class _ExamScreenState extends State<ExamScreen> {
 
     _syncDraftControllers();
 
+    final AppStrings s = AppStrings.of(context);
     final ExamPhase phase = state.phase;
     if (phase is PausedVeilPhase) {
       return Scaffold(
@@ -141,7 +159,7 @@ class _ExamScreenState extends State<ExamScreen> {
           children: <Widget>[
             ExamTopBar(controller: widget.controller, state: state),
             if (widget.controller.errorMessage != null)
-              _buildErrorBanner(tokens, widget.controller.errorMessage!),
+              _buildErrorBanner(tokens, widget.controller.errorMessage!, s),
             Expanded(
               child: _PausedVeilOverlay(
                 paperTitle: paper.summary.title,
@@ -171,7 +189,7 @@ class _ExamScreenState extends State<ExamScreen> {
         children: <Widget>[
           ExamTopBar(controller: widget.controller, state: state),
           if (widget.controller.errorMessage != null)
-            _buildErrorBanner(tokens, widget.controller.errorMessage!),
+            _buildErrorBanner(tokens, widget.controller.errorMessage!, s),
           Expanded(
             child: _buildSectionBody(context, tokens, state, phase, paper),
           ),

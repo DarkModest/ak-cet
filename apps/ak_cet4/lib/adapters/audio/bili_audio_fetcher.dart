@@ -208,6 +208,17 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
     return uri;
   }
 
+  /// Whether [uri] uses HTTPS on `*.bilibili.com` with no embedded credentials.
+  static bool _isBilibiliCookieHost(Uri uri) {
+    if (uri.scheme.toLowerCase() != 'https' ||
+        uri.host.isEmpty ||
+        uri.userInfo.isNotEmpty) {
+      return false;
+    }
+    final String host = uri.host.toLowerCase();
+    return host == 'bilibili.com' || host.endsWith('.bilibili.com');
+  }
+
   /// Whether [uri] uses HTTPS on an allowed host with no embedded credentials.
   bool isAllowedAudioUri(Uri uri) {
     if (uri.scheme.toLowerCase() != 'https' ||
@@ -483,7 +494,10 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
       final Response<dynamic> spiRes = await _dio.get<dynamic>(
         'https://api.bilibili.com/x/frontend/finger/spi',
         cancelToken: cancelToken,
-        options: Options(headers: _desktopHeaders(referer: referer)),
+        options: Options(
+          followRedirects: false,
+          headers: _desktopHeaders(referer: referer),
+        ),
       );
       final Map<String, dynamic>? root = _asJsonMap(spiRes.data);
       final Map<String, dynamic>? data = _asJsonMap(root?['data']);
@@ -495,7 +509,10 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
       if (buvid4 != null) {
         parts.add('buvid4=$buvid4');
       }
-    } catch (_) {
+    } catch (error) {
+      if (error is DioException && CancelToken.isCancel(error)) {
+        rethrow;
+      }
       // Proceed without buvid cookies if SPI endpoint is unreachable.
     }
 
@@ -560,7 +577,10 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
         final Response<dynamic> wbiRes = await _dio.get<dynamic>(
           'https://api.bilibili.com/x/player/wbi/playurl?$query',
           cancelToken: cancelToken,
-          options: Options(headers: headers),
+          options: Options(
+            followRedirects: false,
+            headers: headers,
+          ),
         );
         final List<String> wbiUrls = _extractAudioUrlsFromPlayinfo(wbiRes.data);
         if (wbiUrls.isNotEmpty) {
@@ -584,7 +604,10 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
         'fourk': 1,
       },
       cancelToken: cancelToken,
-      options: Options(headers: headers),
+      options: Options(
+        followRedirects: false,
+        headers: headers,
+      ),
     );
     return _extractAudioUrlsFromPlayinfo(legacyRes.data);
   }
@@ -601,6 +624,7 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
       queryParameters: <String, dynamic>{'bvid': bvid},
       cancelToken: cancelToken,
       options: Options(
+        followRedirects: false,
         headers: _desktopHeaders(referer: referer, cookie: cookie),
       ),
     );
@@ -660,6 +684,7 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
         'https://api.bilibili.com/x/web-interface/nav',
         cancelToken: cancelToken,
         options: Options(
+          followRedirects: false,
           headers: _desktopHeaders(referer: referer, cookie: cookie),
         ),
       );
@@ -692,6 +717,7 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
       cancelToken: cancelToken,
       options: Options(
         responseType: ResponseType.plain,
+        followRedirects: false,
         headers: _desktopHeaders(referer: referer, cookie: cookie),
       ),
     );
@@ -719,6 +745,7 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
       cancelToken: cancelToken,
       options: Options(
         responseType: ResponseType.plain,
+        followRedirects: false,
         headers: <String, String>{
           'User-Agent': _mobileUserAgent,
           'Referer': mobileUrl,
@@ -779,9 +806,12 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
     required bool Function() isCancelled,
   }) async* {
     _validateAudioUri(audioUrl);
-    final _PartFingerprint? savedMeta = _readPartMeta(partMetaFile);
-    if (savedMeta != null && savedMeta.url != audioUrl) {
-      _deletePartArtifacts(partFile, partMetaFile);
+    _PartFingerprint? savedMeta = _readPartMeta(partMetaFile);
+    if (savedMeta == null || savedMeta.url != audioUrl) {
+      if (partFile.existsSync() || partMetaFile.existsSync()) {
+        _deletePartArtifacts(partFile, partMetaFile);
+      }
+      savedMeta = null;
     }
 
     int offset = partFile.existsSync() ? partFile.lengthSync() : 0;
@@ -796,7 +826,9 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
     );
 
     if (response.statusCode == 416) {
+      await _discardResponseStream(response);
       _deletePartArtifacts(partFile, partMetaFile);
+      savedMeta = null;
       offset = 0;
       response = await _openAudioStream(
         audioUrl: audioUrl,
@@ -810,6 +842,7 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
 
     final int status = response.statusCode ?? 0;
     if (status != 200 && status != 206) {
+      await _discardResponseStream(response);
       throw HttpException(
         'Unexpected HTTP status $status downloading audio',
         uri: Uri.tryParse(audioUrl),
@@ -820,6 +853,7 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
       HttpHeaders.contentTypeHeader,
     );
     if (_isDisallowedContentType(contentType)) {
+      await _discardResponseStream(response);
       throw FormatException(
         'Unexpected non-audio Content-Type "$contentType" downloading audio',
       );
@@ -832,6 +866,7 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
         response.headers.value(HttpHeaders.contentRangeHeader),
       );
       if (rangeStart != offset) {
+        await _discardResponseStream(response);
         _deletePartArtifacts(partFile, partMetaFile);
         throw StateError(
           'Content-Range start ${rangeStart ?? 'missing'} does not match '
@@ -839,6 +874,7 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
         );
       }
       if (savedMeta?.etag != null && etag != null && savedMeta!.etag != etag) {
+        await _discardResponseStream(response);
         _deletePartArtifacts(partFile, partMetaFile);
         throw StateError('ETag changed while resuming partial download');
       }
@@ -858,7 +894,11 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
       throw StateError('Empty audio response body');
     }
 
-    _writePartMeta(partMetaFile, url: audioUrl, etag: etag ?? savedMeta?.etag);
+    _writePartMeta(
+      partMetaFile,
+      url: audioUrl,
+      etag: isAppend ? (etag ?? savedMeta?.etag) : etag,
+    );
 
     int received = offset;
     final RandomAccessFile raf = partFile.openSync(
@@ -922,7 +962,8 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
   }) async {
     Uri currentUri = _validateAudioUri(audioUrl);
     for (int hop = 0; hop <= _maxAudioRedirects; hop++) {
-      final bool allowCookie = cookie.isNotEmpty && isAllowedAudioUri(currentUri);
+      final bool allowCookie =
+          cookie.isNotEmpty && _isBilibiliCookieHost(currentUri);
       final Response<ResponseBody> response = await _dio.get<ResponseBody>(
         currentUri.toString(),
         cancelToken: cancelToken,
@@ -953,6 +994,7 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
           status == 303 ||
           status == 307 ||
           status == 308) {
+        await _discardResponseStream(response);
         if (hop == _maxAudioRedirects) {
           throw StateError('Too many redirects downloading audio');
         }
@@ -972,6 +1014,21 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
       return response;
     }
     throw StateError('Too many redirects downloading audio');
+  }
+
+  static Future<void> _discardResponseStream(
+    Response<ResponseBody> response,
+  ) async {
+    final ResponseBody? body = response.data;
+    if (body == null) {
+      return;
+    }
+    try {
+      final StreamSubscription<List<int>> sub = body.stream.listen((_) {});
+      await sub.cancel();
+    } catch (_) {
+      // Best-effort cleanup so HTTP sockets are released promptly.
+    }
   }
 
   static bool _isDisallowedContentType(String? rawContentType) {
