@@ -25,6 +25,15 @@ Future<void> _loadFontIfExists(String family, String filePath) async {
   await loader.load();
 }
 
+String _wrongOption(String correct, Iterable<String> choices) {
+  for (final String option in choices) {
+    if (option != correct) {
+      return option;
+    }
+  }
+  return correct == 'A' ? 'B' : 'A';
+}
+
 Future<void> _captureBoundaryPng(
   WidgetTester tester,
   GlobalKey boundaryKey,
@@ -83,10 +92,6 @@ void main() {
       await _loadFontIfExists(
         'Microsoft YaHei',
         p.join(systemRoot, 'Fonts', 'msyh.ttc'),
-      );
-      await _loadFontIfExists(
-        'Noto Sans SC',
-        p.join(systemRoot, 'Fonts', 'Noto Sans SC (TrueType).otf'),
       );
       final String? flutterRoot = Platform.environment['FLUTTER_ROOT'];
       final String? localAppData = Platform.environment['LOCALAPPDATA'];
@@ -209,29 +214,104 @@ void main() {
     );
 
     await tester.runAsync(() => controller.setDarkMode(false));
+    final ExamPaper? paper = controller.currentPaper;
+    expect(paper, isNotNull);
+
+    controller.dispatch(const JumpToSection(SectionKind.listening));
+    int idx = 0;
+    for (final MapEntry<QuestionNum, String> entry
+        in paper!.listeningKeys.entries) {
+      final String pick = idx % 5 == 4
+          ? _wrongOption(entry.value, const <String>['A', 'B', 'C', 'D'])
+          : entry.value;
+      controller.dispatch(PickOption(num: entry.key, option: pick));
+      idx++;
+    }
+
+    controller.dispatch(const JumpToSection(SectionKind.reading));
+    final List<String> clozeChoices = paper.cloze?.wordBank
+            .map((ClozeWordItem item) => item.letter.toUpperCase())
+            .toList() ??
+        const <String>['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O'];
+    final List<String> matchChoices = paper.match?.paragraphs
+            .map((MatchParagraph item) => item.letter.toUpperCase())
+            .toList() ??
+        const <String>['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K'];
+    idx = 0;
+    for (final MapEntry<QuestionNum, String> entry
+        in paper.readingKeys.entries) {
+      final List<String> choices = entry.key.value <= 35
+          ? clozeChoices
+          : entry.key.value <= 45
+              ? matchChoices
+              : const <String>['A', 'B', 'C', 'D'];
+      final String pick = idx % 6 == 5
+          ? _wrongOption(entry.value, choices)
+          : entry.value;
+      controller.dispatch(PickOption(num: entry.key, option: pick));
+      idx++;
+    }
+
     controller.dispatch(const JumpToSection(SectionKind.writing));
     controller.dispatch(
       const UpdateDraftText(
         section: SectionKind.writing,
-        text: 'Yesterday he go to university and pay attention on this problem.',
+        text:
+            'In my view, regular practice and clear planning help college '
+            'students stay focused and make steady progress throughout the '
+            'semester. By breaking large goals into manageable daily tasks, '
+            'learners can build confidence without feeling overwhelmed.',
+      ),
+    );
+    controller.dispatch(const JumpToSection(SectionKind.translation));
+    controller.dispatch(
+      const UpdateDraftText(
+        section: SectionKind.translation,
+        text:
+            'In recent years, digital tools have made quality learning '
+            'resources far more accessible to students across the country.',
       ),
     );
     await tester.pumpAndSettle();
 
+    final List<int> sectionElapsedMinutes = <int>[28, 22, 36, 24];
     for (int i = 0; i < 4; i++) {
       if (controller.examState?.phase is GradedPhase) {
         break;
       }
+      controller.dispatch(
+        TickElapsed(Millis(sectionElapsedMinutes[i] * 60 * 1000)),
+      );
       controller.dispatch(const SubmitAttempt());
       await tester.pumpAndSettle();
     }
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+
+    const String sampleAiReply = '''
+Overall strong performance with clear structure and accurate vocabulary.
+
+```json
+{
+  "schema": "cet4-ai-grade",
+  "version": 1,
+  "writing_15": 12,
+  "writing_feedback": "Clear thesis and natural flow. Consider adding one concrete example to strengthen the argument.",
+  "translation_15": 11,
+  "translation_feedback": "Accurate meaning and smooth phrasing; tighten the closing clause for greater precision.",
+  "confidence": "high"
+}
+```
+''';
+    final AiGradeParseResult? gradeResult =
+        await tester.runAsync<AiGradeParseResult>(
+      () => controller.applyAiGrade(sampleAiReply),
     );
+    expect(gradeResult, isA<AiGradeAccepted>());
     await tester.pumpAndSettle();
 
     expect(find.byType(ResultsScreen), findsOneWidget);
-    expect(find.text('Writing 6-Category Grammar Check'), findsOneWidget);
+    expect(find.text('Score Breakdown'), findsOneWidget);
+    expect(find.text('AI Grading'), findsOneWidget);
+    expect(find.text('AI feedback'), findsWidgets);
 
     await _captureBoundaryPng(
       tester,
