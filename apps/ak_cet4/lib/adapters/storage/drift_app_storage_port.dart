@@ -27,12 +27,23 @@ final class DriftAppStoragePort implements AppStoragePort {
   }
 
   /// Returns the most recently saved readable active session in a single query.
-  Future<ActiveSessionSnapshot?> loadLatestActiveSession() async {
+  ///
+  /// When [validPaperIds] is supplied, rows whose `paperId` is absent from the
+  /// set are ignored so orphaned sessions never surface in the resume banner.
+  Future<ActiveSessionSnapshot?> loadLatestActiveSession({
+    Set<String>? validPaperIds,
+  }) async {
+    if (validPaperIds != null && validPaperIds.isEmpty) {
+      return null;
+    }
     final SimpleSelectStatement<$ActiveSessionsTable, ActiveSession> query =
         database.select(database.activeSessions)
           ..orderBy(<OrderClauseGenerator<$ActiveSessionsTable>>[
             ($ActiveSessionsTable t) => OrderingTerm.desc(t.savedAt),
           ]);
+    if (validPaperIds != null) {
+      query.where(($ActiveSessionsTable t) => t.paperId.isIn(validPaperIds));
+    }
     final List<ActiveSession> rows = await query.get();
     for (final ActiveSession row in rows) {
       final ActiveSessionSnapshot? decoded = _tryDecodeActiveSession(row);
@@ -47,7 +58,7 @@ final class DriftAppStoragePort implements AppStoragePort {
     try {
       return ActiveSessionSnapshot(
         paperId: PaperId(row.paperId),
-        mode: _decodeSessionMode(row.modeJson),
+        mode: _decodeSessionMode(row.modeJson, throwOnInvalid: true),
         currentSection: _decodeEnumOrDefault(
           row.currentSection,
           SectionKind.values,
@@ -67,8 +78,14 @@ final class DriftAppStoragePort implements AppStoragePort {
         sectionSubmitted: _decodeSectionSubmitted(row.sectionSubmittedJson),
         writingDraft: row.writingDraft,
         translationDraft: row.translationDraft,
-        listeningAnswers: _decodeQuestionAnswers(row.listeningAnswersJson),
-        readingAnswers: _decodeQuestionAnswers(row.readingAnswersJson),
+        listeningAnswers: _decodeQuestionAnswers(
+          row.listeningAnswersJson,
+          throwOnInvalid: true,
+        ),
+        readingAnswers: _decodeQuestionAnswers(
+          row.readingAnswersJson,
+          throwOnInvalid: true,
+        ),
         eliminations: _decodeEliminations(row.eliminationsJson),
         flaggedQuestions: _decodeQuestionSet(row.flaggedQuestionsJson),
         revealedQuestions: _decodeQuestionSet(row.revealedQuestionsJson),
@@ -421,7 +438,7 @@ String _encodeSessionMode(SessionMode mode) {
   }
 }
 
-SessionMode _decodeSessionMode(String raw) {
+SessionMode _decodeSessionMode(String raw, {bool throwOnInvalid = false}) {
   try {
     final Map<String, Object?> map = _decodeJsonMap(raw);
     final Object? kind = map['kind'];
@@ -439,6 +456,9 @@ SessionMode _decodeSessionMode(String raw) {
       );
     }
   } catch (_) {
+    if (throwOnInvalid) {
+      rethrow;
+    }
     // Fall back to strict mock mode on corrupt or unknown session mode payloads.
   }
   return const StrictMockMode();
@@ -529,7 +549,10 @@ String _encodeQuestionAnswers(Map<QuestionNum, String> answers) {
   });
 }
 
-Map<QuestionNum, String> _decodeQuestionAnswers(String raw) {
+Map<QuestionNum, String> _decodeQuestionAnswers(
+  String raw, {
+  bool throwOnInvalid = false,
+}) {
   try {
     final Map<String, Object?> map = _decodeJsonMap(raw);
     final Map<QuestionNum, String> result = <QuestionNum, String>{};
@@ -542,6 +565,9 @@ Map<QuestionNum, String> _decodeQuestionAnswers(String raw) {
     }
     return Map<QuestionNum, String>.unmodifiable(result);
   } catch (error, stackTrace) {
+    if (throwOnInvalid) {
+      rethrow;
+    }
     developer.log(
       'Failed to decode question answers JSON',
       name: 'DriftAppStoragePort',

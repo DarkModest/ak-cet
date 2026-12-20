@@ -903,6 +903,13 @@ final class AppStrings {
     required String schema,
   }) {
     final String at = field.isEmpty ? '' : ' ($field)';
+    if (reason == AiGradeRejection.invalidJson && field == 'schema') {
+      final String received =
+          detail.isEmpty ? (isZh ? '未知' : 'unknown') : detail;
+      return isZh
+          ? '评分契约 schema 不匹配：需要 $schema，收到的是 $received。'
+          : 'Grading-contract schema mismatch: expected $schema, got $received.';
+    }
     if (isZh) {
       return switch (reason) {
         AiGradeRejection.blockMissing =>

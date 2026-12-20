@@ -5,6 +5,7 @@ import 'package:ak_cet4/adapters/assets/flutter_paper_asset_source.dart';
 import 'package:ak_cet4/adapters/memory/in_memory_ports.dart';
 import 'package:ak_cet4/app/ak_cet4_app.dart';
 import 'package:ak_cet4/app/ak_cet4_controller.dart';
+import 'package:ak_cet4/l10n/app_strings.dart';
 import 'package:cet_core/cet_core.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -2447,15 +2448,197 @@ void main() {
         expect(controller.errorMessage, isNotNull);
       },
     );
+
+    test('AppStrings.aiGradeRejected formats schema mismatch clearly', () {
+      const AppStrings en = AppStrings.en();
+      const AppStrings zh = AppStrings.zh();
+
+      final String enMsg = en.aiGradeRejected(
+        AiGradeRejection.invalidJson,
+        'schema',
+        'cet6-ai-grade',
+        schema: 'cet4-ai-grade',
+      );
+      expect(enMsg, contains('cet4-ai-grade'));
+      expect(enMsg, contains('cet6-ai-grade'));
+      expect(enMsg, isNot(contains('not valid JSON')));
+
+      final String zhMsg = zh.aiGradeRejected(
+        AiGradeRejection.invalidJson,
+        'schema',
+        'cet4-ai-grade',
+        schema: 'cet6-ai-grade',
+      );
+      expect(zhMsg, contains('cet6-ai-grade'));
+      expect(zhMsg, contains('cet4-ai-grade'));
+      expect(zhMsg, isNot(contains('无法解析')));
+
+      final String enEmpty = en.aiGradeRejected(
+        AiGradeRejection.invalidJson,
+        'schema',
+        '',
+        schema: 'cet4-ai-grade',
+      );
+      expect(enEmpty, contains('unknown'));
+    });
+
+    testWidgets(
+      'error banner dismiss button clears error and exitToLibrary clears stale errors only',
+      (WidgetTester tester) async {
+        final _FailingUserKeyStorage storage = _FailingUserKeyStorage();
+        final AkCetController controller = AkCetController(
+          FlutterPaperAssetSource(bundle: _buildAssetBundle()),
+          storage,
+          InMemoryBiliAudioFetcherPort(),
+          InMemoryAudioEnginePort(),
+          InMemoryExportPort(),
+          enableTicker: false,
+        );
+        addTearDown(controller.dispose);
+        await controller.initialize();
+        final PaperSummary summary = _findSummary(
+          controller,
+          'modern_2024_06_1',
+        );
+
+        await tester.pumpWidget(AkCetApp(controller: controller));
+        await tester.pumpAndSettle();
+
+        await controller.startExam(summary, const StrictMockMode());
+        await tester.pumpAndSettle();
+        await controller.saveUserKey(const QuestionNum(27), 'C');
+        await tester.pumpAndSettle();
+        expect(controller.errorMessage, isNotNull);
+        expect(find.byTooltip('Close'), findsOneWidget);
+
+        await tester.tap(find.byTooltip('Close'));
+        await tester.pumpAndSettle();
+        expect(controller.errorMessage, isNull);
+        expect(find.byTooltip('Close'), findsNothing);
+
+        // Stale error clears when exiting cleanly to library.
+        await controller.saveUserKey(const QuestionNum(27), 'C');
+        await tester.pumpAndSettle();
+        expect(controller.errorMessage, isNotNull);
+        await controller.exitToLibrary();
+        await tester.pumpAndSettle();
+        expect(controller.errorMessage, isNull);
+
+        // A new persistence failure raised inside exitToLibrary is preserved.
+        await controller.startExam(summary, const StrictMockMode());
+        await tester.pumpAndSettle();
+        storage.failSaveActiveSession = true;
+        await controller.exitToLibrary();
+        await tester.pumpAndSettle();
+        expect(controller.errorMessage, contains('session write failed'));
+        expect(find.byTooltip('Close'), findsOneWidget);
+
+        await tester.tap(find.byTooltip('Close'));
+        await tester.pumpAndSettle();
+        expect(controller.errorMessage, isNull);
+      },
+    );
+
+    testWidgets(
+      'results key editor enforces section letter regex and reverts unfocused rolled-back input',
+      (WidgetTester tester) async {
+        final _FailingUserKeyStorage storage = _FailingUserKeyStorage();
+        final AkCetController controller = AkCetController(
+          FlutterPaperAssetSource(bundle: _buildAssetBundle()),
+          storage,
+          InMemoryBiliAudioFetcherPort(),
+          InMemoryAudioEnginePort(),
+          InMemoryExportPort(),
+          enableTicker: false,
+        );
+        addTearDown(controller.dispose);
+        await controller.initialize();
+        final PaperSummary summary = _findSummary(
+          controller,
+          'modern_2024_06_1',
+        );
+
+        await tester.pumpWidget(AkCetApp(controller: controller));
+        await tester.pumpAndSettle();
+
+        await controller.startExam(summary, const StrictMockMode());
+        for (int i = 0; i < 4; i++) {
+          controller.dispatch(const SubmitAttempt());
+        }
+        await tester.pumpAndSettle();
+
+        // modern_2024_06_1 cloze bank has A-D, so Q27 rejects Z and accepts C.
+        final Finder keyField = find.byKey(const Key('userKeyField-27'));
+        await _reveal(tester, keyField);
+        await tester.enterText(keyField, 'Z');
+        await tester.pumpAndSettle();
+        final TextField fieldAfterZ = tester.widget<TextField>(keyField);
+        expect(fieldAfterZ.controller!.text, isEmpty);
+
+        // Enter C (allowed), let storage fail while focused, then unfocus to verify revert.
+        await tester.enterText(keyField, 'C');
+        await tester.pumpAndSettle();
+        expect(controller.activeUserKeys.containsKey(const QuestionNum(27)), isFalse);
+        expect(find.byTooltip('Close'), findsOneWidget);
+        await tester.tap(find.byTooltip('Close'));
+        await tester.pumpAndSettle();
+        expect(controller.errorMessage, isNull);
+        FocusManager.instance.primaryFocus?.unfocus();
+        await tester.pumpAndSettle();
+        final TextField fieldAfterBlur = tester.widget<TextField>(keyField);
+        expect(fieldAfterBlur.controller!.text, isEmpty);
+      },
+    );
+
+    testWidgets(
+      'ExamScreen preserves active IME composing range during draft sync',
+      (WidgetTester tester) async {
+        final _FlowHarness harness = await _initializeHarness(tester);
+        final AkCetController controller = harness.controller;
+        final PaperSummary summary = _findSummary(
+          controller,
+          'modern_2024_06_1',
+        );
+
+        await controller.startExam(summary, const StrictMockMode());
+        await tester.pumpAndSettle();
+
+        final Finder editorFinder = find.byType(TextField).first;
+        final TextField editor = tester.widget<TextField>(editorFinder);
+        const TextEditingValue composingVal = TextEditingValue(
+          text: 'nihao',
+          selection: TextSelection.collapsed(offset: 5),
+          composing: TextRange(start: 0, end: 5),
+        );
+        editor.controller!.value = composingVal;
+        controller.dispatch(
+          const UpdateDraftText(section: SectionKind.writing, text: 'other'),
+        );
+        await tester.pump();
+
+        expect(editor.controller!.value.composing, const TextRange(start: 0, end: 5));
+        expect(editor.controller!.text, 'nihao');
+      },
+    );
   });
 }
 
 final class _FailingUserKeyStorage extends InMemoryAppStoragePort {
+  bool failSaveActiveSession = false;
+
   @override
   Future<void> saveUserKeys(
     PaperId paperId,
     Map<QuestionNum, String> keys,
   ) async {
     throw StateError('disk full');
+  }
+
+  @override
+  Future<void> saveActiveSession(ActiveSessionSnapshot snapshot) async {
+    if (failSaveActiveSession) {
+      throw StateError('session write failed');
+    }
+    return super.saveActiveSession(snapshot);
   }
 }

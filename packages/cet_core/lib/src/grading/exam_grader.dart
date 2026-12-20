@@ -143,10 +143,12 @@ abstract final class ExamGrader {
     }
     final Map<String, String> wordToLetter = <String, String>{};
     for (final ClozeWordItem item in cloze.wordBank) {
-      wordToLetter.putIfAbsent(
-        item.word.trim().toUpperCase(),
-        () => item.letter.trim().toUpperCase(),
-      );
+      final String normalizedWord = item.word.trim().toUpperCase();
+      final String normalizedLetter = item.letter.trim().toUpperCase();
+      if (normalizedWord.isEmpty || normalizedLetter.isEmpty) {
+        continue;
+      }
+      wordToLetter.putIfAbsent(normalizedWord, () => normalizedLetter);
     }
     return wordToLetter;
   }

@@ -260,7 +260,9 @@ abstract final class ExamReducer {
     SessionMode mode,
   ) {
     final Set<ReadingSubType>? allowed =
-        mode is PracticeMode ? mode.readingSubTypes : null;
+        mode is PracticeMode && mode.readingSubTypes.isNotEmpty
+            ? mode.readingSubTypes
+            : null;
 
     for (final ReadingSubType subType in _canonicalReadingSubTypes) {
       if (allowed != null && !allowed.contains(subType)) {

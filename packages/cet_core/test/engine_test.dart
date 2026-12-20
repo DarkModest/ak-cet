@@ -155,6 +155,35 @@ void main() {
       expect(running.section, SectionKind.reading);
       expect(running.activeQuestion, const QuestionNum(36));
     });
+
+    test('PracticeMode with empty readingSubTypes selects first present subtype',
+        () {
+      final ExamPaper base = _buildTestPaper();
+      final ExamPaper noClozePaper = ExamPaper(
+        summary: base.summary,
+        writingPrompt: base.writingPrompt,
+        listeningSections: base.listeningSections,
+        match: base.match,
+        careful: base.careful,
+        translationZh: base.translationZh,
+        listeningKeys: base.listeningKeys,
+        readingKeys: base.readingKeys,
+        references: base.references,
+      );
+      final ExamState state = ExamReducer.initialState(
+        paper: noClozePaper,
+        mode: const PracticeMode(
+          sections: <SectionKind>{SectionKind.reading},
+          readingSubTypes: <ReadingSubType>{},
+        ),
+      );
+      expect(state.activeReadingSubType, ReadingSubType.match);
+      expect(state.selectedMatchQuestion, const QuestionNum(36));
+      expect(
+        (state.phase as RunningPhase).activeQuestion,
+        const QuestionNum(36),
+      );
+    });
   });
 
   group('PausedVeilPhase and terminal guards', () {

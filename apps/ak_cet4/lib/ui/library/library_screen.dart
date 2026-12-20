@@ -106,7 +106,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
               children: <Widget>[
                 _buildHeader(context, tokens, controller, s),
                 if (controller.errorMessage != null)
-                  _buildErrorBanner(tokens, controller.errorMessage!),
+                  _buildErrorBanner(
+                    tokens,
+                    controller,
+                    controller.errorMessage!,
+                    s,
+                  ),
                 if (controller.pendingResume != null)
                   _buildResumeBanner(
                     context,
@@ -528,7 +533,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
     );
   }
 
-  Widget _buildErrorBanner(AkCetTokens tokens, String message) {
+  Widget _buildErrorBanner(
+    AkCetTokens tokens,
+    AkCetController controller,
+    String message,
+    AppStrings s,
+  ) {
     return Container(
       color: tokens.statusErrorBg,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -541,6 +551,15 @@ class _LibraryScreenState extends State<LibraryScreen> {
               message,
               style: TextStyle(fontSize: 13, color: tokens.statusError),
             ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.close, size: 16),
+            color: tokens.statusError,
+            tooltip: s.closeTooltip,
+            visualDensity: VisualDensity.compact,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+            onPressed: controller.clearError,
           ),
         ],
       ),
