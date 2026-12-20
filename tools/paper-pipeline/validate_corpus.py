@@ -27,6 +27,7 @@ from level_profiles import (  # noqa: E402  (same-directory module)
 
 
 DEFAULT_PAPERS_DIR = Path(__file__).resolve().parents[2] / "papers"
+IGNORED_DIRS = frozenset({"raw", "_work"})
 REQUIRED_META_FIELDS = (
     "id",
     "title",
@@ -414,6 +415,11 @@ def read_normalized_bytes(path: Path) -> bytes:
     return path.read_bytes().replace(b"\r\n", b"\n")
 
 
+def _is_ignored_path(path: Path, root: Path) -> bool:
+    """Return True if path resides inside a gitignored scratch directory."""
+    return any(part in IGNORED_DIRS for part in path.relative_to(root).parts[:-1])
+
+
 def compute_zip_bytes(
     papers_dir: Path,
     *,
@@ -436,6 +442,8 @@ def compute_zip_bytes(
             if idx_file.exists():
                 zf.writestr("papers_index.json", read_normalized_bytes(idx_file))
         for p in sorted(papers_dir.rglob("*.txt")):
+            if _is_ignored_path(p, papers_dir):
+                continue
             rel = p.relative_to(papers_dir).as_posix()
             if level and not rel.startswith(f"{level}/"):
                 continue
@@ -567,6 +575,12 @@ def run_validation(args: argparse.Namespace) -> int:
     if not index_data:
         index_errors.append("papers_index.json has no entries")
 
+    # An explicit level lets a mixed-directory index be validated one level at a
+    # time; a flat fixture with no level directories is validated whole.
+    multi_level = any(
+        str(e.get("path", "")).startswith(("cet4/", "cet6/")) for e in index_data
+    )
+
     by_id: dict[str, dict[str, object]] = {}
     indexed_paths: set[str] = set()
     for entry in index_data:
@@ -580,20 +594,26 @@ def run_validation(args: argparse.Namespace) -> int:
         by_id[pid] = entry
         if entry.get("format") != "modern":
             index_errors.append(f"Index contains non-modern entry: {pid}")
-        entry_level = (
-            level
-            if level in EXAM_PROFILES
-            else str(entry.get("level") or "cet4").strip().lower()
+        rel_path = str(entry.get("path", "")).strip()
+        in_scope = not (
+            level in EXAM_PROFILES
+            and multi_level
+            and not rel_path.startswith(f"{level}/")
         )
-        entry_profile = profile_for(entry_level)
-        if str(entry.get("session", "")) < entry_profile.session_min:
-            index_errors.append(
-                f"Index contains pre-{entry_profile.session_min} session: {pid}"
+        if in_scope:
+            entry_level = (
+                level
+                if level in EXAM_PROFILES
+                else str(entry.get("level") or "cet4").strip().lower()
             )
+            entry_profile = profile_for(entry_level)
+            if str(entry.get("session", "")) < entry_profile.session_min:
+                index_errors.append(
+                    f"Index contains pre-{entry_profile.session_min} session: {pid}"
+                )
         for field in ("title", "session", "set", "listening_mode"):
             if entry.get(field) in (None, ""):
                 index_errors.append(f"Index entry {pid} missing required field: {field}")
-        rel_path = str(entry.get("path", "")).strip()
         if not rel_path:
             index_errors.append(f"Index entry {pid} missing required field: path")
             continue
@@ -610,12 +630,6 @@ def run_validation(args: argparse.Namespace) -> int:
             sections_by_id[pid] = parse_sections(
                 txt_path.read_text(encoding="utf-8")
             )
-
-    # An explicit level lets a mixed-directory index be validated one level at a
-    # time; a flat fixture with no level directories is validated whole.
-    multi_level = any(
-        str(e.get("path", "")).startswith(("cet4/", "cet6/")) for e in index_data
-    )
 
     results: list[ValidationResult] = []
     for entry in index_data:
@@ -653,6 +667,8 @@ def run_validation(args: argparse.Namespace) -> int:
         results.append(res)
 
     for txt_path in sorted(papers_dir.rglob("*.txt")):
+        if _is_ignored_path(txt_path, papers_dir):
+            continue
         rel = txt_path.relative_to(papers_dir).as_posix()
         if level in EXAM_PROFILES and multi_level and not rel.startswith(f"{level}/"):
             continue
@@ -681,13 +697,20 @@ def run_validation(args: argparse.Namespace) -> int:
         index_errors.append(f"Compressed size {zip_bytes} >= {zip_limit} bytes")
 
     report = render_report(results, zip_bytes, index_errors, zip_limit)
-    atomic_write_text(papers_dir / "proofread_report.md", report)
+    check_only = bool(getattr(args, "check", False))
+    if not check_only:
+        atomic_write_text(papers_dir / "proofread_report.md", report)
 
     total_errors = len(index_errors) + sum(len(r.errors) for r in results)
     passed = sum(1 for r in results if not r.errors)
+    report_note = (
+        f"Report: {papers_dir / 'proofread_report.md'}"
+        if not check_only
+        else "Report write skipped (--check)"
+    )
     print(
         f"Validated {len(results)} papers: {passed} passed, {len(results) - passed} with errors, "
-        f"zip={zip_bytes:,} bytes. Report: {papers_dir / 'proofread_report.md'}"
+        f"zip={zip_bytes:,} bytes. {report_note}"
     )
     if args.strict and total_errors > 0:
         return 1
@@ -708,6 +731,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         ),
     )
     p.add_argument("--strict", action="store_true")
+    p.add_argument(
+        "--check",
+        action="store_true",
+        help="Validate in read-only mode without writing proofread_report.md.",
+    )
     return p.parse_args(argv)
 
 

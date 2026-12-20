@@ -8,7 +8,7 @@ levels with one parser.
 Design notes
 ------------
 * The CET-6 papers are read from the clean ``真题Word`` sources (downloaded into
-  ``papers_cet6/raw/<session>/<id>_src.docx``).  Legacy ``.doc`` files are first
+  ``papers/cet6/raw/<session>/<id>_src.docx``).  Legacy ``.doc`` files are first
   converted to ``.docx`` with LibreOffice.
 * Parsing/render reuse ``build_corpus`` verbatim, except that the Listening
   section ranges are patched to the CET-6 layout:
@@ -26,7 +26,7 @@ Design notes
 
 CLI::
 
-    python cet6_build.py --raw ../papers_cet6/raw --out ../papers_cet6
+    python cet6_build.py --raw ../../papers/cet6/raw --out ../../papers/cet6
 """
 
 from __future__ import annotations
@@ -93,11 +93,9 @@ def doc_to_docx(doc_path: Path, workdir: Path) -> Path:
     ]
     subprocess.run(cmd, check=True, capture_output=True, timeout=180, env=env)
     if not expected.exists():
-        # LibreOffice may mangle the stem; fall back to any produced docx.
-        produced = sorted(out_dir.glob("*.docx"))
-        if produced:
-            return produced[-1]
-        raise RuntimeError(f"LibreOffice failed to convert {doc_path}")
+        raise RuntimeError(
+            f"LibreOffice did not produce expected output {expected} for {doc_path}"
+        )
     return expected
 
 
@@ -136,12 +134,6 @@ def ocr_pdf_lines(pdf_path: Path, workdir: Path, dpi: int = 300, lang: str = "en
             pix = page.get_pixmap(dpi=dpi)
             img = cache_dir / f"{pdf_path.stem}.p{pi}.png"
             pix.save(str(img))
-            if False and pdf_path.stem.startswith("2025_06_"):
-                # 2025.06 scans have a heavy grey background pattern that breaks
-                # raw Tesseract; binarize first.
-                from PIL import Image
-                im = Image.open(img).convert("L").point(lambda x: 0 if x < 140 else 255)
-                im.save(img)
             try:
                 res = subprocess.run(
                     [_tesseract_bin(), str(img), "stdout", "-l", lang],
@@ -152,7 +144,7 @@ def ocr_pdf_lines(pdf_path: Path, workdir: Path, dpi: int = 300, lang: str = "en
                 img.unlink(missing_ok=True)
             chunks.append(txt)
         text = "\n".join(chunks)
-        cache.write_text(text, encoding="utf-8")
+        bc.atomic_write_text(cache, text)
     lines: list[str] = []
     for ln in text.splitlines():
         s = ln.strip()
@@ -691,6 +683,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default=str(repo / "papers" / "cet6"))
     ap.add_argument("--sessions", nargs="*", default=None)
     ap.add_argument("--answers-json", default=None)
+    ap.add_argument(
+        "--allow-missing-answers",
+        action="store_true",
+        help="Allow rebuilding even when --answers-json lacks answer_pdfs entries.",
+    )
     ap.add_argument("--force-ocr", nargs="*", default=None)
     args = ap.parse_args(argv)
 
@@ -699,8 +696,28 @@ def main(argv: list[str] | None = None) -> int:
     if args.force_ocr:
         FORCE_OCR_SESSIONS.update(args.force_ocr)
     answer_index = {}
-    if args.answers_json and Path(args.answers_json).exists():
-        answer_index = json.loads(Path(args.answers_json).read_text(encoding="utf-8"))
+    if args.answers_json:
+        answers_path = Path(args.answers_json)
+        if not answers_path.exists():
+            print(f"ERROR: --answers-json not found: {answers_path}", file=sys.stderr)
+            return 1
+        answer_index = json.loads(answers_path.read_text(encoding="utf-8"))
+        has_answer_pdfs = isinstance(answer_index, dict) and any(
+            isinstance(v, dict) and v.get("answer_pdfs")
+            for v in answer_index.values()
+        )
+        if not has_answer_pdfs:
+            msg = (
+                f"--answers-json ({answers_path}) contains no 'answer_pdfs' entries; "
+                "rebuilding would wipe existing KEYS:* sections from output .txt files"
+            )
+            if not args.allow_missing_answers:
+                print(
+                    f"ERROR: {msg}. Pass --allow-missing-answers to override.",
+                    file=sys.stderr,
+                )
+                return 1
+            print(f"WARNING: {msg}.", file=sys.stderr)
     workdir = repo / ".cache" / "cet6_build"
     workdir.mkdir(parents=True, exist_ok=True)
     built = build_all(raw_dir, out_dir, workdir, args.sessions, answer_index)

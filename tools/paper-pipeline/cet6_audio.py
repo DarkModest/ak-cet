@@ -15,7 +15,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
+import tempfile
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -26,6 +28,39 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 REFERER = "https://www.bilibili.com/"
 REPO = Path(__file__).resolve().parents[2]
+
+
+def session_from_id(paper_id: str) -> str:
+    """Derive ``YYYY.MM`` session folder from a prefixed or bare paper id."""
+    stem = paper_id
+    for prefix in ("cet6_", "cet4_"):
+        if stem.startswith(prefix):
+            stem = stem[len(prefix):]
+            break
+    base = stem.rsplit("_", 1)[0]
+    if len(base) >= 7 and base[4] == "_":
+        return f"{base[:4]}.{base[5:7]}"
+    raise ValueError(f"cannot derive session from paper id: {paper_id!r}")
+
+
+def _manifest_path_str(dest: Path) -> str:
+    try:
+        return dest.resolve().relative_to(REPO.resolve()).as_posix()
+    except ValueError:
+        return dest.as_posix()
+
+
+def _atomic_write_text(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+        os.replace(tmp_name, path)
+    except Exception:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+        raise
 
 
 def _api(url: str) -> dict:
@@ -100,19 +135,29 @@ def download(urls: list[str], dest: Path) -> str:
 
 def convert(tmp_m4s: Path, out_mp3: Path) -> None:
     out_mp3.parent.mkdir(parents=True, exist_ok=True)
-    cmd = [
-        "ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp_m4s),
-        "-vn", "-c:a", "libmp3lame", "-q:a", "4", str(out_mp3),
-    ]
-    subprocess.run(cmd, check=True, capture_output=True, text=True)
+    fd, tmp_name = tempfile.mkstemp(
+        prefix=f".{out_mp3.stem}.", suffix=".tmp.mp3", dir=str(out_mp3.parent)
+    )
+    os.close(fd)
+    tmp_mp3 = Path(tmp_name)
+    try:
+        cmd = [
+            "ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp_m4s),
+            "-vn", "-c:a", "libmp3lame", "-q:a", "4", str(tmp_mp3),
+        ]
+        subprocess.run(cmd, check=True, capture_output=True, text=True)
+        os.replace(tmp_mp3, out_mp3)
+    except Exception:
+        tmp_mp3.unlink(missing_ok=True)
+        raise
     tmp_m4s.unlink(missing_ok=True)
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=7)
-    ap.add_argument("--index", default=str(REPO / "papers_cet6" / "_audio_index.json"))
-    ap.add_argument("--out", default=str(REPO / "papers_cet6" / "audio"))
+    ap.add_argument("--index", default=str(REPO / "papers" / "cet6" / "_audio_index.json"))
+    ap.add_argument("--out", default=str(REPO / "papers" / "cet6" / "audio"))
     ap.add_argument("--only", nargs="*", default=None, help="subset of pids to (re)download")
     ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args(argv)
@@ -160,17 +205,23 @@ def main(argv: list[str] | None = None) -> int:
     def work(job: dict) -> None:
         nonlocal done
         bvid, page, primary = job["bvid"], int(job["page"]), job["primary"]
-        session = primary.rsplit("_", 1)[0]
-        session = f"{session[:4]}.{session[5:7]}"
+        session = session_from_id(primary)
         dest = out_root / session / f"{primary}.mp3"
+        expected = job.get("dur") or 0
         entry = {
             "primary": primary, "pids": job["pids"], "bvid": bvid, "page": page,
-            "path": dest.relative_to(REPO).as_posix(), "duration_s": 0.0, "size": 0,
+            "path": _manifest_path_str(dest), "duration_s": 0.0, "size": 0,
             "source_host": "", "status": "failed", "error": "",
         }
         if dest.exists() and dest.stat().st_size > 20000:
             d = ffprobe_duration(dest)
             entry.update(duration_s=round(d, 1), size=dest.stat().st_size, status="ok")
+            if d <= 0:
+                entry["status"] = "failed"
+                entry["error"] = "ffprobe returned 0s"
+            elif expected and abs(d - expected) > 20:
+                entry["status"] = "duration_mismatch"
+                entry["error"] = f"expected {expected}s got {d:.0f}s"
         else:
             try:
                 cid = views_for(bvid)[page]["cid"]
@@ -181,8 +232,10 @@ def main(argv: list[str] | None = None) -> int:
                 d = ffprobe_duration(dest)
                 entry.update(duration_s=round(d, 1), size=dest.stat().st_size,
                              source_host=host, status="ok")
-                expected = job.get("dur") or 0
-                if expected and abs(d - expected) > 20:
+                if d <= 0:
+                    entry["status"] = "failed"
+                    entry["error"] = "ffprobe returned 0s"
+                elif expected and abs(d - expected) > 20:
                     entry["status"] = "duration_mismatch"
                     entry["error"] = f"expected {expected}s got {d:.0f}s"
             except Exception as exc:  # noqa: BLE001
@@ -192,8 +245,10 @@ def main(argv: list[str] | None = None) -> int:
             done += 1
             print(f"[{done}/{len(jobs)}] {primary} {entry['status']} "
                   f"{entry['duration_s']}s {entry['size']}B {entry['error']}", flush=True)
-            manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1),
-                                     encoding="utf-8")
+            _atomic_write_text(
+                manifest_path,
+                json.dumps(manifest, ensure_ascii=False, indent=1),
+            )
 
     t0 = time.time()
     with ThreadPoolExecutor(max_workers=args.workers) as pool:

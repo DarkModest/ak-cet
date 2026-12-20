@@ -60,10 +60,6 @@ class ComputeZipBytesTests(unittest.TestCase):
         self.assertEqual(with_index, lf_only)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 def _paper_text(
     paper_id: str,
     *,
@@ -663,3 +659,92 @@ class LevelProfileGateTests(unittest.TestCase):
         self.assertGreaterEqual(CET6_PROFILE.max_zip_bytes, 1.5 * 1024 * 1024 - 1)
         self.assertEqual(CET6_PROFILE.session_min, "2015.06")
         self.assertEqual(CET4_PROFILE.session_min, "2016.06")
+
+
+class CheckModeAndIgnoredDirsTests(unittest.TestCase):
+    def _write_minimal_corpus(self, root: Path) -> dict[str, object]:
+        entry = _entry("2026_06_1", "2026_06/2026_06_1.txt")
+        path = root / str(entry["path"])
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(_paper_text("2026_06_1"), encoding="utf-8")
+        (root / "papers_index.json").write_text(json.dumps([entry]), encoding="utf-8")
+        return entry
+
+    def test_check_flag_does_not_create_report(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._write_minimal_corpus(root)
+            rc = validate_corpus.run_validation(
+                argparse.Namespace(papers_dir=str(root), strict=True, check=True)
+            )
+            self.assertEqual(rc, 0)
+            self.assertFalse((root / "proofread_report.md").exists())
+
+    def test_check_flag_does_not_overwrite_existing_report(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._write_minimal_corpus(root)
+            report_path = root / "proofread_report.md"
+            report_path.write_text("KEEP ME\n", encoding="utf-8")
+            rc = validate_corpus.run_validation(
+                argparse.Namespace(papers_dir=str(root), strict=True, check=True)
+            )
+            self.assertEqual(rc, 0)
+            self.assertEqual(report_path.read_text(encoding="utf-8"), "KEEP ME\n")
+
+    def test_parse_args_accepts_check(self) -> None:
+        args = validate_corpus.parse_args(["--level", "cet4", "--strict", "--check"])
+        self.assertTrue(args.check)
+        self.assertTrue(args.strict)
+        self.assertEqual(args.level, "cet4")
+
+    def test_skips_raw_and_work_dirs_in_validation_and_zip(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._write_minimal_corpus(root)
+            base_zip = validate_corpus.compute_zip_bytes(root)
+            for ignored in ("raw/sub/scratch.txt", "_work/tmp.txt", "cet6/raw/x.txt", "cet6/_work/y.txt"):
+                p = root / ignored
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text("ignored scratch content " * 50, encoding="utf-8")
+            self.assertEqual(validate_corpus.compute_zip_bytes(root), base_zip)
+            rc = validate_corpus.run_validation(
+                argparse.Namespace(papers_dir=str(root), strict=True, check=True)
+            )
+            self.assertEqual(rc, 0)
+
+    def test_cet4_multilevel_index_skips_cet6_2015_session_window(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cet4_entry = _entry("2026_06_1", "cet4/2026_06/2026_06_1.txt")
+            cet4_path = root / str(cet4_entry["path"])
+            cet4_path.parent.mkdir(parents=True, exist_ok=True)
+            cet4_path.write_text(_paper_text("2026_06_1"), encoding="utf-8")
+
+            cet6_entry = _cet6_entry(
+                paper_id="cet6_2015_06_1",
+                path="cet6/2015_06/cet6_2015_06_1.txt",
+            )
+            cet6_entry["session"] = "2015.06"
+            cet6_path = root / str(cet6_entry["path"])
+            cet6_path.parent.mkdir(parents=True, exist_ok=True)
+            cet6_path.write_text(
+                _cet6_paper(paper_id="cet6_2015_06_1").replace(
+                    "session: 2025.12", "session: 2015.06", 1
+                ),
+                encoding="utf-8",
+            )
+            (root / "papers_index.json").write_text(
+                json.dumps([cet4_entry, cet6_entry]), encoding="utf-8"
+            )
+            rc = validate_corpus.run_validation(
+                argparse.Namespace(
+                    papers_dir=str(root), level="cet4", strict=True, check=True
+                )
+            )
+            self.assertEqual(rc, 0)
+            self.assertFalse((root / "proofread_report.md").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

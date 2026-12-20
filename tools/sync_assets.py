@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 from pathlib import Path
+import re
 import shutil
 import sys
 
@@ -17,15 +18,20 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = REPO_ROOT / "papers"
 DST_DIR = REPO_ROOT / "apps" / "ak_cet4" / "assets" / "papers"
 PUBSPEC_PATH = REPO_ROOT / "apps" / "ak_cet4" / "pubspec.yaml"
+IGNORED_DIRS = frozenset({"raw", "_work"})
 
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _is_ignored(path: Path) -> bool:
+    return any(part in IGNORED_DIRS for part in path.relative_to(SRC_DIR).parts[:-1])
+
+
 def collect_sources() -> list[Path]:
     files = [SRC_DIR / "papers_index.json"]
-    files.extend(sorted(SRC_DIR.rglob("*.txt")))
+    files.extend(p for p in sorted(SRC_DIR.rglob("*.txt")) if not _is_ignored(p))
     return [p for p in files if p.is_file()]
 
 
@@ -33,22 +39,93 @@ def _level_session_dirs() -> list[Path]:
     """Session directories under ``papers/<level>/``."""
     sessions: list[Path] = []
     for level_dir in sorted(SRC_DIR.iterdir()):
-        if not level_dir.is_dir():
+        if not level_dir.is_dir() or level_dir.name in IGNORED_DIRS:
             continue
         for session_dir in sorted(level_dir.iterdir()):
-            # Only session directories hold papers; skip audio/, _meta/, etc.
+            if session_dir.name in IGNORED_DIRS:
+                continue
+            # Only session directories hold papers; skip audio/, _meta/, raw/, _work/, etc.
             if session_dir.is_dir() and any(session_dir.glob("*.txt")):
                 sessions.append(session_dir)
     return sessions
 
 
+def _strip_yaml_comment(value: str) -> str:
+    """Strip an unquoted trailing YAML comment from a scalar value."""
+    in_quote: str | None = None
+    for i, ch in enumerate(value):
+        if in_quote:
+            if ch == in_quote:
+                in_quote = None
+        elif ch in ("'", '"'):
+            in_quote = ch
+        elif ch == "#" and (i == 0 or value[i - 1].isspace()):
+            return value[:i].strip()
+    return value.strip()
+
+
+def parse_flutter_assets(pubspec_text: str) -> set[str]:
+    """Extract declared entries from ``flutter.assets`` in a pubspec.yaml."""
+    assets: set[str] = set()
+    in_flutter = False
+    flutter_key_indent: int | None = None
+    in_assets = False
+    assets_item_indent: int | None = None
+
+    for raw in pubspec_text.splitlines():
+        stripped = raw.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        indent = len(raw) - len(raw.lstrip(" "))
+
+        if indent == 0:
+            in_flutter = bool(re.match(r"^flutter\s*:", stripped))
+            flutter_key_indent = None
+            in_assets = False
+            assets_item_indent = None
+            continue
+
+        if not in_flutter:
+            continue
+
+        if flutter_key_indent is None:
+            flutter_key_indent = indent
+
+        if indent == flutter_key_indent:
+            in_assets = bool(re.match(r"^assets\s*:", stripped))
+            assets_item_indent = None
+            continue
+
+        if not in_assets:
+            continue
+
+        if indent < flutter_key_indent:
+            in_assets = False
+            assets_item_indent = None
+            continue
+
+        if assets_item_indent is None:
+            assets_item_indent = indent
+
+        if indent >= assets_item_indent:
+            m = re.match(r"^-\s+(.+)$", stripped)
+            if m:
+                item = _strip_yaml_comment(m.group(1))
+                if len(item) >= 2 and item[0] == item[-1] and item[0] in ("'", '"'):
+                    item = item[1:-1]
+                if item:
+                    assets.add(item)
+
+    return assets
+
+
 def _missing_asset_dirs() -> list[str]:
     """Level/session directories whose Flutter asset entry is absent."""
-    pubspec = PUBSPEC_PATH.read_text(encoding="utf-8")
+    declared = parse_flutter_assets(PUBSPEC_PATH.read_text(encoding="utf-8"))
     missing: list[str] = []
     for session_dir in _level_session_dirs():
         entry = f"assets/papers/{session_dir.parent.name}/{session_dir.name}/"
-        if entry not in pubspec:
+        if entry not in declared:
             missing.append(entry)
     return missing
 
@@ -56,7 +133,7 @@ def _missing_asset_dirs() -> list[str]:
 def _source_error() -> str | None:
     if not (SRC_DIR / "papers_index.json").is_file():
         return f"missing source index: {SRC_DIR / 'papers_index.json'}"
-    if not any(SRC_DIR.rglob("*.txt")):
+    if not any(p for p in SRC_DIR.rglob("*.txt") if not _is_ignored(p)):
         return f"no paper text files under {SRC_DIR}"
     return None
 
@@ -84,16 +161,28 @@ def main(argv: list[str] | None = None) -> int:
         print(f"SYNC OK: {len(expected)} files")
         return 0
     staging = DST_DIR.parent / f".{DST_DIR.name}_staging"
+    backup = DST_DIR.parent / f".{DST_DIR.name}_backup"
     if staging.exists():
         shutil.rmtree(staging)
+    if backup.exists():
+        shutil.rmtree(backup)
     try:
         for rel, src in expected.items():
             dst = staging / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dst)
+        moved_old = False
         if DST_DIR.exists():
-            shutil.rmtree(DST_DIR)
-        staging.rename(DST_DIR)
+            DST_DIR.rename(backup)
+            moved_old = True
+        try:
+            staging.rename(DST_DIR)
+        except Exception:
+            if moved_old and backup.exists() and not DST_DIR.exists():
+                backup.rename(DST_DIR)
+            raise
+        if backup.exists():
+            shutil.rmtree(backup)
     finally:
         if staging.exists():
             shutil.rmtree(staging)
