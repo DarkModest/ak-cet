@@ -187,7 +187,7 @@ abstract final class AkCetMotion {
 
 abstract final class AkCetTheme {
   static const String uiFontFamily = 'PlusJakartaSans';
-  static const String passageFontFamily = 'Newsreader';
+  static const String passageFontFamily = uiFontFamily;
   static const List<String> cjkFontFallback = <String>[
     'Microsoft YaHei',
     'PingFang SC',
@@ -281,11 +281,38 @@ abstract final class AkCetTheme {
       ),
     );
 
+    final ThemeData baseTheme = ThemeData(
+      useMaterial3: true,
+      brightness: brightness,
+      fontFamily: uiFontFamily,
+      fontFamilyFallback: cjkFontFallback,
+      colorScheme: colorScheme,
+    );
+    final TextTheme unifiedTextTheme = baseTheme.textTheme.apply(
+      fontFamily: uiFontFamily,
+      fontFamilyFallback: cjkFontFallback,
+    );
+    final TextStyle unifiedHintStyle = TextStyle(
+      fontFamily: uiFontFamily,
+      fontFamilyFallback: cjkFontFallback,
+      color: tokens.textMuted,
+    );
+    final TextStyle unifiedLabelStyle = TextStyle(
+      fontFamily: uiFontFamily,
+      fontFamilyFallback: cjkFontFallback,
+      color: tokens.textSecondary,
+    );
+
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
       fontFamily: uiFontFamily,
       fontFamilyFallback: cjkFontFallback,
+      textTheme: unifiedTextTheme,
+      primaryTextTheme: baseTheme.primaryTextTheme.apply(
+        fontFamily: uiFontFamily,
+        fontFamilyFallback: cjkFontFallback,
+      ),
       colorScheme: colorScheme,
       scaffoldBackgroundColor: tokens.bgPage,
       canvasColor: tokens.bgPage,
@@ -350,6 +377,15 @@ abstract final class AkCetTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: tokens.bgSurface,
+        hintStyle: unifiedHintStyle,
+        labelStyle: unifiedLabelStyle,
+        floatingLabelStyle: unifiedLabelStyle,
+        helperStyle: unifiedLabelStyle,
+        errorStyle: TextStyle(
+          fontFamily: uiFontFamily,
+          fontFamilyFallback: cjkFontFallback,
+          color: tokens.statusError,
+        ),
         border: inputBorder,
         enabledBorder: inputBorder,
         focusedBorder: OutlineInputBorder(

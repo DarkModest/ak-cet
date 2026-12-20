@@ -112,10 +112,6 @@ void main() {
         'PlusJakartaSans',
         p.join('assets', 'fonts', 'PlusJakartaSans.ttf'),
       );
-      await _loadFontIfExists(
-        'Newsreader',
-        p.join('assets', 'fonts', 'Newsreader.ttf'),
-      );
     });
 
     tester.view.physicalSize = const Size(1440, 900);
