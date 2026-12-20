@@ -55,8 +55,8 @@ jobs:
       - name: Analyze and test cet_core
         run: cd packages/cet_core && dart pub get && dart analyze && dart test
 
-      - name: Analyze and test ak_cet4
-        run: cd apps/ak_cet4 && flutter pub get && flutter analyze && flutter test
+      - name: Analyze and test ak_cet
+        run: cd apps/ak_cet && flutter pub get && flutter analyze && flutter test
 
   build:
     name: Build (${{ matrix.platform }})
@@ -101,62 +101,62 @@ jobs:
       - name: Build and package Linux release
         if: matrix.platform == 'linux'
         run: |
-          cd apps/ak_cet4
+          cd apps/ak_cet
           flutter pub get
           flutter build linux --release
           cd build/linux/x64/release/bundle
-          tar -czf "$RUNNER_TEMP/ak-cet4-${{ github.ref_name }}-linux-x64.tar.gz" .
+          tar -czf "$RUNNER_TEMP/ak-cet-${{ github.ref_name }}-linux-x64.tar.gz" .
 
       - name: Upload Linux archive
         if: matrix.platform == 'linux'
         uses: actions/upload-artifact@v4
         with:
           name: release-linux
-          path: ${{ runner.temp }}/ak-cet4-${{ github.ref_name }}-linux-x64.tar.gz
+          path: ${{ runner.temp }}/ak-cet-${{ github.ref_name }}-linux-x64.tar.gz
 
       - name: Build and package Windows release
         if: matrix.platform == 'windows'
         shell: pwsh
         run: |
-          Push-Location apps/ak_cet4
+          Push-Location apps/ak_cet
           flutter pub get
           flutter build windows --release
           Pop-Location
-          Compress-Archive -Path "apps/ak_cet4/build/windows/x64/runner/Release/*" -DestinationPath "$env:RUNNER_TEMP/ak-cet4-${{ github.ref_name }}-windows-x64.zip" -Force
+          Compress-Archive -Path "apps/ak_cet/build/windows/x64/runner/Release/*" -DestinationPath "$env:RUNNER_TEMP/ak-cet-${{ github.ref_name }}-windows-x64.zip" -Force
 
       - name: Upload Windows archive
         if: matrix.platform == 'windows'
         uses: actions/upload-artifact@v4
         with:
           name: release-windows
-          path: ${{ runner.temp }}/ak-cet4-${{ github.ref_name }}-windows-x64.zip
+          path: ${{ runner.temp }}/ak-cet-${{ github.ref_name }}-windows-x64.zip
 
       - name: Build and package macOS release
         if: matrix.platform == 'macos'
         run: |
-          cd apps/ak_cet4
+          cd apps/ak_cet
           flutter pub get
           flutter build macos --release
           cd build/macos/Build/Products/Release
           APP_BUNDLE=$(find . -maxdepth 1 -name '*.app' -print -quit)
-          zip -ry "$RUNNER_TEMP/ak-cet4-${{ github.ref_name }}-macos.zip" "$APP_BUNDLE"
+          zip -ry "$RUNNER_TEMP/ak-cet-${{ github.ref_name }}-macos.zip" "$APP_BUNDLE"
 
       - name: Upload macOS archive
         if: matrix.platform == 'macos'
         uses: actions/upload-artifact@v4
         with:
           name: release-macos
-          path: ${{ runner.temp }}/ak-cet4-${{ github.ref_name }}-macos.zip
+          path: ${{ runner.temp }}/ak-cet-${{ github.ref_name }}-macos.zip
 
       - name: Build Android APK and App Bundle
         if: matrix.platform == 'android'
-        working-directory: apps/ak_cet4
+        working-directory: apps/ak_cet
         run: |
           flutter pub get
           flutter build apk --release
           flutter build appbundle --release
-          cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/ak-cet4-${{ github.ref_name }}-android.apk"
-          cp build/app/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/ak-cet4-${{ github.ref_name }}-android.aab"
+          cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/ak-cet-${{ github.ref_name }}-android.apk"
+          cp build/app/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/ak-cet-${{ github.ref_name }}-android.aab"
 
       - name: Upload Android artifacts
         if: matrix.platform == 'android'
@@ -164,8 +164,8 @@ jobs:
         with:
           name: release-android
           path: |
-            ${{ runner.temp }}/ak-cet4-${{ github.ref_name }}-android.apk
-            ${{ runner.temp }}/ak-cet4-${{ github.ref_name }}-android.aab
+            ${{ runner.temp }}/ak-cet-${{ github.ref_name }}-android.apk
+            ${{ runner.temp }}/ak-cet-${{ github.ref_name }}-android.aab
 
   release:
     name: Publish GitHub Release

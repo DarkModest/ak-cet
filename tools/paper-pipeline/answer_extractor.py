@@ -8,7 +8,7 @@ Robust parser for CET-4 answer/explanation OCR text. Extracts:
 * ``ref_t``   - reference translation prose
 
 This is ``parse_answers_text`` from
-``ak-cet4/tools/paper-pipeline/build_corpus.py`` extended with the missing
+``ak-cet/tools/paper-pipeline/build_corpus.py`` extended with the missing
 OCR patterns (range dash variants, wrapped-line joining, explanation header
 variants, and the many answer phrasing variants found across papers).
 """

@@ -21,22 +21,22 @@ def resolve_env_path(env_var: str, fallback: Path) -> Path:
 
 
 DEFAULT_PAPERS_ROOT = resolve_env_path(
-    "AK_CET4_PAPERS_ROOT",
+    "AK_CET_PAPERS_ROOT",
     REPO_ROOT / ".cache" / "cet4-papers" / "四级真题",
 )
 DEFAULT_CACHE_ROOT = resolve_env_path(
-    "AK_CET4_CACHE_ROOT",
+    "AK_CET_CACHE_ROOT",
     REPO_ROOT / ".cache" / "phase1_cache",
 )
 DEFAULT_SPARSE_ROOT = resolve_env_path(
-    "AK_CET4_SPARSE_ROOT",
+    "AK_CET_SPARSE_ROOT",
     REPO_ROOT / ".cache" / "cet46-sparse" / "四级真题",
 )
 
 
 def resolve_default_soffice() -> Path:
     """Resolve LibreOffice ``soffice`` executable from env, PATH, or standard install dirs."""
-    for env_var in ("AK_CET4_SOFFICE", "SOFFICE_BIN"):
+    for env_var in ("AK_CET_SOFFICE", "SOFFICE_BIN"):
         raw = os.environ.get(env_var, "").strip()
         if raw:
             return Path(os.path.expandvars(os.path.expanduser(raw)))

@@ -466,7 +466,7 @@ def render_report(
     title = (
         "# AK-CET6 Phase 1 Corpus Proofread Report"
         if levels == {"cet6"}
-        else "# AK-CET4 Phase 1 Corpus Proofread Report"
+        else "# AK-CET Phase 1 Corpus Proofread Report"
     )
     lines = [
         title,

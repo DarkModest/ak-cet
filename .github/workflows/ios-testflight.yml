@@ -80,8 +80,8 @@ jobs:
       - name: Analyze and test cet_core
         run: cd packages/cet_core && dart pub get && dart analyze && dart test
 
-      - name: Analyze and test ak_cet4
-        run: cd apps/ak_cet4 && flutter pub get && flutter analyze && flutter test
+      - name: Analyze and test ak_cet
+        run: cd apps/ak_cet && flutter pub get && flutter analyze && flutter test
 
       - name: Install signing certificate, provisioning profile, and ExportOptions.plist
         env:
@@ -123,8 +123,8 @@ jobs:
           CODE_SIGN_ID=$(security find-identity -v -p codesigning "$KEYCHAIN_PATH" | awk -F'"' '/1\)/{print $2; exit}')
           CODE_SIGN_ID="${CODE_SIGN_ID:-Apple Distribution}"
 
-          printf '\n' >> apps/ak_cet4/ios/Flutter/Release.xcconfig
-          cat >> apps/ak_cet4/ios/Flutter/Release.xcconfig <<EOF
+          printf '\n' >> apps/ak_cet/ios/Flutter/Release.xcconfig
+          cat >> apps/ak_cet/ios/Flutter/Release.xcconfig <<EOF
           DEVELOPMENT_TEAM = ${IOS_TEAM_ID}
           CODE_SIGN_STYLE = Manual
           CODE_SIGN_IDENTITY[sdk=iphoneos*] = ${CODE_SIGN_ID}
@@ -149,14 +149,14 @@ jobs:
           PY
 
       - name: Build iOS IPA
-        working-directory: apps/ak_cet4
+        working-directory: apps/ak_cet
         run: flutter build ipa --release --build-number="${{ github.run_number }}" --export-options-plist="$RUNNER_TEMP/ExportOptions.plist"
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ak-cet4-ios-ipa
-          path: apps/ak_cet4/build/ios/ipa/*.ipa
+          name: ak-cet-ios-ipa
+          path: apps/ak_cet/build/ios/ipa/*.ipa
           if-no-files-found: error
 
       - name: Upload IPA to TestFlight
@@ -168,9 +168,9 @@ jobs:
         run: |
           set -euo pipefail
 
-          IPA_PATH=$(find apps/ak_cet4/build/ios/ipa -maxdepth 1 -name '*.ipa' | head -n 1)
+          IPA_PATH=$(find apps/ak_cet/build/ios/ipa -maxdepth 1 -name '*.ipa' | head -n 1)
           if [ -z "$IPA_PATH" ]; then
-            echo "Error: No IPA found in apps/ak_cet4/build/ios/ipa" >&2
+            echo "Error: No IPA found in apps/ak_cet/build/ios/ipa" >&2
             exit 1
           fi
 
@@ -208,4 +208,4 @@ jobs:
           if [ -n "${APP_STORE_CONNECT_API_KEY_ID:-}" ]; then
             rm -f "$HOME/.appstoreconnect/private_keys/AuthKey_${APP_STORE_CONNECT_API_KEY_ID}.p8"
           fi
-          git checkout -- apps/ak_cet4/ios/Flutter/Release.xcconfig 2>/dev/null || true
+          git checkout -- apps/ak_cet/ios/Flutter/Release.xcconfig 2>/dev/null || true

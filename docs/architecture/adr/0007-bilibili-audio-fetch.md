@@ -29,7 +29,7 @@ path.
   `Content-Range` is accepted (backlog item P1-3), so the invariant "append only
   at the requested offset" is not yet enforced by code.
 
-Evidence: `apps/ak_cet4/lib/adapters/audio/bili_audio_fetcher.dart`,
+Evidence: `apps/ak_cet/lib/adapters/audio/bili_audio_fetcher.dart`,
 `media_kit_audio_engine.dart`, `bili_audio_fetcher_test.dart`,
 `tool/verify_bili_playback.dart`, and the live playback receipt in
-`.agents/skills/verify-ak-cet4/receipts/`.
+`.agents/skills/verify-ak-cet/receipts/`.

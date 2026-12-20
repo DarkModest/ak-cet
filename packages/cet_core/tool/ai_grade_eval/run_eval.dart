@@ -23,8 +23,8 @@ import 'report.dart';
 /// writes `rows.jsonl`, `summary.json` and the Markdown tables. Replies are
 /// cached by prompt, so an interrupted run resumes for free.
 ///
-/// `run` needs an OpenAI-compatible gateway: set AK_CET4_EVAL_GATEWAY (or
-/// OPENAI_BASE_URL) and AK_CET4_EVAL_GATEWAY_KEY (or OPENAI_API_KEY). The
+/// `run` needs an OpenAI-compatible gateway: set AK_CET_EVAL_GATEWAY (or
+/// OPENAI_BASE_URL) and AK_CET_EVAL_GATEWAY_KEY (or OPENAI_API_KEY). The
 /// offline `reply-fixtures` and `--dry` modes need no gateway.
 Future<void> main(List<String> argv) async {
   final _Args args = _Args.parse(argv);

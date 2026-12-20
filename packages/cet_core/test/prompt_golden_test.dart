@@ -11,7 +11,7 @@ const String _translationDraft =
     'Teachers are highly respected in Chinese culture because they pass on '
     'knowledge to young students today.';
 
-const String _updateEnvVar = 'AK_CET4_UPDATE_PROMPT_GOLDEN';
+const String _updateEnvVar = 'AK_CET_UPDATE_PROMPT_GOLDEN';
 const String _goldenName = 'ai_prompt_2026_06_1.md';
 
 Directory _locatePapersDir() {

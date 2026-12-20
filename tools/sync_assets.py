@@ -1,4 +1,4 @@
-"""Sync canonical papers into apps/ak_cet4/assets/papers/.
+"""Sync canonical papers into apps/ak_cet/assets/papers/.
 
 The source tree is grouped by exam level and session:
 ``papers/<level>/<session>/<paper>.txt``. Every session directory needs its
@@ -16,8 +16,8 @@ import sys
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = REPO_ROOT / "papers"
-DST_DIR = REPO_ROOT / "apps" / "ak_cet4" / "assets" / "papers"
-PUBSPEC_PATH = REPO_ROOT / "apps" / "ak_cet4" / "pubspec.yaml"
+DST_DIR = REPO_ROOT / "apps" / "ak_cet" / "assets" / "papers"
+PUBSPEC_PATH = REPO_ROOT / "apps" / "ak_cet" / "pubspec.yaml"
 IGNORED_DIRS = frozenset({"raw", "_work"})
 
 

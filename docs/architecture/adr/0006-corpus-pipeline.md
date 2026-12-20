@@ -14,7 +14,7 @@ before it ships rather than at exam time.
 scanned sources are not kept in the tree. `tools/paper-pipeline/validate_corpus.py
 --strict` is the schema gate: structure, blank and statement numbering, answer
 key shapes, META/section agreement, warnings. `tools/sync_assets.py` mirrors
-`papers/` byte-for-byte into `apps/ak_cet4/assets/papers/` and its `--check`
+`papers/` byte-for-byte into `apps/ak_cet/assets/papers/` and its `--check`
 mode asserts parity. Both run in CI, together with a LF-normalized zip size that
 is recorded in `papers/proofread_report.md` so the report cannot go stale
 silently.

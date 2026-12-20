@@ -610,7 +610,7 @@ class CET6ValidationTests(unittest.TestCase):
             self._write(root, entry, _paper_text("2026_06_1"))
             self._write_index(root, [entry])
             self.assertEqual(self._run(root, level="auto"), 0)
-            self.assertIn("AK-CET4 Phase 1", self._report(root))
+            self.assertIn("AK-CET Phase 1", self._report(root))
 
 
 class LevelProfileGateTests(unittest.TestCase):
