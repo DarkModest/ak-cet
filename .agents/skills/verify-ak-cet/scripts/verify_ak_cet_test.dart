@@ -203,21 +203,21 @@ void main() {
 
     await tester.tap(find.text('MONTH'));
     await tester.pumpAndSettle();
-    final Finder monthOption = find.text('06月').last;
+    final Finder monthOption = find.text('06').last;
     await tester.ensureVisible(monthOption);
     await tester.tap(monthOption);
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('NO.'));
     await tester.pumpAndSettle();
-    final Finder setOption = find.text('Set 1 (第1套)').last;
+    final Finder setOption = find.text('Set 1').last;
     await tester.ensureVisible(setOption);
     await tester.tap(setOption);
     await tester.pumpAndSettle();
 
     expect(find.text(_paperTitle), findsOneWidget);
     expect(find.text('Start Strict Mock'), findsOneWidget);
-    actions.add('Select 2016 -> 06月 -> Set 1 (第1套) from cascading dropdowns.');
+    actions.add('Select 2016 -> 06 -> Set 1 from cascading dropdowns.');
     visibleStates.add(
       'Inline paper panel rendered $_paperTitle and Start Strict Mock.',
     );

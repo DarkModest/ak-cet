@@ -118,9 +118,12 @@ class _SettingsDialogState extends State<SettingsDialog> {
         case AiGradeRequestSuccess(:final int statusCode, :final int elapsedMs):
           _connectionOk = true;
           _connectionStatus = s.aiConnectionOk(statusCode, elapsedMs);
-        case AiGradeRequestFailure(:final String message):
+        case AiGradeRequestFailure(
+          :final String message,
+          :final AiGradeRequestErrorKind kind,
+        ):
           _connectionOk = false;
-          _connectionStatus = message;
+          _connectionStatus = s.aiRequestError(kind.name, message);
       }
     });
   }

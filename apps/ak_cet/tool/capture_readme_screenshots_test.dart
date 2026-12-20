@@ -149,9 +149,9 @@ void main() {
       yearField: 'YEAR',
       year: '2026',
       monthField: 'MONTH',
-      monthLabel: '06月',
+      monthLabel: '06',
       setField: 'NO.',
-      setLabel: 'Set 1 (第1套)',
+      setLabel: 'Set 1',
     );
     expect(find.text('2026年6月大学英语四级真题（第1套）'), findsOneWidget);
     expect(find.text('v1.0.1'), findsOneWidget);

@@ -141,7 +141,7 @@ Future<void> _selectSet(
 }) async {
   await tester.tap(find.text(currentLabel).last);
   await tester.pumpAndSettle();
-  await tester.tap(find.text('Set $set (第$set套)').last);
+  await tester.tap(find.text('Set $set').last);
   await tester.pumpAndSettle();
 }
 
@@ -157,19 +157,19 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Month'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('09月').last);
+    await tester.tap(find.text('09').last);
     await tester.pumpAndSettle();
 
     await _selectSet(tester, currentLabel: 'Set NO.', set: 1);
     expect(find.text('Shared Source 2022'), findsOneWidget);
     expect(find.text('No Keys'), findsNothing);
 
-    await _selectSet(tester, currentLabel: 'Set 1 (第1套)', set: 2);
+    await _selectSet(tester, currentLabel: 'Set 1', set: 2);
     expect(find.text('Shared Child 2022'), findsOneWidget);
     expect(find.text('No Keys'), findsNothing);
     expect(find.text('No Listening Keys'), findsOneWidget);
 
-    await _selectSet(tester, currentLabel: 'Set 2 (第2套)', set: 3);
+    await _selectSet(tester, currentLabel: 'Set 2', set: 3);
     expect(find.text('True Keyless Paper'), findsOneWidget);
     expect(find.text('No Keys'), findsOneWidget);
   });

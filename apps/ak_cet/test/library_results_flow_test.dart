@@ -663,22 +663,22 @@ void main() {
 
         await tester.tap(find.text('MONTH'));
         await tester.pumpAndSettle();
-        expect(find.text('06月'), findsWidgets);
+        expect(find.text('06'), findsWidgets);
 
         await tester.tap(find.text('NO.'));
         await tester.pumpAndSettle();
-        expect(find.text('Set 1 (第1套)'), findsWidgets);
+        expect(find.text('Set 1'), findsWidgets);
 
         await _selectPaperFromDropdowns(
           tester,
           year: '2014',
-          monthLabel: '06月',
-          setLabel: 'Set 1 (第1套)',
+          monthLabel: '06',
+          setLabel: 'Set 1',
         );
 
         expect(find.text('2014 Legacy No Listening Paper'), findsOneWidget);
         expect(find.text('2014.06  •  Set 1'), findsOneWidget);
-        expect(find.text('legacy'), findsOneWidget);
+        expect(find.text('Legacy'), findsOneWidget);
         expect(find.text('No Listening'), findsOneWidget);
         expect(find.text('Answer Keys'), findsOneWidget);
         expect(find.text('Start Strict Mock'), findsOneWidget);
@@ -698,11 +698,11 @@ void main() {
 
         await tester.tap(find.text('MONTH'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('06月').last);
+        await tester.tap(find.text('06').last);
         await tester.pumpAndSettle();
         await tester.tap(find.text('NO.'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Set 1 (第1套)').last);
+        await tester.tap(find.text('Set 1').last);
         await tester.pumpAndSettle();
 
         expect(find.text('2024 Modern Flow Paper'), findsOneWidget);
@@ -926,8 +926,8 @@ void main() {
         await _selectPaperFromDropdowns(
           tester,
           year: '2024',
-          monthLabel: '06月',
-          setLabel: 'Set 1 (第1套)',
+          monthLabel: '06',
+          setLabel: 'Set 1',
         );
 
         await tester.tap(find.text('Start Strict Mock'));
@@ -954,8 +954,8 @@ void main() {
         await _selectPaperFromDropdowns(
           tester,
           year: '2022',
-          monthLabel: '12月',
-          setLabel: 'Set 1 (第1套)',
+          monthLabel: '12',
+          setLabel: 'Set 1',
         );
         expect(find.text('2022 No Listening Paper'), findsOneWidget);
 
@@ -1472,8 +1472,8 @@ void main() {
         await _selectPaperFromDropdowns(
           tester,
           year: '2022',
-          monthLabel: '12月',
-          setLabel: 'Set 1 (第1套)',
+          monthLabel: '12',
+          setLabel: 'Set 1',
         );
         expect(find.text('Shared Audio'), findsNothing);
         expect(find.text('No Listening'), findsOneWidget);
@@ -1483,8 +1483,8 @@ void main() {
         await _selectPaperFromDropdowns(
           tester,
           year: '2020',
-          monthLabel: '07月',
-          setLabel: 'Set 1 (第1套)',
+          monthLabel: '07',
+          setLabel: 'Set 1',
         );
         expect(find.text('Standard Audio'), findsOneWidget);
         expect(find.text('Shared Audio'), findsNothing);

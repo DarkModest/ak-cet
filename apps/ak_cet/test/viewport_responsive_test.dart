@@ -261,12 +261,12 @@ void main() {
 
         await tester.tap(find.text('MONTH'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('06月').last);
+        await tester.tap(find.text('06').last);
         await tester.pumpAndSettle();
 
         await tester.tap(find.text('NO.'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Set 1 (第1套)').last);
+        await tester.tap(find.text('Set 1').last);
         await tester.pumpAndSettle();
 
         expect(find.text('Viewport Fixture Paper'), findsOneWidget);

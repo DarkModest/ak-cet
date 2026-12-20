@@ -17,14 +17,28 @@ final class AiGradeRequestSuccess extends AiGradeRequestResult {
   final int elapsedMs;
 }
 
+/// Machine-readable category for a failed custom AI request.
+enum AiGradeRequestErrorKind {
+  invalidBaseUrl,
+  missingApiKey,
+  missingModel,
+  emptyResponse,
+  timeout,
+  connectionError,
+  httpError,
+  unknown,
+}
+
 final class AiGradeRequestFailure extends AiGradeRequestResult {
   const AiGradeRequestFailure({
     required this.message,
     this.statusCode,
+    this.kind = AiGradeRequestErrorKind.unknown,
   });
 
   final String message;
   final int? statusCode;
+  final AiGradeRequestErrorKind kind;
 }
 
 /// Port for sending a grading prompt to a user-configured LLM provider.
@@ -176,15 +190,22 @@ final class OpenAiCompatibleAiGrader implements AiGraderPort {
     if (endpoint == null) {
       return const AiGradeRequestFailure(
         message: 'Invalid API base URL. Use an http:// or https:// URL.',
+        kind: AiGradeRequestErrorKind.invalidBaseUrl,
       );
     }
     final String trimmedKey = apiKey.trim();
     if (trimmedKey.isEmpty) {
-      return const AiGradeRequestFailure(message: 'API key is required.');
+      return const AiGradeRequestFailure(
+        message: 'API key is required.',
+        kind: AiGradeRequestErrorKind.missingApiKey,
+      );
     }
     final String trimmedModel = model.trim();
     if (trimmedModel.isEmpty) {
-      return const AiGradeRequestFailure(message: 'Model ID is required.');
+      return const AiGradeRequestFailure(
+        message: 'Model ID is required.',
+        kind: AiGradeRequestErrorKind.missingModel,
+      );
     }
 
     final Stopwatch stopwatch = Stopwatch()..start();
@@ -217,6 +238,7 @@ final class OpenAiCompatibleAiGrader implements AiGraderPort {
         return AiGradeRequestFailure(
           message: 'HTTP $status: $detail',
           statusCode: status,
+          kind: AiGradeRequestErrorKind.httpError,
         );
       }
       final String? reply = extractReplyText(response.data);
@@ -224,6 +246,7 @@ final class OpenAiCompatibleAiGrader implements AiGraderPort {
         return AiGradeRequestFailure(
           message: 'Response contained no assistant message text.',
           statusCode: status,
+          kind: AiGradeRequestErrorKind.emptyResponse,
         );
       }
       return AiGradeRequestSuccess(
@@ -234,13 +257,25 @@ final class OpenAiCompatibleAiGrader implements AiGraderPort {
     } on DioException catch (error) {
       stopwatch.stop();
       final int? status = error.response?.statusCode;
-      final String fallback = switch (error.type) {
-        DioExceptionType.connectionTimeout ||
-        DioExceptionType.sendTimeout ||
-        DioExceptionType.receiveTimeout => 'Request timed out.',
-        DioExceptionType.connectionError => 'Connection failed.',
-        _ => error.message ?? 'Network request failed.',
-      };
+      final (AiGradeRequestErrorKind kind, String fallback) =
+          switch (error.type) {
+            DioExceptionType.connectionTimeout ||
+            DioExceptionType.sendTimeout ||
+            DioExceptionType.receiveTimeout => (
+              AiGradeRequestErrorKind.timeout,
+              'Request timed out.',
+            ),
+            DioExceptionType.connectionError => (
+              AiGradeRequestErrorKind.connectionError,
+              'Connection failed.',
+            ),
+            _ => (
+              status == null
+                  ? AiGradeRequestErrorKind.unknown
+                  : AiGradeRequestErrorKind.httpError,
+              error.message ?? 'Network request failed.',
+            ),
+          };
       final String detail = _extractErrorMessage(
         error.response?.data,
         fallback,
@@ -248,6 +283,7 @@ final class OpenAiCompatibleAiGrader implements AiGraderPort {
       return AiGradeRequestFailure(
         message: status == null ? detail : 'HTTP $status: $detail',
         statusCode: status,
+        kind: kind,
       );
     } catch (error) {
       stopwatch.stop();
