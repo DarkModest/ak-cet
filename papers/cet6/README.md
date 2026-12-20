@@ -10,18 +10,19 @@
 
 Machine-parseable text versions of the **CET-6 (大学英语六级) past papers**, laid out
 with the **same canonical `=== SECTION ===` schema** as the CET-4 corpus in
-`../papers/`, so one parser can read both levels.  The only added META field is
+`../`, so one parser can read both levels.  The only added META field is
 `level: cet6`.
 
 ```
 papers/cet6/
-  <YYYY_MM>/<YYYY_MM>_<set>.txt   # one canonical paper per set
-  papers_index.json               # machine index (same schema as ../papers/papers_index.json + level)
-  completeness.md / .json         # per-paper completeness table (this dir)
-  _meta/provenance.json           # upstream source URL / size per file
-  _audio_index.json               # per-paper bilibili audio mapping
-  raw/                            # (gitignored) downloaded sources, rebuilt via cet6_fetch.py
+  <YYYY_MM>/cet6_<YYYY_MM>_<set>.txt   # one canonical paper per set (indexed in ../papers_index.json)
+  completeness.md / .json              # per-paper completeness table (this dir)
+  _meta/provenance.json                # upstream source URL / size per file
+  _audio_index.json                    # per-paper bilibili audio mapping
+  raw/                                 # (gitignored) downloaded sources, rebuilt via cet6_fetch.py
 ```
+
+There is no standalone `papers/cet6/papers_index.json`; all CET-6 entries are merged into `../papers_index.json`.
 
 ## Coverage
 
@@ -125,15 +126,17 @@ question-content alignment; only consensus answers were written.
 ## Rebuild
 
 ```bash
-python tools/paper-pipeline/cet6_fetch.py            # download Word/PDF sources
-python tools/paper-pipeline/cet6_build.py            # omit --answers-json unless it includes answer_pdfs entries
-python tools/paper-pipeline/cet6_report.py           # regenerate index + completeness
+python tools/paper-pipeline/cet6_fetch.py                                    # download Word/PDF sources
+python tools/paper-pipeline/cet6_build.py --answers-json <answers-index.json> # preserve KEYS:* and bili_bvid metadata
+python tools/paper-pipeline/cet6_report.py                                   # regenerate completeness.md/.json (does not touch ../papers_index.json)
 ```
 
-> **Note:** Do **not** pass `papers/cet6/_audio_index.json` to `--answers-json`;
-> it has no `answer_pdfs` entries and `cet6_build.py` now rejects indexes
-> without `answer_pdfs` unless `--allow-missing-answers` is passed, to avoid
-> wiping existing `KEYS:*` sections.
+> **Note:** Always supply an `--answers-json` file containing `answer_pdfs` entries
+> when rebuilding existing papers.  `cet6_build.py` rejects both omitted
+> `--answers-json` (when output `.txt` files already carry `KEYS:` or `bili_bvid`
+> metadata) and indexes lacking `answer_pdfs` (such as `papers/cet6/_audio_index.json`)
+> unless `--allow-missing-answers` is passed, to avoid wiping existing `KEYS:*` sections
+> and metadata.
 
 `cet6_fetch.py` reads `cet6_tree_snapshot.json` (an upstream tree snapshot) to
 build URLs, so no machine-specific paths are embedded.  Tesseract is resolved
@@ -146,7 +149,7 @@ from `TESSERACT_CMD`, `PATH`, then `%PROGRAMFILES%\Tesseract-OCR`.
 * **Audio**: **downloaded** for all 52 unique BVID+page segments (68 papers map
   onto them; delta sets reference the shared file).  Files live under
   `papers/cet6/audio/<session>/<primary_id>.mp3` (gitignored, ~795 MB, 23.3 h);
-  `papers/cet6/audio/manifest.json` + `_audio_index.json` + `papers_index.json`
+  `papers/cet6/audio/manifest.json` + `_audio_index.json` + `../papers_index.json`
   (`audio_file`, `audio_duration_s`) record the exact path/duration.  Every file
   was ffprobe-verified against `audio_dur` (all 52 within 20 s).
   *How*: Bilibili `playurl` DASH audio; the primary CDN host (`cn-jsnj-fx-*`)

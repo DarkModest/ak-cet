@@ -53,9 +53,17 @@ def _level_session_dirs() -> list[Path]:
 def _strip_yaml_comment(value: str) -> str:
     """Strip an unquoted trailing YAML comment from a scalar value."""
     in_quote: str | None = None
+    escaped = False
     for i, ch in enumerate(value):
-        if in_quote:
-            if ch == in_quote:
+        if in_quote == '"':
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == '"':
+                in_quote = None
+        elif in_quote == "'":
+            if ch == "'":
                 in_quote = None
         elif ch in ("'", '"'):
             in_quote = ch
@@ -92,9 +100,16 @@ def parse_flutter_assets(pubspec_text: str) -> set[str]:
             flutter_key_indent = indent
 
         if indent == flutter_key_indent:
-            in_assets = bool(re.match(r"^assets\s*:", stripped))
-            assets_item_indent = None
-            continue
+            if (
+                in_assets
+                and re.match(r"^-\s+(.+)$", stripped)
+                and (assets_item_indent is None or indent == assets_item_indent)
+            ):
+                assets_item_indent = indent
+            else:
+                in_assets = bool(re.match(r"^assets\s*:", stripped))
+                assets_item_indent = None
+                continue
 
         if not in_assets:
             continue
@@ -179,10 +194,22 @@ def main(argv: list[str] | None = None) -> int:
             staging.rename(DST_DIR)
         except Exception:
             if moved_old and backup.exists() and not DST_DIR.exists():
-                backup.rename(DST_DIR)
+                try:
+                    backup.rename(DST_DIR)
+                except OSError as rollback_exc:
+                    print(
+                        f"WARNING: failed to restore backup {backup}: {rollback_exc}",
+                        file=sys.stderr,
+                    )
             raise
         if backup.exists():
-            shutil.rmtree(backup)
+            try:
+                shutil.rmtree(backup)
+            except PermissionError as exc:
+                print(
+                    f"WARNING: sync succeeded, but failed to remove backup {backup}: {exc}",
+                    file=sys.stderr,
+                )
     finally:
         if staging.exists():
             shutil.rmtree(staging)

@@ -202,6 +202,107 @@ class SyncAssetsTests(unittest.TestCase):
             self.assertFalse((dst.parent / f".{dst.name}_backup").exists())
             self.assertFalse((dst.parent / f".{dst.name}_staging").exists())
 
+    def test_parse_flutter_assets_accepts_unindented_sequence_items(self) -> None:
+        pubspec_text = (
+            "flutter:\n"
+            "  assets:\n"
+            "  - assets/papers/cet4/2026_06/\n"
+            "  - assets/papers/cet6/2026_06/ # inline\n"
+            "  fonts:\n"
+            "  - family: NotAnAsset\n"
+        )
+        self.assertEqual(
+            sync_assets.parse_flutter_assets(pubspec_text),
+            {"assets/papers/cet4/2026_06/", "assets/papers/cet6/2026_06/"},
+        )
+
+    def test_strip_yaml_comment_handles_escaped_double_quotes(self) -> None:
+        self.assertEqual(
+            sync_assets._strip_yaml_comment('"assets/a\\" # still quoted" # trailing'),
+            '"assets/a\\" # still quoted"',
+        )
+        self.assertEqual(
+            sync_assets._strip_yaml_comment('"assets/plain" # comment'),
+            '"assets/plain"',
+        )
+
+    def test_backup_rmtree_permission_error_warns_without_failing(self) -> None:
+        import io
+        from contextlib import redirect_stderr
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            src, dst, pubspec = self._roots(root)
+            paper = src / "cet4" / "2026_06" / "2026_06_1.txt"
+            paper.parent.mkdir(parents=True)
+            paper.write_text("new content", encoding="utf-8")
+            (src / "papers_index.json").write_text("[]", encoding="utf-8")
+            dst.mkdir(parents=True)
+            (dst / "old.txt").write_text("old", encoding="utf-8")
+            pubspec.write_text(
+                "flutter:\n  assets:\n    - assets/papers/cet4/2026_06/\n",
+                encoding="utf-8",
+            )
+            real_rmtree = sync_assets.shutil.rmtree
+
+            def locked_backup_rmtree(path: Path, *args, **kwargs):
+                if Path(path).name == f".{dst.name}_backup":
+                    raise PermissionError("locked by antivirus")
+                return real_rmtree(path, *args, **kwargs)
+
+            err_buf = io.StringIO()
+            with (
+                mock.patch.object(sync_assets, "SRC_DIR", src),
+                mock.patch.object(sync_assets, "DST_DIR", dst),
+                mock.patch.object(sync_assets, "PUBSPEC_PATH", pubspec),
+                mock.patch.object(sync_assets.shutil, "rmtree", side_effect=locked_backup_rmtree),
+                redirect_stderr(err_buf),
+            ):
+                self.assertEqual(sync_assets.main([]), 0)
+            self.assertEqual(
+                (dst / "cet4" / "2026_06" / "2026_06_1.txt").read_text(encoding="utf-8"),
+                "new content",
+            )
+            self.assertIn("WARNING:", err_buf.getvalue())
+
+    def test_rollback_failure_does_not_mask_primary_rename_error(self) -> None:
+        import io
+        from contextlib import redirect_stderr
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            src, dst, pubspec = self._roots(root)
+            paper = src / "cet4" / "2026_06" / "2026_06_1.txt"
+            paper.parent.mkdir(parents=True)
+            paper.write_text("new content", encoding="utf-8")
+            (src / "papers_index.json").write_text("[]", encoding="utf-8")
+            dst.mkdir(parents=True)
+            (dst / "sentinel.txt").write_text("original", encoding="utf-8")
+            pubspec.write_text(
+                "flutter:\n  assets:\n    - assets/papers/cet4/2026_06/\n",
+                encoding="utf-8",
+            )
+            real_rename = Path.rename
+
+            def failing_rename(self_path: Path, target: Path) -> Path:
+                if self_path.name == f".{dst.name}_staging":
+                    raise RuntimeError("primary staging failure")
+                if self_path.name == f".{dst.name}_backup":
+                    raise PermissionError("rollback failed")
+                return real_rename(self_path, target)
+
+            err_buf = io.StringIO()
+            with (
+                mock.patch.object(sync_assets, "SRC_DIR", src),
+                mock.patch.object(sync_assets, "DST_DIR", dst),
+                mock.patch.object(sync_assets, "PUBSPEC_PATH", pubspec),
+                mock.patch.object(Path, "rename", failing_rename),
+                redirect_stderr(err_buf),
+            ):
+                with self.assertRaisesRegex(RuntimeError, "primary staging failure"):
+                    sync_assets.main([])
+            self.assertIn("WARNING: failed to restore backup", err_buf.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

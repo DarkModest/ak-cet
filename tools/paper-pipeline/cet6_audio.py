@@ -17,6 +17,7 @@ import argparse
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -31,7 +32,7 @@ REPO = Path(__file__).resolve().parents[2]
 
 
 def session_from_id(paper_id: str) -> str:
-    """Derive ``YYYY.MM`` session folder from a prefixed or bare paper id."""
+    """Derive ``YYYY_MM`` session folder from a prefixed or bare paper id."""
     stem = paper_id
     for prefix in ("cet6_", "cet4_"):
         if stem.startswith(prefix):
@@ -39,7 +40,7 @@ def session_from_id(paper_id: str) -> str:
             break
     base = stem.rsplit("_", 1)[0]
     if len(base) >= 7 and base[4] == "_":
-        return f"{base[:4]}.{base[5:7]}"
+        return f"{base[:4]}_{base[5:7]}"
     raise ValueError(f"cannot derive session from paper id: {paper_id!r}")
 
 
@@ -255,7 +256,18 @@ def main(argv: list[str] | None = None) -> int:
         list(pool.map(work, jobs))
     print(f"finished {len(jobs)} jobs in {time.time()-t0:.0f}s", flush=True)
     ok = sum(1 for v in manifest.values() if v["status"] == "ok")
+    failed = [
+        j["primary"]
+        for j in jobs
+        if manifest.get(j["primary"], {}).get("status") in ("failed", "duration_mismatch")
+    ]
     print(f"manifest ok={ok}/{len(manifest)}")
+    if failed:
+        print(
+            f"ERROR: {len(failed)} audio job(s) failed or mismatched duration: {', '.join(failed)}",
+            file=sys.stderr,
+        )
+        return 1
     return 0
 
 

@@ -519,7 +519,7 @@ def render_report(
 
 
 def _contained_paper_path(papers_dir: Path, rel_path: str) -> Path | None:
-    """Resolve an index path under papers_dir, rejecting escapes and absolutes."""
+    """Resolve an index path under papers_dir, rejecting escapes, absolutes, and dirs."""
     raw = rel_path.strip()
     if not raw:
         return None
@@ -531,7 +531,11 @@ def _contained_paper_path(papers_dir: Path, rel_path: str) -> Path | None:
         resolved = (root / path).resolve()
     except OSError:
         return None
-    return resolved if resolved.is_relative_to(root) else None
+    if not resolved.is_relative_to(root) or resolved == root:
+        return None
+    if resolved.exists() and not resolved.is_file():
+        return None
+    return resolved
 
 
 def _shared_source_id(
@@ -680,15 +684,19 @@ def run_validation(args: argparse.Namespace) -> int:
         zip_limit = max(p.max_zip_bytes for p in EXAM_PROFILES.values())
         zip_bytes = compute_zip_bytes(papers_dir)
     else:
-        scope_entries = [
-            e
-            for e in index_data
-            if str(e.get("level") or "cet4").strip().lower() == level
-            or (
-                not multi_level
-                and str(e.get("path", "")).startswith(f"{level}/")
-            )
-        ]
+        if multi_level:
+            scope_entries = [
+                e
+                for e in index_data
+                if str(e.get("path", "")).strip().startswith(f"{level}/")
+            ]
+        else:
+            scope_entries = [
+                e
+                for e in index_data
+                if str(e.get("level") or "cet4").strip().lower() == level
+                or str(e.get("path", "")).strip().startswith(f"{level}/")
+            ]
         zip_limit = run_profile.max_zip_bytes
         zip_bytes = compute_zip_bytes(
             papers_dir, entries=scope_entries, level=level
