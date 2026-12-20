@@ -35,10 +35,10 @@ class PipelinePathsTests(unittest.TestCase):
     def _clean_env(self) -> dict[str, str]:
         env = dict(os.environ)
         for key in (
-            "AK_CET4_PAPERS_ROOT",
-            "AK_CET4_CACHE_ROOT",
-            "AK_CET4_SPARSE_ROOT",
-            "AK_CET4_SOFFICE",
+            "AK_CET_PAPERS_ROOT",
+            "AK_CET_CACHE_ROOT",
+            "AK_CET_SPARSE_ROOT",
+            "AK_CET_SOFFICE",
             "SOFFICE_BIN",
         ):
             env.pop(key, None)
@@ -89,10 +89,10 @@ class PipelinePathsTests(unittest.TestCase):
             custom_sparse = Path(tmp) / "custom_sparse"
             custom_soffice = Path(tmp) / "custom_soffice"
             overrides = {
-                "AK_CET4_PAPERS_ROOT": str(custom_papers),
-                "AK_CET4_CACHE_ROOT": str(custom_cache),
-                "AK_CET4_SPARSE_ROOT": str(custom_sparse),
-                "AK_CET4_SOFFICE": str(custom_soffice),
+                "AK_CET_PAPERS_ROOT": str(custom_papers),
+                "AK_CET_CACHE_ROOT": str(custom_cache),
+                "AK_CET_SPARSE_ROOT": str(custom_sparse),
+                "AK_CET_SOFFICE": str(custom_soffice),
             }
             with mock.patch.dict(os.environ, overrides, clear=False):
                 importlib.reload(pipeline_paths)
@@ -159,7 +159,7 @@ class PipelinePathsTests(unittest.TestCase):
             repo
             / ".agents"
             / "skills"
-            / "verify-ak-cet4"
+            / "verify-ak-cet"
             / "scripts"
             / "verify.ps1"
         ).read_text(encoding="utf-8")
@@ -181,9 +181,9 @@ class PipelinePathsTests(unittest.TestCase):
             repo
             / ".agents"
             / "skills"
-            / "verify-ak-cet4"
+            / "verify-ak-cet"
             / "scripts"
-            / "verify_ak_cet4_test.dart"
+            / "verify_ak_cet_test.dart"
         ).read_text(encoding="utf-8")
         self.assertIn("expect(indexedPaperCount, 138);", driver)
         self.assertIn("snapshotContainsPersistedSession': snapshotRow != null", driver)
@@ -193,11 +193,11 @@ class PipelinePathsTests(unittest.TestCase):
         repo = Path(__file__).resolve().parents[2]
         gitignore = (repo / ".gitignore").read_text(encoding="utf-8")
         self.assertNotIn("**/pubspec.lock", gitignore.splitlines())
-        pubspec = (repo / "apps" / "ak_cet4" / "pubspec.yaml").read_text(
+        pubspec = (repo / "apps" / "ak_cet" / "pubspec.yaml").read_text(
             encoding="utf-8"
         )
         self.assertIn("sqlite3: 3.9.2", pubspec)
-        lock = (repo / "apps" / "ak_cet4" / "pubspec.lock").read_text(
+        lock = (repo / "apps" / "ak_cet" / "pubspec.lock").read_text(
             encoding="utf-8"
         )
         self.assertRegex(
@@ -229,11 +229,11 @@ class PipelinePathsTests(unittest.TestCase):
                     cache_root=Path(tmp) / "cache",
                     bili_parts={},
                 )
-            self.assertIn("AK_CET4_PAPERS_ROOT", str(ctx.exception))
+            self.assertIn("AK_CET_PAPERS_ROOT", str(ctx.exception))
 
     def test_no_hardcoded_user_or_machine_paths_in_pipeline_or_verify_skill(self) -> None:
         repo_root = pipeline_paths.REPO_ROOT
-        verify_root = repo_root / ".agents" / "skills" / "verify-ak-cet4"
+        verify_root = repo_root / ".agents" / "skills" / "verify-ak-cet"
         targets: list[Path] = []
 
         for path in verify_root.rglob("*"):

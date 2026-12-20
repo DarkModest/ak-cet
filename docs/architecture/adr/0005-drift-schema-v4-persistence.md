@@ -3,7 +3,7 @@
 Status: accepted (confirmed by the 2026-12-13 T1 review)
 
 > Note: This ADR records the schema v4 decision as of 2026-12-13. The current
-> `apps/ak_cet4/lib/adapters/storage/app_database.dart` has since bumped to
+> `apps/ak_cet/lib/adapters/storage/app_database.dart` has since bumped to
 > schema v6 (with `defaultExamLevel` added in v5 and the dead `audio_cache` table removed in v6).
 
 ## Context
@@ -15,7 +15,7 @@ custom answer keys also persist.
 
 ## Decision
 
-`apps/ak_cet4/lib/adapters/storage/app_database.dart` defines one Drift
+`apps/ak_cet/lib/adapters/storage/app_database.dart` defines one Drift
 database at schema version 4 with six tables: `active_sessions`, `attempts`,
 `mistakes`, `user_keys`, `preferences` and `audio_cache`. The app reaches it
 only through the storage port. Resume is a snapshot row keyed by paper; a
@@ -28,7 +28,7 @@ in place.
 - Resume, history, mistakes and settings share one transactional store; no
   second cache can disagree with it.
 - Adding a persisted field means a schema bump plus a migration assertion in
-  `apps/ak_cet4/test/storage_drift_test.dart`.
+  `apps/ak_cet/test/storage_drift_test.dart`.
 - The database is the app's private state. Export and report generation read
   the domain objects, not the database.
 

@@ -13,7 +13,7 @@ platforms and keep exam rules testable without a UI or a device.
 for development. It has no Flutter, filesystem, network or platform import.
 The Flutter app talks to it through ports declared in
 `packages/cet_core/lib/src/ports/ports.dart` and implements them in
-`apps/ak_cet4/lib/adapters/`.
+`apps/ak_cet/lib/adapters/`.
 
 ## Consequences
 
@@ -25,5 +25,5 @@ The Flutter app talks to it through ports declared in
   platform code.
 
 Evidence: `packages/cet_core/pubspec.yaml`, the adapter tree under
-`apps/ak_cet4/lib/adapters/`, and the in-memory fakes used by
-`apps/ak_cet4/test/`.
+`apps/ak_cet/lib/adapters/`, and the in-memory fakes used by
+`apps/ak_cet/test/`.

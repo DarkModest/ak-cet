@@ -355,8 +355,8 @@ smallest of the three.
 ## Reproducing
 
 The harness needs an OpenAI-compatible gateway that serves
-`POST /v1/chat/completions`. Set `AK_CET4_EVAL_GATEWAY` (or `OPENAI_BASE_URL`)
-to its base URL and `AK_CET4_EVAL_GATEWAY_KEY` (or `OPENAI_API_KEY`) to its key.
+`POST /v1/chat/completions`. Set `AK_CET_EVAL_GATEWAY` (or `OPENAI_BASE_URL`)
+to its base URL and `AK_CET_EVAL_GATEWAY_KEY` (or `OPENAI_API_KEY`) to its key.
 Both are required; the harness has no localhost default. Pass the gateway's own
 model names to `--judges`, one per judge, optionally suffixed with `@effort`;
 the harness does not assume any provider aliases. Runs write

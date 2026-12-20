@@ -17,10 +17,10 @@ AK-CET 是一个基于 Dart 与 Flutter 的跨平台原生大学英语四、六�
 工程将纯 Dart 领域核心与 Flutter 多端壳层分离，并配套语料校验脚本与本地验证工具。
 
 - `packages/cet_core` 是纯 Dart 领域核心，不依赖 Flutter 与平台接口。内部包含题库解析器 `PaperCorpusParser`、考试状态机 `ExamReducer`、客观题评分器 `ExamGrader`、AI 评分契约解析器 `AiGradeParser`、分项得分合成器 `SectionScorecard` 与 Markdown 报告生成器 `MarkdownReportBuilder`。
-- `apps/ak_cet4` 是 Flutter 原生应用（`pubspec.yaml` 版本 `1.0.0+1`，[app_version.dart](apps/ak_cet4/lib/app/app_version.dart) 导出 `v1.0.0`）。应用集成 `material_ui` 界面组件、中英双语字符串表 `AppStrings`、Drift SQLite（Schema v6，5 张表）本地持久化、B 站音频流拉取器 `BiliAudioFetcher`、`media_kit` 音频播放器与原生文件导出适配层。
-- `papers/` 保存两级语料：`papers/cet4/` 70 份与 `papers/cet6/` 68 份经严格格式校验的规范 `.txt` 真题文本，索引 `papers/papers_index.json` 共 138 条。同步脚本 `tools/sync_assets.py` 会将其镜像至 `apps/ak_cet4/assets/papers/` 并打入安装包。
+- `apps/ak_cet` 是 Flutter 原生应用（`pubspec.yaml` 版本 `1.0.0+1`，[app_version.dart](apps/ak_cet/lib/app/app_version.dart) 导出 `v1.0.0`）。应用集成 `material_ui` 界面组件、中英双语字符串表 `AppStrings`、Drift SQLite（Schema v6，5 张表）本地持久化、B 站音频流拉取器 `BiliAudioFetcher`、`media_kit` 音频播放器与原生文件导出适配层。
+- `papers/` 保存两级语料：`papers/cet4/` 70 份与 `papers/cet6/` 68 份经严格格式校验的规范 `.txt` 真题文本，索引 `papers/papers_index.json` 共 138 条。同步脚本 `tools/sync_assets.py` 会将其镜像至 `apps/ak_cet/assets/papers/` 并打入安装包。
 - `tools/paper-pipeline/` 提供离线语料构建、清洗与严格校验脚本，并附带 `unittest` 测试套件。
-- `.agents/skills/` 包含本地验证技能 `verify-ak-cet4`（含六份功能说明文档与隔离 SQLite 驱动脚本 `verify.ps1`）与 TLA+/TLC 状态机形式化验证技能 `verify-exam-engine`。
+- `.agents/skills/` 包含本地验证技能 `verify-ak-cet`（含六份功能说明文档与隔离 SQLite 驱动脚本 `verify.ps1`）与 TLA+/TLC 状态机形式化验证技能 `verify-exam-engine`。
 - `ak-cet4.html` 为 v1.3.1 单文件纯前端基线版本，保留在仓库根目录供离线浏览器直接使用。
 
 ## 题库与功能
@@ -52,7 +52,7 @@ AK-CET 是一个基于 Dart 与 Flutter 的跨平台原生大学英语四、六�
 
 ## 键盘快捷键速查表
 
-在考试作答界面（[exam_shortcuts.dart](apps/ak_cet4/lib/ui/keyboard/exam_shortcuts.dart)），键盘快捷键可加速客观题作答与切题操作。
+在考试作答界面（[exam_shortcuts.dart](apps/ak_cet/lib/ui/keyboard/exam_shortcuts.dart)），键盘快捷键可加速客观题作答与切题操作。
 
 | 按键 | 适用范围 | 触发动作 |
 |---|---|---|
@@ -95,7 +95,7 @@ CET-6 与 CET-4 的阅读（26–55）、写作、翻译校验相同，差异集
 python tools/paper-pipeline/validate_corpus.py --papers-dir papers --level cet6 --strict --check
 ```
 
-若修改了 `papers/` 下的真题文本或索引，可执行不带 `--check` 的 `python tools/sync_assets.py` 将改动同步至 `apps/ak_cet4/assets/papers/`。
+若修改了 `papers/` 下的真题文本或索引，可执行不带 `--check` 的 `python tools/sync_assets.py` 将改动同步至 `apps/ak_cet/assets/papers/`。
 
 ### Dart 核心包与 Flutter 应用测试
 
@@ -106,19 +106,19 @@ dart test
 ```
 
 ```bash
-cd apps/ak_cet4
+cd apps/ak_cet
 flutter pub get
 flutter analyze
 flutter test --timeout 45s
 ```
 
-当前仓库测试覆盖 `186` 项 `cet_core` 核心单元测试、`101` 项 `ak_cet4` Flutter 测试与 `82` 项 Python 语料管线测试。若需重新生成 README 截图，可在 `apps/ak_cet4` 设置 `AK_CET4_SCREENSHOT_DIR` 后运行 `flutter test --timeout 45s tool/capture_readme_screenshots_test.dart`。
+当前仓库测试覆盖 `186` 项 `cet_core` 核心单元测试、`101` 项 `ak_cet` Flutter 测试与 `82` 项 Python 语料管线测试。若需重新生成 README 截图，可在 `apps/ak_cet` 设置 `AK_CET_SCREENSHOT_DIR` 后运行 `flutter test --timeout 45s tool/capture_readme_screenshots_test.dart`。
 
 ### Windows 端到端隔离验证（`verify.ps1`）
 
 ```powershell
 $RunId = 'local-verify-1'
-$Verify = '.agents/skills/verify-ak-cet4/scripts/verify.ps1'
+$Verify = '.agents/skills/verify-ak-cet/scripts/verify.ps1'
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File $Verify launch -RunId $RunId
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File $Verify doctor -RunId $RunId
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File $Verify drive -RunId $RunId
@@ -130,7 +130,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File $Verify cleanup -RunId $
 ### B 站音频拉取与播放验证
 
 ```bash
-cd apps/ak_cet4
+cd apps/ak_cet
 flutter test tool/verify_bili_playback.dart
 ```
 

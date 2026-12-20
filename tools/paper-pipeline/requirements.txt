@@ -1,4 +1,4 @@
-# Python dependencies for the AK-CET4 paper pipeline.
+# Python dependencies for the AK-CET paper pipeline.
 #
 # PyMuPDF backs PDF text extraction in build_corpus.py and ocr_answers.py, so it
 # is required before the pipeline unit tests can even import their modules.

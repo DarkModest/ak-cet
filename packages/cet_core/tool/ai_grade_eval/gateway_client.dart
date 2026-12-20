@@ -58,17 +58,17 @@ final class GatewayJudge {
       <String, Map<String, Object?>>{};
   bool _loaded = false;
 
-  static const String _userAgent = 'ak-cet4-grade-eval/1';
+  static const String _userAgent = 'ak-cet-grade-eval/1';
   static const int _attempts = 3;
 
   Uri get _endpoint => chatCompletionsUri(gatewayUri());
 
   static const List<String> _endpointVariables = <String>[
-    'AK_CET4_EVAL_GATEWAY',
+    'AK_CET_EVAL_GATEWAY',
     'OPENAI_BASE_URL',
   ];
   static const List<String> _keyVariables = <String>[
-    'AK_CET4_EVAL_GATEWAY_KEY',
+    'AK_CET_EVAL_GATEWAY_KEY',
     'OPENAI_API_KEY',
   ];
 
@@ -82,9 +82,9 @@ final class GatewayJudge {
     final String? raw = _firstNonEmpty(environment, _endpointVariables);
     if (raw == null) {
       throw StateError(
-        'no eval gateway configured. Set AK_CET4_EVAL_GATEWAY (or '
+        'no eval gateway configured. Set AK_CET_EVAL_GATEWAY (or '
         'OPENAI_BASE_URL) to an OpenAI-compatible base URL, and set '
-        'AK_CET4_EVAL_GATEWAY_KEY (or OPENAI_API_KEY) for its key.',
+        'AK_CET_EVAL_GATEWAY_KEY (or OPENAI_API_KEY) for its key.',
       );
     }
     final Uri? uri = Uri.tryParse(raw);
@@ -92,7 +92,7 @@ final class GatewayJudge {
         (uri.scheme != 'http' && uri.scheme != 'https') ||
         uri.host.isEmpty) {
       throw StateError(
-        'invalid eval gateway "$raw": set AK_CET4_EVAL_GATEWAY or '
+        'invalid eval gateway "$raw": set AK_CET_EVAL_GATEWAY or '
         'OPENAI_BASE_URL to an http(s) base URL',
       );
     }
@@ -106,7 +106,7 @@ final class GatewayJudge {
     final String? key = _firstNonEmpty(environment, _keyVariables);
     if (key == null) {
       throw StateError(
-        'no eval gateway key: set AK_CET4_EVAL_GATEWAY_KEY or OPENAI_API_KEY',
+        'no eval gateway key: set AK_CET_EVAL_GATEWAY_KEY or OPENAI_API_KEY',
       );
     }
     return key;

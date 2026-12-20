@@ -1,4 +1,4 @@
-# AK-CET4 Phase 1 Corpus Proofread Report
+# AK-CET Phase 1 Corpus Proofread Report
 
 - **Total papers validated**: 70
 - **Passed strict schema**: 70

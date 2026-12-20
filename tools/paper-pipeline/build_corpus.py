@@ -1,4 +1,4 @@
-"""Phase 1 canonical .txt corpus builder for AK-CET4 (2016.06 - 2026.06)."""
+"""Phase 1 canonical .txt corpus builder for AK-CET (2016.06 - 2026.06)."""
 
 from __future__ import annotations
 
@@ -256,7 +256,7 @@ def discover_paper_specs(
     """Build deterministic PaperSpec registry for 2016.06 - 2026.06."""
     if not papers_root.is_dir():
         raise FileNotFoundError(
-            f"Papers root not found: {papers_root}. Pass --papers-root or set AK_CET4_PAPERS_ROOT."
+            f"Papers root not found: {papers_root}. Pass --papers-root or set AK_CET_PAPERS_ROOT."
         )
     specs: list[PaperSpec] = []
     for sess_dir in sorted(papers_root.iterdir()):
@@ -1720,7 +1720,7 @@ def run_build(args: argparse.Namespace) -> int:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Build canonical AK-CET4 .txt corpus (2016.06-2026.06).")
+    p = argparse.ArgumentParser(description="Build canonical AK-CET .txt corpus (2016.06-2026.06).")
     p.add_argument("--papers-root", default=str(DEFAULT_PAPERS_ROOT))
     p.add_argument("--sparse-root", default=str(DEFAULT_SPARSE_ROOT))
     p.add_argument("--cache-root", default=str(DEFAULT_CACHE_ROOT))
