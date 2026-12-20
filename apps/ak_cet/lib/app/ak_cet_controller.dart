@@ -808,16 +808,14 @@ final class AkCetController extends ChangeNotifier {
   /// and applies its scores when the returned contract block parses cleanly.
   Future<AiAutoGradeOutcome> gradeCurrentAttemptWithAi() async {
     if (_disposed) {
-      return const AiAutoGradeFailed(message: 'Session is closed.');
+      return AiAutoGradeFailed(message: strings.aiSessionClosedMessage);
     }
     if (!_prefs.hasCustomAiProvider) {
-      return const AiAutoGradeFailed(
-        message: 'Custom AI provider is not configured.',
-      );
+      return AiAutoGradeFailed(message: strings.aiProviderNotConfiguredMessage);
     }
     final GradingReport? report = currentReport();
     if (report == null) {
-      return const AiAutoGradeFailed(message: 'No graded exam available.');
+      return AiAutoGradeFailed(message: strings.aiNoGradedExamMessage);
     }
     final AiGradeRequestResult response = await aiGrader.sendPrompt(
       baseUrl: _prefs.aiBaseUrl,
@@ -826,10 +824,12 @@ final class AkCetController extends ChangeNotifier {
       prompt: report.markdown,
     );
     if (_disposed) {
-      return const AiAutoGradeFailed(message: 'Session is closed.');
+      return AiAutoGradeFailed(message: strings.aiSessionClosedMessage);
     }
     if (response is AiGradeRequestFailure) {
-      return AiAutoGradeFailed(message: response.message);
+      return AiAutoGradeFailed(
+        message: strings.aiRequestError(response.kind.name, response.message),
+      );
     }
     final AiGradeRequestSuccess success = response as AiGradeRequestSuccess;
     final AiGradeParseResult parsed = await applyAiGrade(success.reply);

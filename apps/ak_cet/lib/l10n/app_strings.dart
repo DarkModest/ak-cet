@@ -113,6 +113,7 @@ final class AppStrings {
     required this.loadLocalAudioDesc,
     required this.audioFilePathLabel,
     required this.browseLabel,
+    required this.audioFileTypeLabel,
     required this.cancelLabel,
     required this.loadLabel,
     required this.examPausedTitle,
@@ -238,7 +239,7 @@ final class AppStrings {
           monthPlaceholder: 'Month',
           setNoPlaceholder: 'Set NO.',
           clearSelectionTooltip: 'Clear selection',
-          legacyBadge: 'legacy',
+          legacyBadge: 'Legacy',
           noListeningBadge: 'No Listening',
           standardAudioBadge: 'Standard Audio',
           noKeysBadge: 'No Keys',
@@ -303,6 +304,7 @@ final class AppStrings {
               'Select or enter a local audio file path (.mp3, .m4a, .aac, .wav).',
           audioFilePathLabel: 'Audio file path',
           browseLabel: 'Browse...',
+          audioFileTypeLabel: 'Audio',
           cancelLabel: 'Cancel',
           loadLabel: 'Load',
           examPausedTitle: 'Exam Paused',
@@ -501,6 +503,7 @@ final class AppStrings {
               '选择或输入本地音频文件路径（支持 .mp3、.m4a、.aac、.wav）。',
           audioFilePathLabel: '音频文件路径',
           browseLabel: '浏览...',
+          audioFileTypeLabel: '音频',
           cancelLabel: '取消',
           loadLabel: '加载',
           examPausedTitle: '考试已暂停',
@@ -533,7 +536,7 @@ final class AppStrings {
           aiPromptCopied: 'AI 批改提示词已复制到剪贴板。',
           scoreBreakdownTitle: '成绩总览',
           practiceScoreTitle: '分项得分',
-          noTotal710Note: '本次为专项练习，不显示 710 总分，也不判定是否通过；以下只列出已练习 Section 的得分。',
+          noTotal710Note: '本次为专项练习，不显示 710 总分，也不判定是否通过；以下只列出已练习部分的得分。',
           notAttemptedLabel: '未作答',
           objectiveHitsLabel: '客观题命中',
           accuracyLabel: '正确率',
@@ -557,7 +560,7 @@ final class AppStrings {
           aiProviderSectionTitle: '自定义 AI 批改服务',
           aiProviderConfiguredBadge: '已配置',
           aiProviderDesc: '可选的 OpenAI 兼容接口；留空则仅保留复制/粘贴模式。',
-          aiBaseUrlLabel: 'API 地址（Base URL）',
+          aiBaseUrlLabel: 'API 地址',
           aiApiKeyLabel: 'API Key',
           aiModelLabel: '模型 ID',
           aiProviderHint: '配置后，成绩页会优先显示「AI 自动批改」，其次才是「复制 AI 批改提示词」。',
@@ -701,6 +704,7 @@ final class AppStrings {
   final String loadLocalAudioDesc;
   final String audioFilePathLabel;
   final String browseLabel;
+  final String audioFileTypeLabel;
   final String cancelLabel;
   final String loadLabel;
   final String examPausedTitle;
@@ -842,20 +846,29 @@ final class AppStrings {
 
   String sessionSetLabel(String session, int setNumber, {bool legacy = false}) {
     final String base =
-        isZh ? '$session  •  第 $setNumber 套' : '$session  •  Set $setNumber';
+        isZh ? '$session  •  第$setNumber套' : '$session  •  Set $setNumber';
     if (!legacy) {
       return base;
     }
     return isZh ? '$base  •  旧题型' : '$base  •  Legacy';
   }
 
-  String monthOptionLabel(String month) => '$month月';
+  String monthOptionLabel(String month) {
+    if (isZh) {
+      final int? parsed = int.tryParse(month);
+      return '${parsed ?? month}月';
+    }
+    return month;
+  }
 
   String setOptionLabel(int setNumber) =>
-      isZh ? '第$setNumber套' : 'Set $setNumber (第$setNumber套)';
+      isZh ? '第$setNumber套' : 'Set $setNumber';
 
-  String warningCountBadge(int count) =>
-      isZh ? '$count 条提示' : '$count warning';
+  String warningCountBadge(int count) => isZh
+      ? '$count 条提示'
+      : count == 1
+          ? '1 warning'
+          : '$count warnings';
 
   String yourAnswerLabel(String answer) =>
       isZh ? '你的作答：$answer' : 'Your answer: $answer';
@@ -958,8 +971,41 @@ final class AppStrings {
   String aiScore15(int score15) =>
       isZh ? 'AI 评分 $score15 / 15' : 'AI score $score15 / 15';
 
-  String aiConfidence(String level) =>
-      isZh ? 'AI 自评置信度 $level' : 'AI confidence: $level';
+  String aiConfidence(String level) {
+    if (isZh) {
+      final String label = switch (level) {
+        'high' => '高',
+        'medium' => '中',
+        'low' => '低',
+        _ => level,
+      };
+      return 'AI 自评置信度：$label';
+    }
+    return 'AI confidence: $level';
+  }
+
+  String aiRequestError(String kind, String fallback) {
+    if (!isZh) {
+      return fallback;
+    }
+    return switch (kind) {
+      'invalidBaseUrl' => 'API 地址无效，请使用 http:// 或 https:// 开头。',
+      'missingApiKey' => '请先填写 API Key。',
+      'missingModel' => '请先填写模型 ID。',
+      'emptyResponse' => '响应中没有包含助手回复内容。',
+      'timeout' => '请求超时，请稍后重试。',
+      'connectionError' => '网络连接失败，请检查地址或网络。',
+      _ => fallback,
+    };
+  }
+
+  String get aiSessionClosedMessage => isZh ? '当前会话已关闭。' : 'Session is closed.';
+
+  String get aiProviderNotConfiguredMessage =>
+      isZh ? '尚未配置自定义 AI 批改服务。' : 'Custom AI provider is not configured.';
+
+  String get aiNoGradedExamMessage =>
+      isZh ? '当前没有可批改的已交卷试卷。' : 'No graded exam available.';
 
   /// Why a pasted reply could not be used.
   ///

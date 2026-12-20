@@ -7,6 +7,7 @@ import 'package:ak_cet/adapters/memory/in_memory_ports.dart';
 import 'package:ak_cet/app/ak_cet_app.dart';
 import 'package:ak_cet/app/ak_cet_controller.dart';
 import 'package:ak_cet/app/app_version.dart';
+import 'package:ak_cet/l10n/app_strings.dart';
 import 'package:ak_cet/ui/library/library_screen.dart';
 import 'package:ak_cet/ui/results/results_screen.dart';
 import 'package:ak_cet/ui/settings/settings_dialog.dart';
@@ -251,6 +252,36 @@ void main() {
     expect(AppVersion.label, 'v1.0.1');
   });
 
+  test('AppStrings keeps English and Chinese labels pure without mixed text', () {
+    const AppStrings en = AppStrings.en();
+    const AppStrings zh = AppStrings.zh();
+
+    expect(en.monthOptionLabel('06'), '06');
+    expect(en.monthOptionLabel('12'), '12');
+    expect(zh.monthOptionLabel('06'), '6月');
+    expect(zh.monthOptionLabel('12'), '12月');
+
+    expect(en.setOptionLabel(1), 'Set 1');
+    expect(zh.setOptionLabel(1), '第1套');
+
+    expect(en.sessionSetLabel('2026.06', 1), '2026.06  •  Set 1');
+    expect(zh.sessionSetLabel('2026.06', 1), '2026.06  •  第1套');
+
+    expect(en.warningCountBadge(1), '1 warning');
+    expect(en.warningCountBadge(3), '3 warnings');
+    expect(zh.warningCountBadge(2), '2 条提示');
+
+    expect(en.legacyBadge, 'Legacy');
+    expect(zh.noTotal710Note, isNot(contains('Section')));
+    expect(zh.aiBaseUrlLabel, 'API 地址');
+    expect(zh.aiConfidence('high'), 'AI 自评置信度：高');
+    expect(zh.aiConfidence('medium'), 'AI 自评置信度：中');
+    expect(zh.aiConfidence('low'), 'AI 自评置信度：低');
+    expect(en.aiConfidence('high'), 'AI confidence: high');
+    expect(zh.aiRequestError('invalidBaseUrl', 'fallback'), contains('API 地址无效'));
+    expect(zh.aiRequestError('timeout', 'fallback'), contains('超时'));
+  });
+
   test('AppLanguage.fromCode parses zh variants case-insensitively', () {
     expect(AppLanguage.fromCode('zh'), AppLanguage.zh);
     expect(AppLanguage.fromCode('ZH'), AppLanguage.zh);
@@ -301,7 +332,7 @@ void main() {
         yearField: '年份',
         year: '2025',
         monthField: '月份',
-        monthLabel: '06月',
+        monthLabel: '6月',
         setField: '套卷',
         setLabel: '第1套',
       );
@@ -422,9 +453,9 @@ void main() {
         yearField: 'YEAR',
         year: '2025',
         monthField: 'MONTH',
-        monthLabel: '06月',
+        monthLabel: '06',
         setField: 'NO.',
-        setLabel: 'Set 1 (第1套)',
+        setLabel: 'Set 1',
       );
       await tester.ensureVisible(find.text('Start Practice'));
       await tester.tap(find.text('Start Practice'));
@@ -460,9 +491,9 @@ void main() {
         yearField: 'YEAR',
         year: '2025',
         monthField: 'MONTH',
-        monthLabel: '06月',
+        monthLabel: '06',
         setField: 'NO.',
-        setLabel: 'Set 1 (第1套)',
+        setLabel: 'Set 1',
       );
       expect(find.text('Start Practice'), findsOneWidget);
 
@@ -523,7 +554,7 @@ void main() {
         yearField: '年份',
         year: '2025',
         monthField: '月份',
-        monthLabel: '06月',
+        monthLabel: '6月',
         setField: '套卷',
         setLabel: '第1套',
       );

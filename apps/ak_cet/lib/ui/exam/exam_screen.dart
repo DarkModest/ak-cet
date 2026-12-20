@@ -747,10 +747,10 @@ class _ExamScreenState extends State<ExamScreen> {
                 onPressed: () async {
                   try {
                     final XFile? file = await openFile(
-                      acceptedTypeGroups: const <XTypeGroup>[
+                      acceptedTypeGroups: <XTypeGroup>[
                         XTypeGroup(
-                          label: 'Audio',
-                          extensions: <String>[
+                          label: s.audioFileTypeLabel,
+                          extensions: const <String>[
                             'mp3',
                             'm4a',
                             'aac',
