@@ -248,7 +248,7 @@ void main() {
       rawVersion,
       startsWith('${AppVersion.semver}+${AppVersion.buildNumber}'),
     );
-    expect(AppVersion.label, 'v1.0.0');
+    expect(AppVersion.label, 'v1.0.1');
   });
 
   test('AppLanguage.fromCode parses zh variants case-insensitively', () {
@@ -272,21 +272,21 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Papers (1)'), findsOneWidget);
-      expect(find.text('v1.0.0'), findsOneWidget);
+      expect(find.text('v1.0.1'), findsOneWidget);
       expect(find.byTooltip('Settings'), findsOneWidget);
 
       await tester.tap(find.byTooltip('Settings'));
       await tester.pumpAndSettle();
       expect(find.byType(SettingsDialog), findsOneWidget);
       expect(find.text('Settings'), findsOneWidget);
-      expect(find.text('Version v1.0.0'), findsOneWidget);
+      expect(find.text('Version v1.0.1'), findsOneWidget);
 
       await tester.tap(find.text('中文'));
       await tester.pumpAndSettle();
 
       expect(harness.controller.language, AppLanguage.zh);
       expect(find.text('设置'), findsOneWidget);
-      expect(find.text('版本 v1.0.0'), findsOneWidget);
+      expect(find.text('版本 v1.0.1'), findsOneWidget);
       expect(find.text('界面语言'), findsOneWidget);
       expect(find.text('试卷 (1)'), findsOneWidget);
 
@@ -586,24 +586,24 @@ void main() {
           await tester.pumpAndSettle();
 
           expect(find.text('AK CET'), findsOneWidget);
-          expect(find.text('v1.0.0'), findsOneWidget);
+          expect(find.text('v1.0.1'), findsOneWidget);
           expect(errors, isEmpty, reason: 'LibraryScreen en @ $viewportLabel');
 
           await tester.tap(find.byTooltip('Settings'));
           await tester.pumpAndSettle();
-          expect(find.text('Version v1.0.0'), findsOneWidget);
+          expect(find.text('Version v1.0.1'), findsOneWidget);
           expect(errors, isEmpty, reason: 'SettingsDialog en @ $viewportLabel');
 
           await tester.tap(find.text('中文'));
           await tester.pumpAndSettle();
-          expect(find.text('版本 v1.0.0'), findsOneWidget);
+          expect(find.text('版本 v1.0.1'), findsOneWidget);
           expect(errors, isEmpty, reason: 'SettingsDialog zh @ $viewportLabel');
 
           await tester.ensureVisible(find.text('完成'));
       await tester.tap(find.text('完成'));
           await tester.pumpAndSettle();
           expect(find.text('AK CET'), findsOneWidget);
-          expect(find.text('v1.0.0'), findsOneWidget);
+          expect(find.text('v1.0.1'), findsOneWidget);
           expect(errors, isEmpty, reason: 'LibraryScreen zh @ $viewportLabel');
         }
       } finally {
