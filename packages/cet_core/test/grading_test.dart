@@ -1313,5 +1313,103 @@ void main() {
       expect(md, isNot(contains('- 写作参考分')));
       expect(md, isNot(contains('- 翻译参考分')));
     });
+
+    test('word-to-letter mapping is cloze-only and first-wins on duplicates',
+        () {
+      final ExamPaper base = _buildFixturePaper();
+      final ExamPaper paper = ExamPaper(
+        summary: base.summary,
+        writingPrompt: base.writingPrompt,
+        listeningSections: base.listeningSections,
+        cloze: const ClozeSection(
+          passage: 'One [26] two [27].',
+          blankNums: <QuestionNum>[QuestionNum(26), QuestionNum(27)],
+          wordBank: <ClozeWordItem>[
+            ClozeWordItem(letter: 'A', word: 'dup'),
+            ClozeWordItem(letter: 'B', word: 'dup'),
+            ClozeWordItem(letter: 'C', word: 'achieve'),
+          ],
+          minNum: 26,
+          maxNum: 35,
+        ),
+        match: base.match,
+        careful: base.careful,
+        translationZh: base.translationZh,
+        listeningKeys: const <QuestionNum, String>{},
+        readingKeys: const <QuestionNum, String>{
+          QuestionNum(26): 'A',
+          QuestionNum(36): 'C',
+          QuestionNum(46): 'C',
+        },
+        references: base.references,
+      );
+
+      expect(ExamGrader.clozeWordToLetter(paper.cloze)['DUP'], 'A');
+      expect(ExamGrader.normalizeClozeAnswer(paper.cloze, 'dup'), 'A');
+
+      final GradingResult graded = ExamGrader.grade(
+        paper: paper,
+        listeningAnswers: const <QuestionNum, String>{},
+        readingAnswers: const <QuestionNum, String>{
+          QuestionNum(26): 'dup',
+          QuestionNum(36): 'achieve',
+          QuestionNum(46): 'achieve',
+        },
+        hasAudio: false,
+      );
+      final QuestionGradeDetail q26 = graded.rDetails
+          .firstWhere((QuestionGradeDetail d) => d.num == const QuestionNum(26));
+      final QuestionGradeDetail q36 = graded.rDetails
+          .firstWhere((QuestionGradeDetail d) => d.num == const QuestionNum(36));
+      final QuestionGradeDetail q46 = graded.rDetails
+          .firstWhere((QuestionGradeDetail d) => d.num == const QuestionNum(46));
+
+      expect(q26.userAnswer, 'A');
+      expect(q26.isCorrect, isTrue);
+      expect(q36.userAnswer, 'ACHIEVE');
+      expect(q36.isCorrect, isFalse);
+      expect(q46.userAnswer, 'ACHIEVE');
+      expect(q46.isCorrect, isFalse);
+
+      final GradingResult unkeyed = ExamGrader.grade(
+        paper: ExamPaper(
+          summary: paper.summary,
+          writingPrompt: paper.writingPrompt,
+          listeningSections: paper.listeningSections,
+          cloze: paper.cloze,
+          match: paper.match,
+          careful: paper.careful,
+          translationZh: paper.translationZh,
+          listeningKeys: const <QuestionNum, String>{},
+          readingKeys: const <QuestionNum, String>{},
+          references: paper.references,
+        ),
+        listeningAnswers: const <QuestionNum, String>{},
+        readingAnswers: const <QuestionNum, String>{
+          QuestionNum(26): 'dup',
+          QuestionNum(36): 'achieve',
+          QuestionNum(46): 'achieve',
+        },
+        hasAudio: false,
+      );
+      expect(
+        unkeyed.rDetails
+            .firstWhere((QuestionGradeDetail d) => d.num == const QuestionNum(26))
+            .userAnswer,
+        'A',
+      );
+      expect(
+        unkeyed.rDetails
+            .firstWhere((QuestionGradeDetail d) => d.num == const QuestionNum(36))
+            .userAnswer,
+        'ACHIEVE',
+      );
+      expect(
+        unkeyed.rDetails
+            .firstWhere((QuestionGradeDetail d) => d.num == const QuestionNum(46))
+            .userAnswer,
+        'ACHIEVE',
+      );
+    });
   });
 }

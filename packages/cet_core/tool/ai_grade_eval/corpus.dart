@@ -39,6 +39,8 @@ final class CalibrationItem {
     required this.reference,
     required this.rationale,
     required this.draft,
+    this.level = 'cet4',
+    this.source,
   });
 
   final String id;
@@ -47,6 +49,8 @@ final class CalibrationItem {
   final int reference;
   final String rationale;
   final String draft;
+  final String level;
+  final String? source;
 
   bool get isWriting => section == SectionKind.writing;
 
@@ -57,6 +61,18 @@ final class CalibrationItem {
     readingSubTypes: ReportScope.allReadingSubTypes,
   );
 
+  /// Band aliases and inclusive reference ranges used by CET-6 fixtures.
+  static const Map<String, (CalibrationBand, int, int)> _cet6Bands =
+      <String, (CalibrationBand, int, int)>{
+    'blank': (CalibrationBand.blankShort, 0, 3),
+    'blank_short': (CalibrationBand.blankShort, 0, 3),
+    'weak': (CalibrationBand.weak, 2, 5),
+    'fair': (CalibrationBand.mid, 5, 8),
+    'mid': (CalibrationBand.mid, 5, 8),
+    'good': (CalibrationBand.good, 8, 12),
+    'excellent': (CalibrationBand.excellent, 13, 15),
+  };
+
   static CalibrationItem fromJson(Map<String, Object?> raw, {required String where}) {
     String str(String key) {
       final Object? value = raw[key];
@@ -66,20 +82,56 @@ final class CalibrationItem {
       return value;
     }
 
+    final Object? rawLevel = raw['level'];
+    final String level;
+    if (rawLevel == null) {
+      level = 'cet4';
+    } else if (rawLevel is String && rawLevel.trim().isNotEmpty) {
+      level = rawLevel.trim();
+    } else {
+      throw FormatException('$where: "level" must be a non-empty string');
+    }
+
+    final Object? rawSource = raw['source'];
+    final String? source;
+    if (rawSource == null) {
+      source = null;
+    } else if (rawSource is String && rawSource.trim().isNotEmpty) {
+      source = rawSource.trim();
+    } else {
+      throw FormatException('$where: "source" must be a non-empty string');
+    }
+
     final Object? reference = raw['reference'];
     if (reference is! int) {
       throw FormatException('$where: "reference" must be an integer');
     }
     final String bandKey = str('band');
-    final CalibrationBand? band = CalibrationBand.fromKey(bandKey);
-    if (band == null) {
-      throw FormatException('$where: unknown band "$bandKey"');
-    }
-    if (!band.allows(reference)) {
-      throw FormatException(
-        '$where: reference $reference is outside band ${band.key} '
-        '(${band.minReference}-${band.maxReference})',
-      );
+    final CalibrationBand band;
+    if (level == 'cet6') {
+      final (CalibrationBand, int, int)? spec = _cet6Bands[bandKey];
+      if (spec == null) {
+        throw FormatException('$where: unknown band "$bandKey"');
+      }
+      if (reference < spec.$2 || reference > spec.$3) {
+        throw FormatException(
+          '$where: reference $reference is outside CET-6 band $bandKey '
+          '(${spec.$2}-${spec.$3})',
+        );
+      }
+      band = spec.$1;
+    } else {
+      final CalibrationBand? parsed = CalibrationBand.fromKey(bandKey);
+      if (parsed == null) {
+        throw FormatException('$where: unknown band "$bandKey"');
+      }
+      if (!parsed.allows(reference)) {
+        throw FormatException(
+          '$where: reference $reference is outside band ${parsed.key} '
+          '(${parsed.minReference}-${parsed.maxReference})',
+        );
+      }
+      band = parsed;
     }
     final SectionKind section = switch (str('section')) {
       'writing' => SectionKind.writing,
@@ -99,6 +151,8 @@ final class CalibrationItem {
       reference: reference,
       rationale: str('rationale'),
       draft: draft,
+      level: level,
+      source: source,
     );
   }
 }

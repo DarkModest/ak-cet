@@ -90,6 +90,9 @@ final class ExamProfile {
     required this.promptVersion,
   });
 
+  /// Default prompt layout version shared with [MarkdownReportBuilder].
+  static const String defaultPromptVersion = '2';
+
   static const ExamProfile cet4 = ExamProfile(
     level: ExamLevel.cet4,
     displayName: 'CET-4',
@@ -133,10 +136,10 @@ final class ExamProfile {
     writingWordsMax: 180,
     translationCharsMin: 140,
     translationCharsMax: 160,
-    defaultBiliBvid: 'BV1oP411X7gX',
+    defaultBiliBvid: StandardListening.defaultBiliBvid,
     aiSchema: 'cet4-ai-grade',
     aiPersona: cet4AiPersona,
-    promptVersion: '2',
+    promptVersion: defaultPromptVersion,
   );
 
   static const ExamProfile cet6 = ExamProfile(
@@ -187,7 +190,7 @@ final class ExamProfile {
     defaultBiliBvid: null,
     aiSchema: 'cet6-ai-grade',
     aiPersona: cet6AiPersona,
-    promptVersion: '2',
+    promptVersion: defaultPromptVersion,
   );
 
   final ExamLevel level;

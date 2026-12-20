@@ -83,7 +83,11 @@ final class SubjectiveGrade {
     }
     final Object? score = raw['score15'];
     final Object? feedback = raw['feedback'];
-    if (score is! int || feedback is! String || feedback.trim().isEmpty) {
+    if (score is! int ||
+        score < 0 ||
+        score > AiGradeContract.maxScore15 ||
+        feedback is! String ||
+        feedback.trim().isEmpty) {
       return null;
     }
     return SubjectiveGrade(score15: score, feedback: feedback);

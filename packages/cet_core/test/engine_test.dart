@@ -1382,5 +1382,123 @@ void main() {
         isTrue,
       );
     });
+
+    test('StepQuestion spans all reading subtypes when readingSubTypes is empty',
+        () {
+      final ExamPaper paper = _buildTestPaper();
+      final ExamState start = ExamReducer.initialState(
+        paper: paper,
+        mode: const PracticeMode(
+          sections: <SectionKind>{SectionKind.reading},
+          readingSubTypes: <ReadingSubType>{},
+        ),
+      );
+      expect((start.phase as RunningPhase).activeQuestion, const QuestionNum(26));
+
+      ExamState cursor = start;
+      for (final int expectedNum in <int>[27, 36, 37, 38, 46, 47]) {
+        cursor = ExamReducer.reduce(cursor, const StepQuestion(1)).state;
+        expect(
+          (cursor.phase as RunningPhase).activeQuestion,
+          QuestionNum(expectedNum),
+        );
+      }
+    });
+
+    test('Cloze uniqueness uses first-wins lookup on duplicate words', () {
+      final ExamPaper base = _buildTestPaper();
+      final ExamPaper dupPaper = ExamPaper(
+        summary: base.summary,
+        writingPrompt: base.writingPrompt,
+        listeningSections: base.listeningSections,
+        cloze: const ClozeSection(
+          passage: 'One [26] two [27].',
+          blankNums: <QuestionNum>[QuestionNum(26), QuestionNum(27)],
+          wordBank: <ClozeWordItem>[
+            ClozeWordItem(letter: 'A', word: 'dup'),
+            ClozeWordItem(letter: 'B', word: 'dup'),
+          ],
+          minNum: 26,
+          maxNum: 35,
+        ),
+        match: base.match,
+        careful: base.careful,
+        translationZh: base.translationZh,
+        listeningKeys: const <QuestionNum, String>{},
+        readingKeys: const <QuestionNum, String>{
+          QuestionNum(26): 'A',
+        },
+        references: base.references,
+      );
+      final ExamState start = ExamReducer.initialState(
+        paper: dupPaper,
+        mode: const PracticeMode(
+          sections: <SectionKind>{SectionKind.reading},
+          readingSubTypes: <ReadingSubType>{ReadingSubType.cloze},
+          instantReveal: true,
+        ),
+      );
+      final ReduceOutput pickWord = ExamReducer.reduce(
+        start,
+        const PickOption(num: QuestionNum(26), option: 'dup'),
+      );
+      expect(pickWord.events.whereType<MistakeRecordedEvent>(), isEmpty);
+
+      final ReduceOutput dupLetterA = ExamReducer.reduce(
+        pickWord.state,
+        const PickOption(num: QuestionNum(27), option: 'A'),
+      );
+      expect(dupLetterA.state.statusIsWarning, isTrue);
+      expect(
+        dupLetterA.state.readingAnswers.containsKey(const QuestionNum(27)),
+        isFalse,
+      );
+    });
+
+    test('AttemptSubmittedEvent totalElapsed sums only state.sectionOrder', () {
+      final ExamPaper paper = _buildTestPaper();
+      final ExamState start = ExamReducer.initialState(
+        paper: paper,
+        mode: const PracticeMode(
+          sections: <SectionKind>{SectionKind.writing},
+        ),
+      ).copyWith(
+        sectionElapsed: const <SectionKind, Millis>{
+          SectionKind.writing: Millis(2500),
+          SectionKind.reading: Millis(99000),
+        },
+      );
+
+      final ReduceOutput submitted = ExamReducer.reduce(
+        start,
+        const SubmitAttempt(),
+      );
+      final AttemptSubmittedEvent event =
+          submitted.events.whereType<AttemptSubmittedEvent>().single;
+      expect(event.totalElapsed, const Millis(2500));
+    });
+
+    test('ExamController.restore reconciles PausedVeilPhase.resumeTo.elapsed',
+        () {
+      final ExamPaper paper = _buildTestPaper();
+      final ExamController controller = ExamController();
+      addTearDown(controller.dispose);
+
+      final ExamState paused = ExamReducer.initialState(paper: paper).copyWith(
+        sectionElapsed: const <SectionKind, Millis>{
+          SectionKind.writing: Millis(1000),
+        },
+        phase: const PausedVeilPhase(
+          resumeTo: RunningPhase(
+            section: SectionKind.writing,
+            elapsed: Millis(5000),
+          ),
+        ),
+      );
+
+      controller.restore(paused);
+      expect(controller.state.sectionElapsed[SectionKind.writing],
+          const Millis(5000));
+    });
   });
 }

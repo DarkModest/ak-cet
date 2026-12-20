@@ -139,14 +139,21 @@ final class GatewayJudge {
     final String key = cacheKey(prompt);
     final Map<String, Object?>? hit = _cache[key];
     if (hit != null) {
-      return JudgeReply(
-        content: hit['content']! as String,
-        finishReason: hit['finish']! as String,
-        promptTokens: hit['prompt_tokens'] as int? ?? 0,
-        completionTokens: hit['completion_tokens'] as int? ?? 0,
-        latencyMs: hit['latency_ms'] as int? ?? 0,
-        cached: true,
-      );
+      final Object? content = hit['content'];
+      final Object? finish = hit['finish'];
+      if (content is String && finish is String) {
+        final Object? promptTokens = hit['prompt_tokens'];
+        final Object? completionTokens = hit['completion_tokens'];
+        final Object? latencyMs = hit['latency_ms'];
+        return JudgeReply(
+          content: content,
+          finishReason: finish,
+          promptTokens: promptTokens is int ? promptTokens : 0,
+          completionTokens: completionTokens is int ? completionTokens : 0,
+          latencyMs: latencyMs is int ? latencyMs : 0,
+          cached: true,
+        );
+      }
     }
     final JudgeReply reply = await _post(prompt);
     _cache[key] = reply.toCacheJson();

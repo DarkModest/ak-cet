@@ -68,14 +68,7 @@ abstract final class ExamGrader {
       }
     }
 
-    final Map<String, String> wordToLetter = <String, String>{};
-    final ClozeSection? cloze = paper.cloze;
-    if (cloze != null) {
-      for (final ClozeWordItem item in cloze.wordBank) {
-        wordToLetter[item.word.trim().toUpperCase()] =
-            item.letter.trim().toUpperCase();
-      }
-    }
+    final Map<String, String> wordToLetter = clozeWordToLetter(paper.cloze);
 
     int rCorrect = 0;
     int rTotal = 0;
@@ -85,9 +78,8 @@ abstract final class ExamGrader {
           in _sortedEntries(effectiveReadingKeys)) {
         rTotal++;
         String user = (readingAnswers[entry.key] ?? '').trim().toUpperCase();
-        final String? mapped = wordToLetter[user];
-        if (mapped != null) {
-          user = mapped;
+        if (paper.readingQuestionSubType(entry.key) == ReadingSubType.cloze) {
+          user = wordToLetter[user] ?? user;
         }
         final String correct = entry.value;
         final bool ok = user == correct.trim().toUpperCase();
@@ -108,11 +100,14 @@ abstract final class ExamGrader {
       for (final MapEntry<QuestionNum, String> entry
           in _sortedEntries(readingAnswers)) {
         final String display = entry.value.trim().toUpperCase();
-        final String? mapped = wordToLetter[display];
+        final String user =
+            paper.readingQuestionSubType(entry.key) == ReadingSubType.cloze
+                ? (wordToLetter[display] ?? display)
+                : display;
         rDetails.add(
           QuestionGradeDetail(
             num: entry.key,
-            userAnswer: mapped ?? display,
+            userAnswer: user,
             correctAnswer: '',
           ),
         );
@@ -139,6 +134,31 @@ abstract final class ExamGrader {
       hasReadingKey: hasReadingKey,
       hasAudio: hasAudio,
     );
+  }
+
+  /// Builds a first-wins uppercase word-to-letter map for a cloze word bank.
+  static Map<String, String> clozeWordToLetter(ClozeSection? cloze) {
+    if (cloze == null) {
+      return const <String, String>{};
+    }
+    final Map<String, String> wordToLetter = <String, String>{};
+    for (final ClozeWordItem item in cloze.wordBank) {
+      wordToLetter.putIfAbsent(
+        item.word.trim().toUpperCase(),
+        () => item.letter.trim().toUpperCase(),
+      );
+    }
+    return wordToLetter;
+  }
+
+  /// Maps a cloze word to its bank letter (first-wins on duplicate words);
+  /// letters and unknown tokens are returned trimmed and uppercased.
+  static String normalizeClozeAnswer(ClozeSection? cloze, String raw) {
+    final String upper = raw.trim().toUpperCase();
+    if (upper.isEmpty || cloze == null) {
+      return upper;
+    }
+    return clozeWordToLetter(cloze)[upper] ?? upper;
   }
 
   static List<MapEntry<QuestionNum, String>> _sortedEntries(

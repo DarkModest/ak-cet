@@ -21,7 +21,11 @@ abstract final class ReplyShape {
     AiGradeContract.notesField,
   };
 
-  static Set<String> inspect(String reply, {required ReportScope scope}) {
+  static Set<String> inspect(
+    String reply, {
+    required ReportScope scope,
+    String expectedSchema = AiGradeContract.schema,
+  }) {
     final Set<String> tags = <String>{};
     final List<_Block> blocks = _blocks(reply, tags);
 
@@ -29,7 +33,7 @@ abstract final class ReplyShape {
     int contractCount = 0;
     for (final _Block block in blocks) {
       final Map<String, Object?>? decoded = _decode(block.body);
-      if (decoded == null || decoded['schema'] != AiGradeContract.schema) {
+      if (decoded == null || decoded['schema'] != expectedSchema) {
         continue;
       }
       contractCount++;
@@ -39,7 +43,7 @@ abstract final class ReplyShape {
       tags.add('multiple_contract_blocks');
     }
     if (contract == null) {
-      if (!reply.contains(AiGradeContract.schema)) {
+      if (!reply.contains(expectedSchema)) {
         tags.add('no_contract');
       } else if (blocks.isNotEmpty) {
         tags.add('contract_block_invalid');

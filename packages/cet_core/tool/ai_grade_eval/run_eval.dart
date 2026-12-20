@@ -88,7 +88,13 @@ Future<void> _runEval(_Args args) async {
   final String outDirPath = args.flag('out') ?? '../../.cache/ai-grade-eval';
   final int limit = int.tryParse(args.flag('limit') ?? '') ?? 0;
   final int concurrency = int.tryParse(args.flag('concurrency') ?? '') ?? 6;
+  if (concurrency <= 0) {
+    stderr.writeln('invalid --concurrency "$concurrency": must be a positive integer');
+    exitCode = 64;
+    return;
+  }
   final int maxTokens = int.tryParse(args.flag('max-tokens') ?? '') ?? 12000;
+  const double temperature = 0.2;
   final List<String> variantList =
       (args.flag('variants') ?? GradingPromptVariants.all.join(',')).split(',');
   final bool dry = args.flag('dry') == 'true';
@@ -104,11 +110,18 @@ Future<void> _runEval(_Args args) async {
   }
   // A judge is written `model@effort`; the model name is whatever the
   // configured OpenAI-compatible gateway accepts.
-  final Map<String, String> judgeEfforts = <String, String>{};
-  final List<String> judgeModels = <String>[
-    for (final String spec in (judgeFlag ?? '').split(','))
-      if (spec.trim().isNotEmpty) _judgeModel(spec.trim(), judgeEfforts),
-  ];
+  final Map<String, String> judgeEfforts;
+  final List<String> judgeModels;
+  try {
+    final (List<String> models, Map<String, String> efforts) =
+        parseJudgeSpecs(judgeFlag);
+    judgeModels = models;
+    judgeEfforts = efforts;
+  } on FormatException catch (error) {
+    stderr.writeln(error.message);
+    exitCode = 64;
+    return;
+  }
 
   for (final String variant in variantList) {
     if (!GradingPromptVariants.all.contains(variant)) {
@@ -158,6 +171,7 @@ Future<void> _runEval(_Args args) async {
         model: model,
         cacheFile: cacheFile,
         maxTokens: maxTokens,
+        temperature: temperature,
         reasoningEffort: judgeEfforts[model] ?? 'low',
       ),
   };
@@ -178,15 +192,14 @@ Future<void> _runEval(_Args args) async {
     judgeEfforts: judgeEfforts,
     variants: variantList,
     prompts: variantPrompts,
+    temperature: temperature,
+    corpusPath: corpusPath,
+    contractVersion: AiGradeContract.version,
   );
-  final Map<String, EvalRow> existing = _loadRows(rowsFile)
-      .entries
-      .where((MapEntry<String, EvalRow> entry) =>
-          entry.value.runFingerprint == runFingerprint)
-      .fold(<String, EvalRow>{}, (Map<String, EvalRow> out, entry) {
-    out[entry.key] = entry.value;
-    return out;
-  });
+  final Map<String, EvalRow> existing = loadEvalRows(
+    rowsFile,
+    runFingerprint: runFingerprint,
+  );
 
   final List<_Cell> cells = <_Cell>[];
   for (final CalibrationItem item in items) {
@@ -296,9 +309,9 @@ Future<void> _runEval(_Args args) async {
     for (final CalibrationItem item in items) item.id,
   };
   final List<EvalRow> rows = <EvalRow>[
-    for (final EvalRow row in _loadRows(rowsFile).values)
-      if (row.runFingerprint == runFingerprint &&
-          wanted.contains(row.itemId) &&
+    for (final EvalRow row
+        in loadEvalRows(rowsFile, runFingerprint: runFingerprint).values)
+      if (wanted.contains(row.itemId) &&
           variantList.contains(row.variant) &&
           judgeModels.contains(row.judge))
         row,
@@ -313,7 +326,7 @@ Future<void> _runEval(_Args args) async {
       'judges': judgeModels,
       'max_tokens': maxTokens,
       'run_fingerprint': runFingerprint,
-      'temperature': 0.2,
+      'temperature': temperature,
       'papers': papersPath,
       'gateway': gateway.toString(),
       'band_order': <String>[
@@ -455,7 +468,9 @@ Future<void> _pool<T>(
 
 /// Rows already on disk, keyed by item, variant and judge. A gateway error is
 /// not kept, so a rerun retries that cell instead of baking the failure in.
-Map<String, EvalRow> _loadRows(File file) {
+/// When [runFingerprint] is provided, rows from other runs are skipped before
+/// deduplication so they cannot clobber matching rows from the current run.
+Map<String, EvalRow> loadEvalRows(File file, {String? runFingerprint}) {
   final Map<String, EvalRow> rows = <String, EvalRow>{};
   if (!file.existsSync()) {
     return rows;
@@ -471,6 +486,9 @@ Map<String, EvalRow> _loadRows(File file) {
       }
       final EvalRow row = EvalRow.fromJson(decoded);
       if (row.outcome == 'gateway_error') {
+        continue;
+      }
+      if (runFingerprint != null && row.runFingerprint != runFingerprint) {
         continue;
       }
       rows[_rowKey(row.itemId, row.variant, row.judge)] = row;
@@ -490,10 +508,16 @@ String evalRunFingerprint({
   required Map<String, String> judgeEfforts,
   required List<String> variants,
   required Map<String, String> prompts,
+  double temperature = 0.2,
+  String corpusPath = '',
+  int contractVersion = AiGradeContract.version,
 }) {
   final List<String> judges = judgeEfforts.keys.toList()..sort();
   final List<String> items = prompts.keys.toList()..sort();
   final StringBuffer buffer = StringBuffer('max_tokens=$maxTokens\n')
+    ..writeln('temperature=$temperature')
+    ..writeln('corpus_path=$corpusPath')
+    ..writeln('contract_version=$contractVersion')
     ..writeln('variants=${variants.join(',')}');
   for (final String judge in judges) {
     buffer.writeln('judge=$judge@${judgeEfforts[judge]}');
@@ -504,11 +528,32 @@ String evalRunFingerprint({
   return GatewayJudge.fingerprint(buffer.toString());
 }
 
-String _judgeModel(String spec, Map<String, String> efforts) {
-  final List<String> parts = spec.split('@');
-  final String model = parts.first;
-  efforts[model] = parts.length > 1 ? parts[1] : 'low';
-  return model;
+/// Parses `--judges` entries (`model` or `model@effort`), deduplicating exact
+/// repeats and rejecting conflicting efforts for the same model.
+(List<String>, Map<String, String>) parseJudgeSpecs(String? judgeFlag) {
+  final Map<String, String> efforts = <String, String>{};
+  final List<String> models = <String>[];
+  for (final String rawSpec in (judgeFlag ?? '').split(',')) {
+    final String spec = rawSpec.trim();
+    if (spec.isEmpty) {
+      continue;
+    }
+    final List<String> parts = spec.split('@');
+    final String model = parts.first;
+    final String effort = parts.length > 1 ? parts[1] : 'low';
+    final String? previous = efforts[model];
+    if (previous != null) {
+      if (previous != effort) {
+        throw FormatException(
+          'conflicting efforts for judge "$model": "$previous" vs "$effort"',
+        );
+      }
+      continue;
+    }
+    efforts[model] = effort;
+    models.add(model);
+  }
+  return (models, efforts);
 }
 
 String _cellKey(String itemId, String variant) => '$itemId\u0000$variant';

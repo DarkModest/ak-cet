@@ -20,15 +20,21 @@ abstract final class PaperCorpusParser {
     }
 
     final List<PaperSummary> summaries = <PaperSummary>[];
+    final Set<String> seenIds = <String>{};
     for (final Object? item in decoded) {
       if (item is! Map<Object?, Object?>) {
         throw const FormatException('Each paper index entry must be an object.');
       }
       final String idRaw = _requireString(item['id'], 'id');
       _validateId(idRaw, 'id');
+      if (!seenIds.add(idRaw)) {
+        throw FormatException('Duplicate paper id "$idRaw" in paper index.');
+      }
       final ExamLevel examLevel = _parseLevel(item['level'], 'level');
       final String listeningMode =
           _requireString(item['listening_mode'], 'listening_mode');
+      final String path = _optionalString(item['path'], 'path') ?? '';
+      _validateIndexPath(path, idRaw);
 
       summaries.add(
         PaperSummary(
@@ -53,7 +59,7 @@ abstract final class PaperCorpusParser {
           hasReadingKeys: item['has_reading_keys'] == true,
           hasRefWriting: item['has_ref_writing'] == true,
           hasRefTranslation: item['has_ref_translation'] == true,
-          path: _optionalString(item['path'], 'path') ?? '',
+          path: path,
           warnings: _parseWarnings(item['warnings']),
           examLevel: examLevel,
         ),
@@ -426,9 +432,26 @@ abstract final class PaperCorpusParser {
 
   static void _validateId(String id, String fieldName) {
     if (!_paperIdPattern.hasMatch(id)) {
-      // ignore: prefer_const_constructors — message interpolates runtime values.
       throw FormatException(
-        'Invalid \$fieldName "\$id": ids must match ^[a-z0-9_]+\$.',
+        'Invalid $fieldName "$id": ids must match ^[a-z0-9_]+\$.',
+      );
+    }
+  }
+
+  static void _validateIndexPath(String path, String idRaw) {
+    if (path.isEmpty) {
+      return;
+    }
+    if (path.contains('\\')) {
+      throw FormatException(
+        'Invalid path "$path" for paper "$idRaw": backslashes are not allowed.',
+      );
+    }
+    if (path.startsWith('/') ||
+        path.contains(':') ||
+        path.split('/').any((String seg) => seg == '..')) {
+      throw FormatException(
+        'Invalid path "$path" for paper "$idRaw": path must be a safe relative path.',
       );
     }
   }

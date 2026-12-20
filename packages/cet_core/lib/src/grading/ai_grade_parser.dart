@@ -76,18 +76,33 @@ abstract final class AiGradeParser {
   static AiGradeParseResult parse(
     String reply, {
     required ReportScope scope,
+    String? expectedSchema,
   }) {
+    bool sawSchemaMismatch = false;
+    String mismatchedSchema = '';
+
     for (final String body in _fencedBlocks(reply).reversed) {
       final Object? decoded = _tryDecode(body);
       if (decoded is! Map<String, Object?>) {
-        if (AiGradeContract.mentionsAnySchema(body)) {
+        if (expectedSchema == null
+            ? AiGradeContract.mentionsAnySchema(body)
+            : body.contains(expectedSchema)) {
           return const AiGradeRejected(
             reason: AiGradeRejection.invalidJson,
           );
         }
+        if (expectedSchema != null && AiGradeContract.mentionsAnySchema(body)) {
+          sawSchemaMismatch = true;
+        }
         continue;
       }
-      if (!AiGradeContract.isSupportedSchema(decoded['schema'])) {
+      final Object? schema = decoded['schema'];
+      if (!AiGradeContract.isSupportedSchema(schema)) {
+        continue;
+      }
+      if (expectedSchema != null && schema != expectedSchema) {
+        sawSchemaMismatch = true;
+        mismatchedSchema = schema as String;
         continue;
       }
       return _read(decoded, scope);
@@ -96,12 +111,26 @@ abstract final class AiGradeParser {
     final String? unclosed = _unclosedBlockTail(reply);
     if (unclosed != null) {
       final Object? decoded = _tryDecode(unclosed);
-      if (decoded is Map<String, Object?> &&
-          AiGradeContract.isSupportedSchema(decoded['schema'])) {
-        return _read(decoded, scope);
+      if (decoded is Map<String, Object?>) {
+        final Object? schema = decoded['schema'];
+        if (AiGradeContract.isSupportedSchema(schema)) {
+          if (expectedSchema != null && schema != expectedSchema) {
+            sawSchemaMismatch = true;
+            mismatchedSchema = schema as String;
+          } else {
+            return _read(decoded, scope);
+          }
+        }
       }
     }
 
+    if (sawSchemaMismatch) {
+      return AiGradeRejected(
+        reason: AiGradeRejection.invalidJson,
+        field: 'schema',
+        detail: mismatchedSchema,
+      );
+    }
     if (AiGradeContract.mentionsAnySchema(reply)) {
       return const AiGradeRejected(
         reason: AiGradeRejection.invalidJson,
@@ -123,10 +152,28 @@ abstract final class AiGradeParser {
   /// as long as the JSON itself runs to the end of the reply.
   static String? _unclosedBlockTail(String reply) {
     int marker = -1;
-    for (final String schema in AiGradeContract.supportedSchemas) {
-      final int index = reply.lastIndexOf('```$schema');
-      if (index > marker) {
-        marker = index;
+    for (final String tag in <String>[
+      ...AiGradeContract.supportedSchemas,
+      'json',
+    ]) {
+      final String fence = '```$tag';
+      int searchFrom = reply.length;
+      while (searchFrom >= 0) {
+        final int index = reply.lastIndexOf(fence, searchFrom);
+        if (index < 0 || index <= marker) {
+          break;
+        }
+        final int afterFence = index + fence.length;
+        final bool validTagEnd = afterFence < reply.length &&
+            (reply[afterFence] == '\n' ||
+                reply[afterFence] == '\r' ||
+                reply[afterFence] == ' ' ||
+                reply[afterFence] == '\t');
+        if (validTagEnd) {
+          marker = index;
+          break;
+        }
+        searchFrom = index - 1;
       }
     }
     if (marker < 0) {
