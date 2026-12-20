@@ -7,13 +7,13 @@
   "quality": "showcase",
   "specification": {
     "path": "<repo>\\docs\\architecture\\ak-cet4-feature-map.tree.json",
-    "sha256": "1adc790677a0e2c81514e466d3a56840964aa6578804ff69b509729b31c555b5",
-    "bytes": 12934
+    "sha256": "9057300b4d9012281fb9a6a56b0587f2467dca59c4539d5fe5b0d59e51951dd8",
+    "bytes": 18753
   },
   "artifact": {
     "path": "<repo>\\docs\\architecture\\ak-cet4-feature-map.html",
-    "sha256": "122c40b148fabfea57d3fb20ef5301916d976be0eb46396b3edcc191cde04d3a",
-    "bytes": 1016742
+    "sha256": "e547776fc26bb244b71514e0629daff30648db9fee6ac0035bf59e968b621ff0",
+    "bytes": 1035018
   },
   "gates": {
     "validate": "pass",
@@ -33,9 +33,9 @@
     "browserCheckReceipt": "<repo>\\docs\\architecture\\ak-cet4-feature-map.browser-check.json"
   },
   "repositoryReferences": {
-    "status": "verified",
-    "revision": "9382ef650b7659fd2cc9a5a3b5f628207ba9e7ec",
-    "count": 52
+    "status": "verified-in-place-sync",
+    "revision": "bafe7189a3b6d984befe3988a3c0d2472bc6be5a",
+    "count": 55
   },
   "update": {
     "status": "update_available",
@@ -55,5 +55,6 @@
   "browserCheck": {
     "requested": true,
     "ran": true
-  }
+  },
+  "syncNote": "Updated tree.json, static HTML labels/cards, and archify-source-evidence-data in-place at bafe718 (138 papers, schema v6, 5 tables, core_ai_grading, AkCetMotion). Archify CLI browser-check was not re-run in this session."
 }
