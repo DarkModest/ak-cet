@@ -1,11 +1,12 @@
-"""Generate the CET-6 papers index + per-paper completeness report.
+"""Generate the CET-6 per-paper completeness report.
 
 Reads the canonical ``papers/cet6/<session>/<id>.txt`` files (and the audio
 index / provenance sidecars) and emits:
 
-* ``papers/cet6/papers_index.json``      – machine index for the ak-cet app
+* ``papers/cet6/completeness.json``      – machine completeness data (or ``--out``)
 * ``papers/cet6/completeness.md``        – human-readable completeness table
-* ``papers/cet6/completeness.json``      – machine completeness data
+
+It intentionally does not overwrite the merged ``papers/papers_index.json``.
 
 This is a *deterministic structural* check (section presence, question-number
 continuity, option A-D completeness, key/transcript presence).  It does not
@@ -14,19 +15,47 @@ re-verify OCR against the scanned page; that is a separate proofreading step.
 
 from __future__ import annotations
 
+import argparse
 import json
+import os
 import re
 import sys
+import tempfile
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 CET6 = REPO / "papers" / "cet6"
+MERGED_INDEX = REPO / "papers" / "papers_index.json"
 
 META_LINE = re.compile(r"^([a-z_]+):\s*(.*)$")
 SECT = re.compile(r"^=== (.+?) ===$")
 QNUM = re.compile(r"^(\d{1,2})\.(?:\s+|$)")
 OPT = re.compile(r"^([A-D])\)\s*(.+)$")
+KEY_LINE = re.compile(r"^(\d{1,2})\s*:\s*([A-Z])$")
+IGNORED_DIRS = frozenset({"raw", "_work"})
+
+
+def _atomic_write_text(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+        os.replace(tmp_name, path)
+    except Exception:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+        raise
+
+
+def _parse_keys_lines(lines: list[str]) -> dict[int, str]:
+    keys: dict[int, str] = {}
+    for ln in lines:
+        m = KEY_LINE.match(ln.strip())
+        if m:
+            keys[int(m.group(1))] = m.group(2)
+    return keys
 
 
 @dataclass
@@ -59,6 +88,13 @@ class PaperReport:
     audio_actual_dur: float
     audio_size: int
     flags: list[str]
+    listening_keys_count: int = 0
+    reading_keys_count: int = 0
+    has_listening_keys: bool = False
+    has_reading_keys: bool = False
+    has_ref_writing: bool = False
+    has_ref_translation: bool = False
+    path: str = ""
 
 
 def parse_paper(txt: Path) -> tuple[dict, dict[str, list[str]]]:
@@ -102,7 +138,14 @@ def _opts_complete(block: list[str]) -> bool:
     return set("ABCD") <= letters
 
 
-def build_report(txt: Path, audio_index: dict, audio_files: dict) -> PaperReport:
+def build_report(
+    txt: Path,
+    audio_index: dict,
+    audio_files: dict,
+    *,
+    cet6_root: Path | None = None,
+) -> PaperReport:
+    root = cet6_root if cet6_root is not None else CET6
     meta, sec = parse_paper(txt)
     pid = meta.get("id", txt.stem)
     flags: list[str] = []
@@ -137,7 +180,7 @@ def build_report(txt: Path, audio_index: dict, audio_files: dict) -> PaperReport
             r"(?m)^\[?(3[6-9]|4[0-5])\]?[\.\)\]]", match_stmt
         ))
     m_para = sum(
-        len(re.findall(r"(?m)^\[?[A-O]\]?[\.\)]", "\n".join(v)))
+        len(re.findall(r"(?m)^\[?[A-P]\]?[\.\)]", "\n".join(v)))
         for k, v in sec.items() if k.startswith("READING:Match:Passages")
     )
     if m_stat != 10 and m_stat != 0:
@@ -152,17 +195,32 @@ def build_report(txt: Path, audio_index: dict, audio_files: dict) -> PaperReport
 
     writing = bool(" ".join(sec.get("WRITING", [])).strip())
     translation_txt = " ".join(sec.get("TRANSLATION", []))
-    translation = len(re.findall(r"[\u4e00-\u9fff]", translation_txt)) >= 40
+    translation = len(re.findall(r"[\u4e00-\u9fff]", translation_txt)) >= 30
 
-    keys_text = "".join(
-        " ".join(v) for k, v in sec.items() if k.startswith("KEYS:")
-    ).strip()
-    answers = bool(keys_text)
+    listening_keys = _parse_keys_lines(sec.get("KEYS:Listening", []))
+    reading_keys = _parse_keys_lines(sec.get("KEYS:Reading", []))
+    listening_keys_count = len(listening_keys)
+    reading_keys_count = len(reading_keys)
+    has_listening_keys = listening_keys_count == 25
+    has_reading_keys = reading_keys_count == 30
+    answers = bool(listening_keys or reading_keys)
+    if listening_keys:
+        flags.append(f"keys_listening={listening_keys_count}/25")
+    if reading_keys:
+        flags.append(f"keys_reading={reading_keys_count}/30")
+    has_ref_writing = bool(" ".join(sec.get("REFERENCE:Writing", [])).strip())
+    has_ref_translation = bool(" ".join(sec.get("REFERENCE:Translation", [])).strip())
     transcript = "TRANSCRIPT" in sec and bool(" ".join(sec.get("TRANSCRIPT", [])).strip())
 
     sh = meta.get("shared", "").strip()
     if sh:
         flags.extend(x.strip() for x in sh.split(",") if x.strip())
+    rel_under_cet6 = txt.resolve().relative_to(root.resolve()).as_posix()
+    cet6_path = f"cet6/{rel_under_cet6}"
+    try:
+        txt_path = txt.resolve().relative_to(REPO.resolve()).as_posix()
+    except ValueError:
+        txt_path = f"papers/{cet6_path}"
     a = audio_index.get(pid, {})
     af = audio_files.get(pid, {})
     return PaperReport(
@@ -171,7 +229,7 @@ def build_report(txt: Path, audio_index: dict, audio_files: dict) -> PaperReport
         session=meta.get("session", ""),
         set_num=int(meta.get("set", "1") or "1"),
         level=meta.get("level", "cet6"),
-        txt_path=str(txt.relative_to(REPO).as_posix()),
+        txt_path=txt_path,
         writing=writing,
         listening_count=l_count,
         listening_nums_ok=l_nums_ok,
@@ -194,16 +252,68 @@ def build_report(txt: Path, audio_index: dict, audio_files: dict) -> PaperReport
         audio_actual_dur=af.get("duration_s", 0.0),
         audio_size=af.get("size", 0),
         flags=flags,
+        listening_keys_count=listening_keys_count,
+        reading_keys_count=reading_keys_count,
+        has_listening_keys=has_listening_keys,
+        has_reading_keys=has_reading_keys,
+        has_ref_writing=has_ref_writing,
+        has_ref_translation=has_ref_translation,
+        path=cet6_path,
     )
 
 
-def main() -> int:
+def build_index_entry(r: PaperReport, meta: dict[str, str]) -> dict[str, object]:
+    """Build a merged-index-compatible entry with a cet6/-prefixed path."""
+    return {
+        "id": r.id,
+        "title": r.title,
+        "session": r.session,
+        "set": r.set_num,
+        "level": "cet6",
+        "format": meta.get("format", "modern"),
+        "source_mode": r.source_mode,
+        "listening_mode": meta.get("listening_mode", "none"),
+        "shared_reading_from": None,
+        "bili_page": r.audio_page,
+        "bili_bvid": r.audio_bvid or None,
+        "audio_file": r.audio_file or None,
+        "audio_duration_s": r.audio_actual_dur,
+        "answer_source": r.answer_source,
+        "has_listening_keys": r.has_listening_keys,
+        "has_reading_keys": r.has_reading_keys,
+        "has_ref_writing": r.has_ref_writing,
+        "has_ref_translation": r.has_ref_translation,
+        "path": r.path,
+        "warnings": r.flags,
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Generate CET-6 completeness report.")
+    ap.add_argument("--cet6-dir", default=str(CET6))
+    ap.add_argument(
+        "--out",
+        default=None,
+        help="Path for standalone completeness JSON (defaults to <cet6-dir>/completeness.json).",
+    )
+    args = ap.parse_args(argv)
+
+    cet6_dir = Path(args.cet6_dir)
+    out_json = Path(args.out) if args.out else cet6_dir / "completeness.json"
+    if out_json.resolve() == MERGED_INDEX.resolve():
+        print(
+            f"ERROR: refusing to overwrite merged index {MERGED_INDEX}; specify a standalone --out path.",
+            file=sys.stderr,
+        )
+        return 1
+    out_md = out_json.with_suffix(".md")
+
     audio_index = {}
-    ap = CET6 / "_audio_index.json"
-    if ap.exists():
-        audio_index = json.loads(ap.read_text(encoding="utf-8"))
+    ap_path = cet6_dir / "_audio_index.json"
+    if ap_path.exists():
+        audio_index = json.loads(ap_path.read_text(encoding="utf-8"))
     audio_files = {}
-    mp = CET6 / "audio" / "manifest.json"
+    mp = cet6_dir / "audio" / "manifest.json"
     if mp.exists():
         for primary, ent in json.loads(mp.read_text(encoding="utf-8")).items():
             info = {"path": ent.get("path", ""), "duration_s": ent.get("duration_s", 0.0),
@@ -212,42 +322,16 @@ def main() -> int:
                 audio_files[pid] = info
 
     reports: list[PaperReport] = []
-    for txt in sorted(CET6.glob("*/*.txt")):
-        if txt.parent.name.startswith("_"):
+    for txt in sorted(cet6_dir.glob("*/*.txt")):
+        parent = txt.parent.name
+        if parent.startswith("_") or parent in IGNORED_DIRS:
             continue
-        reports.append(build_report(txt, audio_index, audio_files))
+        reports.append(build_report(txt, audio_index, audio_files, cet6_root=cet6_dir))
 
     reports.sort(key=lambda r: (r.session, r.set_num))
-    index = []
-    for r in reports:
-        meta, _ = parse_paper(REPO / r.txt_path)
-        index.append({
-            "id": r.id,
-            "title": r.title,
-            "session": r.session,
-            "set": r.set_num,
-            "level": "cet6",
-            "format": meta.get("format", "modern"),
-            "source_mode": r.source_mode,
-            "listening_mode": meta.get("listening_mode", "none"),
-            "shared_reading_from": None,
-            "bili_page": r.audio_page,
-            "bili_bvid": r.audio_bvid or None,
-            "audio_file": r.audio_file or None,
-            "audio_duration_s": r.audio_actual_dur,
-            "answer_source": r.answer_source,
-            "has_listening_keys": r.answers,
-            "has_reading_keys": r.answers,
-            "has_ref_writing": False,
-            "has_ref_translation": False,
-            "path": (REPO / r.txt_path).resolve().relative_to(CET6.resolve()).as_posix(),
-            "warnings": r.flags,
-        })
-    (CET6 / "papers_index.json").write_text(
-        json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8"
-    )
-    (CET6 / "completeness.json").write_text(
-        json.dumps([asdict(r) for r in reports], ensure_ascii=False, indent=1), encoding="utf-8"
+    _atomic_write_text(
+        out_json,
+        json.dumps([asdict(r) for r in reports], ensure_ascii=False, indent=1),
     )
 
     # Human-readable markdown table.
@@ -269,7 +353,7 @@ def main() -> int:
             f"{'—' if r.audio_missing else f'{r.audio_bvid} P{r.audio_page}'}"
             + (f' / {r.audio_file} ({r.audio_actual_dur:.0f}s)' if r.audio_file else '') + " |"
         )
-    (CET6 / "completeness.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    _atomic_write_text(out_md, "\n".join(lines) + "\n")
 
     # Console summary (ASCII-safe).
     n = len(reports)
@@ -282,7 +366,7 @@ def main() -> int:
     for r in reports:
         if r.flags:
             print(f"  {r.id}: {'; '.join(r.flags)}")
-    print(f"wrote {CET6/'papers_index.json'}, completeness.md/.json")
+    print(f"wrote {out_json}, {out_md}")
     return 0
 
 

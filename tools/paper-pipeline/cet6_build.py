@@ -666,13 +666,43 @@ def build_all(raw_dir: Path, out_dir: Path, workdir: Path, sessions: list[str] |
             tr = getattr(content, "transcript", "")
             if tr:
                 text = text.rstrip() + "\n\n=== TRANSCRIPT ===\n" + tr.strip() + "\n"
-            txt_path = out_dir / session / f"{pid}.txt"
+            session_dir_name = session.replace(".", "_")
+            txt_path = out_dir / session_dir_name / f"{pid}.txt"
             txt_path.parent.mkdir(parents=True, exist_ok=True)
             bc.atomic_write_text(txt_path, text)
             b = Built(pid, session, set_num, txt_path, content, quality_counts(content))
             b.counts["inherit"] = inherit_notes.get(set_num, [])
             built.append(b)
     return built
+
+
+def _existing_protected_outputs(
+    out_dir: Path, sessions: list[str] | None = None
+) -> list[Path]:
+    """Return existing output .txt files that carry KEYS: or bili_bvid metadata."""
+    if not out_dir.exists():
+        return []
+    wanted_dirs = (
+        {s.replace(".", "_") for s in sessions} | set(sessions)
+        if sessions
+        else None
+    )
+    protected: list[Path] = []
+    for txt in sorted(out_dir.rglob("*.txt")):
+        rel_parts = txt.relative_to(out_dir).parts
+        if any(part in ("raw", "_work") for part in rel_parts[:-1]):
+            continue
+        if wanted_dirs is not None and (
+            len(rel_parts) < 2 or rel_parts[0] not in wanted_dirs
+        ):
+            continue
+        try:
+            content = txt.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        if re.search(r"(?m)^(?:===\s*KEYS:|bili_bvid\s*:)", content):
+            protected.append(txt)
+    return protected
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -710,6 +740,22 @@ def main(argv: list[str] | None = None) -> int:
             msg = (
                 f"--answers-json ({answers_path}) contains no 'answer_pdfs' entries; "
                 "rebuilding would wipe existing KEYS:* sections from output .txt files"
+            )
+            if not args.allow_missing_answers:
+                print(
+                    f"ERROR: {msg}. Pass --allow-missing-answers to override.",
+                    file=sys.stderr,
+                )
+                return 1
+            print(f"WARNING: {msg}.", file=sys.stderr)
+    else:
+        protected = _existing_protected_outputs(out_dir, args.sessions)
+        if protected:
+            msg = (
+                f"--answers-json was omitted and {len(protected)} existing output "
+                f"file(s) contain KEYS: or bili_bvid metadata "
+                f"(e.g. {protected[0].relative_to(out_dir).as_posix()}); "
+                "rebuilding would overwrite them"
             )
             if not args.allow_missing_answers:
                 print(

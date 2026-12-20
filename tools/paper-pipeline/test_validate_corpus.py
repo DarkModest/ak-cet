@@ -745,6 +745,71 @@ class CheckModeAndIgnoredDirsTests(unittest.TestCase):
             self.assertEqual(rc, 0)
             self.assertFalse((root / "proofread_report.md").exists())
 
+    def test_contained_paper_path_rejects_directories(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subdir = root / "cet4" / "2026_06"
+            subdir.mkdir(parents=True)
+            self.assertIsNone(validate_corpus._contained_paper_path(root, "."))
+            self.assertIsNone(validate_corpus._contained_paper_path(root, ""))
+            self.assertIsNone(validate_corpus._contained_paper_path(root, "cet4/2026_06"))
+            missing = validate_corpus._contained_paper_path(root, "cet4/2026_06/missing.txt")
+            self.assertEqual(missing, (root / "cet4" / "2026_06" / "missing.txt").resolve())
+
+    def test_directory_index_entry_fails_validation_cleanly(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "cet4" / "2026_06").mkdir(parents=True)
+            entry = _entry("2026_06_1", "cet4/2026_06")
+            (root / "papers_index.json").write_text(json.dumps([entry]), encoding="utf-8")
+            rc = validate_corpus.run_validation(
+                argparse.Namespace(papers_dir=str(root), strict=True)
+            )
+            self.assertEqual(rc, 1)
+            report = (root / "proofread_report.md").read_text(encoding="utf-8")
+            self.assertIn("Index path escapes papers directory: cet4/2026_06", report)
+
+    def test_multilevel_scope_entries_follow_path_prefix(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cet4_entry = _entry("2026_06_1", "cet4/2026_06/2026_06_1.txt")
+            cet4_entry["level"] = "cet6"  # mismatched metadata; path prefix must govern
+            cet4_path = root / str(cet4_entry["path"])
+            cet4_path.parent.mkdir(parents=True, exist_ok=True)
+            cet4_path.write_text(_paper_text("2026_06_1"), encoding="utf-8")
+
+            cet6_entry = _cet6_entry(
+                paper_id="cet6_2025_12_1",
+                path="cet6/2025_12/cet6_2025_12_1.txt",
+            )
+            cet6_path = root / str(cet6_entry["path"])
+            cet6_path.parent.mkdir(parents=True, exist_ok=True)
+            cet6_path.write_text(_cet6_paper(paper_id="cet6_2025_12_1"), encoding="utf-8")
+
+            entries = [cet4_entry, cet6_entry]
+            (root / "papers_index.json").write_text(json.dumps(entries), encoding="utf-8")
+
+            captured: list[tuple[list[dict[str, object]] | None, str | None]] = []
+            real_compute = validate_corpus.compute_zip_bytes
+
+            def spy_compute(papers_dir, *, entries=None, level=None):
+                captured.append((entries, level))
+                return real_compute(papers_dir, entries=entries, level=level)
+
+            from unittest import mock
+
+            with mock.patch.object(validate_corpus, "compute_zip_bytes", side_effect=spy_compute):
+                rc = validate_corpus.run_validation(
+                    argparse.Namespace(
+                        papers_dir=str(root), level="cet4", strict=True, check=True
+                    )
+                )
+            self.assertEqual(rc, 0)
+            self.assertEqual(len(captured), 1)
+            scoped, scoped_level = captured[0]
+            self.assertEqual(scoped_level, "cet4")
+            self.assertEqual([e["id"] for e in (scoped or [])], ["2026_06_1"])
+
 
 if __name__ == "__main__":
     unittest.main()
