@@ -174,7 +174,7 @@ class PipelinePathsTests(unittest.TestCase):
             "'https://mirrors.tuna.tsinghua.edu.cn/dart-pub'",
             script,
         )
-        self.assertEqual(script.count("if ($indexedCount -ne 70)"), 2)
+        self.assertEqual(script.count("if ($indexedCount -ne 138)"), 2)
         self.assertIn("Cleanup requires proof artifact", script)
 
         driver = (
@@ -185,7 +185,7 @@ class PipelinePathsTests(unittest.TestCase):
             / "scripts"
             / "verify_ak_cet4_test.dart"
         ).read_text(encoding="utf-8")
-        self.assertIn("expect(indexedPaperCount, 70);", driver)
+        self.assertIn("expect(indexedPaperCount, 138);", driver)
         self.assertIn("snapshotContainsPersistedSession': snapshotRow != null", driver)
         self.assertIn("AppDatabase(NativeDatabase(snapshot))", driver)
 

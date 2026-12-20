@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:cet_core/cet_core.dart';
 import 'package:flutter/foundation.dart';
@@ -22,7 +21,6 @@ final class AkCetController extends ChangeNotifier {
 
   static const Duration _tickInterval = Duration(seconds: 1);
   static const Duration _tickSnapshotThrottle = Duration(seconds: 5);
-  static final RegExp _aiGradeFenceRe = RegExp(r'```[^\n`]*\n([\s\S]*?)```');
   static final RegExp _windowsReservedNameRe = RegExp(
     r'^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?$',
     caseSensitive: false,
@@ -1273,55 +1271,6 @@ final class AkCetController extends ChangeNotifier {
     );
   }
 
-  static String? _extractWinningAiGradeSchema(String reply) {
-    final List<RegExpMatch> matches = _aiGradeFenceRe.allMatches(reply).toList();
-    for (final RegExpMatch match in matches.reversed) {
-      final String body = match.group(1)!;
-      try {
-        final Object? decoded = jsonDecode(body.trim());
-        if (decoded is Map<String, Object?> &&
-            AiGradeContract.isSupportedSchema(decoded['schema'])) {
-          return decoded['schema'] as String;
-        }
-      } on FormatException {
-        if (AiGradeContract.mentionsAnySchema(body)) {
-          return null;
-        }
-        continue;
-      }
-    }
-
-    int marker = -1;
-    for (final String schema in AiGradeContract.supportedSchemas) {
-      final int index = reply.lastIndexOf('```$schema');
-      if (index > marker) {
-        marker = index;
-      }
-    }
-    if (marker < 0) {
-      return null;
-    }
-    final String afterMarker = reply.substring(marker);
-    final int newline = afterMarker.indexOf('\n');
-    if (newline < 0) {
-      return null;
-    }
-    String body = afterMarker.substring(newline + 1).trimRight();
-    if (body.endsWith('```')) {
-      body = body.substring(0, body.length - 3).trimRight();
-    }
-    try {
-      final Object? decoded = jsonDecode(body.trim());
-      if (decoded is Map<String, Object?> &&
-          AiGradeContract.isSupportedSchema(decoded['schema'])) {
-        return decoded['schema'] as String;
-      }
-    } on FormatException {
-      return null;
-    }
-    return null;
-  }
-
   /// Parses a pasted AI reply and applies its scores to the attempt on screen.
   ///
   /// A reply the parser rejects changes nothing: the attempt keeps its awaiting
@@ -1337,15 +1286,11 @@ final class AkCetController extends ChangeNotifier {
     if (!scope.hasSubjective) {
       return const AiGradeRejected(reason: AiGradeRejection.blockMissing);
     }
-    final String? foundSchema = _extractWinningAiGradeSchema(reply);
-    if (foundSchema != null && foundSchema != paper.profile.aiSchema) {
-      return AiGradeRejected(
-        reason: AiGradeRejection.invalidJson,
-        field: 'schema',
-        detail: foundSchema,
-      );
-    }
-    final AiGradeParseResult parsed = AiGradeParser.parse(reply, scope: scope);
+    final AiGradeParseResult parsed = AiGradeParser.parse(
+      reply,
+      scope: scope,
+      expectedSchema: paper.profile.aiSchema,
+    );
     if (parsed is AiGradeRejected) {
       return parsed;
     }

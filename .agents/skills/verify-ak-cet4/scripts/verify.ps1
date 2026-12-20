@@ -130,7 +130,7 @@ try {
         Invoke-LoggedCommand 'python tools/sync_assets.py --check' 'python' @('tools/sync_assets.py', '--check') $RepoRoot
         $index = Get-Content -LiteralPath (Join-Path $AppRoot 'assets\papers\papers_index.json') -Raw | ConvertFrom-Json
         $indexedCount = @($index).Count
-        if ($indexedCount -ne 70) { throw "Expected 70 indexed papers; found $indexedCount." }
+        if ($indexedCount -ne 138) { throw "Expected 138 indexed papers; found $indexedCount." }
         Write-TranscriptLine "launch ready: $indexedCount real indexed paper assets; isolated app startup occurs in the drive widget test."
         exit 0
     }
@@ -147,7 +147,7 @@ try {
         if (-not (Test-Path -LiteralPath $paperIndexPath -PathType Leaf)) { throw "Paper index missing: $paperIndexPath" }
         $index = Get-Content -LiteralPath $paperIndexPath -Raw | ConvertFrom-Json
         $indexedCount = @($index).Count
-        if ($indexedCount -ne 70) { throw "Expected 70 indexed papers; found $indexedCount." }
+        if ($indexedCount -ne 138) { throw "Expected 138 indexed papers; found $indexedCount." }
         $papers = @(Get-ChildItem -LiteralPath (Join-Path $AppRoot 'assets\papers') -Filter '*.txt' -File -Recurse)
         if ($papers.Count -ne $indexedCount) { throw "Expected $indexedCount bundled paper text files to match papers_index.json; found $($papers.Count)." }
         Write-TranscriptLine "assets check: fonts=2; paper_txt=$($papers.Count); papers_index=$indexedCount"
@@ -178,9 +178,12 @@ try {
 
     if ($Action -eq 'cleanup') {
         $proofExists = Test-Path -LiteralPath $ProofDirectory -PathType Container
-        foreach ($required in @('evidence.json', 'evidence.md', 'database.snapshot.sqlite')) {
-            $file = Join-Path $ProofDirectory $required
-            if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Cleanup requires proof artifact: $file" }
+        $state = if (Test-Path -LiteralPath $StateFile -PathType Leaf) { Load-RunState } else { $null }
+        if ($state -and $state.DrivePassed) {
+            foreach ($required in @('evidence.json', 'evidence.md', 'database.snapshot.sqlite')) {
+                $file = Join-Path $ProofDirectory $required
+                if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Cleanup requires proof artifact: $file" }
+            }
         }
         if (Test-Path -LiteralPath $ScratchRoot) {
             Remove-Item -LiteralPath $ScratchRoot -Recurse -Force
