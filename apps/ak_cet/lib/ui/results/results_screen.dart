@@ -374,7 +374,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
               ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 340),
                 child: Text(
-                  paper.summary.title,
+                  s.paperTitle(paper.summary),
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 16,

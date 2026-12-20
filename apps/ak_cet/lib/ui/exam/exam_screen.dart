@@ -191,7 +191,7 @@ class _ExamScreenState extends State<ExamScreen> {
                 key: ValueKey<String>(bodyKey),
                 child: isPaused
                     ? _PausedVeilOverlay(
-                        paperTitle: paper.summary.title,
+                        paperTitle: s.paperTitle(paper.summary),
                         section: phase.resumeTo.section,
                         tokens: tokens,
                         onResume: _onResumeFromPause,

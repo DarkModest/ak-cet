@@ -620,7 +620,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
     AppStrings s,
   ) {
     final PaperSummary? matchedPaper = _findPaper(controller, snap.paperId);
-    final String paperTitle = matchedPaper?.title ?? snap.paperId.value;
+    final String paperTitle = matchedPaper != null
+        ? s.paperTitle(matchedPaper)
+        : snap.paperId.value;
     final String savedLabel = _formatTimestamp(snap.savedAt);
     final String sectionLabel = s.sectionName(snap.currentSection);
 
@@ -992,7 +994,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
     AppStrings s,
   ) {
     final PaperSummary? paper = _findPaper(controller, entry.paperId);
-    final String paperLabel = paper?.title ?? entry.paperId.value;
+    final String paperLabel =
+        paper != null ? s.paperTitle(paper) : entry.paperId.value;
     final String userStr = entry.userAnswer.isEmpty ? '—' : entry.userAnswer;
 
     return Container(
@@ -1189,7 +1192,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  record.paperTitle,
+                  _attemptPaperTitle(controller, record, s),
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
@@ -1417,7 +1420,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                       children: <Widget>[
                         Expanded(
                           child: Text(
-                            record.paperTitle,
+                            _attemptPaperTitle(controller, record, dialogStrings),
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -1522,6 +1525,15 @@ class _LibraryScreenState extends State<LibraryScreen> {
       }
     }
     return null;
+  }
+
+  String _attemptPaperTitle(
+    AkCetController controller,
+    AttemptRecord record,
+    AppStrings s,
+  ) {
+    final PaperSummary? matched = _findPaper(controller, record.paperId);
+    return matched != null ? s.paperTitle(matched) : record.paperTitle;
   }
 
   static String _formatTimestamp(DateTime dt) {
@@ -1887,18 +1899,11 @@ class _SelectedPaperPanelState extends State<_SelectedPaperPanel> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 Text(
-                  summary.title,
+                  s.paperTitle(summary),
                   style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
                     color: tokens.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  s.sessionSetLabel(summary.session, summary.setNumber),
-                  style: AkCetTheme.tabularStyle(
-                    TextStyle(fontSize: 13, color: tokens.textSecondary),
                   ),
                 ),
                 const SizedBox(height: 10),

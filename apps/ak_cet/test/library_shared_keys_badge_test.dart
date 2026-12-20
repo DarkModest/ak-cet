@@ -161,16 +161,16 @@ void main() {
     await tester.pumpAndSettle();
 
     await _selectSet(tester, currentLabel: 'Set NO.', set: 1);
-    expect(find.text('Shared Source 2022'), findsOneWidget);
+    expect(find.text('September 2022 · Paper 1'), findsOneWidget);
     expect(find.text('No Keys'), findsNothing);
 
     await _selectSet(tester, currentLabel: 'Set 1', set: 2);
-    expect(find.text('Shared Child 2022'), findsOneWidget);
+    expect(find.text('September 2022 · Paper 2'), findsOneWidget);
     expect(find.text('No Keys'), findsNothing);
     expect(find.text('No Listening Keys'), findsOneWidget);
 
     await _selectSet(tester, currentLabel: 'Set 2', set: 3);
-    expect(find.text('True Keyless Paper'), findsOneWidget);
+    expect(find.text('September 2022 · Paper 3'), findsOneWidget);
     expect(find.text('No Keys'), findsOneWidget);
   });
 }

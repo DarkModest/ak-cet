@@ -16,7 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 const String _paperId = '2016_06_1';
-const String _paperTitle = '2016年6月大学英语四级真题（第1套）';
+const String _paperTitle = 'June 2016 · Paper 1';
 const String _draft =
     'Verification proof draft: a learner can resume a real paper.';
 

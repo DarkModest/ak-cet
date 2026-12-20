@@ -58,9 +58,9 @@ class ExamTopBar extends StatelessWidget {
     RunningPhase? running,
     bool isPaused,
   ) {
-    final String paperTitle =
-        state.paper?.summary.title ??
-        s.examTitle(state.paper?.summary.examLevel ?? ExamLevel.cet4);
+    final String paperTitle = state.paper != null
+        ? s.paperTitle(state.paper!.summary)
+        : s.examTitle(ExamLevel.cet4);
     final bool showReadingSubs = running?.section == SectionKind.reading;
     final String? timerText = _formatTimer(running);
 
@@ -211,7 +211,9 @@ class ExamTopBar extends StatelessWidget {
                         child: _buildReadingSubChips(tokens, s, compact: true),
                       )
                     : Text(
-                        state.paper?.summary.title ?? '',
+                        state.paper != null
+                            ? s.paperTitle(state.paper!.summary)
+                            : '',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
