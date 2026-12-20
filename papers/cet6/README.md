@@ -126,9 +126,14 @@ question-content alignment; only consensus answers were written.
 
 ```bash
 python tools/paper-pipeline/cet6_fetch.py            # download Word/PDF sources
-python tools/paper-pipeline/cet6_build.py --answers-json papers/cet6/_audio_index.json
+python tools/paper-pipeline/cet6_build.py            # omit --answers-json unless it includes answer_pdfs entries
 python tools/paper-pipeline/cet6_report.py           # regenerate index + completeness
 ```
+
+> **Note:** Do **not** pass `papers/cet6/_audio_index.json` to `--answers-json`;
+> it has no `answer_pdfs` entries and `cet6_build.py` now rejects indexes
+> without `answer_pdfs` unless `--allow-missing-answers` is passed, to avoid
+> wiping existing `KEYS:*` sections.
 
 `cet6_fetch.py` reads `cet6_tree_snapshot.json` (an upstream tree snapshot) to
 build URLs, so no machine-specific paths are embedded.  Tesseract is resolved
@@ -166,8 +171,8 @@ from `TESSERACT_CMD`, `PATH`, then `%PROGRAMFILES%\Tesseract-OCR`.
   - 2025.06 (esp. set 3): scanned PDF OCR is weak — set 3 listening options are
     empty.  Needs higher-quality re-OCR / manual repair.
   - a few 24/25 option blocks, 8-9/10 matching statements, 9/10 cloze blanks.
-* **Answers / transcripts**: 26 full + 17 partial dual-source key sets written
-  (see `completeness.md`); 25 papers still `answer_source: missing`; transcripts
-  remain absent (never fabricated).
+* **Answers / transcripts**: 28 full + 15 partial dual-source key sets written
+  (43/68 papers; see `completeness.md`); 25 papers still `answer_source: missing`;
+  transcripts remain absent (never fabricated).
 * Source binaries (`papers/cet6/raw/`, ~185 MB) and audio are gitignored and not
   committed.

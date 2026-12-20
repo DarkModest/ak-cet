@@ -1,11 +1,11 @@
 """Generate the CET-6 papers index + per-paper completeness report.
 
-Reads the canonical ``papers_cet6/<session>/<id>.txt`` files (and the audio
+Reads the canonical ``papers/cet6/<session>/<id>.txt`` files (and the audio
 index / provenance sidecars) and emits:
 
-* ``papers_cet6/papers_index.json``      – machine index for the ak-cet app
-* ``papers_cet6/completeness.md``        – human-readable completeness table
-* ``papers_cet6/completeness.json``      – machine completeness data
+* ``papers/cet6/papers_index.json``      – machine index for the ak-cet app
+* ``papers/cet6/completeness.md``        – human-readable completeness table
+* ``papers/cet6/completeness.json``      – machine completeness data
 
 This is a *deterministic structural* check (section presence, question-number
 continuity, option A-D completeness, key/transcript presence).  It does not
@@ -21,7 +21,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-CET6 = REPO / "papers_cet6"
+CET6 = REPO / "papers" / "cet6"
 
 META_LINE = re.compile(r"^([a-z_]+):\s*(.*)$")
 SECT = re.compile(r"^=== (.+?) ===$")
@@ -240,7 +240,7 @@ def main() -> int:
             "has_reading_keys": r.answers,
             "has_ref_writing": False,
             "has_ref_translation": False,
-            "path": Path(r.txt_path).relative_to("papers_cet6").as_posix(),
+            "path": (REPO / r.txt_path).resolve().relative_to(CET6.resolve()).as_posix(),
             "warnings": r.flags,
         })
     (CET6 / "papers_index.json").write_text(

@@ -6,7 +6,7 @@
   - `0002-exam-reducer-state-machine.md` — one reducer, TLA+ model, TLC receipt.
   - `0003-ai-paste-back-grading.md` — subjective scores come only from a pasted reply.
   - `0004-scorecard-composes-710.md` — objective grading and 710 composition are separate.
-  - `0005-drift-schema-v4-persistence.md` — one SQLite store at schema v4.
+  - `0005-drift-schema-v4-persistence.md` — historical record of schema v4 (current `app_database.dart` is schema v5+).
   - `0006-corpus-pipeline.md` — canonical `papers/`, strict validation, mirrored assets.
   - `0007-bilibili-audio-fetch.md` — tier fallback and ranged resume.
 - `defect-backlog.md` — prioritised defects and regression tests from the

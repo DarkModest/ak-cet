@@ -2,6 +2,10 @@
 
 Status: accepted (confirmed by the 2026-12-13 T1 review)
 
+> Note: This ADR records the schema v4 decision as of 2026-12-13. The current
+> `apps/ak_cet4/lib/adapters/storage/app_database.dart` has since bumped to
+> schema v5+.
+
 ## Context
 
 An attempt has to survive a crash mid-section, a resume has to restore drafts

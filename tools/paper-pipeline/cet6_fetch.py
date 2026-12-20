@@ -2,7 +2,7 @@
 """Fetch CET-6 exam sources from the upstream 0609x/CET46-Resources repo.
 
 Downloads the Word/PDF exam files (and optionally the answer-analysis PDFs)
-for the target sessions into ``papers_cet6/raw/<session>/<id>_src.<ext>`` so
+for the target sessions into ``papers/cet6/raw/<session>/<id>_src.<ext>`` so
 ``cet6_build.py`` can convert them.  Sources are never committed; only the
 converted ``.txt`` corpus is.
 
@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import time
@@ -75,7 +76,7 @@ def _plan(answer: bool) -> list[tuple[str, str]]:
             ext = Path(name).suffix.lower() or ".pdf"
             pid = f"{sess.replace('.', '_')}_{st}"
             url = BASE + urllib.parse.quote(SUBTREE + f"{sess}/{ '真题Word' if word else '真题PDF'}/{name}")
-            dest = f"papers_cet6/raw/{sess}/{pid}_src{ext}"
+            dest = f"papers/cet6/raw/{sess}/{pid}_src{ext}"
             plan.append((url, dest))
         if answer:
             for name, size in sorted(cats.get("答案解析", [])):
@@ -83,7 +84,7 @@ def _plan(answer: bool) -> list[tuple[str, str]]:
                     continue
                 st = _set_num(name)
                 url = BASE + urllib.parse.quote(SUBTREE + f"{sess}/答案解析/{name}")
-                dest = f"papers_cet6/raw/{sess}/answer/{st}_{Path(name).stem[:50]}.pdf"
+                dest = f"papers/cet6/raw/{sess}/answer/{st}_{Path(name).stem[:50]}.pdf"
                 plan.append((url, dest))
     return plan
 
@@ -93,14 +94,19 @@ def _download(url: str, dest: str, retries: int = 4) -> bool:
     p.parent.mkdir(parents=True, exist_ok=True)
     if p.exists() and p.stat().st_size > 0:
         return True
+    tmp = p.with_suffix(p.suffix + ".part")
     for attempt in range(retries):
         try:
-            with urllib.request.urlopen(url, timeout=120) as resp, p.open("wb") as fh:
+            tmp.unlink(missing_ok=True)
+            with urllib.request.urlopen(url, timeout=120) as resp, tmp.open("wb") as fh:
                 while chunk := resp.read(1 << 20):
                     fh.write(chunk)
-            if p.stat().st_size > 0:
+            if tmp.stat().st_size > 0:
+                os.replace(tmp, p)
                 return True
+            tmp.unlink(missing_ok=True)
         except Exception:
+            tmp.unlink(missing_ok=True)
             time.sleep(2 + attempt * 2)
     return False
 
@@ -122,7 +128,7 @@ def main(argv: list[str] | None = None) -> int:
                 ok += 1
             else:
                 print(f"FAILED {url}", flush=True)
-    print(f"{ok}/{len(plan)} downloaded into papers_cet6/raw", flush=True)
+    print(f"{ok}/{len(plan)} downloaded into papers/cet6/raw", flush=True)
     return 0 if ok == len(plan) else 1
 
 
