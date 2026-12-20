@@ -28,6 +28,13 @@ on:
     tags:
       - "v*"
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release-ios:
     name: Build and release iOS IPA
@@ -45,7 +52,12 @@ jobs:
         run: python -m pip install --requirement tools/paper-pipeline/requirements.txt
 
       - name: Validate paper corpus
-        run: python tools/paper-pipeline/validate_corpus.py --strict
+        # CET-4 stays strictly gated on every run; CET-6 corpus completion is tracked separately.
+        # Run in --check (read-only) mode so validation does not overwrite papers/proofread_report.md.
+        run: python tools/paper-pipeline/validate_corpus.py --level cet4 --strict --check
+
+      - name: Run paper pipeline tests
+        run: python -m unittest discover -s tools/paper-pipeline -p "test_*.py" -v
 
       - name: Check Flutter asset sync
         run: python tools/sync_assets.py --check
@@ -54,7 +66,9 @@ jobs:
         # The compressed-size line depends on the local zlib build and on
         # core.autocrlf, so it is excluded here; --strict still enforces the
         # size ceiling itself.
-        run: git diff --exit-code -I '^- \*\*Zip-compressed bundle size\*\*' papers/proofread_report.md
+        run: |
+          python tools/paper-pipeline/validate_corpus.py --level cet4 --strict
+          git diff --exit-code -I '^- \*\*Zip-compressed bundle size\*\*' papers/proofread_report.md
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -63,11 +77,11 @@ jobs:
           channel: "stable"
           cache: true
 
-      - name: Run cet_core tests
-        run: cd packages/cet_core && dart pub get && dart test
+      - name: Analyze and test cet_core
+        run: cd packages/cet_core && dart pub get && dart analyze && dart test
 
-      - name: Run ak_cet4 tests
-        run: cd apps/ak_cet4 && flutter pub get && flutter test
+      - name: Analyze and test ak_cet4
+        run: cd apps/ak_cet4 && flutter pub get && flutter analyze && flutter test
 
       - name: Install signing certificate, provisioning profile, and ExportOptions.plist
         env:

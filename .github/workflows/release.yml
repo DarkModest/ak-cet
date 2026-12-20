@@ -6,6 +6,13 @@ on:
       - "v*"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   verify:
     name: Verify corpus, assets, and tests
@@ -23,7 +30,9 @@ jobs:
         run: python -m pip install --requirement tools/paper-pipeline/requirements.txt
 
       - name: Validate paper corpus
-        run: python tools/paper-pipeline/validate_corpus.py --strict
+        # CET-4 stays strictly gated on every run; CET-6 corpus completion is tracked separately.
+        # Run in --check (read-only) mode so validation does not overwrite papers/proofread_report.md.
+        run: python tools/paper-pipeline/validate_corpus.py --level cet4 --strict --check
 
       - name: Run paper pipeline tests
         run: python -m unittest discover -s tools/paper-pipeline -p "test_*.py" -v
@@ -32,7 +41,9 @@ jobs:
         run: python tools/sync_assets.py --check
 
       - name: Verify proofread report is up to date
-        run: git diff --exit-code -I '^- \*\*Zip-compressed bundle size\*\*' papers/proofread_report.md
+        run: |
+          python tools/paper-pipeline/validate_corpus.py --level cet4 --strict
+          git diff --exit-code -I '^- \*\*Zip-compressed bundle size\*\*' papers/proofread_report.md
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
