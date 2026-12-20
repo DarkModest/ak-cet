@@ -150,25 +150,6 @@ class Preferences extends Table {
   Set<Column<Object>> get primaryKey => <Column<Object>>{id};
 }
 
-class AudioCache extends Table {
-  TextColumn get cacheKey => text()();
-
-  TextColumn get bvid => text()();
-
-  IntColumn get page => integer()();
-
-  TextColumn get localPath => text()();
-
-  IntColumn get byteLength => integer()();
-
-  TextColumn get tierUsed => text()();
-
-  IntColumn get updatedAt => integer()();
-
-  @override
-  Set<Column<Object>> get primaryKey => <Column<Object>>{cacheKey};
-}
-
 @DriftDatabase(
   tables: <Type>[
     ActiveSessions,
@@ -176,7 +157,6 @@ class AudioCache extends Table {
     Mistakes,
     UserKeys,
     Preferences,
-    AudioCache,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -189,7 +169,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -209,6 +189,11 @@ class AppDatabase extends _$AppDatabase {
             await m.addColumn(attempts, attempts.examLevel);
             await m.addColumn(mistakes, mistakes.examLevel);
             await m.addColumn(preferences, preferences.defaultExamLevel);
+          }
+          if (from < 6) {
+            await m.database.customStatement(
+              'DROP TABLE IF EXISTS audio_cache',
+            );
           }
         },
       );

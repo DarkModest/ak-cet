@@ -2352,5 +2352,110 @@ void main() {
         expect(find.text('2025 CET-6 Synthetic Paper'), findsNothing);
       },
     );
+
+    testWidgets(
+      'rejects a CET-4 AI grading block when grading a CET-6 paper',
+      (WidgetTester tester) async {
+        final _FlowHarness harness = await _initializeHarness(
+          tester,
+          includeCet6: true,
+        );
+        final AkCetController controller = harness.controller;
+        final PaperSummary cet6 = _findSummary(controller, 'cet6_2025_06_1');
+
+        await controller.startExam(cet6, const StrictMockMode());
+        controller.dispatch(const SubmitAttempt());
+        controller.dispatch(const SubmitAttempt());
+        controller.dispatch(const SubmitAttempt());
+        await tester.pumpAndSettle();
+
+        final AiGradeParseResult rejected = await controller.applyAiGrade(
+          _aiReply(writing15: 10, translation15: 9),
+        );
+        expect(rejected, isA<AiGradeRejected>());
+        expect(
+          (rejected as AiGradeRejected).reason,
+          AiGradeRejection.invalidJson,
+        );
+        expect(controller.activeAiGrade, isNull);
+      },
+    );
+
+    testWidgets(
+      'clears isFetchingAudio when the fetch stream closes prematurely',
+      (WidgetTester tester) async {
+        final _ControlledBiliAudioFetcher fetcher =
+            _ControlledBiliAudioFetcher();
+        final AkCetController controller = AkCetController(
+          FlutterPaperAssetSource(bundle: _buildAssetBundle()),
+          InMemoryAppStoragePort(),
+          fetcher,
+          InMemoryAudioEnginePort(),
+          InMemoryExportPort(),
+          enableTicker: false,
+        );
+        addTearDown(controller.dispose);
+        await controller.initialize();
+        final PaperSummary summary = _findSummary(
+          controller,
+          'modern_2024_06_1',
+        );
+
+        final Future<void> fetchFuture = controller.fetchBiliAudioForPaper(
+          summary,
+        );
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        fetcher.controller.add(
+          const AudioFetchProgress(receivedBytes: 128, totalBytes: 1024),
+        );
+        await tester.pump();
+        expect(controller.isFetchingAudio, isTrue);
+
+        await fetcher.controller.close();
+        await fetchFuture;
+
+        expect(controller.isFetchingAudio, isFalse);
+        expect(controller.audioFetchEvent, isNull);
+      },
+    );
+
+    testWidgets(
+      'rolls back optimistic user key change when storage save fails',
+      (WidgetTester tester) async {
+        final _FailingUserKeyStorage storage = _FailingUserKeyStorage();
+        final AkCetController controller = AkCetController(
+          FlutterPaperAssetSource(bundle: _buildAssetBundle()),
+          storage,
+          InMemoryBiliAudioFetcherPort(),
+          InMemoryAudioEnginePort(),
+          InMemoryExportPort(),
+          enableTicker: false,
+        );
+        addTearDown(controller.dispose);
+        await controller.initialize();
+        final PaperSummary summary = _findSummary(
+          controller,
+          'modern_2024_06_1',
+        );
+        await controller.startExam(summary, const StrictMockMode());
+
+        await controller.saveUserKey(const QuestionNum(27), 'C');
+
+        expect(controller.activeUserKeys.containsKey(const QuestionNum(27)), isFalse);
+        expect(controller.errorMessage, isNotNull);
+      },
+    );
   });
+}
+
+final class _FailingUserKeyStorage extends InMemoryAppStoragePort {
+  @override
+  Future<void> saveUserKeys(
+    PaperId paperId,
+    Map<QuestionNum, String> keys,
+  ) async {
+    throw StateError('disk full');
+  }
 }

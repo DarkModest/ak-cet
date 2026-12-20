@@ -3,8 +3,10 @@ import 'dart:io';
 import 'package:ak_cet4/adapters/audio/media_kit_audio_engine.dart';
 import 'package:ak_cet4/adapters/export/platform_export.dart';
 import 'package:cet_core/cet_core.dart';
+import 'package:file_selector/file_selector.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:share_plus/share_plus.dart';
 
 /// Channel used by `file_selector`'s default method-channel implementation.
 ///
@@ -186,6 +188,76 @@ void main() {
 
       await engine.dispose();
       expect(engine.currentState.status, AudioPlaybackStatus.idle);
+    });
+
+    test('seek is a no-op when no source is loaded', () async {
+      final MediaKitAudioEngine engine =
+          MediaKitAudioEngine(enableSystemIntegration: false);
+      addTearDown(engine.dispose);
+
+      await engine.seek(const Millis(5000));
+      expect(engine.currentState.status, AudioPlaybackStatus.idle);
+      expect(engine.currentState.position, const Millis(0));
+    });
+  });
+
+  group('PlatformExportPort share fallback and atomicity', () {
+    test('sanitizes traversal file names and cleans up on dismiss', () async {
+      final Directory tempDir = await _createTempDir();
+      addTearDown(() async {
+        await tempDir.delete(recursive: true);
+      });
+      String? sharedPath;
+      final PlatformExportPort sharePort = PlatformExportPort(
+        saveLocationProvider: ({
+          List<XTypeGroup> acceptedTypeGroups = const <XTypeGroup>[],
+          String? suggestedName,
+        }) async {
+          throw UnimplementedError('no save dialog');
+        },
+        tempDirectoryProvider: () async => tempDir,
+        shareProvider: (ShareParams params) async {
+          sharedPath = params.files!.single.path;
+          return const ShareResult('cancelled', ShareResultStatus.dismissed);
+        },
+      );
+
+      final ExportOutcome outcome = await sharePort.exportMarkdown(
+        suggestedFileName: r'..\..\CON.md',
+        content: '# secret\n',
+      );
+
+      expect(outcome, isA<ExportCancelled>());
+      expect(sharedPath, isNotNull);
+      expect(sharedPath, contains(tempDir.path));
+      expect(await File(sharedPath!).exists(), isFalse);
+      expect(tempDir.listSync(), isEmpty);
+    });
+
+    test('atomically overwrites existing export file without leftovers',
+        () async {
+      final Directory tempDir = await _createTempDir();
+      addTearDown(() async {
+        await tempDir.delete(recursive: true);
+      });
+      final String destination = _pathIn(tempDir, 'report.md');
+      await File(destination).writeAsString('old content');
+      final PlatformExportPort overwritePort = PlatformExportPort(
+        saveLocationProvider: ({
+          List<XTypeGroup> acceptedTypeGroups = const <XTypeGroup>[],
+          String? suggestedName,
+        }) async =>
+            FileSaveLocation(destination),
+      );
+
+      final ExportOutcome outcome = await overwritePort.exportMarkdown(
+        suggestedFileName: 'report.md',
+        content: 'new content',
+      );
+
+      expect(outcome, isA<ExportSaved>());
+      expect(await File(destination).readAsString(), 'new content');
+      expect(tempDir.listSync(), hasLength(1));
     });
   });
 }

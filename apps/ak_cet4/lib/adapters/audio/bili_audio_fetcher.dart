@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:cet_core/cet_core.dart';
 import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
@@ -15,6 +15,7 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
   BiliAudioFetcher({
     Dio? dio,
     Future<Directory> Function()? cacheDirectoryProvider,
+    @visibleForTesting List<String>? allowedAudioHostSuffixes,
   }) : _dio =
            dio ??
            Dio(
@@ -24,7 +25,25 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
              ),
            ),
        _cacheDirectoryProvider =
-           cacheDirectoryProvider ?? getApplicationCacheDirectory;
+           cacheDirectoryProvider ?? getApplicationCacheDirectory,
+       _allowedAudioHostSuffixes = List<String>.unmodifiable(
+         (allowedAudioHostSuffixes ?? defaultAllowedAudioHostSuffixes).map(
+           (String host) => host.toLowerCase(),
+         ),
+       );
+
+  /// Trusted HTTPS domain suffixes for audio stream downloads and cookies.
+  static const List<String> defaultAllowedAudioHostSuffixes = <String>[
+    'bilibili.com',
+    'bilivideo.com',
+    'bilivideo.cn',
+    'bilivideo.net',
+    'hdslb.com',
+    'acgvideo.com',
+  ];
+
+  static const int _maxAudioRedirects = 5;
+  static const int _headerInspectBytes = 64;
 
   static const String _desktopUserAgent =
       'Mozilla/5.0 (Windows NT 10.0; Win64; x64) '
@@ -103,6 +122,7 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
     52,
   ];
 
+  static final RegExp _bvidRe = RegExp(r'^BV[0-9A-Za-z]+$');
   static final RegExp _wbiFilterRe = RegExp(r"[!'()*]");
   static final RegExp _playinfoRe = RegExp(
     r'window\.__playinfo__\s*=\s*(\{.*?\})\s*</script>',
@@ -118,6 +138,7 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
 
   final Dio _dio;
   final Future<Directory> Function() _cacheDirectoryProvider;
+  final List<String> _allowedAudioHostSuffixes;
   final Map<String, Future<void>> _inFlightLocks = <String, Future<void>>{};
 
   /// Computes a deterministic Bilibili WBI-signed query string.
@@ -166,13 +187,52 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
     return Directory(p.join(root.path, _audioCacheFolderName));
   }
 
+  static void _validateTrack(String bvid, int page) {
+    if (!_bvidRe.hasMatch(bvid)) {
+      throw ArgumentError.value(
+        bvid,
+        'bvid',
+        r'Expected a valid Bilibili bvid matching ^BV[0-9A-Za-z]+$',
+      );
+    }
+    if (page <= 0) {
+      throw ArgumentError.value(page, 'page', 'Page number must be positive');
+    }
+  }
+
+  Uri _validateAudioUri(String rawUrl) {
+    final Uri? uri = Uri.tryParse(rawUrl);
+    if (uri == null || !isAllowedAudioUri(uri)) {
+      throw StateError('Untrusted or non-HTTPS audio URL: $rawUrl');
+    }
+    return uri;
+  }
+
+  /// Whether [uri] uses HTTPS on an allowed host with no embedded credentials.
+  bool isAllowedAudioUri(Uri uri) {
+    if (uri.scheme.toLowerCase() != 'https' ||
+        uri.host.isEmpty ||
+        uri.userInfo.isNotEmpty) {
+      return false;
+    }
+    final String host = uri.host.toLowerCase();
+    for (final String suffix in _allowedAudioHostSuffixes) {
+      if (host == suffix || host.endsWith('.$suffix')) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   Future<File> _finalFile(String bvid, int page) async {
+    _validateTrack(bvid, page);
     final Directory dir = await _audioCacheDirectory();
     return File(p.join(dir.path, '${bvid}_p$page.m4a'));
   }
 
   @override
   Future<String?> cachedAudioPath(String bvid, int page) async {
+    _validateTrack(bvid, page);
     final File file = await _finalFile(bvid, page);
     if (await file.exists() && await file.length() > 0) {
       return file.path;
@@ -185,6 +245,64 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
     String bvid,
     int page, {
     String? sessData,
+  }) {
+    _validateTrack(bvid, page);
+    final CancelToken cancelToken = CancelToken();
+    late final StreamController<AudioFetchEvent> controller;
+    bool cancelled = false;
+
+    void emit(AudioFetchEvent event) {
+      if (!cancelled && !controller.isClosed) {
+        controller.add(event);
+      }
+    }
+
+    controller = StreamController<AudioFetchEvent>(
+      onCancel: () {
+        cancelled = true;
+        if (!cancelToken.isCancelled) {
+          cancelToken.cancel('Audio fetch subscription cancelled');
+        }
+      },
+    );
+
+    unawaited(() async {
+      try {
+        await for (final AudioFetchEvent event in _fetchAudioImpl(
+          bvid,
+          page,
+          sessData: sessData,
+          cancelToken: cancelToken,
+          isCancelled: () => cancelled || cancelToken.isCancelled,
+        )) {
+          if (cancelled || cancelToken.isCancelled) {
+            break;
+          }
+          emit(event);
+        }
+      } catch (error, stackTrace) {
+        if (!cancelled && !cancelToken.isCancelled && !controller.isClosed) {
+          controller.addError(error, stackTrace);
+        }
+      } finally {
+        if (!cancelToken.isCancelled) {
+          cancelToken.cancel();
+        }
+        if (!controller.isClosed) {
+          await controller.close();
+        }
+      }
+    }());
+
+    return controller.stream;
+  }
+
+  Stream<AudioFetchEvent> _fetchAudioImpl(
+    String bvid,
+    int page, {
+    String? sessData,
+    required CancelToken cancelToken,
+    required bool Function() isCancelled,
   }) async* {
     final String? cached = await cachedAudioPath(bvid, page);
     if (cached != null) {
@@ -194,11 +312,17 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
 
     final String lockKey = '${bvid}_p$page';
     while (_inFlightLocks.containsKey(lockKey)) {
+      if (isCancelled()) {
+        return;
+      }
       try {
         await _inFlightLocks[lockKey];
       } catch (_) {
         // Prior fetch failed; re-check cache or retry below.
       }
+    }
+    if (isCancelled()) {
+      return;
     }
 
     final Completer<void> lock = Completer<void>();
@@ -213,14 +337,22 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
       final File finalFile = await _finalFile(bvid, page);
       await finalFile.parent.create(recursive: true);
       final File partFile = File('${finalFile.path}.part');
+      final File partMetaFile = File('${partFile.path}.meta');
       final String referer = 'https://www.bilibili.com/video/$bvid?p=$page';
 
       yield const AudioFetchProgress(receivedBytes: 0);
+      if (isCancelled()) {
+        return;
+      }
 
       final String cookie = await _buildCookieHeader(
         referer: referer,
         sessData: sessData,
+        cancelToken: cancelToken,
       );
+      if (isCancelled()) {
+        return;
+      }
 
       final List<String> errors = <String>[];
       final Set<String> attemptedUrls = <String>{};
@@ -231,15 +363,21 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
               page: page,
               referer: referer,
               cookie: cookie,
+              cancelToken: cancelToken,
             ),
             () => _resolveTier2DesktopHtml(
               bvid: bvid,
               page: page,
               referer: referer,
               cookie: cookie,
+              cancelToken: cancelToken,
             ),
-            () =>
-                _resolveTier3MobileHtml(bvid: bvid, page: page, cookie: cookie),
+            () => _resolveTier3MobileHtml(
+              bvid: bvid,
+              page: page,
+              cookie: cookie,
+              cancelToken: cancelToken,
+            ),
           ];
 
       final List<String> tierLabels = <String>[
@@ -249,11 +387,17 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
       ];
 
       for (int i = 0; i < tierResolvers.length; i++) {
+        if (isCancelled()) {
+          return;
+        }
         final String tierLabel = tierLabels[i];
         List<String> candidateUrls;
         try {
           candidateUrls = await tierResolvers[i]();
         } catch (error) {
+          if (isCancelled()) {
+            return;
+          }
           errors.add('$tierLabel: $error');
           continue;
         }
@@ -271,6 +415,9 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
 
         bool tierHadUnattemptedUrl = false;
         for (final String audioUrl in candidateUrls) {
+          if (isCancelled()) {
+            return;
+          }
           if (!attemptedUrls.add(audioUrl)) {
             continue;
           }
@@ -279,21 +426,28 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
             await for (final AudioFetchEvent event in _downloadToPartAndPromote(
               audioUrl: audioUrl,
               partFile: partFile,
+              partMetaFile: partMetaFile,
               finalFile: finalFile,
               referer: downloadReferer,
               userAgent: downloadUserAgent,
               cookie: cookie,
+              cancelToken: cancelToken,
+              isCancelled: isCancelled,
             )) {
+              if (isCancelled()) {
+                return;
+              }
               yield event;
               if (event is AudioFetchCompleted) {
                 return;
               }
             }
           } catch (error) {
-            errors.add('$tierLabel download: $error');
-            if (partFile.existsSync()) {
-              partFile.deleteSync();
+            if (isCancelled()) {
+              return;
             }
+            errors.add('$tierLabel download: $error');
+            _deletePartArtifacts(partFile, partMetaFile);
           }
         }
         if (!tierHadUnattemptedUrl) {
@@ -302,7 +456,7 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
       }
 
       if (partFile.existsSync() && partFile.lengthSync() == 0) {
-        partFile.deleteSync();
+        _deletePartArtifacts(partFile, partMetaFile);
       }
       final String summary = errors.isEmpty
           ? 'Failed to fetch audio for $bvid (p$page)'
@@ -310,7 +464,8 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
       yield AudioFetchFailed(message: summary);
     } finally {
       if (identical(_inFlightLocks[lockKey], lock.future)) {
-        unawaited(_inFlightLocks.remove(lockKey));
+        final Future<void>? removed = _inFlightLocks.remove(lockKey);
+        assert(removed == null || identical(removed, lock.future));
       }
       if (!lock.isCompleted) {
         lock.complete();
@@ -321,11 +476,13 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
   Future<String> _buildCookieHeader({
     required String referer,
     String? sessData,
+    required CancelToken cancelToken,
   }) async {
     final List<String> parts = <String>[];
     try {
       final Response<dynamic> spiRes = await _dio.get<dynamic>(
         'https://api.bilibili.com/x/frontend/finger/spi',
+        cancelToken: cancelToken,
         options: Options(headers: _desktopHeaders(referer: referer)),
       );
       final Map<String, dynamic>? root = _asJsonMap(spiRes.data);
@@ -364,12 +521,14 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
     required int page,
     required String referer,
     required String cookie,
+    required CancelToken cancelToken,
   }) async {
     final int? cid = await _resolveCid(
       bvid: bvid,
       page: page,
       referer: referer,
       cookie: cookie,
+      cancelToken: cancelToken,
     );
     if (cid == null) {
       return const <String>[];
@@ -383,6 +542,7 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
     final ({String imgKey, String subKey})? wbiKeys = await _resolveWbiKeys(
       referer: referer,
       cookie: cookie,
+      cancelToken: cancelToken,
     );
     if (wbiKeys != null) {
       try {
@@ -399,13 +559,17 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
         );
         final Response<dynamic> wbiRes = await _dio.get<dynamic>(
           'https://api.bilibili.com/x/player/wbi/playurl?$query',
+          cancelToken: cancelToken,
           options: Options(headers: headers),
         );
         final List<String> wbiUrls = _extractAudioUrlsFromPlayinfo(wbiRes.data);
         if (wbiUrls.isNotEmpty) {
           return wbiUrls;
         }
-      } catch (_) {
+      } catch (error) {
+        if (error is DioException && CancelToken.isCancel(error)) {
+          rethrow;
+        }
         // Fall through to legacy playurl endpoint.
       }
     }
@@ -419,6 +583,7 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
         'fnver': 0,
         'fourk': 1,
       },
+      cancelToken: cancelToken,
       options: Options(headers: headers),
     );
     return _extractAudioUrlsFromPlayinfo(legacyRes.data);
@@ -429,10 +594,12 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
     required int page,
     required String referer,
     required String cookie,
+    required CancelToken cancelToken,
   }) async {
     final Response<dynamic> viewRes = await _dio.get<dynamic>(
       'https://api.bilibili.com/x/web-interface/view',
       queryParameters: <String, dynamic>{'bvid': bvid},
+      cancelToken: cancelToken,
       options: Options(
         headers: _desktopHeaders(referer: referer, cookie: cookie),
       ),
@@ -446,40 +613,52 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
     final Object? rawPages = data['pages'];
     if (rawPages is List<dynamic> && rawPages.isNotEmpty) {
       Map<String, dynamic>? matchedPage;
-      Map<String, dynamic>? firstPage;
+      bool hasExplicitPageNumbers = false;
       for (final Object? entry in rawPages) {
         final Map<String, dynamic>? pageMap = _asJsonMap(entry);
         if (pageMap == null) {
           continue;
         }
-        firstPage ??= pageMap;
         final int? pNum = _asInt(pageMap['page']);
-        if (pNum == page) {
-          matchedPage = pageMap;
-          break;
+        if (pNum != null) {
+          hasExplicitPageNumbers = true;
+          if (pNum == page) {
+            matchedPage = pageMap;
+            break;
+          }
         }
       }
-      matchedPage ??= (page >= 1 && page <= rawPages.length)
-          ? _asJsonMap(rawPages[page - 1])
-          : null;
-      matchedPage ??= firstPage;
+      if (matchedPage == null && !hasExplicitPageNumbers) {
+        matchedPage = (page >= 1 && page <= rawPages.length)
+            ? _asJsonMap(rawPages[page - 1])
+            : null;
+      }
+      if (matchedPage == null) {
+        throw StateError('Page $page not found for $bvid');
+      }
 
-      final int? pageCid = _asInt(matchedPage?['cid']);
+      final int? pageCid = _asInt(matchedPage['cid']);
       if (pageCid != null) {
         return pageCid;
       }
+      throw StateError('Missing cid for $bvid page $page');
     }
 
+    if (page != 1) {
+      throw StateError('Page $page not found for $bvid');
+    }
     return _asInt(data['cid']);
   }
 
   Future<({String imgKey, String subKey})?> _resolveWbiKeys({
     required String referer,
     required String cookie,
+    required CancelToken cancelToken,
   }) async {
     try {
       final Response<dynamic> navRes = await _dio.get<dynamic>(
         'https://api.bilibili.com/x/web-interface/nav',
+        cancelToken: cancelToken,
         options: Options(
           headers: _desktopHeaders(referer: referer, cookie: cookie),
         ),
@@ -493,7 +672,10 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
         return null;
       }
       return (imgKey: _extractKey(imgUrl), subKey: _extractKey(subUrl));
-    } catch (_) {
+    } catch (error) {
+      if (error is DioException && CancelToken.isCancel(error)) {
+        rethrow;
+      }
       return null;
     }
   }
@@ -503,9 +685,11 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
     required int page,
     required String referer,
     required String cookie,
+    required CancelToken cancelToken,
   }) async {
     final Response<String> htmlRes = await _dio.get<String>(
       'https://www.bilibili.com/video/$bvid?p=$page',
+      cancelToken: cancelToken,
       options: Options(
         responseType: ResponseType.plain,
         headers: _desktopHeaders(referer: referer, cookie: cookie),
@@ -527,10 +711,12 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
     required String bvid,
     required int page,
     required String cookie,
+    required CancelToken cancelToken,
   }) async {
     final String mobileUrl = 'https://m.bilibili.com/video/$bvid?p=$page';
     final Response<String> htmlRes = await _dio.get<String>(
       mobileUrl,
+      cancelToken: cancelToken,
       options: Options(
         responseType: ResponseType.plain,
         headers: <String, String>{
@@ -584,11 +770,20 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
   Stream<AudioFetchEvent> _downloadToPartAndPromote({
     required String audioUrl,
     required File partFile,
+    required File partMetaFile,
     required File finalFile,
     required String referer,
     required String userAgent,
     required String cookie,
+    required CancelToken cancelToken,
+    required bool Function() isCancelled,
   }) async* {
+    _validateAudioUri(audioUrl);
+    final _PartFingerprint? savedMeta = _readPartMeta(partMetaFile);
+    if (savedMeta != null && savedMeta.url != audioUrl) {
+      _deletePartArtifacts(partFile, partMetaFile);
+    }
+
     int offset = partFile.existsSync() ? partFile.lengthSync() : 0;
 
     Response<ResponseBody> response = await _openAudioStream(
@@ -597,12 +792,11 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
       referer: referer,
       userAgent: userAgent,
       cookie: cookie,
+      cancelToken: cancelToken,
     );
 
     if (response.statusCode == 416) {
-      if (partFile.existsSync()) {
-        partFile.deleteSync();
-      }
+      _deletePartArtifacts(partFile, partMetaFile);
       offset = 0;
       response = await _openAudioStream(
         audioUrl: audioUrl,
@@ -610,6 +804,7 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
         referer: referer,
         userAgent: userAgent,
         cookie: cookie,
+        cancelToken: cancelToken,
       );
     }
 
@@ -621,19 +816,31 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
       );
     }
 
+    final String? contentType = response.headers.value(
+      HttpHeaders.contentTypeHeader,
+    );
+    if (_isDisallowedContentType(contentType)) {
+      throw FormatException(
+        'Unexpected non-audio Content-Type "$contentType" downloading audio',
+      );
+    }
+
+    final String? etag = response.headers.value(HttpHeaders.etagHeader);
     final bool isAppend = status == 206 && offset > 0;
     if (isAppend) {
       final int? rangeStart = _contentRangeStart(
         response.headers.value(HttpHeaders.contentRangeHeader),
       );
       if (rangeStart != offset) {
-        if (partFile.existsSync()) {
-          partFile.deleteSync();
-        }
+        _deletePartArtifacts(partFile, partMetaFile);
         throw StateError(
           'Content-Range start ${rangeStart ?? 'missing'} does not match '
           'requested offset $offset',
         );
+      }
+      if (savedMeta?.etag != null && etag != null && savedMeta!.etag != etag) {
+        _deletePartArtifacts(partFile, partMetaFile);
+        throw StateError('ETag changed while resuming partial download');
       }
     }
     if (!isAppend) {
@@ -651,12 +858,17 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
       throw StateError('Empty audio response body');
     }
 
+    _writePartMeta(partMetaFile, url: audioUrl, etag: etag ?? savedMeta?.etag);
+
     int received = offset;
     final RandomAccessFile raf = partFile.openSync(
       mode: isAppend ? FileMode.append : FileMode.write,
     );
     try {
-      await for (final Uint8List chunk in body.stream) {
+      await for (final List<int> chunk in body.stream) {
+        if (isCancelled()) {
+          return;
+        }
         raf.writeFromSync(chunk);
         received += chunk.length;
         yield AudioFetchProgress(
@@ -672,26 +884,31 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
       }
     }
 
+    if (isCancelled()) {
+      return;
+    }
+
     if (totalBytes != null && received != totalBytes) {
-      if (partFile.existsSync()) {
-        partFile.deleteSync();
-      }
+      _deletePartArtifacts(partFile, partMetaFile);
       throw StateError(
         'Incomplete audio download ($received of $totalBytes bytes)',
       );
     }
 
     if (!partFile.existsSync() || partFile.lengthSync() <= 0) {
-      if (partFile.existsSync()) {
-        partFile.deleteSync();
-      }
+      _deletePartArtifacts(partFile, partMetaFile);
       throw StateError('Downloaded audio file is empty');
     }
 
-    if (finalFile.existsSync()) {
-      finalFile.deleteSync();
+    if (_looksLikeTextErrorPayload(partFile)) {
+      _deletePartArtifacts(partFile, partMetaFile);
+      throw const FormatException(
+        'Downloaded payload appears to be an HTML/JSON error page',
+      );
     }
-    partFile.renameSync(finalFile.path);
+
+    _promotePartFileAtomically(partFile, finalFile);
+    _deleteFileIfExists(partMetaFile);
     yield AudioFetchCompleted(localPath: finalFile.path);
   }
 
@@ -701,21 +918,158 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
     required String referer,
     required String userAgent,
     required String cookie,
+    required CancelToken cancelToken,
+  }) async {
+    Uri currentUri = _validateAudioUri(audioUrl);
+    for (int hop = 0; hop <= _maxAudioRedirects; hop++) {
+      final bool allowCookie = cookie.isNotEmpty && isAllowedAudioUri(currentUri);
+      final Response<ResponseBody> response = await _dio.get<ResponseBody>(
+        currentUri.toString(),
+        cancelToken: cancelToken,
+        options: Options(
+          responseType: ResponseType.stream,
+          followRedirects: false,
+          headers: <String, String>{
+            'User-Agent': userAgent,
+            'Referer': referer,
+            if (allowCookie) 'Cookie': cookie,
+            if (offset > 0) 'Range': 'bytes=$offset-',
+          },
+          validateStatus: (int? status) =>
+              status != null &&
+              (status == 200 ||
+                  status == 206 ||
+                  status == 416 ||
+                  status == 301 ||
+                  status == 302 ||
+                  status == 303 ||
+                  status == 307 ||
+                  status == 308),
+        ),
+      );
+      final int status = response.statusCode ?? 0;
+      if (status == 301 ||
+          status == 302 ||
+          status == 303 ||
+          status == 307 ||
+          status == 308) {
+        if (hop == _maxAudioRedirects) {
+          throw StateError('Too many redirects downloading audio');
+        }
+        final String? location = response.headers.value(
+          HttpHeaders.locationHeader,
+        );
+        if (location == null || location.isEmpty) {
+          throw StateError('Redirect HTTP $status missing Location header');
+        }
+        final Uri nextUri = currentUri.resolve(location);
+        if (!isAllowedAudioUri(nextUri)) {
+          throw StateError('Blocked untrusted or non-HTTPS redirect: $nextUri');
+        }
+        currentUri = nextUri;
+        continue;
+      }
+      return response;
+    }
+    throw StateError('Too many redirects downloading audio');
+  }
+
+  static bool _isDisallowedContentType(String? rawContentType) {
+    if (rawContentType == null || rawContentType.trim().isEmpty) {
+      return false;
+    }
+    final String mediaType = rawContentType.split(';').first.trim().toLowerCase();
+    return mediaType == 'text/html' ||
+        mediaType == 'text/plain' ||
+        mediaType == 'text/xml' ||
+        mediaType == 'application/json' ||
+        mediaType == 'application/xml' ||
+        mediaType == 'application/xhtml+xml';
+  }
+
+  static bool _looksLikeTextErrorPayload(File file) {
+    final RandomAccessFile raf = file.openSync(mode: FileMode.read);
+    try {
+      final List<int> header = raf.readSync(_headerInspectBytes);
+      for (final int byte in header) {
+        if (byte == 0x20 || byte == 0x09 || byte == 0x0A || byte == 0x0D) {
+          continue;
+        }
+        // Reject payloads starting with '<', '{', or '[' (HTML/XML/JSON).
+        return byte == 0x3C || byte == 0x7B || byte == 0x5B;
+      }
+      return true;
+    } finally {
+      raf.closeSync();
+    }
+  }
+
+  static void _promotePartFileAtomically(File partFile, File finalFile) {
+    final File backupFile = File('${finalFile.path}.bak');
+    _deleteFileIfExists(backupFile);
+    bool hadExisting = false;
+    if (finalFile.existsSync()) {
+      finalFile.renameSync(backupFile.path);
+      hadExisting = true;
+    }
+    try {
+      partFile.renameSync(finalFile.path);
+    } catch (_) {
+      if (hadExisting && backupFile.existsSync() && !finalFile.existsSync()) {
+        backupFile.renameSync(finalFile.path);
+      }
+      rethrow;
+    }
+    if (hadExisting) {
+      try {
+        _deleteFileIfExists(backupFile);
+      } catch (_) {
+        // Best-effort cleanup once the new file is in place.
+      }
+    }
+  }
+
+  static void _deleteFileIfExists(File file) {
+    if (file.existsSync()) {
+      file.deleteSync();
+    }
+  }
+
+  static void _deletePartArtifacts(File partFile, File partMetaFile) {
+    _deleteFileIfExists(partFile);
+    _deleteFileIfExists(partMetaFile);
+  }
+
+  static _PartFingerprint? _readPartMeta(File metaFile) {
+    if (!metaFile.existsSync()) {
+      return null;
+    }
+    try {
+      final Object? decoded = jsonDecode(metaFile.readAsStringSync());
+      final Map<String, dynamic>? map = _asJsonMap(decoded);
+      final String? url = _nonEmptyString(map?['url']);
+      if (url == null) {
+        return null;
+      }
+      return _PartFingerprint(
+        url: url,
+        etag: _nonEmptyString(map?['etag']),
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static void _writePartMeta(
+    File metaFile, {
+    required String url,
+    String? etag,
   }) {
-    return _dio.get<ResponseBody>(
-      audioUrl,
-      options: Options(
-        responseType: ResponseType.stream,
-        headers: <String, String>{
-          'User-Agent': userAgent,
-          'Referer': referer,
-          if (cookie.isNotEmpty) 'Cookie': cookie,
-          if (offset > 0) 'Range': 'bytes=$offset-',
-        },
-        validateStatus: (int? status) =>
-            status != null && (status == 200 || status == 206 || status == 416),
-      ),
-    );
+    final String payload = jsonEncode(<String, String?>{
+      'url': url,
+      if (etag != null && etag.isNotEmpty) 'etag': etag,
+    });
+    metaFile.writeAsStringSync(payload, flush: true);
   }
 
   static int? _contentRangeStart(String? contentRange) {
@@ -874,4 +1228,11 @@ final class BiliAudioFetcher implements BiliAudioFetcherPort {
     }
     return normalized;
   }
+}
+
+final class _PartFingerprint {
+  const _PartFingerprint({required this.url, this.etag});
+
+  final String url;
+  final String? etag;
 }

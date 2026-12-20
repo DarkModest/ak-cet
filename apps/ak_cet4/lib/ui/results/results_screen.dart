@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cet_core/cet_core.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/ak_cet4_controller.dart';
@@ -26,11 +27,28 @@ class _ResultsScreenState extends State<ResultsScreen> {
   final TextEditingController _aiReplyController = TextEditingController();
   _ReviewFilter _reviewFilter = _ReviewFilter.all;
   bool? _showUserKeysOverride;
+  bool _defaultShowUserKeys = false;
   bool _showWritingRef = false;
   bool _showTranslationRef = false;
   bool _showAiReply = false;
   bool _applyingAiGrade = false;
   String? _aiGradeError;
+
+  @override
+  void initState() {
+    super.initState();
+    final AkCetController controller = widget.controller;
+    final ExamPaper? paper = controller.currentPaper;
+    final AttemptView? view = controller.currentAttemptView();
+    if (paper != null && view != null) {
+      _defaultShowUserKeys = _collectMissingKeyTargets(
+        paper,
+        view.report.result.hasAudio,
+        AppStrings.forLanguage(controller.language),
+        controller.activeUserKeys,
+      ).isNotEmpty;
+    }
+  }
 
   @override
   void dispose() {
@@ -66,32 +84,14 @@ class _ResultsScreenState extends State<ResultsScreen> {
         final ExamPaper? paper = controller.currentPaper;
         final ExamPhase? phase = state?.phase;
 
-        if (state == null || paper == null || phase is! GradedPhase) {
-          return Scaffold(
-            backgroundColor: tokens.bgPage,
-            body: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Text(
-                      s.noGradedResults,
-                      style: TextStyle(fontSize: 16, color: tokens.textPrimary),
-                    ),
-                    const SizedBox(height: 12),
-                    FilledButton(
-                      onPressed: () => unawaited(controller.exitToLibrary()),
-                      child: Text(s.backToLibraryLabel),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          );
+        final AttemptView? view = state == null || paper == null || phase is! GradedPhase
+            ? null
+            : controller.currentAttemptView();
+
+        if (state == null || paper == null || phase is! GradedPhase || view == null) {
+          return _buildEmptyResultsScaffold(tokens, controller, s);
         }
 
-        final AttemptView view = controller.currentAttemptView()!;
         final GradingResult result = view.report.result;
         final ReportScope scope = view.scope;
         final SectionScorecard scorecard = view.scorecard;
@@ -103,10 +103,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
               s,
               controller.activeUserKeys,
             );
-        if (missingKeyTargets.isNotEmpty && _showUserKeysOverride == null) {
-          _showUserKeysOverride = true;
-        }
-        final bool showUserKeys = _showUserKeysOverride ?? false;
+        final bool showUserKeys =
+            _showUserKeysOverride ?? _defaultShowUserKeys;
 
         return Scaffold(
           backgroundColor: tokens.bgPage,
@@ -115,6 +113,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 _buildTopBar(context, tokens, controller, paper, s),
+                if (controller.errorMessage != null)
+                  _buildErrorBanner(tokens, controller.errorMessage!),
                 Expanded(
                   child: Center(
                     child: ConstrainedBox(
@@ -192,6 +192,54 @@ class _ResultsScreenState extends State<ResultsScreen> {
           ),
         );
       },
+    );
+  }
+
+  Widget _buildEmptyResultsScaffold(
+    AkCetTokens tokens,
+    AkCetController controller,
+    AppStrings s,
+  ) {
+    return Scaffold(
+      backgroundColor: tokens.bgPage,
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Text(
+                s.noGradedResults,
+                style: TextStyle(fontSize: 16, color: tokens.textPrimary),
+              ),
+              const SizedBox(height: 12),
+              FilledButton(
+                onPressed: () => unawaited(controller.exitToLibrary()),
+                child: Text(s.backToLibraryLabel),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildErrorBanner(AkCetTokens tokens, String message) {
+    return Container(
+      color: tokens.statusErrorBg,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      child: Row(
+        children: <Widget>[
+          Icon(Icons.error_outline, size: 18, color: tokens.statusError),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              message,
+              style: TextStyle(fontSize: 13, color: tokens.statusError),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -823,6 +871,14 @@ class _ResultsScreenState extends State<ResultsScreen> {
               textAlign: TextAlign.center,
               maxLength: 1,
               textCapitalization: TextCapitalization.characters,
+              inputFormatters: <TextInputFormatter>[
+                FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z]')),
+                LengthLimitingTextInputFormatter(1),
+                TextInputFormatter.withFunction(
+                  (TextEditingValue oldValue, TextEditingValue newValue) =>
+                      newValue.copyWith(text: newValue.text.toUpperCase()),
+                ),
+              ],
               decoration: const InputDecoration(
                 counterText: '',
                 hintText: '?',

@@ -1,17 +1,18 @@
 # ak_cet4
 
-A new Flutter project.
+Offline-first Flutter desktop and mobile app for CET-4 and CET-6 mock exams,
+targeted section practice, Drift SQLite persistence, Bilibili listening audio
+prefetch/caching, and Markdown AI-grading report export.
 
-## Getting Started
+## Development
 
-This project is a starting point for a Flutter application.
+From `apps/ak_cet4` (with repository mirror environment variables set):
 
-A few resources to get you started if this is your first Flutter project:
+```powershell
+flutter pub get
+flutter analyze
+flutter test
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+See the repository root `README.md` and `AGENTS.md` for asset sync, corpus
+validation, and verification workflow details.

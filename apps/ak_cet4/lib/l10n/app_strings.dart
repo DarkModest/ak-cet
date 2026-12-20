@@ -853,9 +853,6 @@ final class AppStrings {
     return 'Blank $num${picked.isNotEmpty ? ' · Picked $picked' : ''}';
   }
 
-  String matchParagraphNoteTitle(String letter) =>
-      isZh ? '段落 $letter 批注' : 'Paragraph $letter Note';
-
   String matchStatementsHeader(int count) =>
       isZh ? 'Section B · 信息匹配 ($count)' : 'Section B · Statements ($count)';
 
@@ -903,7 +900,7 @@ final class AppStrings {
     AiGradeRejection reason,
     String field,
     String detail, {
-    String schema = 'cet4-ai-grade',
+    required String schema,
   }) {
     final String at = field.isEmpty ? '' : ' ($field)';
     if (isZh) {
