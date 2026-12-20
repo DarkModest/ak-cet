@@ -259,9 +259,18 @@ void main() {
       expect(find.text('Exam level'), findsNothing);
       expect(find.text('Use low-glare slate surface palette'), findsNothing);
 
-      // Custom provider fields not configured yet.
+      // Custom provider section starts folded by default.
       expect(find.text('Custom AI Grading Provider'), findsOneWidget);
       expect(find.text('Configured'), findsNothing);
+      expect(find.byKey(const Key('aiBaseUrlField')), findsNothing);
+      expect(find.byKey(const Key('aiModelField')), findsNothing);
+
+      // Expand to configure provider; model field has no example model name.
+      await tester.ensureVisible(find.byKey(const Key('aiProviderHeaderToggle')));
+      await tester.tap(find.byKey(const Key('aiProviderHeaderToggle')));
+      await tester.pumpAndSettle();
+      expect(find.text('gpt-4.1-mini'), findsNothing);
+      expect(find.text('Enter model ID'), findsOneWidget);
 
       await tester.enterText(
         find.byKey(const Key('aiBaseUrlField')),
@@ -273,7 +282,7 @@ void main() {
       );
       await tester.enterText(
         find.byKey(const Key('aiModelField')),
-        'gpt-4.1-mini',
+        'my-model',
       );
       await tester.pumpAndSettle();
 
@@ -319,7 +328,7 @@ void main() {
         preferences: const UserPreferences(
           aiBaseUrl: 'https://api.example.com/v1',
           aiApiKey: 'sk-test',
-          aiModel: 'gpt-4.1-mini',
+          aiModel: 'my-model',
         ),
       );
 
@@ -331,7 +340,7 @@ void main() {
       final Finder cardGradeBtn = find.byKey(const Key('cardGradeWithAiButton'));
       expect(topGradeBtn, findsOneWidget);
       expect(cardGradeBtn, findsOneWidget);
-      expect(find.text('gpt-4.1-mini ready'), findsOneWidget);
+      expect(find.text('my-model ready'), findsOneWidget);
       expect(
         tester.getTopLeft(topGradeBtn).dx <
             tester.getTopLeft(find.text('Copy AI Prompt').first).dx,
@@ -372,7 +381,7 @@ void main() {
         preferences: const UserPreferences(
           aiBaseUrl: 'https://api.example.com/v1',
           aiApiKey: 'sk-test',
-          aiModel: 'gpt-4.1-mini',
+          aiModel: 'my-model',
         ),
       );
 

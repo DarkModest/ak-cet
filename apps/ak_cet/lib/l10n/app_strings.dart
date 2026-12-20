@@ -169,6 +169,7 @@ final class AppStrings {
     required this.aiBaseUrlLabel,
     required this.aiApiKeyLabel,
     required this.aiModelLabel,
+    required this.aiModelPlaceholder,
     required this.aiProviderHint,
     required this.showSecretLabel,
     required this.hideSecretLabel,
@@ -369,6 +370,7 @@ final class AppStrings {
           aiBaseUrlLabel: 'API Base URL',
           aiApiKeyLabel: 'API Key',
           aiModelLabel: 'Model ID',
+          aiModelPlaceholder: 'Enter model ID',
           aiProviderHint:
               'When set, Results shows Grade with AI first, then Copy AI Prompt.',
           showSecretLabel: 'Show',
@@ -563,6 +565,7 @@ final class AppStrings {
           aiBaseUrlLabel: 'API 地址',
           aiApiKeyLabel: 'API Key',
           aiModelLabel: '模型 ID',
+          aiModelPlaceholder: '输入模型 ID',
           aiProviderHint: '配置后，成绩页会优先显示「AI 自动批改」，其次才是「复制 AI 批改提示词」。',
           showSecretLabel: '显示',
           hideSecretLabel: '隐藏',
@@ -760,6 +763,7 @@ final class AppStrings {
   final String aiBaseUrlLabel;
   final String aiApiKeyLabel;
   final String aiModelLabel;
+  final String aiModelPlaceholder;
   final String aiProviderHint;
   final String showSecretLabel;
   final String hideSecretLabel;

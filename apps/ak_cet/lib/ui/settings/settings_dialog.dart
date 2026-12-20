@@ -40,6 +40,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
   late final TextEditingController _apiKeyController;
   late final TextEditingController _modelController;
   bool _showApiKey = false;
+  bool _aiSectionExpanded = false;
   bool _testingConnection = false;
   String? _connectionStatus;
   bool _connectionOk = false;
@@ -354,165 +355,207 @@ class _SettingsDialogState extends State<SettingsDialog> {
                   const SizedBox(height: 16),
                   const Divider(),
                   const SizedBox(height: 12),
-                  Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: _SectionLabel(
-                          title: s.aiProviderSectionTitle,
-                          tokens: tokens,
-                        ),
-                      ),
-                      if (prefs.hasCustomAiProvider)
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: tokens.statusPassBg,
-                            borderRadius: BorderRadius.circular(999),
-                          ),
-                          child: Text(
-                            s.aiProviderConfiguredBadge,
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              color: tokens.statusPass,
+                  InkWell(
+                    key: const Key('aiProviderHeaderToggle'),
+                    borderRadius: BorderRadius.circular(8),
+                    onTap: () => setState(
+                      () => _aiSectionExpanded = !_aiSectionExpanded,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Row(
+                        children: <Widget>[
+                          Expanded(
+                            child: _SectionLabel(
+                              title: s.aiProviderSectionTitle,
+                              tokens: tokens,
                             ),
                           ),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    s.aiProviderDesc,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: tokens.textSecondary,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  _FieldLabel(text: s.aiBaseUrlLabel, tokens: tokens),
-                  const SizedBox(height: 6),
-                  TextField(
-                    key: const Key('aiBaseUrlField'),
-                    controller: _baseUrlController,
-                    keyboardType: TextInputType.url,
-                    autocorrect: false,
-                    enableSuggestions: false,
-                    onChanged: (_) => _saveAiConfig(),
-                    decoration: const InputDecoration(
-                      hintText: 'https://api.example.com/v1',
-                      isDense: true,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  _FieldLabel(text: s.aiApiKeyLabel, tokens: tokens),
-                  const SizedBox(height: 6),
-                  TextField(
-                    key: const Key('aiApiKeyField'),
-                    controller: _apiKeyController,
-                    obscureText: !_showApiKey,
-                    autocorrect: false,
-                    enableSuggestions: false,
-                    onChanged: (_) => _saveAiConfig(),
-                    decoration: InputDecoration(
-                      hintText: 'sk-...',
-                      isDense: true,
-                      suffixIcon: TextButton(
-                        onPressed: () =>
-                            setState(() => _showApiKey = !_showApiKey),
-                        child: Text(
-                          _showApiKey ? s.hideSecretLabel : s.showSecretLabel,
-                        ),
+                          if (prefs.hasCustomAiProvider) ...<Widget>[
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: tokens.statusPassBg,
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Text(
+                                s.aiProviderConfiguredBadge,
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: tokens.statusPass,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                          ],
+                          Icon(
+                            _aiSectionExpanded
+                                ? Icons.keyboard_arrow_up_rounded
+                                : Icons.keyboard_arrow_down_rounded,
+                            size: 20,
+                            color: tokens.textSecondary,
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                  const SizedBox(height: 10),
-                  _FieldLabel(text: s.aiModelLabel, tokens: tokens),
-                  const SizedBox(height: 6),
-                  TextField(
-                    key: const Key('aiModelField'),
-                    controller: _modelController,
-                    autocorrect: false,
-                    enableSuggestions: false,
-                    onChanged: (_) => _saveAiConfig(),
-                    decoration: const InputDecoration(
-                      hintText: 'gpt-4.1-mini',
-                      isDense: true,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: tokens.bgPage,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: tokens.borderHairline),
-                    ),
-                    child: Text(
-                      s.aiProviderHint,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: tokens.textSecondary,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: <Widget>[
-                      OutlinedButton(
-                        key: const Key('aiTestConnectionButton'),
-                        onPressed: _testingConnection
-                            ? null
-                            : () => unawaited(_testConnection(s)),
-                        child: _testingConnection
-                            ? Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: <Widget>[
-                                  const SizedBox(
-                                    width: 14,
-                                    height: 14,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
+                  AnimatedSize(
+                    duration: AkCetMotion.of(context, AkCetMotion.normal),
+                    curve: AkCetMotion.curve,
+                    alignment: Alignment.topCenter,
+                    child: _aiSectionExpanded
+                        ? Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: <Widget>[
+                              const SizedBox(height: 6),
+                              Text(
+                                s.aiProviderDesc,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: tokens.textSecondary,
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              _FieldLabel(
+                                text: s.aiBaseUrlLabel,
+                                tokens: tokens,
+                              ),
+                              const SizedBox(height: 6),
+                              TextField(
+                                key: const Key('aiBaseUrlField'),
+                                controller: _baseUrlController,
+                                keyboardType: TextInputType.url,
+                                autocorrect: false,
+                                enableSuggestions: false,
+                                onChanged: (_) => _saveAiConfig(),
+                                decoration: const InputDecoration(
+                                  hintText: 'https://api.example.com/v1',
+                                  isDense: true,
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              _FieldLabel(text: s.aiApiKeyLabel, tokens: tokens),
+                              const SizedBox(height: 6),
+                              TextField(
+                                key: const Key('aiApiKeyField'),
+                                controller: _apiKeyController,
+                                obscureText: !_showApiKey,
+                                autocorrect: false,
+                                enableSuggestions: false,
+                                onChanged: (_) => _saveAiConfig(),
+                                decoration: InputDecoration(
+                                  hintText: 'sk-...',
+                                  isDense: true,
+                                  suffixIcon: TextButton(
+                                    onPressed: () => setState(
+                                      () => _showApiKey = !_showApiKey,
+                                    ),
+                                    child: Text(
+                                      _showApiKey
+                                          ? s.hideSecretLabel
+                                          : s.showSecretLabel,
                                     ),
                                   ),
-                                  const SizedBox(width: 8),
-                                  Text(s.testingConnectionLabel),
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              _FieldLabel(text: s.aiModelLabel, tokens: tokens),
+                              const SizedBox(height: 6),
+                              TextField(
+                                key: const Key('aiModelField'),
+                                controller: _modelController,
+                                autocorrect: false,
+                                enableSuggestions: false,
+                                onChanged: (_) => _saveAiConfig(),
+                                decoration: InputDecoration(
+                                  hintText: s.aiModelPlaceholder,
+                                  isDense: true,
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 8,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: tokens.bgPage,
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: Border.all(
+                                    color: tokens.borderHairline,
+                                  ),
+                                ),
+                                child: Text(
+                                  s.aiProviderHint,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: tokens.textSecondary,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 8,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                children: <Widget>[
+                                  OutlinedButton(
+                                    key: const Key('aiTestConnectionButton'),
+                                    onPressed: _testingConnection
+                                        ? null
+                                        : () => unawaited(_testConnection(s)),
+                                    child: _testingConnection
+                                        ? Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: <Widget>[
+                                              const SizedBox(
+                                                width: 14,
+                                                height: 14,
+                                                child:
+                                                    CircularProgressIndicator(
+                                                      strokeWidth: 2,
+                                                    ),
+                                              ),
+                                              const SizedBox(width: 8),
+                                              Text(s.testingConnectionLabel),
+                                            ],
+                                          )
+                                        : Text(s.testConnectionLabel),
+                                  ),
+                                  OutlinedButton(
+                                    key: const Key('aiClearConfigButton'),
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor: tokens.statusError,
+                                    ),
+                                    onPressed:
+                                        hasAnyAiInput && !_testingConnection
+                                            ? () => unawaited(_clearAiConfig())
+                                            : null,
+                                    child: Text(s.clearProviderLabel),
+                                  ),
+                                  if (_connectionStatus
+                                      case final String status)
+                                    Text(
+                                      status,
+                                      style: AkCetTheme.tabularStyle(
+                                        TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w600,
+                                          color: _connectionOk
+                                              ? tokens.statusPass
+                                              : tokens.statusError,
+                                        ),
+                                      ),
+                                    ),
                                 ],
-                              )
-                            : Text(s.testConnectionLabel),
-                      ),
-                      OutlinedButton(
-                        key: const Key('aiClearConfigButton'),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: tokens.statusError,
-                        ),
-                        onPressed: hasAnyAiInput && !_testingConnection
-                            ? () => unawaited(_clearAiConfig())
-                            : null,
-                        child: Text(s.clearProviderLabel),
-                      ),
-                      if (_connectionStatus case final String status)
-                        Text(
-                          status,
-                          style: AkCetTheme.tabularStyle(
-                            TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: _connectionOk
-                                  ? tokens.statusPass
-                                  : tokens.statusError,
-                            ),
-                          ),
-                        ),
-                    ],
+                              ),
+                            ],
+                          )
+                        : const SizedBox.shrink(),
                   ),
                       ],
                     ),

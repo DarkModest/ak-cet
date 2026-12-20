@@ -473,7 +473,7 @@ void main() {
             defaultExamLevel: ExamLevel.cet6,
             aiBaseUrl: 'https://api.example.com/v1',
             aiApiKey: 'sk-test-key',
-            aiModel: 'gpt-4.1-mini',
+            aiModel: 'my-model',
           ),
         );
         await migratedPort.saveAttempt(
@@ -487,7 +487,7 @@ void main() {
         expect(savedPrefs.defaultExamLevel, ExamLevel.cet6);
         expect(savedPrefs.aiBaseUrl, 'https://api.example.com/v1');
         expect(savedPrefs.aiApiKey, 'sk-test-key');
-        expect(savedPrefs.aiModel, 'gpt-4.1-mini');
+        expect(savedPrefs.aiModel, 'my-model');
         expect(
           (await migratedPort.listAttempts()).single.examLevel,
           ExamLevel.cet6,
