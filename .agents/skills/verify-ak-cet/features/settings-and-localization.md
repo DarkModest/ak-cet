@@ -1,6 +1,6 @@
 # Settings and localization
 
-`SettingsDialog` edits user preferences (`defaultExamLevel`, `AppLanguage`, dark mode, font scale, practice timer/instant-reveal defaults, and default audio playback speed) and persists them via `AppStoragePort` (`DriftAppStoragePort` schema v6 `preferences` table). Switching language updates the UI live across Library, Exam, and Results via `AppStringsScope`.
+`SettingsDialog` edits user preferences (`AppLanguage`, dark mode, font scale, practice timer/instant-reveal defaults, default audio playback speed, and optional custom AI grading provider config) and persists them via `AppStoragePort` (`DriftAppStoragePort` schema v7 `preferences` table). The title bar `CET-4` / `CET-6` switcher persists `defaultExamLevel` directly. Switching language updates the UI live across Library, Exam, and Results via `AppStringsScope`.
 
 ## Sub-features
 

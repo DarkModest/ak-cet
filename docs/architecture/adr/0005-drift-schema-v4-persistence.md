@@ -4,7 +4,7 @@ Status: accepted (confirmed by the 2026-12-13 T1 review)
 
 > Note: This ADR records the schema v4 decision as of 2026-12-13. The current
 > `apps/ak_cet/lib/adapters/storage/app_database.dart` has since bumped to
-> schema v6 (with `defaultExamLevel` added in v5 and the dead `audio_cache` table removed in v6).
+> schema v7 (with `defaultExamLevel` added in v5, the dead `audio_cache` table removed in v6, and optional custom AI provider columns added in v7).
 
 ## Context
 

@@ -29,7 +29,6 @@ final class AppStrings {
     required this.languageChinese,
     required this.appearanceSectionTitle,
     required this.darkModeLabel,
-    required this.darkModeSubtitle,
     required this.fontScaleLabel,
     required this.resetFontScaleLabel,
     required this.practiceAudioSectionTitle,
@@ -156,8 +155,25 @@ final class AppStrings {
     required this.noObjectiveQuestionsInPaper,
     required this.aiGradingTitle,
     required this.aiGradingIntro,
+    required this.aiGradingAutoIntro,
     required this.aiReplyPlaceholder,
+    required this.aiReplyOptionalPlaceholder,
     required this.applyAiGradeLabel,
+    required this.applyReplyLabel,
+    required this.gradeWithAiLabel,
+    required this.gradingWithAiLabel,
+    required this.aiProviderSectionTitle,
+    required this.aiProviderConfiguredBadge,
+    required this.aiProviderDesc,
+    required this.aiBaseUrlLabel,
+    required this.aiApiKeyLabel,
+    required this.aiModelLabel,
+    required this.aiProviderHint,
+    required this.showSecretLabel,
+    required this.hideSecretLabel,
+    required this.testConnectionLabel,
+    required this.testingConnectionLabel,
+    required this.clearProviderLabel,
     required this.aiGradePending,
     required this.aiFeedbackTitle,
     required this.showAiReplyLabel,
@@ -198,7 +214,6 @@ final class AppStrings {
           languageChinese: '中文',
           appearanceSectionTitle: 'Appearance',
           darkModeLabel: 'Dark Mode',
-          darkModeSubtitle: 'Use low-glare slate surface palette',
           fontScaleLabel: 'Font Scale',
           resetFontScaleLabel: 'Reset 100%',
           practiceAudioSectionTitle: 'Practice & Audio',
@@ -336,8 +351,29 @@ final class AppStrings {
           aiGradingTitle: 'AI Grading',
           aiGradingIntro:
               'Writing and translation are not scored by the app. Copy the prompt, send it to an AI assistant, then paste the reply back here.',
+          aiGradingAutoIntro:
+              'Auto-send posts the grading prompt directly to your configured provider and fills the score automatically. Or copy and paste manually below.',
           aiReplyPlaceholder: 'Paste the AI reply here...',
+          aiReplyOptionalPlaceholder:
+              'Optional: paste an external AI reply here if you used Copy AI Prompt...',
           applyAiGradeLabel: 'Apply AI Grade',
+          applyReplyLabel: 'Apply Reply',
+          gradeWithAiLabel: 'Grade with AI',
+          gradingWithAiLabel: 'Grading...',
+          aiProviderSectionTitle: 'Custom AI Grading Provider',
+          aiProviderConfiguredBadge: 'Configured',
+          aiProviderDesc:
+              'Optional OpenAI-compatible endpoint. Leave blank to keep copy/paste only.',
+          aiBaseUrlLabel: 'API Base URL',
+          aiApiKeyLabel: 'API Key',
+          aiModelLabel: 'Model ID',
+          aiProviderHint:
+              'When set, Results shows Grade with AI first, then Copy AI Prompt.',
+          showSecretLabel: 'Show',
+          hideSecretLabel: 'Hide',
+          testConnectionLabel: 'Test Connection',
+          testingConnectionLabel: 'Testing...',
+          clearProviderLabel: 'Clear',
           aiGradePending: 'Awaiting AI grading',
           aiFeedbackTitle: 'AI feedback',
           showAiReplyLabel: 'Show AI reply',
@@ -379,7 +415,6 @@ final class AppStrings {
           languageChinese: '中文',
           appearanceSectionTitle: '外观与排版',
           darkModeLabel: '深色模式',
-          darkModeSubtitle: '使用低眩光深色护眼主题',
           fontScaleLabel: '字体缩放',
           resetFontScaleLabel: '重置 100%',
           practiceAudioSectionTitle: '练习与音频',
@@ -511,8 +546,26 @@ final class AppStrings {
           aiGradingTitle: 'AI 评分',
           aiGradingIntro:
               '写作和翻译不再由 App 自动给分。复制提示词发给 AI 助手，再把它的回复粘贴回这里。',
+          aiGradingAutoIntro:
+              '点击「AI 自动批改」将直接把评分提示词发送给你配置的模型并自动填入分数；也可以手动复制提示词并粘贴回复。',
           aiReplyPlaceholder: '在这里粘贴 AI 的回复...',
+          aiReplyOptionalPlaceholder: '可选：如果你使用了手动复制提示词，可在这里粘贴外部 AI 的回复...',
           applyAiGradeLabel: '解析并应用',
+          applyReplyLabel: '应用回复',
+          gradeWithAiLabel: 'AI 自动批改',
+          gradingWithAiLabel: '批改中...',
+          aiProviderSectionTitle: '自定义 AI 批改服务',
+          aiProviderConfiguredBadge: '已配置',
+          aiProviderDesc: '可选的 OpenAI 兼容接口；留空则仅保留复制/粘贴模式。',
+          aiBaseUrlLabel: 'API 地址（Base URL）',
+          aiApiKeyLabel: 'API Key',
+          aiModelLabel: '模型 ID',
+          aiProviderHint: '配置后，成绩页会优先显示「AI 自动批改」，其次才是「复制 AI 批改提示词」。',
+          showSecretLabel: '显示',
+          hideSecretLabel: '隐藏',
+          testConnectionLabel: '测试连接',
+          testingConnectionLabel: '测试中...',
+          clearProviderLabel: '清除',
           aiGradePending: '等待 AI 评分',
           aiFeedbackTitle: 'AI 点评',
           showAiReplyLabel: '查看 AI 回复原文',
@@ -564,7 +617,6 @@ final class AppStrings {
   final String languageChinese;
   final String appearanceSectionTitle;
   final String darkModeLabel;
-  final String darkModeSubtitle;
   final String fontScaleLabel;
   final String resetFontScaleLabel;
   final String practiceAudioSectionTitle;
@@ -691,8 +743,25 @@ final class AppStrings {
   final String noObjectiveQuestionsInPaper;
   final String aiGradingTitle;
   final String aiGradingIntro;
+  final String aiGradingAutoIntro;
   final String aiReplyPlaceholder;
+  final String aiReplyOptionalPlaceholder;
   final String applyAiGradeLabel;
+  final String applyReplyLabel;
+  final String gradeWithAiLabel;
+  final String gradingWithAiLabel;
+  final String aiProviderSectionTitle;
+  final String aiProviderConfiguredBadge;
+  final String aiProviderDesc;
+  final String aiBaseUrlLabel;
+  final String aiApiKeyLabel;
+  final String aiModelLabel;
+  final String aiProviderHint;
+  final String showSecretLabel;
+  final String hideSecretLabel;
+  final String testConnectionLabel;
+  final String testingConnectionLabel;
+  final String clearProviderLabel;
   final String aiGradePending;
   final String aiFeedbackTitle;
   final String showAiReplyLabel;
@@ -976,6 +1045,16 @@ final class AppStrings {
 
   String skippedListeningDetailLabel(double base) =>
       isZh ? '已跳过（按 $base 折算）' : 'Skipped ($base base)';
+
+  String aiModelReady(String model) =>
+      isZh ? '$model 已就绪' : '$model ready';
+
+  String aiConnectionOk(int statusCode, int elapsedMs) =>
+      'OK · $statusCode (${elapsedMs}ms)';
+
+  String aiAutoGradeSuccess(int elapsedMs) => isZh
+      ? 'AI 批改完成（${elapsedMs}ms）'
+      : 'AI grading applied (${elapsedMs}ms).';
 
   String get levelFieldLabel => isZh ? '考试级别' : 'Exam level';
 

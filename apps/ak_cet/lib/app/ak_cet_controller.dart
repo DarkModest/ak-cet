@@ -3,9 +3,35 @@ import 'dart:async';
 import 'package:cet_core/cet_core.dart';
 import 'package:flutter/foundation.dart';
 
+import '../adapters/ai/ai_grader_port.dart';
 import '../adapters/assets/flutter_paper_asset_source.dart';
 import '../adapters/storage/drift_app_storage_port.dart';
 import '../l10n/app_strings.dart';
+
+/// Outcome of sending the current attempt's grading prompt to the custom AI provider.
+sealed class AiAutoGradeOutcome {
+  const AiAutoGradeOutcome();
+}
+
+final class AiAutoGradeAccepted extends AiAutoGradeOutcome {
+  const AiAutoGradeAccepted(this.grade, {required this.elapsedMs});
+
+  final AiGrade grade;
+  final int elapsedMs;
+}
+
+final class AiAutoGradeRejected extends AiAutoGradeOutcome {
+  const AiAutoGradeRejected({required this.reply, required this.rejection});
+
+  final String reply;
+  final AiGradeRejected rejection;
+}
+
+final class AiAutoGradeFailed extends AiAutoGradeOutcome {
+  const AiAutoGradeFailed({required this.message});
+
+  final String message;
+}
 
 final class AkCetController extends ChangeNotifier {
   AkCetController(
@@ -15,7 +41,9 @@ final class AkCetController extends ChangeNotifier {
     this.audioEngine,
     this.exporter, {
     this.enableTicker = true,
-  }) : _audioState = audioEngine.currentState {
+    AiGraderPort? aiGrader,
+  }) : aiGrader = aiGrader ?? OpenAiCompatibleAiGrader(),
+       _audioState = audioEngine.currentState {
     _audioStateSub = audioEngine.stateStream.listen(_onAudioState);
   }
 
@@ -31,6 +59,7 @@ final class AkCetController extends ChangeNotifier {
   final BiliAudioFetcherPort audioFetcher;
   final AudioEnginePort audioEngine;
   final ExportPort exporter;
+  final AiGraderPort aiGrader;
   final bool enableTicker;
 
   List<PaperSummary> _papers = const <PaperSummary>[];
@@ -747,6 +776,74 @@ final class AkCetController extends ChangeNotifier {
   Future<void> setInstantRevealInPractice(bool instant) => updatePreferences(
     (UserPreferences p) => p.copyWith(instantRevealInPractice: instant),
   );
+
+  Future<void> setAiProviderConfig({
+    String? baseUrl,
+    String? apiKey,
+    String? model,
+  }) => updatePreferences(
+    (UserPreferences p) => p.copyWith(
+      aiBaseUrl: baseUrl?.trim(),
+      aiApiKey: apiKey?.trim(),
+      aiModel: model?.trim(),
+    ),
+  );
+
+  Future<void> clearAiProviderConfig() => updatePreferences(
+    (UserPreferences p) =>
+        p.copyWith(aiBaseUrl: '', aiApiKey: '', aiModel: ''),
+  );
+
+  Future<AiGradeRequestResult> testAiProviderConnection({
+    required String baseUrl,
+    required String apiKey,
+    required String model,
+  }) => aiGrader.testConnection(
+    baseUrl: baseUrl,
+    apiKey: apiKey,
+    model: model,
+  );
+
+  /// Sends the current attempt's grading prompt to the configured AI provider
+  /// and applies its scores when the returned contract block parses cleanly.
+  Future<AiAutoGradeOutcome> gradeCurrentAttemptWithAi() async {
+    if (_disposed) {
+      return const AiAutoGradeFailed(message: 'Session is closed.');
+    }
+    if (!_prefs.hasCustomAiProvider) {
+      return const AiAutoGradeFailed(
+        message: 'Custom AI provider is not configured.',
+      );
+    }
+    final GradingReport? report = currentReport();
+    if (report == null) {
+      return const AiAutoGradeFailed(message: 'No graded exam available.');
+    }
+    final AiGradeRequestResult response = await aiGrader.sendPrompt(
+      baseUrl: _prefs.aiBaseUrl,
+      apiKey: _prefs.aiApiKey,
+      model: _prefs.aiModel,
+      prompt: report.markdown,
+    );
+    if (_disposed) {
+      return const AiAutoGradeFailed(message: 'Session is closed.');
+    }
+    if (response is AiGradeRequestFailure) {
+      return AiAutoGradeFailed(message: response.message);
+    }
+    final AiGradeRequestSuccess success = response as AiGradeRequestSuccess;
+    final AiGradeParseResult parsed = await applyAiGrade(success.reply);
+    return switch (parsed) {
+      AiGradeAccepted(:final AiGrade grade) => AiAutoGradeAccepted(
+        grade,
+        elapsedMs: success.elapsedMs,
+      ),
+      final AiGradeRejected rejection => AiAutoGradeRejected(
+        reply: success.reply,
+        rejection: rejection,
+      ),
+    };
+  }
 
   void toggleHighlight(String key) {
     if (_disposed) {

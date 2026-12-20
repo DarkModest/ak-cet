@@ -56,6 +56,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
       _selectedSetNumber = null;
       _defaultsAppliedFor = null;
     });
+    unawaited(widget.controller.setDefaultExamLevel(level));
   }
 
   /// Picks the newest year, its newest month, and that month's first set once

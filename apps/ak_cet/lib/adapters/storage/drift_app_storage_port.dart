@@ -315,6 +315,9 @@ final class DriftAppStoragePort implements AppStoragePort {
       language: AppLanguage.fromCode(row.language),
       defaultExamLevel:
           ExamLevel.tryParse(row.defaultExamLevel) ?? ExamLevel.cet4,
+      aiBaseUrl: row.aiBaseUrl,
+      aiApiKey: row.aiApiKey,
+      aiModel: row.aiModel,
     );
   }
 
@@ -332,6 +335,9 @@ final class DriftAppStoragePort implements AppStoragePort {
             instantRevealInPractice: prefs.instantRevealInPractice,
             language: Value<String>(prefs.language.code),
             defaultExamLevel: Value<String>(prefs.defaultExamLevel.name),
+            aiBaseUrl: Value<String>(prefs.aiBaseUrl),
+            aiApiKey: Value<String>(prefs.aiApiKey),
+            aiModel: Value<String>(prefs.aiModel),
           ),
         );
   }

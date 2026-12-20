@@ -110,7 +110,7 @@ void main() {
       final List<QueryRow> versionRows = await database
           .customSelect('PRAGMA user_version')
           .get();
-      expect(versionRows.single.read<int>('user_version'), 6);
+      expect(versionRows.single.read<int>('user_version'), 7);
 
       final List<QueryRow> tableRows = await database
           .customSelect("SELECT name FROM sqlite_master WHERE type = 'table'")
