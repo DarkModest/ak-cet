@@ -276,9 +276,20 @@ abstract final class AkCetTheme {
     final ButtonStyle flatButtonStyle = ButtonStyle(
       elevation: const WidgetStatePropertyAll<double>(0),
       shadowColor: const WidgetStatePropertyAll<Color>(Colors.transparent),
+      alignment: Alignment.center,
+      padding: const WidgetStatePropertyAll<EdgeInsetsGeometry>(
+        EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      ),
+      minimumSize: const WidgetStatePropertyAll<Size>(Size(0, 38)),
       shape: WidgetStatePropertyAll<OutlinedBorder>(
         RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
+    );
+    final ButtonStyle flatTextButtonStyle = flatButtonStyle.copyWith(
+      padding: const WidgetStatePropertyAll<EdgeInsetsGeometry>(
+        EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      ),
+      minimumSize: const WidgetStatePropertyAll<Size>(Size(0, 36)),
     );
 
     final ThemeData baseTheme = ThemeData(
@@ -373,7 +384,7 @@ abstract final class AkCetTheme {
           foregroundColor: WidgetStatePropertyAll<Color>(tokens.textPrimary),
         ),
       ),
-      textButtonTheme: TextButtonThemeData(style: flatButtonStyle),
+      textButtonTheme: TextButtonThemeData(style: flatTextButtonStyle),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: tokens.bgSurface,

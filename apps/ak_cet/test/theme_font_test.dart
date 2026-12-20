@@ -33,4 +33,29 @@ void main() {
     expect(passage.fontFamilyFallback, AkCetTheme.cjkFontFallback);
     expect(AkCetTheme.cjkFontFallback.first, 'Microsoft YaHei');
   });
+
+  test('all button themes use centered alignment and symmetric padding', () {
+    for (final ThemeData theme in <ThemeData>[
+      AkCetTheme.light(),
+      AkCetTheme.dark(),
+    ]) {
+      final List<ButtonStyle?> styles = <ButtonStyle?>[
+        theme.elevatedButtonTheme.style,
+        theme.filledButtonTheme.style,
+        theme.outlinedButtonTheme.style,
+        theme.textButtonTheme.style,
+      ];
+      for (final ButtonStyle? style in styles) {
+        expect(style, isNotNull);
+        expect(style!.alignment, Alignment.center);
+        final EdgeInsetsGeometry? padding = style.padding?.resolve(
+          const <WidgetState>{},
+        );
+        expect(padding, isA<EdgeInsets>());
+        final EdgeInsets resolved = padding! as EdgeInsets;
+        expect(resolved.left, resolved.right);
+        expect(resolved.top, resolved.bottom);
+      }
+    }
+  });
 }
