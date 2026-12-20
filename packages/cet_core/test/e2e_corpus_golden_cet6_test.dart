@@ -4,10 +4,11 @@ import 'dart:io';
 import 'package:cet_core/cet_core.dart';
 import 'package:test/test.dart';
 
-/// CET-6 has no official answer keys in this corpus yet, so every key and
-/// answer here is synthetic: the key is "A" for every question and the fixture
-/// proves the scoring and report paths, not real exam results. The baseline
-/// file records the numbers this fixture produced so a scoring change is loud.
+/// This golden test deliberately overrides keys and answers with synthetic
+/// "A" values via `userListeningKeys`/`userReadingKeys` so it pins the scoring
+/// and report paths across all clean CET-6 papers (independently of which
+/// papers carry official answer keys in the corpus). The baseline file records
+/// the numbers this fixture produced so a scoring change is loud.
 const List<String> _cleanPaperIds = <String>[
   'cet6_2016_06_1',
   'cet6_2016_06_3',

@@ -253,5 +253,26 @@ Future<void> main() async {
         throwsArgumentError,
       );
     });
+
+    test('uses the passed ExamProfile schema and title instead of CET-4 literals',
+        () {
+      for (final String variant in <String>[
+        GradingPromptVariants.anchors,
+        GradingPromptVariants.first,
+      ]) {
+        final String tail = _contractTail(
+          GradingPromptVariants.apply(
+            writingPrompt,
+            scope: _writingScope,
+            variant: variant,
+            profile: ExamProfile.cet6,
+          ),
+        );
+        expect(tail, contains('cet6-ai-grade'));
+        expect(tail, contains('六级'));
+        expect(tail, isNot(contains('cet4-ai-grade')));
+        expect(tail, isNot(contains('四级')));
+      }
+    });
   });
 }

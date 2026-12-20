@@ -301,5 +301,109 @@ void main() {
         isNull,
       );
     });
+
+    test('SubjectiveGrade.fromJson rejects out-of-range scores', () {
+      expect(
+        SubjectiveGrade.fromJson(const <String, Object?>{
+          'score15': -1,
+          'feedback': 'neg',
+        }),
+        isNull,
+      );
+      expect(
+        SubjectiveGrade.fromJson(const <String, Object?>{
+          'score15': 16,
+          'feedback': 'too high',
+        }),
+        isNull,
+      );
+      expect(
+        SubjectiveGrade.fromJson(const <String, Object?>{
+          'score15': 0,
+          'feedback': 'blank',
+        })?.score15,
+        0,
+      );
+      expect(
+        SubjectiveGrade.fromJson(const <String, Object?>{
+          'score15': 15,
+          'feedback': 'perfect',
+        })?.score15,
+        15,
+      );
+      expect(
+        AiGrade.fromStoredJson(const <String, Object?>{
+          'writing': <String, Object?>{'score15': 99, 'feedback': 'bad'},
+        }),
+        isNull,
+      );
+    });
+
+    test('expectedSchema rejects mismatched supported schema', () {
+      const String cet6Reply = '''
+```cet6-ai-grade
+{"schema": "cet6-ai-grade", "version": 1, "writing_15": 11, "writing_feedback": "还行。", "translation_15": 9, "translation_feedback": "一般。"}
+```''';
+
+      final AiGradeParseResult result = AiGradeParser.parse(
+        cet6Reply,
+        scope: _mockScope,
+        expectedSchema: 'cet4-ai-grade',
+      );
+      expect(result, isA<AiGradeRejected>());
+      final AiGradeRejected rejected = result as AiGradeRejected;
+      expect(rejected.reason, AiGradeRejection.invalidJson);
+      expect(rejected.field, 'schema');
+      expect(rejected.detail, 'cet6-ai-grade');
+    });
+
+    test('expectedSchema skips mismatched block when a matching block exists',
+        () {
+      const String mixedReply = '''
+```cet4-ai-grade
+{"schema": "cet4-ai-grade", "version": 1, "writing_15": 10, "writing_feedback": "匹配。", "translation_15": 8, "translation_feedback": "匹配。"}
+```
+```cet6-ai-grade
+{"schema": "cet6-ai-grade", "version": 1, "writing_15": 14, "writing_feedback": "不匹配。", "translation_15": 14, "translation_feedback": "不匹配。"}
+```''';
+
+      final AiGradeParseResult result = AiGradeParser.parse(
+        mixedReply,
+        scope: _mockScope,
+        expectedSchema: 'cet4-ai-grade',
+      );
+      expect(result, isA<AiGradeAccepted>());
+      final AiGrade grade = (result as AiGradeAccepted).grade;
+      expect(grade.writing15, 10);
+      expect(grade.translation15, 8);
+    });
+
+    test('reads an unclosed json fence at the end of the reply', () {
+      const String unclosedJson = '''
+以下是分析报告。
+```json
+{"schema": "cet4-ai-grade", "version": 1, "writing_15": 12, "writing_feedback": "好。", "translation_15": 10, "translation_feedback": "准。"}''';
+
+      final AiGradeParseResult accepted = AiGradeParser.parse(
+        unclosedJson,
+        scope: _mockScope,
+        expectedSchema: 'cet4-ai-grade',
+      );
+      expect(accepted, isA<AiGradeAccepted>());
+      expect((accepted as AiGradeAccepted).grade.writing15, 12);
+      expect(accepted.grade.translation15, 10);
+
+      final AiGradeParseResult mismatched = AiGradeParser.parse(
+        unclosedJson,
+        scope: _mockScope,
+        expectedSchema: 'cet6-ai-grade',
+      );
+      expect(mismatched, isA<AiGradeRejected>());
+      expect(
+        (mismatched as AiGradeRejected).reason,
+        AiGradeRejection.invalidJson,
+      );
+      expect(mismatched.detail, 'cet4-ai-grade');
+    });
   });
 }

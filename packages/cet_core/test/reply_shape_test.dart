@@ -58,4 +58,27 @@ void main() {
     expect(tags, contains('multiple_contract_blocks'));
     expect(tags, contains('extra_fields'));
   });
+
+  test('inspect respects expectedSchema for CET-6 replies', () {
+    const String cet6Reply =
+        '```cet6-ai-grade\n'
+        '{"schema": "cet6-ai-grade", "version": 1, '
+        '"writing_15": 11, "writing_feedback": "还行。", '
+        '"confidence": "medium"}\n```';
+
+    final Set<String> matchingTags = ReplyShape.inspect(
+      cet6Reply,
+      scope: _writingScope,
+      expectedSchema: 'cet6-ai-grade',
+    );
+    expect(matchingTags, contains('score_integer'));
+    expect(matchingTags, isNot(contains('no_contract')));
+
+    final Set<String> mismatchedTags = ReplyShape.inspect(
+      cet6Reply,
+      scope: _writingScope,
+      expectedSchema: 'cet4-ai-grade',
+    );
+    expect(mismatchedTags, contains('no_contract'));
+  });
 }

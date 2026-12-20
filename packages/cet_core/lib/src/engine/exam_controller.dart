@@ -56,14 +56,18 @@ final class ExamController {
       return;
     }
     ExamState nextState = restored;
-    final ExamPhase phase = restored.phase;
-    if (phase is RunningPhase) {
+    final RunningPhase? running = switch (restored.phase) {
+      final RunningPhase r => r,
+      PausedVeilPhase(:final RunningPhase resumeTo) => resumeTo,
+      _ => null,
+    };
+    if (running != null) {
       final int existingMs =
-          restored.sectionElapsed[phase.section]?.value ?? 0;
-      if (phase.elapsed.value > existingMs) {
+          restored.sectionElapsed[running.section]?.value ?? 0;
+      if (running.elapsed.value > existingMs) {
         final Map<SectionKind, Millis> reconciled =
             Map<SectionKind, Millis>.of(restored.sectionElapsed)
-              ..[phase.section] = phase.elapsed;
+              ..[running.section] = running.elapsed;
         nextState = restored.copyWith(
           sectionElapsed: Map<SectionKind, Millis>.unmodifiable(reconciled),
         );

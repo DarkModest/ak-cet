@@ -508,7 +508,9 @@ abstract final class ExamReducer {
       case SectionKind.reading:
         final SessionMode mode = state.mode;
         final Set<ReadingSubType>? allowed =
-            mode is PracticeMode ? mode.readingSubTypes : null;
+            mode is PracticeMode && mode.readingSubTypes.isNotEmpty
+                ? mode.readingSubTypes
+                : null;
         final List<QuestionNum> result = <QuestionNum>[];
         if ((allowed == null || allowed.contains(ReadingSubType.cloze)) &&
             paper.cloze != null) {
@@ -645,19 +647,8 @@ abstract final class ExamReducer {
     }
   }
 
-  static String _normalizeClozeToken(ClozeSection cloze, String raw) {
-    final String upper = raw.trim().toUpperCase();
-    if (upper.isEmpty) {
-      return '';
-    }
-    for (final ClozeWordItem item in cloze.wordBank) {
-      if (item.letter.trim().toUpperCase() == upper ||
-          item.word.trim().toUpperCase() == upper) {
-        return item.letter.trim().toUpperCase();
-      }
-    }
-    return upper;
-  }
+  static String _normalizeClozeToken(ClozeSection cloze, String raw) =>
+      ExamGrader.normalizeClozeAnswer(cloze, raw);
 
   static ReduceOutput _pickClozeOption({
     required ExamState state,
@@ -1486,8 +1477,8 @@ abstract final class ExamReducer {
     }
 
     int totalMs = 0;
-    for (final Millis m in updatedElapsed.values) {
-      totalMs += m.value;
+    for (final SectionKind s in state.sectionOrder) {
+      totalMs += updatedElapsed[s]?.value ?? 0;
     }
 
     events.add(
@@ -1561,15 +1552,9 @@ abstract final class ExamReducer {
     if (key.isEmpty) {
       return null;
     }
-    String normalizedUser = userAnswer.trim().toUpperCase();
-    if (subType == ReadingSubType.cloze && paper.cloze != null) {
-      for (final ClozeWordItem item in paper.cloze!.wordBank) {
-        if (item.word.trim().toUpperCase() == normalizedUser) {
-          normalizedUser = item.letter.trim().toUpperCase();
-          break;
-        }
-      }
-    }
+    final String normalizedUser = subType == ReadingSubType.cloze
+        ? ExamGrader.normalizeClozeAnswer(paper.cloze, userAnswer)
+        : userAnswer.trim().toUpperCase();
     if (normalizedUser == key) {
       return null;
     }

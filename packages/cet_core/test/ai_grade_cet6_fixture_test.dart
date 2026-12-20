@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:test/test.dart';
 
+import '../tool/ai_grade_eval/corpus.dart';
+
 /// The CET-6 calibration drafts are synthetic examples written for tests; they
 /// are not official model answers and carry no official scores.
 const List<String> _bands = <String>['blank', 'weak', 'fair', 'good'];
@@ -55,5 +57,18 @@ void main() {
       expect(refs.first, 0);
       expect(refs.last, greaterThanOrEqualTo(8));
     }
+  });
+
+  test('CalibrationCorpus.load parses CET-6 fixture with extra fields and bands',
+      () {
+    final String path = <String>[
+      'test/fixtures/ai_grade_corpus_cet6.jsonl',
+      'packages/cet_core/test/fixtures/ai_grade_corpus_cet6.jsonl',
+    ].firstWhere((String p) => File(p).existsSync());
+
+    final List<CalibrationItem> parsed = CalibrationCorpus.load(path);
+    expect(parsed, hasLength(items.length));
+    expect(parsed.every((CalibrationItem i) => i.level == 'cet6'), isTrue);
+    expect(parsed.every((CalibrationItem i) => i.source == 'synthetic'), isTrue);
   });
 }

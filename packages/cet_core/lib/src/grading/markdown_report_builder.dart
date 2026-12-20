@@ -53,7 +53,7 @@ final class _ReadingTally {
 abstract final class MarkdownReportBuilder {
   /// Bumped whenever the instruction text or the report layout changes, so a
   /// saved prompt names the instruction that produced it. Shown in the footer.
-  static const String promptVersion = '2';
+  static const String promptVersion = ExamProfile.defaultPromptVersion;
 
   static String build({
     required ExamPaper paper,

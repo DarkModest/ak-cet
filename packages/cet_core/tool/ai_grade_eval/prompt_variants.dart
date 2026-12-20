@@ -34,6 +34,7 @@ abstract final class GradingPromptVariants {
     String productionPrompt, {
     required ReportScope scope,
     required String variant,
+    ExamProfile profile = ExamProfile.cet4,
   }) {
     final int index = productionPrompt.indexOf(marker);
     if (index < 0) {
@@ -45,9 +46,17 @@ abstract final class GradingPromptVariants {
       case control:
         return productionPrompt;
       case anchors:
-        return _replaceTail(productionPrompt, index, _section(scope));
+        return _replaceTail(
+          productionPrompt,
+          index,
+          _section(scope, profile: profile),
+        );
       case first:
-        return _replaceTail(productionPrompt, index, _section(scope, first: true));
+        return _replaceTail(
+          productionPrompt,
+          index,
+          _section(scope, profile: profile, first: true),
+        );
       default:
         throw ArgumentError.value(variant, 'variant', 'unknown prompt variant');
     }
@@ -56,9 +65,14 @@ abstract final class GradingPromptVariants {
   static String _replaceTail(String prompt, int index, String section) =>
       '${prompt.substring(0, index)}\n$section';
 
-  static String _section(ReportScope scope, {bool first = false}) {
+  static String _section(
+    ReportScope scope, {
+    ExamProfile profile = ExamProfile.cet4,
+    bool first = false,
+  }) {
+    final String schema = profile.aiSchema;
     final List<String> entries = <String>[
-      '  "schema": "${AiGradeContract.schema}"',
+      '  "schema": "$schema"',
       '  "version": ${AiGradeContract.version}',
       if (scope.hasWriting) ...<String>[
         '  "${AiGradeContract.writingScoreField}": 0',
@@ -78,7 +92,7 @@ abstract final class GradingPromptVariants {
     ];
     final String preamble = first
         ? '**先给分，再写正文。** App 不会自动给写作和翻译打分，它只读取下面这个代码块里的分数。'
-              '请把代码块放在回复的最开头，第一行就是 ```${AiGradeContract.schema}，然后才写报告正文。'
+              '请把代码块放在回复的最开头，第一行就是 ```$schema，然后才写报告正文。'
         : 'App 不会自动给写作和翻译打分。请先按下面的档位表定档，再在档内微调，'
               '最后按 15 分制整数分写进回复最后这个代码块。App 只读取代码块里的分数。';
     final List<String> rules = <String>[
@@ -86,7 +100,7 @@ abstract final class GradingPromptVariants {
         '- `${AiGradeContract.writingScoreField}` / `${AiGradeContract.writingFeedbackField}`：写作的 0-15 整数分，和非空的扣分说明',
       if (scope.hasTranslation)
         '- `${AiGradeContract.translationScoreField}` / `${AiGradeContract.translationFeedbackField}`：翻译的 0-15 整数分，和非空的扣分说明',
-      '- 分数按四级 15 分制整体评分，不要换算成 710 分制，不要写半分',
+      '- 分数按${profile.shortTitle} 15 分制整体评分，不要换算成 710 分制，不要写半分',
       '- `${AiGradeContract.confidenceField}` 可选，只能是 `high`、`medium`、`low`；`${AiGradeContract.notesField}` 可选字符串',
       '- 块内必须是合法 JSON：双引号、无注释、无尾逗号，上面列出的字段一个都不能少',
       '- 未作答的部分给 0 分，并在 feedback 里写明未作答',
@@ -110,7 +124,7 @@ abstract final class GradingPromptVariants {
         '| 中等 | 7-9 | 主题相关、能读懂，但结构不完整，句子以简单句为主，错误明显 |\n'
         '| 良好 | 10-12 | 结构清晰，意思准确，只有少量错误，词汇和句式比较常规 |\n'
         '| 优秀 | 13-15 | 结构完整，语言准确自然，句式有变化，最多一两处小瑕疵 |\n\n'
-        '```${AiGradeContract.schema}\n$sample\n```\n\n'
+        '```$schema\n$sample\n```\n\n'
         '${rules.join('\n')}\n';
   }
 }

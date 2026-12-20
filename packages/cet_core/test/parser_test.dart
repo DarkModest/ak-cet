@@ -1051,4 +1051,60 @@ Here is the grade.
       expect(accepted.grade.writing15, 13);
     });
   });
+
+  group('PaperCorpusParser index and id validation', () {
+    String indexEntry({required String id, String path = 'cet4/2026_06/a.txt'}) =>
+        '{"id": "$id", "title": "T", "session": "2026_06", "set": 1, '
+        '"listening_mode": "none", "path": "$path"}';
+
+    test('interpolates fieldName and id in invalid id FormatException', () {
+      expect(
+        () => PaperCorpusParser.parseIndex('[${indexEntry(id: "BAD-ID")}]'),
+        throwsA(
+          isA<FormatException>().having(
+            (FormatException e) => e.message,
+            'message',
+            allOf(
+              contains('Invalid id "BAD-ID"'),
+              isNot(contains(r'$fieldName')),
+              isNot(contains(r'$id')),
+            ),
+          ),
+        ),
+      );
+    });
+
+    test('rejects duplicate paper ids in parseIndex', () {
+      expect(
+        () => PaperCorpusParser.parseIndex(
+          '[${indexEntry(id: "dup_1")}, ${indexEntry(id: "dup_1")}]',
+        ),
+        throwsA(
+          isA<FormatException>().having(
+            (FormatException e) => e.message,
+            'message',
+            contains('Duplicate paper id "dup_1"'),
+          ),
+        ),
+      );
+    });
+
+    test('rejects unsafe relative paths in parseIndex', () {
+      for (final String badPath in <String>[
+        '/etc/passwd',
+        '../outside.txt',
+        'cet4/../../escape.txt',
+        r'cet4\2026_06\paper.txt',
+        'C:/windows/system32/a.txt',
+      ]) {
+        expect(
+          () => PaperCorpusParser.parseIndex(
+            '[${indexEntry(id: "safe_1", path: badPath.replaceAll(r'\', r'\\'))}]',
+          ),
+          throwsA(isA<FormatException>()),
+          reason: 'expected unsafe path "$badPath" to be rejected',
+        );
+      }
+    });
+  });
 }
