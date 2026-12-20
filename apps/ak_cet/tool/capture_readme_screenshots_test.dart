@@ -154,7 +154,7 @@ void main() {
       setLabel: 'Set 1 (第1套)',
     );
     expect(find.text('2026年6月大学英语四级真题（第1套）'), findsOneWidget);
-    expect(find.text('v1.0.0'), findsOneWidget);
+    expect(find.text('v1.0.1'), findsOneWidget);
     expect(find.text('Start Strict Mock'), findsOneWidget);
     expect(find.text('Pre-fetch Audio'), findsOneWidget);
     expect(find.text('Practice Builder'), findsOneWidget);
@@ -171,7 +171,7 @@ void main() {
 
     await tester.tap(find.text('中文'));
     await tester.pumpAndSettle();
-    expect(find.text('版本 v1.0.0'), findsOneWidget);
+    expect(find.text('版本 v1.0.1'), findsOneWidget);
 
     await _captureBoundaryPng(
       tester,
