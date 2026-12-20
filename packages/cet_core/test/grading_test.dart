@@ -1411,5 +1411,56 @@ void main() {
         'ACHIEVE',
       );
     });
+
+    test('clozeWordToLetter skips empty words and empty letters', () {
+      final ExamPaper base = _buildFixturePaper();
+      final ExamPaper paper = ExamPaper(
+        summary: base.summary,
+        writingPrompt: base.writingPrompt,
+        listeningSections: base.listeningSections,
+        cloze: const ClozeSection(
+          passage: 'One [26] two [27].',
+          blankNums: <QuestionNum>[QuestionNum(26), QuestionNum(27)],
+          wordBank: <ClozeWordItem>[
+            ClozeWordItem(letter: 'A', word: '   '),
+            ClozeWordItem(letter: '', word: 'orphan'),
+            ClozeWordItem(letter: 'B', word: 'valid'),
+          ],
+          minNum: 26,
+          maxNum: 35,
+        ),
+        match: base.match,
+        careful: base.careful,
+        translationZh: base.translationZh,
+        listeningKeys: const <QuestionNum, String>{},
+        readingKeys: const <QuestionNum, String>{
+          QuestionNum(26): 'A',
+          QuestionNum(27): 'B',
+        },
+        references: base.references,
+      );
+
+      final Map<String, String> map = ExamGrader.clozeWordToLetter(paper.cloze);
+      expect(map.containsKey(''), isFalse);
+      expect(map.containsKey('ORPHAN'), isFalse);
+      expect(map['VALID'], 'B');
+
+      final GradingResult graded = ExamGrader.grade(
+        paper: paper,
+        listeningAnswers: const <QuestionNum, String>{},
+        readingAnswers: const <QuestionNum, String>{
+          QuestionNum(27): 'valid',
+        },
+        hasAudio: false,
+      );
+      final QuestionGradeDetail q26 = graded.rDetails
+          .firstWhere((QuestionGradeDetail d) => d.num == const QuestionNum(26));
+      final QuestionGradeDetail q27 = graded.rDetails
+          .firstWhere((QuestionGradeDetail d) => d.num == const QuestionNum(27));
+      expect(q26.userAnswer, '');
+      expect(q26.isCorrect, isFalse);
+      expect(q27.userAnswer, 'B');
+      expect(q27.isCorrect, isTrue);
+    });
   });
 }

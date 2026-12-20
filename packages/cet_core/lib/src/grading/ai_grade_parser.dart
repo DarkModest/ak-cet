@@ -72,12 +72,15 @@ final class AiGradeRejected extends AiGradeParseResult {
 /// is not a string.
 abstract final class AiGradeParser {
   static final RegExp _fence = RegExp(r'```[^\n`]*\n([\s\S]*?)```');
+  static final RegExp _closingFenceLine =
+      RegExp(r'(?:^|\n)```[ \t]*(?:\r?\n|$)');
 
   static AiGradeParseResult parse(
     String reply, {
     required ReportScope scope,
     String? expectedSchema,
   }) {
+    bool sawMalformedContract = false;
     bool sawSchemaMismatch = false;
     String mismatchedSchema = '';
 
@@ -87,9 +90,8 @@ abstract final class AiGradeParser {
         if (expectedSchema == null
             ? AiGradeContract.mentionsAnySchema(body)
             : body.contains(expectedSchema)) {
-          return const AiGradeRejected(
-            reason: AiGradeRejection.invalidJson,
-          );
+          sawMalformedContract = true;
+          break;
         }
         if (expectedSchema != null && AiGradeContract.mentionsAnySchema(body)) {
           sawSchemaMismatch = true;
@@ -124,6 +126,11 @@ abstract final class AiGradeParser {
       }
     }
 
+    if (sawMalformedContract) {
+      return const AiGradeRejected(
+        reason: AiGradeRejection.invalidJson,
+      );
+    }
     if (sawSchemaMismatch) {
       return AiGradeRejected(
         reason: AiGradeRejection.invalidJson,
@@ -163,15 +170,21 @@ abstract final class AiGradeParser {
         if (index < 0 || index <= marker) {
           break;
         }
+        final bool atLineStart = index == 0 || reply[index - 1] == '\n';
         final int afterFence = index + fence.length;
         final bool validTagEnd = afterFence < reply.length &&
             (reply[afterFence] == '\n' ||
                 reply[afterFence] == '\r' ||
                 reply[afterFence] == ' ' ||
                 reply[afterFence] == '\t');
-        if (validTagEnd) {
-          marker = index;
-          break;
+        if (atLineStart && validTagEnd) {
+          final String afterMarker = reply.substring(index);
+          final int newline = afterMarker.indexOf('\n');
+          if (newline >= 0 &&
+              !_closingFenceLine.hasMatch(afterMarker.substring(newline + 1))) {
+            marker = index;
+            break;
+          }
         }
         searchFrom = index - 1;
       }

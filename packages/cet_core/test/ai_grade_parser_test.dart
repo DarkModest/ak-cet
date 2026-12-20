@@ -405,5 +405,81 @@ void main() {
       );
       expect(mismatched.detail, 'cet4-ai-grade');
     });
+
+    test('inline backtick json phrase does not shadow unclosed contract fence',
+        () {
+      const String reply = '''
+```cet4-ai-grade
+{"schema": "cet4-ai-grade", "version": 1, "writing_15": 11, "writing_feedback": "ok ```json note", "translation_15": 9, "translation_feedback": "ok"}''';
+
+      final AiGradeParseResult result = AiGradeParser.parse(
+        reply,
+        scope: _mockScope,
+        expectedSchema: 'cet4-ai-grade',
+      );
+      expect(result, isA<AiGradeAccepted>());
+      expect((result as AiGradeAccepted).grade.writing15, 11);
+      expect(result.grade.translation15, 9);
+    });
+
+    test('closed trailing json block does not shadow earlier contract fence',
+        () {
+      const String reply = '''
+```cet4-ai-grade
+{"schema": "cet4-ai-grade", "version": 1, "writing_15": 13, "writing_feedback": "好。", "translation_15": 10, "translation_feedback": "准。"}
+```json
+{"other": true}
+```''';
+
+      final AiGradeParseResult result = AiGradeParser.parse(
+        reply,
+        scope: _mockScope,
+        expectedSchema: 'cet4-ai-grade',
+      );
+      expect(result, isA<AiGradeAccepted>());
+      expect((result as AiGradeAccepted).grade.writing15, 13);
+      expect(result.grade.translation15, 10);
+    });
+
+    test(
+        'later valid unclosed block wins over earlier malformed closed block',
+        () {
+      const String reply = '''
+```cet4-ai-grade
+{"schema": "cet4-ai-grade", "version": 1, "writing_15": 11,}
+```
+```cet4-ai-grade
+{"schema": "cet4-ai-grade", "version": 1, "writing_15": 12, "writing_feedback": "改进后。", "translation_15": 10, "translation_feedback": "准确。"}''';
+
+      final AiGradeParseResult result = AiGradeParser.parse(
+        reply,
+        scope: _mockScope,
+        expectedSchema: 'cet4-ai-grade',
+      );
+      expect(result, isA<AiGradeAccepted>());
+      expect((result as AiGradeAccepted).grade.writing15, 12);
+      expect(result.grade.translation15, 10);
+    });
+
+    test(
+        'malformed closed expected-schema block is not overridden by mismatched unclosed block',
+        () {
+      const String reply = '''
+```cet4-ai-grade
+{"schema": "cet4-ai-grade", "version": 1, "writing_15": 11,}
+```
+```cet6-ai-grade
+{"schema": "cet6-ai-grade", "version": 1, "writing_15": 12, "writing_feedback": "错。", "translation_15": 10, "translation_feedback": "错。"}''';
+
+      final AiGradeParseResult result = AiGradeParser.parse(
+        reply,
+        scope: _mockScope,
+        expectedSchema: 'cet4-ai-grade',
+      );
+      expect(result, isA<AiGradeRejected>());
+      final AiGradeRejected rejected = result as AiGradeRejected;
+      expect(rejected.reason, AiGradeRejection.invalidJson);
+      expect(rejected.field, isEmpty);
+    });
   });
 }
