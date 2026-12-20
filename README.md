@@ -25,7 +25,7 @@ AK-CET 是一个基于 Dart 与 Flutter 的跨平台原生大学英语四、六�
 
 ## 题库与功能
 
-应用内置 CET-4 `2016.06` 至 `2026.06` 共 24 个考次 70 份、CET-6 `2015.06` 至 `2026.06` 共 24 个考次 68 份规范 `.txt` 真题。CET-4 语料通过严格模式检验且保持 0 错误，按级别计算的 zip 压缩体积为 `658,920 bytes`（见 [proofread_report.md](papers/proofread_report.md)）；CET-6 语料结构、索引与音频映射已校验，但**尚无官方答案键**，因此暂不能客观计分，校验报告见 [papers/cet6/proofread_report.md](papers/cet6/proofread_report.md)。CET-4 `2014` 至 `2015` 早期旧题型考次尚未纳入当前内置语料，可通过 `ak-cet4.html` 本地导入 PDF 使用。
+应用内置 CET-4 `2016.06` 至 `2026.06` 共 24 个考次 70 份、CET-6 `2015.06` 至 `2026.06` 共 24 个考次 68 份规范 `.txt` 真题。CET-4 语料通过严格模式检验且保持 0 错误，按级别计算的 zip 压缩体积为 `658,916 bytes`（见 [proofread_report.md](papers/proofread_report.md)）；CET-6 语料结构、索引与音频映射已校验，当前 43 份试卷已写入双源校验答案键（28 份完整 + 15 份部分），其余 25 份仍缺少共识答案键且不可客观计分，校验详情见 [papers/cet6/README.md](papers/cet6/README.md) 与 [papers/cet6/completeness.md](papers/cet6/completeness.md)。CET-4 `2014` 至 `2015` 早期旧题型考次尚未纳入当前内置语料，可通过 `ak-cet4.html` 本地导入 PDF 使用。
 
 - **级联选卷与模式启动。** `Papers` 标签页默认折叠全部列表，提供 `YEAR`、`MONTH`、`NO.` 三级联下拉选择（最大宽度 580 dp），选中试卷后展示元数据徽标（`legacy`、`No Listening`/`Standard Audio`、`No Keys`/`No Listening Keys`/`Answer Keys`、警告数）、`Start Strict Mock`、`Pre-fetch Audio` 与可勾选科目和阅读子题型的 `Practice Builder`。
 - **全真模考（`StrictMockMode`）。** 按真实考场顺序推进写作（30 分钟）、听力（CET-4 25 分钟 / CET-6 30 分钟）、阅读（40 分钟）与翻译（30 分钟）四节。单节超时自动提交并切入下一节，已提交章节不可回退修改。
@@ -79,7 +79,7 @@ AK-CET 是一个基于 Dart 与 Flutter 的跨平台原生大学英语四、六�
 ### 语料校验与资产同步
 
 ```bash
-python tools/paper-pipeline/validate_corpus.py --strict
+python tools/paper-pipeline/validate_corpus.py --level cet4 --strict --check
 python -m unittest discover -s tools/paper-pipeline -p "test_*.py" -v
 python tools/sync_assets.py --check
 ```
@@ -92,7 +92,7 @@ python tools/sync_assets.py --check
 CET-6 与 CET-4 的阅读（26–55）、写作、翻译校验相同，差异集中在听力分节与元数据：CET-6 听力为 Section A 1–8（长对话）、Section B 9–15（篇章）、Section C 16–25（讲座），且要求 `META` 声明 `level: cet6`。校验 CET-6 语料：
 
 ```bash
-python tools/paper-pipeline/validate_corpus.py --level cet6 --papers-dir <cet6 语料目录> --strict
+python tools/paper-pipeline/validate_corpus.py --papers-dir papers --level cet6 --strict --check
 ```
 
 若修改了 `papers/` 下的真题文本或索引，可执行不带 `--check` 的 `python tools/sync_assets.py` 将改动同步至 `apps/ak_cet4/assets/papers/`。
@@ -112,7 +112,7 @@ flutter analyze
 flutter test --timeout 45s
 ```
 
-当前仓库测试覆盖 `186` 项 `cet_core` 核心单元测试、`101` 项 `ak_cet4` Flutter 测试与 `56` 项 Python 语料管线测试。若需重新生成 README 截图，可在 `apps/ak_cet4` 设置 `AK_CET4_SCREENSHOT_DIR` 后运行 `flutter test --timeout 45s tool/capture_readme_screenshots_test.dart`。
+当前仓库测试覆盖 `186` 项 `cet_core` 核心单元测试、`101` 项 `ak_cet4` Flutter 测试与 `69` 项 Python 语料管线测试。若需重新生成 README 截图，可在 `apps/ak_cet4` 设置 `AK_CET4_SCREENSHOT_DIR` 后运行 `flutter test --timeout 45s tool/capture_readme_screenshots_test.dart`。
 
 ### Windows 端到端隔离验证（`verify.ps1`）
 
