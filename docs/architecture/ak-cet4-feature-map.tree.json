@@ -2,8 +2,8 @@
   "schema_version": 1,
   "diagram_type": "tree",
   "meta": {
-    "title": "AK-CET4 feature map",
-    "subtitle": "Repository-backed capability breakdown at commit 9382ef6: Flutter app, pure-Dart exam core, corpus pipeline, verification and release.",
+    "title": "AK CET feature map",
+    "subtitle": "Repository-backed capability breakdown at commit bafe718: Flutter app (CET-4 & CET-6), pure-Dart exam core, corpus pipeline, animations, verification and release.",
     "locale": "en",
     "quality_profile": "showcase",
     "output": "docs/architecture/ak-cet4-feature-map.html",
@@ -11,64 +11,636 @@
       "url": "https://github.com/darkmodest/ak-cet4",
       "provider": "github",
       "link_mode": "web",
-      "revision": "9382ef650b7659fd2cc9a5a3b5f628207ba9e7ec"
+      "revision": "bafe7189a3b6d984befe3988a3c0d2472bc6be5a"
     }
   },
   "layout": {
     "direction": "down"
   },
   "nodes": [
-    { "id": "ak_cet4", "label": "AK-CET4", "sublabel": "Cross-platform CET-4 mock exam app + pure-Dart core", "sources": [{ "path": "README.md", "line": 1, "label": "Project overview" }] },
-
-    { "id": "library", "label": "Paper library", "parent": "ak_cet4", "sublabel": "Selection, metadata, mistakes and settings", "sources": [{ "path": "apps/ak_cet4/lib/ui/library/library_screen.dart", "line": 14, "label": "LibraryScreen" }] },
-    { "id": "library_cascade", "label": "Cascading paper selector", "parent": "library", "sublabel": "YEAR / MONTH / NO. dropdowns resolve one paper", "sources": [{ "path": "apps/ak_cet4/lib/ui/library/library_screen.dart", "line": 1233, "label": "_PaperCascadeIndex" }] },
-    { "id": "library_badges", "label": "Metadata badges and key inheritance", "parent": "library", "sublabel": "Legacy, audio, answer-key and warning status", "sources": [{ "path": "apps/ak_cet4/lib/ui/library/library_screen.dart", "line": 1506, "label": "_SelectedPaperPanelState" }, { "path": "packages/cet_core/lib/src/model/paper.dart", "line": 39, "label": "PaperKeyIndex" }] },
-    { "id": "library_mistakes", "label": "Mistakes and history tabs", "parent": "library", "sublabel": "Unmastered mistakes plus prior attempts", "sources": [{ "path": "apps/ak_cet4/lib/ui/library/library_screen.dart", "line": 12, "label": "_LibraryTab" }] },
-    { "id": "library_settings", "label": "Settings and bilingual UI", "parent": "library", "sublabel": "English/Chinese, theme, text scale, practice prefs", "sources": [{ "path": "apps/ak_cet4/lib/ui/settings/settings_dialog.dart", "line": 23, "label": "SettingsDialog" }, { "path": "apps/ak_cet4/lib/l10n/app_strings.dart", "line": 19, "label": "AppStrings" }] },
-
-    { "id": "exam", "label": "Exam workspace", "parent": "ak_cet4", "sublabel": "Strict mock and practice answering surface", "sources": [{ "path": "apps/ak_cet4/lib/ui/exam/exam_screen.dart", "line": 16, "label": "ExamScreen" }] },
-    { "id": "exam_modes", "label": "Strict mock and practice modes", "parent": "exam", "sublabel": "Section order, practice selection and launch", "sources": [{ "path": "packages/cet_core/lib/src/model/session.dart", "line": 5, "label": "SessionMode" }, { "path": "apps/ak_cet4/lib/app/ak_cet4_controller.dart", "line": 156, "label": "startExam" }] },
-    { "id": "exam_timers", "label": "Section navigation and timers", "parent": "exam", "sublabel": "Top bar sections, unified reading/translation timer, bottom bar", "sources": [{ "path": "apps/ak_cet4/lib/ui/exam/exam_top_bar.dart", "line": 11, "label": "ExamTopBar" }, { "path": "apps/ak_cet4/lib/ui/exam/exam_bottom_bar.dart", "line": 10, "label": "ExamBottomBar" }] },
-    { "id": "exam_listening", "label": "Listening audio controls", "parent": "exam", "sublabel": "Fetch, play, seek, speed and local-file fallback", "sources": [{ "path": "apps/ak_cet4/lib/ui/exam/exam_screen.dart", "line": 890, "label": "_ListeningAudioBar" }] },
-    { "id": "exam_reading", "label": "Reading workspace", "parent": "exam", "sublabel": "Cloze, paragraph match and careful reading", "sources": [{ "path": "apps/ak_cet4/lib/ui/exam/reading_workspace.dart", "line": 12, "label": "ReadingWorkspace" }] },
-    { "id": "exam_shortcuts", "label": "Keyboard shortcuts", "parent": "exam", "sublabel": "Answer, eliminate, flag, step, pause and submit", "sources": [{ "path": "apps/ak_cet4/lib/ui/keyboard/exam_shortcuts.dart", "line": 7, "label": "ExamShortcuts" }] },
-
-    { "id": "core", "label": "Domain core", "parent": "ak_cet4", "sublabel": "Pure Dart packages/cet_core", "sources": [{ "path": "packages/cet_core/lib/cet_core.dart", "line": 1, "label": "Public API" }] },
-    { "id": "core_parser", "label": "Corpus parser", "parent": "core", "sublabel": "Index, META, sections and shared reading resolution", "sources": [{ "path": "packages/cet_core/lib/src/parser/paper_corpus_parser.dart", "line": 5, "label": "PaperCorpusParser" }] },
-    { "id": "core_reducer", "label": "ExamReducer state machine", "parent": "core", "sublabel": "Typed commands, phases, timers and idempotent section submit", "sources": [{ "path": "packages/cet_core/lib/src/engine/exam_reducer.dart", "line": 14, "label": "ExamReducer" }] },
-    { "id": "core_controller", "label": "ExamController orchestration", "parent": "core", "sublabel": "Dispatch, restore and snapshot integration", "sources": [{ "path": "packages/cet_core/lib/src/engine/exam_controller.dart", "line": 6, "label": "ExamController" }] },
-    { "id": "core_grading", "label": "710-point grader", "parent": "core", "sublabel": "Listening/reading/writing/translation score model", "sources": [{ "path": "packages/cet_core/lib/src/grading/exam_grader.dart", "line": 8, "label": "ExamGrader" }] },
-    { "id": "core_ai_grading", "label": "AI grading contract and Markdown report", "parent": "core", "sublabel": "Parsed AI reply scores, composed 710 total, and AI-review prompt", "sources": [{ "path": "packages/cet_core/lib/src/grading/ai_grade_parser.dart", "line": 70, "label": "AiGradeParser" }, { "path": "packages/cet_core/lib/src/grading/section_scorecard.dart", "line": 116, "label": "SectionScorecard" }, { "path": "packages/cet_core/lib/src/grading/markdown_report_builder.dart", "line": 21, "label": "MarkdownReportBuilder" }] },
-    { "id": "core_ports", "label": "Port contracts", "parent": "core", "sublabel": "Assets, storage, audio fetch/play and export boundaries", "sources": [{ "path": "packages/cet_core/lib/src/ports/ports.dart", "line": 6, "label": "Port interfaces" }] },
-
-    { "id": "storage", "label": "Local data and resume", "parent": "ak_cet4", "sublabel": "Drift SQLite schema v2 persistence", "sources": [{ "path": "apps/ak_cet4/lib/adapters/storage/app_database.dart", "line": 10, "label": "Drift tables" }] },
-    { "id": "storage_schema", "label": "Six SQLite tables", "parent": "storage", "sublabel": "Active sessions, attempts, mistakes, user keys, prefs, audio cache", "sources": [{ "path": "apps/ak_cet4/lib/adapters/storage/app_database.dart", "line": 162, "label": "AppDatabase" }] },
-    { "id": "storage_port", "label": "Storage port adapter", "parent": "storage", "sublabel": "Domain snapshots mapped to Drift rows", "sources": [{ "path": "apps/ak_cet4/lib/adapters/storage/drift_app_storage_port.dart", "line": 28, "label": "DriftAppStoragePort" }] },
-    { "id": "storage_resume", "label": "Resume unfinished session", "parent": "storage", "sublabel": "Persisted draft and timer state restored into ExamController", "sources": [{ "path": "apps/ak_cet4/lib/app/ak_cet4_controller.dart", "line": 222, "label": "resumePendingSession" }] },
-    { "id": "storage_mistakes", "label": "Mistakes and attempt history", "parent": "storage", "sublabel": "Mistake records and past attempt summaries", "sources": [{ "path": "apps/ak_cet4/lib/adapters/storage/app_database.dart", "line": 49, "label": "Attempts" }, { "path": "apps/ak_cet4/lib/adapters/storage/app_database.dart", "line": 76, "label": "Mistakes" }] },
-
-    { "id": "audio_export", "label": "Audio and export adapters", "parent": "ak_cet4", "sublabel": "Network audio, playback and report delivery", "sources": [{ "path": "apps/ak_cet4/lib/main.dart", "line": 15, "label": "Adapter wiring" }] },
-    { "id": "audio_fetcher", "label": "Bilibili audio fetcher", "parent": "audio_export", "sublabel": "Three-tier resolution, backup URL fallback, range resume", "sources": [{ "path": "apps/ak_cet4/lib/adapters/audio/bili_audio_fetcher.dart", "line": 14, "label": "BiliAudioFetcher" }] },
-    { "id": "audio_engine", "label": "media_kit audio engine", "parent": "audio_export", "sublabel": "Playback, seek and speed control port", "sources": [{ "path": "apps/ak_cet4/lib/adapters/audio/media_kit_audio_engine.dart", "line": 10, "label": "MediaKitAudioEngine" }] },
-    { "id": "audio_local", "label": "Local audio file fallback", "parent": "audio_export", "sublabel": "file_selector picks mp3/m4a/aac/wav/ogg/flac", "sources": [{ "path": "apps/ak_cet4/lib/ui/exam/exam_screen.dart", "line": 683, "label": "openFile" }] },
-    { "id": "export_markdown", "label": "Markdown export and AI prompt", "parent": "audio_export", "sublabel": "Save .md or copy review prompt from results", "sources": [{ "path": "apps/ak_cet4/lib/adapters/export/platform_export.dart", "line": 41, "label": "exportMarkdown" }, { "path": "apps/ak_cet4/lib/ui/results/results_screen.dart", "line": 13, "label": "ResultsScreen" }] },
-
-    { "id": "corpus", "label": "Corpus and asset pipeline", "parent": "ak_cet4", "sublabel": "70 validated papers and build tooling", "sources": [{ "path": "papers/papers_index.json", "line": 1, "label": "Paper index" }] },
-    { "id": "corpus_papers", "label": "70 canonical papers", "parent": "corpus", "sublabel": "24 sessions, strict text corpus and proofread report", "sources": [{ "path": "papers/papers_index.json", "line": 1, "label": "papers_index.json" }, { "path": "papers/proofread_report.md", "line": 1, "label": "Proofread report" }] },
-    { "id": "corpus_build", "label": "Paper build and extraction", "parent": "corpus", "sublabel": "PDF/DOCX extraction, answer and listening parsing", "sources": [{ "path": "tools/paper-pipeline/build_corpus.py", "line": 247, "label": "discover_paper_specs" }] },
-    { "id": "corpus_validate", "label": "Strict corpus validator", "parent": "corpus", "sublabel": "Schema, keys and metadata checks with report", "sources": [{ "path": "tools/paper-pipeline/validate_corpus.py", "line": 122, "label": "validate_paper_file" }] },
-    { "id": "corpus_sync", "label": "Asset sync", "parent": "corpus", "sublabel": "SHA-256 mirror from papers/ to Flutter assets", "sources": [{ "path": "tools/sync_assets.py", "line": 15, "label": "sha256" }] },
-    { "id": "corpus_tests", "label": "Pipeline tests", "parent": "corpus", "sublabel": "Validator, cloze and listening-label regression tests", "sources": [{ "path": "tools/paper-pipeline/test_validate_corpus.py", "line": 1, "label": "Pipeline tests" }] },
-
-    { "id": "verification", "label": "Verification and delivery", "parent": "ak_cet4", "sublabel": "Behavioral proof, formal model and CI/release", "sources": [{ "path": "AGENTS.md", "line": 1, "label": "Repository rules" }] },
-    { "id": "verify_e2e", "label": "verify-ak-cet4", "parent": "verification", "sublabel": "Headless Flutter journey with isolated SQLite evidence", "sources": [{ "path": ".agents/skills/verify-ak-cet4/SKILL.md", "line": 1, "label": "Verification skill" }, { "path": ".agents/skills/verify-ak-cet4/scripts/verify.ps1", "line": 1, "label": "verify.ps1" }] },
-    { "id": "verify_formal", "label": "verify-exam-engine", "parent": "verification", "sublabel": "TLA+/TLC invariants plus Dart engine tests", "sources": [{ "path": ".agents/skills/verify-exam-engine/SKILL.md", "line": 1, "label": "Formal verification skill" }, { "path": ".agents/skills/verify-exam-engine/model/ExamReducer.tla", "line": 1, "label": "ExamReducer spec" }] },
-    { "id": "ci", "label": "CI workflows", "parent": "verification", "sublabel": "Corpus, Dart/Flutter tests and multi-platform builds", "sources": [{ "path": ".github/workflows/ci.yml", "line": 1, "label": "ci.yml" }] },
-    { "id": "release", "label": "Release workflows", "parent": "verification", "sublabel": "Desktop/Android artifacts and iOS TestFlight", "sources": [{ "path": ".github/workflows/release.yml", "line": 1, "label": "release.yml" }, { "path": ".github/workflows/ios-testflight.yml", "line": 1, "label": "ios-testflight.yml" }] },
-    { "id": "html_legacy", "label": "Single-file HTML v1.3.1", "parent": "verification", "sublabel": "Offline browser baseline with PDF import", "sources": [{ "path": "ak-cet4.html", "line": 1, "label": "ak-cet4.html" }] }
+    {
+      "id": "ak_cet4",
+      "label": "AK CET",
+      "sublabel": "Cross-platform CET-4 & CET-6 mock exam app + pure-Dart core",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 1,
+          "label": "Project overview"
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "label": "Paper library",
+      "parent": "ak_cet4",
+      "sublabel": "CET-4/CET-6 switcher, selection, metadata, mistakes and settings",
+      "sources": [
+        {
+          "path": "apps/ak_cet4/lib/ui/library/library_screen.dart",
+          "line": 14,
+          "label": "LibraryScreen"
+        }
+      ]
+    },
+    {
+      "id": "library_cascade",
+      "label": "Cascading paper selector",
+      "parent": "library",
+      "sublabel": "Level switcher + YEAR / MONTH / NO. dropdowns",
+      "sources": [
+        {
+          "path": "apps/ak_cet4/lib/ui/library/library_screen.dart",
+          "line": 1561,
+          "label": "_PaperCascadeIndex"
+        },
+        {
+          "path": "apps/ak_cet4/lib/ui/library/library_screen.dart",
+          "line": 438,
+          "label": "_buildLevelSwitcher"
+        }
+      ]
+    },
+    {
+      "id": "library_badges",
+      "label": "Metadata badges and key inheritance",
+      "parent": "library",
+      "sublabel": "Legacy, audio, answer-key and warning status",
+      "sources": [
+        {
+          "path": "apps/ak_cet4/lib/ui/library/library_screen.dart",
+          "line": 1834,
+          "label": "_SelectedPaperPanelState"
+        },
+        {
+          "path": "packages/cet_core/lib/src/model/paper.dart",
+          "line": 42,
+          "label": "PaperKeyIndex"
+        }
+      ]
+    },
+    {
+      "id": "library_mistakes",
+      "label": "Mistakes and history tabs",
+      "parent": "library",
+      "sublabel": "Level-aware unmastered mistakes plus prior attempts",
+      "sources": [
+        {
+          "path": "apps/ak_cet4/lib/ui/library/library_screen.dart",
+          "line": 12,
+          "label": "_LibraryTab"
+        }
+      ]
+    },
+    {
+      "id": "library_settings",
+      "label": "Settings, bilingual UI and motion",
+      "parent": "library",
+      "sublabel": "EN/ZH, theme, text scale, AkCetMotion animations",
+      "sources": [
+        {
+          "path": "apps/ak_cet4/lib/ui/settings/settings_dialog.dart",
+          "line": 23,
+          "label": "SettingsDialog"
+        },
+        {
+          "path": "apps/ak_cet4/lib/l10n/app_strings.dart",
+          "line": 4,
+          "label": "AppStrings"
+        },
+        {
+          "path": "apps/ak_cet4/lib/theme/ak_cet4_theme.dart",
+          "line": 155,
+          "label": "AkCetMotion"
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "label": "Exam workspace",
+      "parent": "ak_cet4",
+      "sublabel": "Strict mock and practice answering surface",
+      "sources": [
+        {
+          "path": "apps/ak_cet4/lib/ui/exam/exam_screen.dart",
+          "line": 16,
+          "label": "ExamScreen"
+        }
+      ]
+    },
+    {
+      "id": "exam_modes",
+      "label": "Strict mock and practice modes",
+      "parent": "exam",
+      "sublabel": "Section order, practice selection and launch",
+      "sources": [
+        {
+          "path": "packages/cet_core/lib/src/model/session.dart",
+          "line": 5,
+          "label": "SessionMode"
+        },
+        {
+          "path": "apps/ak_cet4/lib/app/ak_cet4_controller.dart",
+          "line": 214,
+          "label": "startExam"
+        }
+      ]
+    },
+    {
+      "id": "exam_timers",
+      "label": "Section navigation and timers",
+      "parent": "exam",
+      "sublabel": "Top bar sections, unified reading/translation timer, bottom bar",
+      "sources": [
+        {
+          "path": "apps/ak_cet4/lib/ui/exam/exam_top_bar.dart",
+          "line": 11,
+          "label": "ExamTopBar"
+        },
+        {
+          "path": "apps/ak_cet4/lib/ui/exam/exam_bottom_bar.dart",
+          "line": 10,
+          "label": "ExamBottomBar"
+        }
+      ]
+    },
+    {
+      "id": "exam_listening",
+      "label": "Listening audio controls",
+      "parent": "exam",
+      "sublabel": "Fetch, play, seek, speed and local-file fallback",
+      "sources": [
+        {
+          "path": "apps/ak_cet4/lib/ui/exam/exam_screen.dart",
+          "line": 972,
+          "label": "_ListeningAudioBar"
+        }
+      ]
+    },
+    {
+      "id": "exam_reading",
+      "label": "Reading workspace",
+      "parent": "exam",
+      "sublabel": "Cloze, paragraph match and careful reading",
+      "sources": [
+        {
+          "path": "apps/ak_cet4/lib/ui/exam/reading_workspace.dart",
+          "line": 12,
+          "label": "ReadingWorkspace"
+        }
+      ]
+    },
+    {
+      "id": "exam_shortcuts",
+      "label": "Keyboard shortcuts",
+      "parent": "exam",
+      "sublabel": "Answer, eliminate, flag, step, pause and submit",
+      "sources": [
+        {
+          "path": "apps/ak_cet4/lib/ui/keyboard/exam_shortcuts.dart",
+          "line": 7,
+          "label": "ExamShortcuts"
+        }
+      ]
+    },
+    {
+      "id": "core",
+      "label": "Domain core",
+      "parent": "ak_cet4",
+      "sublabel": "Pure Dart packages/cet_core",
+      "sources": [
+        {
+          "path": "packages/cet_core/lib/cet_core.dart",
+          "line": 1,
+          "label": "Public API"
+        }
+      ]
+    },
+    {
+      "id": "core_parser",
+      "label": "Corpus parser",
+      "parent": "core",
+      "sublabel": "Index, META, duplicate/path guards, shared reading resolution",
+      "sources": [
+        {
+          "path": "packages/cet_core/lib/src/parser/paper_corpus_parser.dart",
+          "line": 5,
+          "label": "PaperCorpusParser"
+        }
+      ]
+    },
+    {
+      "id": "core_reducer",
+      "label": "ExamReducer state machine",
+      "parent": "core",
+      "sublabel": "Typed commands, phases, timers and idempotent section submit",
+      "sources": [
+        {
+          "path": "packages/cet_core/lib/src/engine/exam_reducer.dart",
+          "line": 14,
+          "label": "ExamReducer"
+        }
+      ]
+    },
+    {
+      "id": "core_controller",
+      "label": "ExamController orchestration",
+      "parent": "core",
+      "sublabel": "Dispatch, paused/running restore and snapshot integration",
+      "sources": [
+        {
+          "path": "packages/cet_core/lib/src/engine/exam_controller.dart",
+          "line": 6,
+          "label": "ExamController"
+        }
+      ]
+    },
+    {
+      "id": "core_grading",
+      "label": "710-point grader",
+      "parent": "core",
+      "sublabel": "CET-4/CET-6 rubrics and cloze-scoped objective grading",
+      "sources": [
+        {
+          "path": "packages/cet_core/lib/src/grading/exam_grader.dart",
+          "line": 6,
+          "label": "ExamGrader"
+        }
+      ]
+    },
+    {
+      "id": "core_ai_grading",
+      "label": "AI grading contract and Markdown report",
+      "parent": "core",
+      "sublabel": "Level-scoped AI schema parser, 710 scorecard and review prompt",
+      "sources": [
+        {
+          "path": "packages/cet_core/lib/src/grading/ai_grade_parser.dart",
+          "line": 73,
+          "label": "AiGradeParser"
+        },
+        {
+          "path": "packages/cet_core/lib/src/grading/section_scorecard.dart",
+          "line": 80,
+          "label": "SectionScorecard"
+        },
+        {
+          "path": "packages/cet_core/lib/src/grading/markdown_report_builder.dart",
+          "line": 53,
+          "label": "MarkdownReportBuilder"
+        }
+      ]
+    },
+    {
+      "id": "core_ports",
+      "label": "Port contracts",
+      "parent": "core",
+      "sublabel": "Assets, storage, audio fetch/play and export boundaries",
+      "sources": [
+        {
+          "path": "packages/cet_core/lib/src/ports/ports.dart",
+          "line": 6,
+          "label": "Port interfaces"
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "label": "Local data and resume",
+      "parent": "ak_cet4",
+      "sublabel": "Drift SQLite schema v6 persistence",
+      "sources": [
+        {
+          "path": "apps/ak_cet4/lib/adapters/storage/app_database.dart",
+          "line": 10,
+          "label": "Drift tables"
+        }
+      ]
+    },
+    {
+      "id": "storage_schema",
+      "label": "Five SQLite tables",
+      "parent": "storage",
+      "sublabel": "Active sessions, attempts, mistakes, user keys, prefs",
+      "sources": [
+        {
+          "path": "apps/ak_cet4/lib/adapters/storage/app_database.dart",
+          "line": 162,
+          "label": "AppDatabase"
+        }
+      ]
+    },
+    {
+      "id": "storage_port",
+      "label": "Storage port adapter",
+      "parent": "storage",
+      "sublabel": "Guarded JSON decode, orphan filter, single-query latest resume",
+      "sources": [
+        {
+          "path": "apps/ak_cet4/lib/adapters/storage/drift_app_storage_port.dart",
+          "line": 9,
+          "label": "DriftAppStoragePort"
+        }
+      ]
+    },
+    {
+      "id": "storage_resume",
+      "label": "Resume unfinished session",
+      "parent": "storage",
+      "sublabel": "Persisted draft and timer state restored into ExamController",
+      "sources": [
+        {
+          "path": "apps/ak_cet4/lib/app/ak_cet4_controller.dart",
+          "line": 289,
+          "label": "resumePendingSession"
+        }
+      ]
+    },
+    {
+      "id": "storage_mistakes",
+      "label": "Mistakes and attempt history",
+      "parent": "storage",
+      "sublabel": "Mistake records and past attempt summaries",
+      "sources": [
+        {
+          "path": "apps/ak_cet4/lib/adapters/storage/app_database.dart",
+          "line": 49,
+          "label": "Attempts"
+        },
+        {
+          "path": "apps/ak_cet4/lib/adapters/storage/app_database.dart",
+          "line": 88,
+          "label": "Mistakes"
+        }
+      ]
+    },
+    {
+      "id": "audio_export",
+      "label": "Audio and export adapters",
+      "parent": "ak_cet4",
+      "sublabel": "Network audio, playback and report delivery",
+      "sources": [
+        {
+          "path": "apps/ak_cet4/lib/main.dart",
+          "line": 15,
+          "label": "Adapter wiring"
+        }
+      ]
+    },
+    {
+      "id": "audio_fetcher",
+      "label": "Bilibili audio fetcher",
+      "parent": "audio_export",
+      "sublabel": "HTTPS redirect & cookie guard, .part.meta resume, atomic swap",
+      "sources": [
+        {
+          "path": "apps/ak_cet4/lib/adapters/audio/bili_audio_fetcher.dart",
+          "line": 14,
+          "label": "BiliAudioFetcher"
+        }
+      ]
+    },
+    {
+      "id": "audio_engine",
+      "label": "media_kit audio engine",
+      "parent": "audio_export",
+      "sublabel": "Generation-guarded playback, seek, speed and wakelock queue",
+      "sources": [
+        {
+          "path": "apps/ak_cet4/lib/adapters/audio/media_kit_audio_engine.dart",
+          "line": 10,
+          "label": "MediaKitAudioEngine"
+        }
+      ]
+    },
+    {
+      "id": "audio_local",
+      "label": "Local audio file fallback",
+      "parent": "audio_export",
+      "sublabel": "file_selector picks mp3/m4a/aac/wav/ogg/flac",
+      "sources": [
+        {
+          "path": "apps/ak_cet4/lib/ui/exam/exam_screen.dart",
+          "line": 749,
+          "label": "openFile"
+        }
+      ]
+    },
+    {
+      "id": "export_markdown",
+      "label": "Markdown export and AI prompt",
+      "parent": "audio_export",
+      "sublabel": "Atomic .md save, animated 710 score bar and review prompt",
+      "sources": [
+        {
+          "path": "apps/ak_cet4/lib/adapters/export/platform_export.dart",
+          "line": 46,
+          "label": "exportMarkdown"
+        },
+        {
+          "path": "apps/ak_cet4/lib/ui/results/results_screen.dart",
+          "line": 14,
+          "label": "ResultsScreen"
+        }
+      ]
+    },
+    {
+      "id": "corpus",
+      "label": "Corpus and asset pipeline",
+      "parent": "ak_cet4",
+      "sublabel": "138 indexed papers (70 CET-4 + 68 CET-6) and build tooling",
+      "sources": [
+        {
+          "path": "papers/papers_index.json",
+          "line": 1,
+          "label": "Paper index"
+        }
+      ]
+    },
+    {
+      "id": "corpus_papers",
+      "label": "138 canonical papers",
+      "parent": "corpus",
+      "sublabel": "70 CET-4 + 68 CET-6 papers, proofread and completeness reports",
+      "sources": [
+        {
+          "path": "papers/papers_index.json",
+          "line": 1,
+          "label": "papers_index.json"
+        },
+        {
+          "path": "papers/proofread_report.md",
+          "line": 1,
+          "label": "Proofread report"
+        }
+      ]
+    },
+    {
+      "id": "corpus_build",
+      "label": "Paper build and extraction",
+      "parent": "corpus",
+      "sublabel": "PDF/DOCX extraction, CET-6 build/audio/report tools",
+      "sources": [
+        {
+          "path": "tools/paper-pipeline/build_corpus.py",
+          "line": 249,
+          "label": "discover_paper_specs"
+        }
+      ]
+    },
+    {
+      "id": "corpus_validate",
+      "label": "Strict corpus validator",
+      "parent": "corpus",
+      "sublabel": "Read-only --check mode, level profiles and metadata checks",
+      "sources": [
+        {
+          "path": "tools/paper-pipeline/validate_corpus.py",
+          "line": 319,
+          "label": "validate_paper_file"
+        }
+      ]
+    },
+    {
+      "id": "corpus_sync",
+      "label": "Asset sync",
+      "parent": "corpus",
+      "sublabel": "Backup-swapped SHA-256 mirror from papers/ to Flutter assets",
+      "sources": [
+        {
+          "path": "tools/sync_assets.py",
+          "line": 24,
+          "label": "sha256"
+        }
+      ]
+    },
+    {
+      "id": "corpus_tests",
+      "label": "Pipeline tests",
+      "parent": "corpus",
+      "sublabel": "82 unit tests across validator, sync, CET-6 and paths",
+      "sources": [
+        {
+          "path": "tools/paper-pipeline/test_validate_corpus.py",
+          "line": 1,
+          "label": "Pipeline tests"
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "label": "Verification and delivery",
+      "parent": "ak_cet4",
+      "sublabel": "Behavioral proof, formal model and CI/release",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "line": 1,
+          "label": "Repository rules"
+        }
+      ]
+    },
+    {
+      "id": "verify_e2e",
+      "label": "verify-ak-cet4",
+      "parent": "verification",
+      "sublabel": "Headless Flutter journey, animations test and SQLite v6 proof",
+      "sources": [
+        {
+          "path": ".agents/skills/verify-ak-cet4/SKILL.md",
+          "line": 1,
+          "label": "Verification skill"
+        },
+        {
+          "path": ".agents/skills/verify-ak-cet4/scripts/verify.ps1",
+          "line": 1,
+          "label": "verify.ps1"
+        }
+      ]
+    },
+    {
+      "id": "verify_formal",
+      "label": "verify-exam-engine",
+      "parent": "verification",
+      "sublabel": "TLA+/TLC invariants plus Dart engine tests",
+      "sources": [
+        {
+          "path": ".agents/skills/verify-exam-engine/SKILL.md",
+          "line": 1,
+          "label": "Formal verification skill"
+        },
+        {
+          "path": ".agents/skills/verify-exam-engine/model/ExamReducer.tla",
+          "line": 1,
+          "label": "ExamReducer spec"
+        }
+      ]
+    },
+    {
+      "id": "ci",
+      "label": "CI workflows",
+      "parent": "verification",
+      "sublabel": "CET-4 strict corpus gate, Dart/Flutter tests and builds",
+      "sources": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 1,
+          "label": "ci.yml"
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "label": "Release workflows",
+      "parent": "verification",
+      "sublabel": "Least-privilege desktop/Android artifacts and iOS TestFlight",
+      "sources": [
+        {
+          "path": ".github/workflows/release.yml",
+          "line": 1,
+          "label": "release.yml"
+        },
+        {
+          "path": ".github/workflows/ios-testflight.yml",
+          "line": 1,
+          "label": "ios-testflight.yml"
+        }
+      ]
+    },
+    {
+      "id": "html_legacy",
+      "label": "Single-file HTML v1.3.1",
+      "parent": "verification",
+      "sublabel": "Offline browser baseline with PDF import",
+      "sources": [
+        {
+          "path": "ak-cet4.html",
+          "line": 1,
+          "label": "ak-cet4.html"
+        }
+      ]
+    }
   ],
   "cards": [
-    { "dot": "cyan", "title": "At a glance", "items": ["Flutter app: 23 Dart library files across app, UI, adapters and theme", "Pure-Dart core: 17 Dart library files with parser, reducer, grader and ports", "Corpus: 70 papers over 24 sessions, mirrored into bundled Flutter assets", "Storage: Drift SQLite schema v2 with six tables"] },
-    { "dot": "emerald", "title": "How it is verified", "items": ["verify-ak-cet4 drives the real AkCetApp through a headless Flutter test and snapshots an isolated SQLite database", "verify-exam-engine model-checks ExamReducer with TLA+/TLC and runs the Dart engine suite", "Corpus validator, asset sync check and CI workflows cover the data and build pipeline"] }
+    {
+      "dot": "cyan",
+      "title": "At a glance",
+      "items": [
+        "Flutter app: 22 non-generated Dart library files (23 incl. Drift .g.dart) across app, UI, adapters and theme",
+        "Pure-Dart core: 26 Dart library files with parser, reducer, grader, AI contract and ports",
+        "Corpus: 138 indexed papers (70 CET-4 + 68 CET-6), mirrored into bundled Flutter assets",
+        "Storage: Drift SQLite schema v6 with five tables (audio_cache removed)",
+        "Motion: zero-dependency AkCetMotion transitions, animated OptionLetterBadge, pause veil and 710 score bar"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "How it is verified",
+      "items": [
+        "verify-ak-cet4 drives the real AkCetApp through a headless Flutter test and snapshots an isolated schema v6 SQLite database",
+        "verify-exam-engine model-checks ExamReducer with TLA+/TLC and runs the Dart engine suite",
+        "82 Python pipeline tests, CET-4 strict --check validator, asset sync check and CI workflows cover data and builds"
+      ]
+    }
   ]
 }
