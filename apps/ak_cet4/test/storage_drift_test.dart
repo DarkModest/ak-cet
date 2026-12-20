@@ -178,7 +178,7 @@ void main() {
     });
 
     test(
-        'migrates a v1 database to v5 with default language, level, and empty section timing',
+        'migrates a v1 database to v6 with default language, level, and empty section timing',
         () async {
       await database.close();
       final Directory tempDir =
@@ -253,7 +253,7 @@ void main() {
         final versionRows = await migratedDb
             .customSelect('PRAGMA user_version')
             .get();
-        expect(versionRows.single.read<int>('user_version'), 5);
+        expect(versionRows.single.read<int>('user_version'), 6);
 
         final UserPreferences loaded = await migratedPort.loadPreferences();
 
@@ -306,7 +306,8 @@ void main() {
       }
     });
 
-    test('migrates a fully populated v4 database to v5 and keeps it readable',
+    test(
+        'migrates a fully populated v4 database to v6, drops audio_cache, and keeps it readable',
         () async {
       await database.close();
       final Directory tempDir =
@@ -398,6 +399,18 @@ void main() {
           PRIMARY KEY (paper_id, question_num)
         );
         INSERT INTO user_keys VALUES ('paper-v4', 46, 'A');
+        CREATE TABLE audio_cache (
+          cache_key TEXT NOT NULL PRIMARY KEY,
+          bvid TEXT NOT NULL,
+          page INTEGER NOT NULL,
+          local_path TEXT NOT NULL,
+          byte_length INTEGER NOT NULL,
+          tier_used TEXT NOT NULL,
+          updated_at INTEGER NOT NULL
+        );
+        INSERT INTO audio_cache VALUES (
+          'BV1old_p1', 'BV1old', 1, '/tmp/old.m4a', 100, 'tier1', 1700000000000000
+        );
         PRAGMA user_version = 4;
       ''');
       rawDb.close();
@@ -408,7 +421,13 @@ void main() {
         final versionRows = await migratedDb
             .customSelect('PRAGMA user_version')
             .get();
-        expect(versionRows.single.read<int>('user_version'), 5);
+        expect(versionRows.single.read<int>('user_version'), 6);
+        final audioCacheTable = await migratedDb
+            .customSelect(
+              "SELECT name FROM sqlite_master WHERE type='table' AND name='audio_cache'",
+            )
+            .get();
+        expect(audioCacheTable, isEmpty);
 
         final UserPreferences prefs = await migratedPort.loadPreferences();
         expect(prefs.language, AppLanguage.zh);
@@ -1091,68 +1110,132 @@ void main() {
     });
   });
 
-  group('AudioCache', () {
-    test('loadAudioCache returns null for a missing entry', () async {
-      final AudioCacheEntry? missing = await port.loadAudioCache(
-        'BV1xx411c7mD',
-        1,
+  group('Resilience and clamping', () {
+    test('loadPreferences clamps out-of-range and non-finite numeric values',
+        () async {
+      await database.customStatement(
+        '''
+        INSERT INTO preferences (
+          id, dark_mode, font_scale, default_playback_speed,
+          show_timer_in_practice, instant_reveal_in_practice, language, default_exam_level
+        ) VALUES (1, 0, 9.5, 0.1, 1, 0, 'en', 'cet4')
+        ''',
       );
-      expect(missing, isNull);
+
+      final UserPreferences loaded = await port.loadPreferences();
+      expect(loaded.fontScale, 2.0);
+      expect(loaded.defaultPlaybackSpeed, 0.5);
     });
 
-    test('saveAudioCache persists then overwrites the same cache key',
+    test('corrupt active session JSON fields do not crash loadActiveSession',
         () async {
-      final AudioCacheEntry saved = await port.saveAudioCache(
-        bvid: 'BV1xx411c7mD',
-        page: 2,
-        localPath: '/cache/BV1xx411c7mD_p2_64k.m4a',
-        byteLength: 4096,
-        tierUsed: 'low',
+      await database.customStatement(
+        '''
+        INSERT INTO active_sessions (
+          paper_id, mode_json, current_section, active_question,
+          active_reading_sub_type, active_careful_passage,
+          section_order_json, section_elapsed_json, section_submitted_json,
+          writing_draft, translation_draft,
+          listening_answers_json, reading_answers_json,
+          eliminations_json, flagged_questions_json, revealed_questions_json,
+          saved_at
+        ) VALUES (
+          'corrupt-session', '{bad', 'writing', NULL,
+          'cloze', 0,
+          '["writing"]', '{}', '{}',
+          'kept draft', '',
+          '{"bad":"A","1":123,"2":"B"}', 'not-json',
+          '{"bad":["A"],"3":["C",42]}', '[1,"x",2]', '{oops}',
+          1700000000000000
+        )
+        ''',
       );
-      expect(saved.cacheKey, 'BV1xx411c7mD_p2');
-      expect(saved.bvid, 'BV1xx411c7mD');
-      expect(saved.page, 2);
-      expect(saved.localPath, '/cache/BV1xx411c7mD_p2_64k.m4a');
-      expect(saved.byteLength, 4096);
-      expect(saved.tierUsed, 'low');
-      expect(saved.updatedAt, isA<DateTime>());
 
-      final AudioCacheEntry? loadedNullable = await port.loadAudioCache(
-        'BV1xx411c7mD',
-        2,
+      final ActiveSessionSnapshot? loaded = await port.loadActiveSession(
+        const PaperId('corrupt-session'),
       );
-      expect(loadedNullable, isNotNull);
-      final AudioCacheEntry loaded = loadedNullable!;
-      expect(loaded.cacheKey, saved.cacheKey);
-      expect(loaded.bvid, 'BV1xx411c7mD');
-      expect(loaded.page, 2);
-      expect(loaded.localPath, '/cache/BV1xx411c7mD_p2_64k.m4a');
-      expect(loaded.byteLength, 4096);
-      expect(loaded.tierUsed, 'low');
+      expect(loaded, isNotNull);
+      expect(loaded!.writingDraft, 'kept draft');
+      expect(loaded.listeningAnswers, const <QuestionNum, String>{
+        QuestionNum(2): 'B',
+      });
+      expect(loaded.readingAnswers, isEmpty);
+      expect(loaded.eliminations, const <QuestionNum, Set<String>>{
+        QuestionNum(3): <String>{'C'},
+      });
+      expect(loaded.flaggedQuestions, const <QuestionNum>{
+        QuestionNum(1),
+        QuestionNum(2),
+      });
+      expect(loaded.revealedQuestions, isEmpty);
+    });
 
-      // Re-saving the same bvid/page must replace the row, not duplicate it
-      // (loadAudioCache uses getSingleOrNull, so duplicates would throw).
-      final AudioCacheEntry overwritten = await port.saveAudioCache(
-        bvid: 'BV1xx411c7mD',
-        page: 2,
-        localPath: '/cache/BV1xx411c7mD_p2_128k.m4a',
-        byteLength: 8192,
-        tierUsed: 'high',
+    test('listAttempts skips corrupt rows and keeps readable attempts',
+        () async {
+      await database.customStatement(
+        '''
+        INSERT INTO attempts (
+          id, paper_id, paper_title, submitted_at, mode_json, result_json,
+          total_elapsed_ms, section_elapsed_json, writing_draft,
+          translation_draft, listening_answers_json, reading_answers_json,
+          ai_grade_json, ai_reply, exam_level
+        ) VALUES (
+          'bad-attempt', 'paper-bad', 'Bad', 1700000000000002,
+          '{}', '{"l710":"oops"}',
+          100, '{}', '', '', '{}', '{}', NULL, NULL, 'cet4'
+        )
+        ''',
       );
-      expect(overwritten.cacheKey, saved.cacheKey);
+      await port.saveAttempt(
+        AttemptRecord(
+          id: 'good-attempt',
+          paperId: const PaperId('paper-good'),
+          paperTitle: 'Good',
+          submittedAt: DateTime.fromMicrosecondsSinceEpoch(1700000000000001),
+          mode: const StrictMockMode(),
+          result: _emptyGradingResult,
+          totalElapsed: const Millis(500),
+          writingDraft: '',
+          translationDraft: '',
+          listeningAnswers: const <QuestionNum, String>{},
+          readingAnswers: const <QuestionNum, String>{},
+        ),
+      );
 
-      final AudioCacheEntry? rereadNullable = await port.loadAudioCache(
-        'BV1xx411c7mD',
-        2,
+      final List<AttemptRecord> attempts = await port.listAttempts();
+      expect(_attemptIds(attempts), <String>['good-attempt']);
+    });
+
+    test('loadLatestActiveSession returns newest readable session', () async {
+      await database.customStatement(
+        '''
+        INSERT INTO active_sessions (
+          paper_id, mode_json, current_section, active_question,
+          active_reading_sub_type, active_careful_passage,
+          section_order_json, section_elapsed_json, section_submitted_json,
+          writing_draft, translation_draft,
+          listening_answers_json, reading_answers_json,
+          eliminations_json, flagged_questions_json, revealed_questions_json,
+          saved_at
+        ) VALUES (
+          'older', '{"kind":"strictMock"}', 'writing', NULL,
+          'cloze', 0,
+          '["writing"]', '{}', '{}',
+          'older draft', '', '{}', '{}', '{}', '[]', '[]',
+          1700000000000001
+        ), (
+          'newer', '{"kind":"strictMock"}', 'listening', 1,
+          'cloze', 0,
+          '["listening"]', '{}', '{}',
+          'newer draft', '', '{}', '{}', '{}', '[]', '[]',
+          1700000000000009
+        )
+        ''',
       );
-      expect(rereadNullable, isNotNull);
-      final AudioCacheEntry reread = rereadNullable!;
-      expect(reread.cacheKey, saved.cacheKey);
-      expect(reread.bvid, 'BV1xx411c7mD');
-      expect(reread.page, 2);
-      expect(reread.localPath, '/cache/BV1xx411c7mD_p2_128k.m4a');
-      expect(reread.byteLength, 8192);
-      expect(reread.tierUsed, 'high');
+
+      final ActiveSessionSnapshot? latest =
+          await port.loadLatestActiveSession();
+      expect(latest?.paperId.value, 'newer');
     });
   });
 }

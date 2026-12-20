@@ -1244,15 +1244,23 @@ class _LibraryScreenState extends State<LibraryScreen> {
     final List<AttemptRecord> attempts = controller.attempts;
     final String key = <String>[
       'rev:${controller.keysRevision}',
-      for (final AttemptRecord record in attempts) record.id,
+      for (final AttemptRecord record in attempts)
+        '${record.id}:'
+            '${record.aiGrade?.writing15 ?? ''}:'
+            '${record.aiGrade?.translation15 ?? ''}:'
+            '${record.aiGrade?.confidence?.key ?? ''}:'
+            '${record.aiGrade?.notes ?? ''}:'
+            '${record.aiGrade?.writing?.feedback ?? ''}:'
+            '${record.aiGrade?.translation?.feedback ?? ''}',
     ].join('|');
     if (key == _attemptViewsKey) {
       return;
     }
     _attemptViewsKey = key;
+    final String capturedKey = key;
     unawaited(
       controller.attemptViews(attempts).then((Map<String, AttemptView> views) {
-        if (!mounted) {
+        if (!mounted || capturedKey != _attemptViewsKey) {
           return;
         }
         setState(() => _attemptViews = views);
@@ -2031,7 +2039,10 @@ class _SelectedPaperPanelState extends State<_SelectedPaperPanel> {
     PaperSummary summary,
     AppStrings s,
   ) {
-    final AudioFetchEvent? event = widget.controller.audioFetchEvent;
+    final AudioFetchEvent? event =
+        widget.controller.audioFetchPaperId == summary.id
+            ? widget.controller.audioFetchEvent
+            : null;
     String statusText = s.prefetchAudioHint;
     bool isFetching = false;
     if (event is AudioFetchProgress) {

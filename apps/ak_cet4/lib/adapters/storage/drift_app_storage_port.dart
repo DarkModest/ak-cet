@@ -1,29 +1,10 @@
 import 'dart:convert';
+import 'dart:developer' as developer;
 
 import 'package:cet_core/cet_core.dart';
 import 'package:drift/drift.dart';
 
 import 'app_database.dart';
-
-final class AudioCacheEntry {
-  const AudioCacheEntry({
-    required this.cacheKey,
-    required this.bvid,
-    required this.page,
-    required this.localPath,
-    required this.byteLength,
-    required this.tierUsed,
-    required this.updatedAt,
-  });
-
-  final String cacheKey;
-  final String bvid;
-  final int page;
-  final String localPath;
-  final int byteLength;
-  final String tierUsed;
-  final DateTime updatedAt;
-}
 
 final class DriftAppStoragePort implements AppStoragePort {
   DriftAppStoragePort(this.database);
@@ -42,35 +23,66 @@ final class DriftAppStoragePort implements AppStoragePort {
     if (row == null) {
       return null;
     }
-    return ActiveSessionSnapshot(
-      paperId: PaperId(row.paperId),
-      mode: _decodeSessionMode(row.modeJson),
-      currentSection: _decodeEnumOrDefault(
-        row.currentSection,
-        SectionKind.values,
-        SectionKind.writing,
-      ),
-      activeQuestion: row.activeQuestion == null
-          ? null
-          : QuestionNum(row.activeQuestion!),
-      activeReadingSubType: _decodeEnumOrDefault(
-        row.activeReadingSubType,
-        ReadingSubType.values,
-        ReadingSubType.cloze,
-      ),
-      activeCarefulPassage: row.activeCarefulPassage,
-      sectionOrder: _decodeSectionOrder(row.sectionOrderJson),
-      sectionElapsed: _decodeSectionElapsed(row.sectionElapsedJson),
-      sectionSubmitted: _decodeSectionSubmitted(row.sectionSubmittedJson),
-      writingDraft: row.writingDraft,
-      translationDraft: row.translationDraft,
-      listeningAnswers: _decodeQuestionAnswers(row.listeningAnswersJson),
-      readingAnswers: _decodeQuestionAnswers(row.readingAnswersJson),
-      eliminations: _decodeEliminations(row.eliminationsJson),
-      flaggedQuestions: _decodeQuestionSet(row.flaggedQuestionsJson),
-      revealedQuestions: _decodeQuestionSet(row.revealedQuestionsJson),
-      savedAt: DateTime.fromMicrosecondsSinceEpoch(row.savedAt),
-    );
+    return _tryDecodeActiveSession(row);
+  }
+
+  /// Returns the most recently saved readable active session in a single query.
+  Future<ActiveSessionSnapshot?> loadLatestActiveSession() async {
+    final SimpleSelectStatement<$ActiveSessionsTable, ActiveSession> query =
+        database.select(database.activeSessions)
+          ..orderBy(<OrderClauseGenerator<$ActiveSessionsTable>>[
+            ($ActiveSessionsTable t) => OrderingTerm.desc(t.savedAt),
+          ]);
+    final List<ActiveSession> rows = await query.get();
+    for (final ActiveSession row in rows) {
+      final ActiveSessionSnapshot? decoded = _tryDecodeActiveSession(row);
+      if (decoded != null) {
+        return decoded;
+      }
+    }
+    return null;
+  }
+
+  ActiveSessionSnapshot? _tryDecodeActiveSession(ActiveSession row) {
+    try {
+      return ActiveSessionSnapshot(
+        paperId: PaperId(row.paperId),
+        mode: _decodeSessionMode(row.modeJson),
+        currentSection: _decodeEnumOrDefault(
+          row.currentSection,
+          SectionKind.values,
+          SectionKind.writing,
+        ),
+        activeQuestion: row.activeQuestion == null
+            ? null
+            : QuestionNum(row.activeQuestion!),
+        activeReadingSubType: _decodeEnumOrDefault(
+          row.activeReadingSubType,
+          ReadingSubType.values,
+          ReadingSubType.cloze,
+        ),
+        activeCarefulPassage: row.activeCarefulPassage,
+        sectionOrder: _decodeSectionOrder(row.sectionOrderJson),
+        sectionElapsed: _decodeSectionElapsed(row.sectionElapsedJson),
+        sectionSubmitted: _decodeSectionSubmitted(row.sectionSubmittedJson),
+        writingDraft: row.writingDraft,
+        translationDraft: row.translationDraft,
+        listeningAnswers: _decodeQuestionAnswers(row.listeningAnswersJson),
+        readingAnswers: _decodeQuestionAnswers(row.readingAnswersJson),
+        eliminations: _decodeEliminations(row.eliminationsJson),
+        flaggedQuestions: _decodeQuestionSet(row.flaggedQuestionsJson),
+        revealedQuestions: _decodeQuestionSet(row.revealedQuestionsJson),
+        savedAt: DateTime.fromMicrosecondsSinceEpoch(row.savedAt),
+      );
+    } catch (error, stackTrace) {
+      developer.log(
+        'Skipping corrupt active session row for paper "${row.paperId}"',
+        name: 'DriftAppStoragePort',
+        error: error,
+        stackTrace: stackTrace,
+      );
+      return null;
+    }
   }
 
   @override
@@ -124,26 +136,38 @@ final class DriftAppStoragePort implements AppStoragePort {
       ($AttemptsTable t) => OrderingTerm.desc(t.submittedAt),
     ]);
     final List<Attempt> rows = await query.get();
-    return List<AttemptRecord>.unmodifiable(<AttemptRecord>[
-      for (final Attempt row in rows)
-        AttemptRecord(
-          id: row.id,
-          paperId: PaperId(row.paperId),
-          paperTitle: row.paperTitle,
-          submittedAt: DateTime.fromMicrosecondsSinceEpoch(row.submittedAt),
-          mode: _decodeSessionMode(row.modeJson),
-          result: _decodeGradingResult(row.resultJson),
-          totalElapsed: Millis(row.totalElapsedMs),
-          sectionElapsed: _decodeSectionElapsed(row.sectionElapsedJson),
-          writingDraft: row.writingDraft,
-          translationDraft: row.translationDraft,
-          listeningAnswers: _decodeQuestionAnswers(row.listeningAnswersJson),
-          readingAnswers: _decodeQuestionAnswers(row.readingAnswersJson),
-          examLevel: ExamLevel.tryParse(row.examLevel) ?? ExamLevel.cet4,
-          aiGrade: _decodeAiGrade(row.aiGradeJson),
-          aiReply: row.aiReply,
-        ),
-    ]);
+    final List<AttemptRecord> records = <AttemptRecord>[];
+    for (final Attempt row in rows) {
+      try {
+        records.add(
+          AttemptRecord(
+            id: row.id,
+            paperId: PaperId(row.paperId),
+            paperTitle: row.paperTitle,
+            submittedAt: DateTime.fromMicrosecondsSinceEpoch(row.submittedAt),
+            mode: _decodeSessionMode(row.modeJson),
+            result: _decodeGradingResult(row.resultJson),
+            totalElapsed: Millis(row.totalElapsedMs),
+            sectionElapsed: _decodeSectionElapsed(row.sectionElapsedJson),
+            writingDraft: row.writingDraft,
+            translationDraft: row.translationDraft,
+            listeningAnswers: _decodeQuestionAnswers(row.listeningAnswersJson),
+            readingAnswers: _decodeQuestionAnswers(row.readingAnswersJson),
+            examLevel: ExamLevel.tryParse(row.examLevel) ?? ExamLevel.cet4,
+            aiGrade: _decodeAiGrade(row.aiGradeJson),
+            aiReply: row.aiReply,
+          ),
+        );
+      } catch (error, stackTrace) {
+        developer.log(
+          'Skipping corrupt attempt row "${row.id}"',
+          name: 'DriftAppStoragePort',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
+    }
+    return List<AttemptRecord>.unmodifiable(records);
   }
 
   @override
@@ -265,8 +289,10 @@ final class DriftAppStoragePort implements AppStoragePort {
     }
     return UserPreferences(
       darkMode: row.darkMode,
-      fontScale: row.fontScale,
-      defaultPlaybackSpeed: row.defaultPlaybackSpeed,
+      fontScale: row.fontScale.isFinite ? row.fontScale.clamp(0.75, 2.0) : 1.0,
+      defaultPlaybackSpeed: row.defaultPlaybackSpeed.isFinite
+          ? row.defaultPlaybackSpeed.clamp(0.5, 2.0)
+          : 1.0,
       showTimerInPractice: row.showTimerInPractice,
       instantRevealInPractice: row.instantRevealInPractice,
       language: AppLanguage.fromCode(row.language),
@@ -332,60 +358,6 @@ final class DriftAppStoragePort implements AppStoragePort {
       });
     });
   }
-
-  Future<AudioCacheEntry?> loadAudioCache(String bvid, int page) async {
-    final String key = _audioCacheKey(bvid, page);
-    final AudioCacheData? row = await (database.select(
-      database.audioCache,
-    )..where(($AudioCacheTable t) => t.cacheKey.equals(key))).getSingleOrNull();
-    if (row == null) {
-      return null;
-    }
-    return AudioCacheEntry(
-      cacheKey: row.cacheKey,
-      bvid: row.bvid,
-      page: row.page,
-      localPath: row.localPath,
-      byteLength: row.byteLength,
-      tierUsed: row.tierUsed,
-      updatedAt: DateTime.fromMicrosecondsSinceEpoch(row.updatedAt),
-    );
-  }
-
-  Future<AudioCacheEntry> saveAudioCache({
-    required String bvid,
-    required int page,
-    required String localPath,
-    required int byteLength,
-    required String tierUsed,
-  }) async {
-    final String key = _audioCacheKey(bvid, page);
-    final DateTime now = DateTime.now();
-    await database
-        .into(database.audioCache)
-        .insertOnConflictUpdate(
-          AudioCacheCompanion.insert(
-            cacheKey: key,
-            bvid: bvid,
-            page: page,
-            localPath: localPath,
-            byteLength: byteLength,
-            tierUsed: tierUsed,
-            updatedAt: now.microsecondsSinceEpoch,
-          ),
-        );
-    return AudioCacheEntry(
-      cacheKey: key,
-      bvid: bvid,
-      page: page,
-      localPath: localPath,
-      byteLength: byteLength,
-      tierUsed: tierUsed,
-      updatedAt: now,
-    );
-  }
-
-  static String _audioCacheKey(String bvid, int page) => '${bvid}_p$page';
 }
 
 Map<String, Object?> _decodeJsonMap(String raw) {
@@ -558,11 +530,26 @@ String _encodeQuestionAnswers(Map<QuestionNum, String> answers) {
 }
 
 Map<QuestionNum, String> _decodeQuestionAnswers(String raw) {
-  final Map<String, Object?> map = _decodeJsonMap(raw);
-  return Map<QuestionNum, String>.unmodifiable(<QuestionNum, String>{
-    for (final MapEntry<String, Object?> entry in map.entries)
-      QuestionNum(int.parse(entry.key)): entry.value as String,
-  });
+  try {
+    final Map<String, Object?> map = _decodeJsonMap(raw);
+    final Map<QuestionNum, String> result = <QuestionNum, String>{};
+    for (final MapEntry<String, Object?> entry in map.entries) {
+      final int? num = int.tryParse(entry.key);
+      final Object? value = entry.value;
+      if (num != null && value is String) {
+        result[QuestionNum(num)] = value;
+      }
+    }
+    return Map<QuestionNum, String>.unmodifiable(result);
+  } catch (error, stackTrace) {
+    developer.log(
+      'Failed to decode question answers JSON',
+      name: 'DriftAppStoragePort',
+      error: error,
+      stackTrace: stackTrace,
+    );
+    return const <QuestionNum, String>{};
+  }
 }
 
 String _encodeEliminations(Map<QuestionNum, Set<String>> eliminations) {
@@ -573,14 +560,30 @@ String _encodeEliminations(Map<QuestionNum, Set<String>> eliminations) {
 }
 
 Map<QuestionNum, Set<String>> _decodeEliminations(String raw) {
-  final Map<String, Object?> map = _decodeJsonMap(raw);
-  return Map<QuestionNum, Set<String>>.unmodifiable(<QuestionNum, Set<String>>{
-    for (final MapEntry<String, Object?> entry in map.entries)
-      QuestionNum(int.parse(entry.key)): Set<String>.unmodifiable(<String>{
-        for (final Object? option in entry.value as List<Object?>)
-          option as String,
-      }),
-  });
+  try {
+    final Map<String, Object?> map = _decodeJsonMap(raw);
+    final Map<QuestionNum, Set<String>> result = <QuestionNum, Set<String>>{};
+    for (final MapEntry<String, Object?> entry in map.entries) {
+      final int? num = int.tryParse(entry.key);
+      final Object? value = entry.value;
+      if (num == null || value is! List<Object?>) {
+        continue;
+      }
+      result[QuestionNum(num)] = Set<String>.unmodifiable(<String>{
+        for (final Object? option in value)
+          if (option is String) option,
+      });
+    }
+    return Map<QuestionNum, Set<String>>.unmodifiable(result);
+  } catch (error, stackTrace) {
+    developer.log(
+      'Failed to decode eliminations JSON',
+      name: 'DriftAppStoragePort',
+      error: error,
+      stackTrace: stackTrace,
+    );
+    return const <QuestionNum, Set<String>>{};
+  }
 }
 
 String _encodeQuestionSet(Set<QuestionNum> questions) {
@@ -588,10 +591,21 @@ String _encodeQuestionSet(Set<QuestionNum> questions) {
 }
 
 Set<QuestionNum> _decodeQuestionSet(String raw) {
-  final List<Object?> list = _decodeJsonList(raw);
-  return Set<QuestionNum>.unmodifiable(<QuestionNum>{
-    for (final Object? item in list) QuestionNum(item as int),
-  });
+  try {
+    final List<Object?> list = _decodeJsonList(raw);
+    return Set<QuestionNum>.unmodifiable(<QuestionNum>{
+      for (final Object? item in list)
+        if (item is int) QuestionNum(item),
+    });
+  } catch (error, stackTrace) {
+    developer.log(
+      'Failed to decode question set JSON',
+      name: 'DriftAppStoragePort',
+      error: error,
+      stackTrace: stackTrace,
+    );
+    return const <QuestionNum>{};
+  }
 }
 
 Map<String, Object?> _questionDetailToMap(QuestionGradeDetail detail) {
@@ -607,16 +621,30 @@ List<QuestionGradeDetail> _decodeQuestionDetails(Object? rawList) {
   if (rawList is! List<Object?>) {
     return const <QuestionGradeDetail>[];
   }
-  return List<QuestionGradeDetail>.unmodifiable(<QuestionGradeDetail>[
-    for (final Object? item in rawList)
-      if (item is Map<String, Object?>)
+  final List<QuestionGradeDetail> result = <QuestionGradeDetail>[];
+  for (final Object? item in rawList) {
+    if (item is! Map<String, Object?>) {
+      continue;
+    }
+    final Object? num = item['num'];
+    final Object? userAnswer = item['userAnswer'];
+    final Object? correctAnswer = item['correctAnswer'];
+    final Object? isCorrect = item['isCorrect'];
+    if (num is int &&
+        userAnswer is String &&
+        correctAnswer is String &&
+        (isCorrect == null || isCorrect is bool)) {
+      result.add(
         QuestionGradeDetail(
-          num: QuestionNum(item['num'] as int),
-          userAnswer: item['userAnswer'] as String,
-          correctAnswer: item['correctAnswer'] as String,
-          isCorrect: item['isCorrect'] as bool?,
+          num: QuestionNum(num),
+          userAnswer: userAnswer,
+          correctAnswer: correctAnswer,
+          isCorrect: isCorrect as bool?,
         ),
-  ]);
+      );
+    }
+  }
+  return List<QuestionGradeDetail>.unmodifiable(result);
 }
 
 /// The stored objective grade.
@@ -665,18 +693,34 @@ String _encodeGradingResult(GradingResult result) {
 
 GradingResult _decodeGradingResult(String raw) {
   final Map<String, Object?> map = _decodeJsonMap(raw);
+  int readInt(String key) {
+    final Object? value = map[key];
+    if (value is! int) {
+      throw FormatException('Expected int for "$key", got ${value.runtimeType}.');
+    }
+    return value;
+  }
+
+  bool readBool(String key) {
+    final Object? value = map[key];
+    if (value is! bool) {
+      throw FormatException('Expected bool for "$key", got ${value.runtimeType}.');
+    }
+    return value;
+  }
+
   return GradingResult(
-    l710: map['l710'] as int,
-    r710: map['r710'] as int,
+    l710: readInt('l710'),
+    r710: readInt('r710'),
     lDetails: _decodeQuestionDetails(map['lDetails']),
     rDetails: _decodeQuestionDetails(map['rDetails']),
-    lCorrect: map['lCorrect'] as int,
-    lTotal: map['lTotal'] as int,
-    rCorrect: map['rCorrect'] as int,
-    rTotal: map['rTotal'] as int,
-    hasKey: map['hasKey'] as bool,
-    hasListeningKey: map['hasListeningKey'] as bool,
-    hasReadingKey: map['hasReadingKey'] as bool,
-    hasAudio: map['hasAudio'] as bool,
+    lCorrect: readInt('lCorrect'),
+    lTotal: readInt('lTotal'),
+    rCorrect: readInt('rCorrect'),
+    rTotal: readInt('rTotal'),
+    hasKey: readBool('hasKey'),
+    hasListeningKey: readBool('hasListeningKey'),
+    hasReadingKey: readBool('hasReadingKey'),
+    hasAudio: readBool('hasAudio'),
   );
 }

@@ -63,20 +63,51 @@ class _ExamScreenState extends State<ExamScreen> {
     if (state == null) {
       return;
     }
-    if (_writingController.text != state.writingDraft) {
-      _writingController.value = TextEditingValue(
-        text: state.writingDraft,
-        selection: TextSelection.collapsed(offset: state.writingDraft.length),
-      );
+    _syncControllerText(_writingController, state.writingDraft);
+    _syncControllerText(_translationController, state.translationDraft);
+  }
+
+  static void _syncControllerText(
+    TextEditingController controller,
+    String nextText,
+  ) {
+    if (controller.text == nextText) {
+      return;
     }
-    if (_translationController.text != state.translationDraft) {
-      _translationController.value = TextEditingValue(
-        text: state.translationDraft,
-        selection: TextSelection.collapsed(
-          offset: state.translationDraft.length,
-        ),
+    final TextSelection prev = controller.selection;
+    final int maxOffset = nextText.length;
+    final TextSelection nextSelection;
+    if (prev.isValid) {
+      nextSelection = TextSelection(
+        baseOffset: prev.baseOffset.clamp(0, maxOffset),
+        extentOffset: prev.extentOffset.clamp(0, maxOffset),
       );
+    } else {
+      nextSelection = TextSelection.collapsed(offset: maxOffset);
     }
+    controller.value = TextEditingValue(
+      text: nextText,
+      selection: nextSelection,
+    );
+  }
+
+  Widget _buildErrorBanner(AkCetTokens tokens, String message) {
+    return Container(
+      color: tokens.statusErrorBg,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      child: Row(
+        children: <Widget>[
+          Icon(Icons.error_outline, size: 18, color: tokens.statusError),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              message,
+              style: TextStyle(fontSize: 13, color: tokens.statusError),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -109,6 +140,8 @@ class _ExamScreenState extends State<ExamScreen> {
         body: Column(
           children: <Widget>[
             ExamTopBar(controller: widget.controller, state: state),
+            if (widget.controller.errorMessage != null)
+              _buildErrorBanner(tokens, widget.controller.errorMessage!),
             Expanded(
               child: _PausedVeilOverlay(
                 paperTitle: paper.summary.title,
@@ -137,6 +170,8 @@ class _ExamScreenState extends State<ExamScreen> {
       body: Column(
         children: <Widget>[
           ExamTopBar(controller: widget.controller, state: state),
+          if (widget.controller.errorMessage != null)
+            _buildErrorBanner(tokens, widget.controller.errorMessage!),
           Expanded(
             child: _buildSectionBody(context, tokens, state, phase, paper),
           ),
@@ -712,7 +747,23 @@ class _ExamScreenState extends State<ExamScreen> {
                 onPressed: () {
                   final String path = pathCtrl.text.trim();
                   if (path.isNotEmpty) {
-                    unawaited(widget.controller.loadLocalAudioFile(path));
+                    unawaited(
+                      widget.controller.loadLocalAudioFile(path).catchError((
+                        Object error,
+                      ) {
+                        if (!mounted) {
+                          return;
+                        }
+                        ScaffoldMessenger.of(this.context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              AppStrings.of(this.context)
+                                  .audioFetchFailed('$error'),
+                            ),
+                          ),
+                        );
+                      }),
+                    );
                     Navigator.of(dialogContext).pop();
                   }
                 },

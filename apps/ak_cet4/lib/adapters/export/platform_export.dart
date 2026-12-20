@@ -29,6 +29,11 @@ final class PlatformExportPort implements ExportPort {
     uniformTypeIdentifiers: <String>['public.json'],
   );
 
+  static final RegExp _windowsReservedNameRe = RegExp(
+    r'^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?$',
+    caseSensitive: false,
+  );
+
   final Future<FileSaveLocation?> Function({
     List<XTypeGroup> acceptedTypeGroups,
     String? suggestedName,
@@ -75,7 +80,7 @@ final class PlatformExportPort implements ExportPort {
         return const ExportCancelled();
       }
       final File outFile = File(location.path);
-      await outFile.writeAsString(content);
+      await _writeFileAtomically(outFile, content);
       return ExportSaved(location: outFile.path);
     } on UnimplementedError {
       return _shareViaTempFile(
@@ -116,32 +121,100 @@ final class PlatformExportPort implements ExportPort {
     required String suggestedFileName,
     required String content,
   }) async {
+    File? tempFile;
     try {
       final Directory tempDir = await (_tempDirectoryProvider ??
           getTemporaryDirectory)();
-      final File tempFile = File(p.join(tempDir.path, suggestedFileName));
-      await tempFile.writeAsString(content);
+      final String safeName = _sanitizeTempFileName(suggestedFileName);
+      final File target = File(p.join(tempDir.path, safeName));
+      final String canonicalTemp = p.canonicalize(tempDir.path);
+      final String canonicalTarget = p.canonicalize(target.path);
+      if (!p.isWithin(canonicalTemp, canonicalTarget)) {
+        throw ArgumentError.value(
+          suggestedFileName,
+          'suggestedFileName',
+          'Sanitized export path escapes temporary directory',
+        );
+      }
+      tempFile = target;
+      await _writeFileAtomically(target, content);
 
       final ShareParams params = ShareParams(
-        files: <XFile>[XFile(tempFile.path)],
+        files: <XFile>[XFile(target.path)],
       );
       final ShareResult result = await (_shareProvider ??
           SharePlus.instance.share)(params);
 
       switch (result.status) {
         case ShareResultStatus.dismissed:
+          await _deleteFileBestEffort(target);
           return const ExportCancelled();
         case ShareResultStatus.success:
-          return ExportSaved(location: tempFile.path);
+          return ExportSaved(location: target.path);
         case ShareResultStatus.unavailable:
+          await _deleteFileBestEffort(target);
           return const ExportFailed(
             message:
                 'Sharing is unavailable on this platform; copy the report instead.',
           );
       }
     } catch (error) {
+      if (tempFile != null) {
+        await _deleteFileBestEffort(tempFile);
+      }
       return ExportFailed(message: error.toString());
     }
+  }
+
+  static Future<void> _writeFileAtomically(File target, String content) async {
+    final String stamp =
+        '${pid}_${DateTime.now().microsecondsSinceEpoch}';
+    final File tmpFile = File('${target.path}.tmp.$stamp');
+    final File backupFile = File('${target.path}.bak.$stamp');
+    await tmpFile.writeAsString(content, flush: true);
+    bool hadExisting = false;
+    try {
+      if (await target.exists()) {
+        await target.rename(backupFile.path);
+        hadExisting = true;
+      }
+      await tmpFile.rename(target.path);
+    } catch (_) {
+      if (hadExisting && await backupFile.exists() && !await target.exists()) {
+        await backupFile.rename(target.path);
+      }
+      await _deleteFileBestEffort(tmpFile);
+      rethrow;
+    }
+    if (hadExisting) {
+      await _deleteFileBestEffort(backupFile);
+    }
+  }
+
+  static Future<void> _deleteFileBestEffort(File file) async {
+    try {
+      if (await file.exists()) {
+        await file.delete();
+      }
+    } catch (_) {
+      // Best-effort temp/backup cleanup.
+    }
+  }
+
+  static String _sanitizeTempFileName(String name) {
+    final String base = p.posix.basename(name.replaceAll('\\', '/'));
+    String cleaned = base
+        .replaceAll(RegExp(r'[\\/:*?"<>|\x00-\x1f]'), '_')
+        .replaceAll('..', '_')
+        .trim();
+    cleaned = cleaned.replaceAll(RegExp(r'^[.\s]+|[.\s]+$'), '');
+    if (cleaned.isEmpty) {
+      return 'export.txt';
+    }
+    if (_windowsReservedNameRe.hasMatch(cleaned)) {
+      return '_$cleaned';
+    }
+    return cleaned;
   }
 
   @override

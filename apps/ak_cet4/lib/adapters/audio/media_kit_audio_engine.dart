@@ -50,6 +50,9 @@ final class MediaKitAudioEngine implements AudioEnginePort {
   bool _wakelockEnabled = false;
   bool _pausedByInterruption = false;
   bool _disposed = false;
+  int _loadGeneration = 0;
+  int _playGeneration = 0;
+  Future<void> _wakelockQueue = Future<void>.value();
 
   @override
   Stream<AudioPlaybackState> get stateStream => _stateController.stream;
@@ -70,6 +73,9 @@ final class MediaKitAudioEngine implements AudioEnginePort {
 
   void _attachPlayerListeners(Player player) {
     _playingSub = player.stream.playing.listen((bool playing) {
+      if (_disposed) {
+        return;
+      }
       _playing = playing;
       if (playing) {
         _isLoadingFile = false;
@@ -80,6 +86,9 @@ final class MediaKitAudioEngine implements AudioEnginePort {
     });
 
     _completedSub = player.stream.completed.listen((bool completed) {
+      if (_disposed) {
+        return;
+      }
       _completed = completed;
       if (completed) {
         _isLoadingFile = false;
@@ -90,12 +99,18 @@ final class MediaKitAudioEngine implements AudioEnginePort {
     });
 
     _positionSub = player.stream.position.listen((Duration position) {
+      if (_disposed) {
+        return;
+      }
       final int ms = position.inMilliseconds;
       _position = Millis(ms < 0 ? 0 : ms);
       _emitComputedState();
     });
 
     _durationSub = player.stream.duration.listen((Duration duration) {
+      if (_disposed) {
+        return;
+      }
       final int ms = duration.inMilliseconds;
       _duration = Millis(ms < 0 ? 0 : ms);
       if (ms > 0) {
@@ -105,17 +120,23 @@ final class MediaKitAudioEngine implements AudioEnginePort {
     });
 
     _rateSub = player.stream.rate.listen((double rate) {
+      if (_disposed) {
+        return;
+      }
       _speed = rate;
       _emitComputedState();
     });
 
     _bufferingSub = player.stream.buffering.listen((bool buffering) {
+      if (_disposed) {
+        return;
+      }
       _buffering = buffering;
       _emitComputedState();
     });
 
     _errorSub = player.stream.error.listen((String message) {
-      if (message.isEmpty) {
+      if (_disposed || message.isEmpty) {
         return;
       }
       _lastError = message;
@@ -150,7 +171,7 @@ final class MediaKitAudioEngine implements AudioEnginePort {
       );
       _becomingNoisySub = session.becomingNoisyEventStream.listen(
         (_) {
-          if (_state.status == AudioPlaybackStatus.playing) {
+          if (!_disposed && _state.status == AudioPlaybackStatus.playing) {
             _pausedByInterruption = false;
             unawaited(pause());
           }
@@ -191,22 +212,29 @@ final class MediaKitAudioEngine implements AudioEnginePort {
     if (!enableSystemIntegration || _disposed) {
       return;
     }
-    if (_wakelockEnabled == shouldKeepAwake) {
-      return;
-    }
-    _wakelockEnabled = shouldKeepAwake;
-    unawaited(_applyWakelock(shouldKeepAwake));
+    _wakelockQueue = _wakelockQueue.then((_) async {
+      if (_disposed || _wakelockEnabled == shouldKeepAwake) {
+        return;
+      }
+      final bool ok = await _applyWakelock(shouldKeepAwake);
+      if (ok && !_disposed) {
+        _wakelockEnabled = shouldKeepAwake;
+      }
+    });
+    unawaited(_wakelockQueue);
   }
 
-  Future<void> _applyWakelock(bool enable) async {
+  Future<bool> _applyWakelock(bool enable) async {
     try {
       if (enable) {
         await WakelockPlus.enable();
       } else {
         await WakelockPlus.disable();
       }
+      return true;
     } catch (_) {
       // Ignore wakelock platform errors in headless or unsupported environments.
+      return false;
     }
   }
 
@@ -250,8 +278,10 @@ final class MediaKitAudioEngine implements AudioEnginePort {
     if (_disposed) {
       return;
     }
+    final int loadGen = ++_loadGeneration;
+    ++_playGeneration;
     await _ensureSystemIntegration();
-    if (_disposed) {
+    if (_disposed || loadGen != _loadGeneration) {
       return;
     }
 
@@ -259,6 +289,7 @@ final class MediaKitAudioEngine implements AudioEnginePort {
     _lastError = null;
     _completed = false;
     _playing = false;
+    _buffering = false;
     _isLoadingFile = true;
     _position = const Millis(0);
     _duration = const Millis(0);
@@ -269,16 +300,19 @@ final class MediaKitAudioEngine implements AudioEnginePort {
     final Player player = _ensurePlayer();
     try {
       await player.open(Media(filePath), play: false);
-      if (_disposed) {
+      if (_disposed || loadGen != _loadGeneration) {
         return;
       }
       if (_speed != 1.0) {
         await player.setRate(_speed);
+        if (_disposed || loadGen != _loadGeneration) {
+          return;
+        }
       }
       _isLoadingFile = false;
       _emitComputedState();
     } catch (error) {
-      if (_disposed) {
+      if (_disposed || loadGen != _loadGeneration) {
         return;
       }
       _isLoadingFile = false;
@@ -293,9 +327,10 @@ final class MediaKitAudioEngine implements AudioEnginePort {
     if (_disposed || _sourcePath == null) {
       return;
     }
+    final int playGen = ++_playGeneration;
     _pausedByInterruption = false;
     await _ensureSystemIntegration();
-    if (_disposed || _sourcePath == null) {
+    if (_disposed || playGen != _playGeneration || _sourcePath == null) {
       return;
     }
     if (enableSystemIntegration) {
@@ -304,6 +339,9 @@ final class MediaKitAudioEngine implements AudioEnginePort {
       } catch (_) {
         // Ignore audio_session activation errors on unsupported hosts.
       }
+      if (_disposed || playGen != _playGeneration || _sourcePath == null) {
+        return;
+      }
     }
     _lastError = null;
     _pausedByInterruption = false;
@@ -311,7 +349,7 @@ final class MediaKitAudioEngine implements AudioEnginePort {
     try {
       await player.play();
     } catch (error) {
-      if (_disposed) {
+      if (_disposed || playGen != _playGeneration) {
         return;
       }
       _playing = false;
@@ -328,6 +366,7 @@ final class MediaKitAudioEngine implements AudioEnginePort {
     if (_disposed) {
       return;
     }
+    ++_playGeneration;
     if (resetInterruptionFlag) {
       _pausedByInterruption = false;
     }
@@ -340,7 +379,7 @@ final class MediaKitAudioEngine implements AudioEnginePort {
 
   @override
   Future<void> seek(Millis position) async {
-    if (_disposed) {
+    if (_disposed || _sourcePath == null) {
       return;
     }
     final int clampedMs = position.value < 0 ? 0 : position.value;
@@ -353,11 +392,22 @@ final class MediaKitAudioEngine implements AudioEnginePort {
     if (_disposed) {
       return;
     }
-    _speed = speed;
     final Player? player = _player;
     if (player != null) {
-      await player.setRate(speed);
+      try {
+        await player.setRate(speed);
+        if (!_disposed) {
+          _speed = speed;
+          _emitComputedState();
+        }
+      } catch (error) {
+        if (!_disposed) {
+          _lastError = error.toString();
+          _emitComputedState();
+        }
+      }
     } else {
+      _speed = speed;
       _emitComputedState();
     }
   }
@@ -368,6 +418,8 @@ final class MediaKitAudioEngine implements AudioEnginePort {
       return;
     }
     _disposed = true;
+    ++_loadGeneration;
+    ++_playGeneration;
 
     await _playingSub?.cancel();
     await _completedSub?.cancel();
@@ -379,9 +431,14 @@ final class MediaKitAudioEngine implements AudioEnginePort {
     await _interruptionSub?.cancel();
     await _becomingNoisySub?.cancel();
 
-    if (enableSystemIntegration && _wakelockEnabled) {
-      _wakelockEnabled = false;
-      await _applyWakelock(false);
+    if (enableSystemIntegration) {
+      await _wakelockQueue;
+      if (_wakelockEnabled) {
+        final bool disabled = await _applyWakelock(false);
+        if (disabled) {
+          _wakelockEnabled = false;
+        }
+      }
     }
     if (enableSystemIntegration) {
       try {

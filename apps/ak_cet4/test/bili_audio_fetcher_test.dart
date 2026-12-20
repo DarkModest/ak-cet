@@ -31,6 +31,7 @@ void main() {
       fetcher = BiliAudioFetcher(
         dio: dio,
         cacheDirectoryProvider: cacheDirectoryProvider,
+        allowedAudioHostSuffixes: const <String>['cdn.example.com'],
       );
     });
 
@@ -678,6 +679,185 @@ void main() {
         <String>[durlPrimary, durlBackup],
       );
     });
+
+    test('validates bvid and page on cachedAudioPath and fetchAudio', () async {
+      await expectLater(
+        () => fetcher.cachedAudioPath('../evil', 1),
+        throwsA(isA<ArgumentError>()),
+      );
+      await expectLater(
+        () => fetcher.cachedAudioPath('BV1valid001', 0),
+        throwsA(isA<ArgumentError>()),
+      );
+      expect(
+        () => fetcher.fetchAudio('BV1bad/path', 1),
+        throwsA(isA<ArgumentError>()),
+      );
+      expect(
+        () => fetcher.fetchAudio('BV1valid001', -1),
+        throwsA(isA<ArgumentError>()),
+      );
+    });
+
+    test('rejects plaintext HTTP and untrusted hosts with default allowlist',
+        () async {
+      final BiliAudioFetcher strictFetcher = BiliAudioFetcher(
+        dio: dio,
+        cacheDirectoryProvider: () async => tempRoot,
+      );
+      const String bvid = 'BV1sec00001';
+      backend.wbiPlayurlPayload = _playinfoPayload(<Map<String, dynamic>>[
+        <String, dynamic>{
+          'bandwidth': 32000,
+          'baseUrl': 'http://upos-sz-mirrorcos.bilivideo.com/audio.m4a',
+        },
+        <String, dynamic>{
+          'bandwidth': 64000,
+          'baseUrl': 'https://evil.example.org/audio.m4a',
+        },
+      ]);
+
+      final List<AudioFetchEvent> events = await strictFetcher
+          .fetchAudio(bvid, 1, sessData: 'secret-cookie')
+          .toList();
+
+      expect(events.last, isA<AudioFetchFailed>());
+      final AudioFetchFailed failed = events.last as AudioFetchFailed;
+      expect(failed.message, contains('Untrusted or non-HTTPS audio URL'));
+      expect(
+        backend.requests.any(
+          (RequestOptions r) =>
+              r.uri.host.contains('evil.example.org') ||
+              r.uri.scheme == 'http',
+        ),
+        isFalse,
+      );
+    });
+
+    test('blocks untrusted redirects without forwarding cookies', () async {
+      const String bvid = 'BV1redir0001';
+      const String startUrl = 'https://cdn.example.com/audio/redir.m4a';
+      backend.wbiPlayurlPayload = _playinfoPayload(<Map<String, dynamic>>[
+        <String, dynamic>{'bandwidth': 32000, 'baseUrl': startUrl},
+      ]);
+      backend.audioUrlResponses[startUrl] = const _AudioAttempt(
+        statusCode: 302,
+        body: <int>[],
+        headers: <String, List<String>>{
+          HttpHeaders.locationHeader: <String>[
+            'https://attacker.example.org/steal.m4a',
+          ],
+        },
+      );
+
+      final List<AudioFetchEvent> events = await fetcher
+          .fetchAudio(bvid, 1, sessData: 'top-secret')
+          .toList();
+
+      expect(events.last, isA<AudioFetchFailed>());
+      expect(
+        (events.last as AudioFetchFailed).message,
+        contains('Blocked untrusted or non-HTTPS redirect'),
+      );
+      expect(
+        backend.requests.any(
+          (RequestOptions r) => r.uri.host == 'attacker.example.org',
+        ),
+        isFalse,
+      );
+    });
+
+    test('rejects HTML and JSON error payloads', () async {
+      const String bvid = 'BV1html00001';
+      const String htmlUrl = 'https://cdn.example.com/audio/error.m4a';
+      const String jsonBodyUrl = 'https://cdn.example.com/audio/json-body.m4a';
+      backend.wbiPlayurlPayload = _playinfoPayload(<Map<String, dynamic>>[
+        <String, dynamic>{
+          'bandwidth': 32000,
+          'baseUrl': htmlUrl,
+          'backupUrl': <String>[jsonBodyUrl],
+        },
+      ]);
+      backend.audioUrlResponses[htmlUrl] = _AudioAttempt(
+        statusCode: 200,
+        body: utf8.encode('<html>blocked</html>'),
+        headers: const <String, List<String>>{
+          HttpHeaders.contentTypeHeader: <String>['text/html; charset=utf-8'],
+        },
+      );
+      backend.audioUrlResponses[jsonBodyUrl] = _AudioAttempt(
+        statusCode: 200,
+        body: utf8.encode('{"code":-403}'),
+      );
+
+      final List<AudioFetchEvent> events = await fetcher
+          .fetchAudio(bvid, 1)
+          .toList();
+
+      expect(events.last, isA<AudioFetchFailed>());
+      final String message = (events.last as AudioFetchFailed).message;
+      expect(message, contains('Content-Type'));
+      expect(message, contains('HTML/JSON error page'));
+      expect(await File(_cacheFilePath(tempRoot, bvid, 1)).exists(), isFalse);
+    });
+
+    test('does not fall back to page 1 cid when requested page is absent',
+        () async {
+      const String bvid = 'BV1nopage001';
+      backend.viewPayload = _viewPayload(1001);
+      backend.wbiPlayurlPayload = _playinfoPayload(<Map<String, dynamic>>[
+        <String, dynamic>{
+          'bandwidth': 32000,
+          'baseUrl': 'https://cdn.example.com/audio/wrong-page.m4a',
+        },
+      ]);
+
+      final List<AudioFetchEvent> events = await fetcher
+          .fetchAudio(bvid, 2)
+          .toList();
+
+      expect(events.last, isA<AudioFetchFailed>());
+      expect(
+        (events.last as AudioFetchFailed).message,
+        contains('Page 2 not found'),
+      );
+      expect(backend.audioRequests, isEmpty);
+    });
+
+    test('restarts download when .part.meta URL fingerprint does not match',
+        () async {
+      const String bvid = 'BV1meta00001';
+      const String newUrl = 'https://cdn.example.com/audio/new.m4a';
+      backend.wbiPlayurlPayload = _playinfoPayload(<Map<String, dynamic>>[
+        <String, dynamic>{'bandwidth': 32000, 'baseUrl': newUrl},
+      ]);
+
+      final Directory cacheDir = _cacheDirectory(tempRoot);
+      await cacheDir.create(recursive: true);
+      final String finalPath = _cacheFilePath(tempRoot, bvid, 1);
+      await File('$finalPath.part').writeAsBytes(<int>[1, 2, 3, 4, 5]);
+      await File('$finalPath.part.meta').writeAsString(
+        jsonEncode(<String, String>{
+          'url': 'https://cdn.example.com/audio/old.m4a',
+        }),
+      );
+
+      backend.audioAttempts.add(
+        const _AudioAttempt(statusCode: 200, body: _defaultAudioBytes),
+      );
+
+      final List<AudioFetchEvent> events = await fetcher
+          .fetchAudio(bvid, 1)
+          .toList();
+
+      expect(events.whereType<AudioFetchCompleted>(), hasLength(1));
+      expect(
+        _headerValue(backend.audioRequests.single, HttpHeaders.rangeHeader),
+        isEmpty,
+      );
+      expect(await File(finalPath).readAsBytes(), _defaultAudioBytes);
+      expect(await File('$finalPath.part.meta').exists(), isFalse);
+    });
   });
 }
 
@@ -687,12 +867,14 @@ final class _AudioAttempt {
     required this.body,
     this.totalBytes,
     this.contentRange,
+    this.headers,
   });
 
   final int statusCode;
   final List<int> body;
   final int? totalBytes;
   final String? contentRange;
+  final Map<String, List<String>>? headers;
 }
 
 final class _FakeBili implements HttpClientAdapter {
@@ -777,6 +959,7 @@ final class _FakeBili implements HttpClientAdapter {
 
     final Map<String, List<String>> headers = <String, List<String>>{
       HttpHeaders.contentLengthHeader: <String>['${attempt.body.length}'],
+      ...?attempt.headers,
     };
     if (attempt.contentRange != null) {
       headers[HttpHeaders.contentRangeHeader] = <String>[attempt.contentRange!];
