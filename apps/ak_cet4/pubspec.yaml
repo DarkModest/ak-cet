@@ -123,9 +123,6 @@ flutter:
     - family: PlusJakartaSans
       fonts:
         - asset: assets/fonts/PlusJakartaSans.ttf
-    - family: Newsreader
-      fonts:
-        - asset: assets/fonts/Newsreader.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

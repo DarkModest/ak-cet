@@ -37,7 +37,7 @@ AK-CET 是一个基于 Dart 与 Flutter 的跨平台原生大学英语四、六�
 
 ## 响应式断点与主题
 
-应用内置日光纸面（`AkCetTokens.light`，页面底色 `#F4F6F9`）与夜间护眼（`AkCetTokens.dark`，页面底色 `#0F172A`）两套主题，正文采用 `Newsreader` 字体，界面采用 `PlusJakartaSans` 字体，并支持 `A-` / `A+` 字号缩放。
+应用内置日光纸面（`AkCetTokens.light`，页面底色 `#F4F6F9`）与夜间护眼（`AkCetTokens.dark`，页面底色 `#0F172A`）两套主题，界面、输入框与正文统一采用仓库内置的 `PlusJakartaSans` 字体（中文按 `Microsoft YaHei` / `PingFang SC` / `Noto Sans SC` 回退），并支持 `A-` / `A+` 字号缩放。
 
 | 界面区域 | 宽度断点 | 布局行为 |
 |---|---|---|

@@ -35,7 +35,7 @@ After `launch`, run:
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File $Verify doctor -RunId $RunId
 ```
 
-Doctor does not modify tracked app or production files. It verifies asset sync in check-only mode, confirms both bundled fonts and the index plus all indexed paper `.txt` files exist, runs `flutter analyze`, then runs the standalone SQLite sanity test through the verification Dart test file. That test opens the isolated on-disk `AppDatabase(NativeDatabase(File(...)))`, reads defaults (`darkMode`, `fontScale`, `defaultPlaybackSpeed`, `showTimerInPractice`, `instantRevealInPractice`, `language`) through `DriftAppStoragePort`, and verifies schema v6 (`PRAGMA user_version == 6`) across all five tables (`active_sessions`, `attempts`, `mistakes`, `user_keys`, `preferences`; `audio_cache` was removed in v6). Do not continue to drive if any check fails.
+Doctor does not modify tracked app or production files. It verifies asset sync in check-only mode, confirms the bundled `PlusJakartaSans` font and the index plus all indexed paper `.txt` files exist, runs `flutter analyze`, then runs the standalone SQLite sanity test through the verification Dart test file. That test opens the isolated on-disk `AppDatabase(NativeDatabase(File(...)))`, reads defaults (`darkMode`, `fontScale`, `defaultPlaybackSpeed`, `showTimerInPractice`, `instantRevealInPractice`, `language`) through `DriftAppStoragePort`, and verifies schema v6 (`PRAGMA user_version == 6`) across all five tables (`active_sessions`, `attempts`, `mistakes`, `user_keys`, `preferences`; `audio_cache` was removed in v6). Do not continue to drive if any check fails.
 
 ## Drive
 

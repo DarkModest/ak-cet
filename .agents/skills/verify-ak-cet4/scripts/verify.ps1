@@ -139,7 +139,7 @@ try {
         $state = Load-RunState
         Write-TranscriptLine "### doctor [$RunId]"
         Invoke-LoggedCommand 'python tools/sync_assets.py --check' 'python' @('tools/sync_assets.py', '--check') $RepoRoot
-        foreach ($font in @('PlusJakartaSans.ttf', 'Newsreader.ttf')) {
+        foreach ($font in @('PlusJakartaSans.ttf')) {
             $fontPath = Join-Path $AppRoot "assets\fonts\$font"
             if (-not (Test-Path -LiteralPath $fontPath -PathType Leaf)) { throw "Required font missing: $fontPath" }
         }
@@ -150,7 +150,7 @@ try {
         if ($indexedCount -ne 138) { throw "Expected 138 indexed papers; found $indexedCount." }
         $papers = @(Get-ChildItem -LiteralPath (Join-Path $AppRoot 'assets\papers') -Filter '*.txt' -File -Recurse)
         if ($papers.Count -ne $indexedCount) { throw "Expected $indexedCount bundled paper text files to match papers_index.json; found $($papers.Count)." }
-        Write-TranscriptLine "assets check: fonts=2; paper_txt=$($papers.Count); papers_index=$indexedCount"
+        Write-TranscriptLine "assets check: fonts=1; paper_txt=$($papers.Count); papers_index=$indexedCount"
         Invoke-Flutter @('analyze') 'flutter analyze' 'doctor'
         Invoke-Flutter @('test', '--timeout', '45s', $DriverPath, '--plain-name', 'verify-ak-cet4 doctor') 'flutter test --timeout 45s [doctor SQLite sanity]' 'doctor'
         $state.DoctorPassed = $true
