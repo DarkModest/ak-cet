@@ -651,39 +651,100 @@ class _ResultsScreenState extends State<ResultsScreen> {
             ),
           )
         else
-          Wrap(
-            spacing: 8,
-            runSpacing: 6,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: <Widget>[
-              Text(
-                totalText,
-                style: AkCetTheme.tabularStyle(
-                  TextStyle(
-                    fontSize: 36,
-                    fontWeight: FontWeight.w800,
-                    color: totalColor,
+          TweenAnimationBuilder<double>(
+            tween: Tween<double>(begin: 0, end: total.toDouble()),
+            duration: AkCetMotion.of(context, AkCetMotion.emphasis),
+            curve: AkCetMotion.curve,
+            builder: (BuildContext context, double animatedTotal, Widget? _) {
+              final double progress = (animatedTotal / 710.0).clamp(0.0, 1.0);
+              final double passMarker =
+                  (profile.passLine710 / 710.0).clamp(0.0, 1.0);
+              final String displayTotal =
+                  animatedTotal >= total ? totalText : animatedTotal.round().toString();
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: <Widget>[
+                      Text(
+                        displayTotal,
+                        style: AkCetTheme.tabularStyle(
+                          TextStyle(
+                            fontSize: 36,
+                            fontWeight: FontWeight.w800,
+                            color: totalColor,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        '/ 710',
+                        style: AkCetTheme.tabularStyle(
+                          TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: tokens.textMuted,
+                          ),
+                        ),
+                      ),
+                      _buildTag(
+                        label: tierLabel,
+                        fg: totalColor,
+                        bg: total >= profile.passLine710
+                            ? tokens.statusPassBg
+                            : tokens.statusErrorBg,
+                      ),
+                    ],
                   ),
-                ),
-              ),
-              Text(
-                '/ 710',
-                style: AkCetTheme.tabularStyle(
-                  TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: tokens.textMuted,
+                  const SizedBox(height: 10),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 360),
+                    child: LayoutBuilder(
+                      builder: (
+                        BuildContext context,
+                        BoxConstraints constraints,
+                      ) {
+                        final double barWidth = constraints.maxWidth;
+                        return Stack(
+                          clipBehavior: Clip.none,
+                          children: <Widget>[
+                            Container(
+                              height: 7,
+                              decoration: BoxDecoration(
+                                color: tokens.bgSubtle,
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                            ),
+                            Container(
+                              height: 7,
+                              width: barWidth * progress,
+                              decoration: BoxDecoration(
+                                color: totalColor,
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                            ),
+                            Positioned(
+                              left: (barWidth * passMarker) - 1,
+                              top: -2,
+                              bottom: -2,
+                              child: Container(
+                                width: 2,
+                                decoration: BoxDecoration(
+                                  color: tokens.textSecondary,
+                                  borderRadius: BorderRadius.circular(1),
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      },
+                    ),
                   ),
-                ),
-              ),
-              _buildTag(
-                label: tierLabel,
-                fg: totalColor,
-                bg: total >= profile.passLine710
-                    ? tokens.statusPassBg
-                    : tokens.statusErrorBg,
-              ),
-            ],
+                ],
+              );
+            },
           ),
       ],
     );
@@ -1149,12 +1210,26 @@ class _ResultsScreenState extends State<ResultsScreen> {
                   ),
                 ),
               ),
-              if (_showAiReply)
-                _buildComparisonPane(
-                  tokens,
-                  label: s.aiGradingTitle,
-                  text: rawReply,
+              AnimatedSize(
+                duration: AkCetMotion.of(context, AkCetMotion.normal),
+                curve: AkCetMotion.curve,
+                alignment: Alignment.topCenter,
+                child: AnimatedSwitcher(
+                  duration: AkCetMotion.of(context, AkCetMotion.fast),
+                  child: _showAiReply
+                      ? KeyedSubtree(
+                          key: const ValueKey<String>('ai-reply-open'),
+                          child: _buildComparisonPane(
+                            tokens,
+                            label: s.aiGradingTitle,
+                            text: rawReply,
+                          ),
+                        )
+                      : const SizedBox.shrink(
+                          key: ValueKey<String>('ai-reply-closed'),
+                        ),
                 ),
+              ),
             ],
           ],
         ],
@@ -1302,47 +1377,72 @@ class _ResultsScreenState extends State<ResultsScreen> {
               ),
             ),
           ],
-          if (showReference &&
-              referenceText != null &&
-              referenceText.trim().isNotEmpty) ...<Widget>[
-            const SizedBox(height: 12),
-            const Divider(),
-            const SizedBox(height: 12),
-            LayoutBuilder(
-              builder: (BuildContext context, BoxConstraints constraints) {
-                final bool sideBySide = constraints.maxWidth >= 740;
-                final Widget draftBox = _buildComparisonPane(
-                  tokens,
-                  label: s.yourResponseLabel,
-                  text: draft.trim().isEmpty ? s.noResponsePlaceholder : draft,
-                );
-                final Widget refBox = _buildComparisonPane(
-                  tokens,
-                  label: s.referenceBadge,
-                  text: referenceText,
-                  highlightAccent: true,
-                );
-                if (sideBySide) {
-                  return Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Expanded(child: draftBox),
-                      const SizedBox(width: 12),
-                      Expanded(child: refBox),
-                    ],
-                  );
-                }
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    draftBox,
-                    const SizedBox(height: 10),
-                    refBox,
-                  ],
-                );
-              },
+          AnimatedSize(
+            duration: AkCetMotion.of(context, AkCetMotion.normal),
+            curve: AkCetMotion.curve,
+            alignment: Alignment.topCenter,
+            child: AnimatedSwitcher(
+              duration: AkCetMotion.of(context, AkCetMotion.fast),
+              transitionBuilder: AkCetMotion.fadeSlideTransition,
+              child: showReference &&
+                      referenceText != null &&
+                      referenceText.trim().isNotEmpty
+                  ? Padding(
+                      key: ValueKey<String>('ref-open-${section.name}'),
+                      padding: const EdgeInsets.only(top: 12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          const Divider(),
+                          const SizedBox(height: 12),
+                          LayoutBuilder(
+                            builder: (
+                              BuildContext context,
+                              BoxConstraints constraints,
+                            ) {
+                              final bool sideBySide =
+                                  constraints.maxWidth >= 740;
+                              final Widget draftBox = _buildComparisonPane(
+                                tokens,
+                                label: s.yourResponseLabel,
+                                text: draft.trim().isEmpty
+                                    ? s.noResponsePlaceholder
+                                    : draft,
+                              );
+                              final Widget refBox = _buildComparisonPane(
+                                tokens,
+                                label: s.referenceBadge,
+                                text: referenceText,
+                                highlightAccent: true,
+                              );
+                              if (sideBySide) {
+                                return Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: <Widget>[
+                                    Expanded(child: draftBox),
+                                    const SizedBox(width: 12),
+                                    Expanded(child: refBox),
+                                  ],
+                                );
+                              }
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: <Widget>[
+                                  draftBox,
+                                  const SizedBox(height: 10),
+                                  refBox,
+                                ],
+                              );
+                            },
+                          ),
+                        ],
+                      ),
+                    )
+                  : SizedBox.shrink(
+                      key: ValueKey<String>('ref-closed-${section.name}'),
+                    ),
             ),
-          ],
+          ),
         ],
       ),
     );
