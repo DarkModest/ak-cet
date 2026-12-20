@@ -152,6 +152,39 @@ final class AkCetTokens extends ThemeExtension<AkCetTokens> {
   }
 }
 
+abstract final class AkCetMotion {
+  static const Duration fast = Duration(milliseconds: 160);
+  static const Duration normal = Duration(milliseconds: 240);
+  static const Duration emphasis = Duration(milliseconds: 420);
+  static const Curve curve = Curves.easeOutCubic;
+
+  static Duration of(BuildContext context, Duration base) {
+    return MediaQuery.disableAnimationsOf(context) ? Duration.zero : base;
+  }
+
+  static Widget fadeSlideTransition(
+    Widget child,
+    Animation<double> animation, {
+    Offset beginOffset = const Offset(0, 0.025),
+  }) {
+    final CurvedAnimation curved = CurvedAnimation(
+      parent: animation,
+      curve: curve,
+      reverseCurve: Curves.easeInCubic,
+    );
+    return FadeTransition(
+      opacity: curved,
+      child: SlideTransition(
+        position: Tween<Offset>(
+          begin: beginOffset,
+          end: Offset.zero,
+        ).animate(curved),
+        child: child,
+      ),
+    );
+  }
+}
+
 abstract final class AkCetTheme {
   static const String uiFontFamily = 'PlusJakartaSans';
   static const String passageFontFamily = 'Newsreader';

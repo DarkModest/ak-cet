@@ -152,36 +152,21 @@ class _ExamScreenState extends State<ExamScreen> {
 
     final AppStrings s = AppStrings.of(context);
     final ExamPhase phase = state.phase;
-    if (phase is PausedVeilPhase) {
-      return Scaffold(
-        backgroundColor: tokens.bgPage,
-        body: Column(
-          children: <Widget>[
-            ExamTopBar(controller: widget.controller, state: state),
-            if (widget.controller.errorMessage != null)
-              _buildErrorBanner(tokens, widget.controller.errorMessage!, s),
-            Expanded(
-              child: _PausedVeilOverlay(
-                paperTitle: paper.summary.title,
-                section: phase.resumeTo.section,
-                tokens: tokens,
-                onResume: _onResumeFromPause,
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-
-    if (phase is! RunningPhase) {
+    final bool isPaused = phase is PausedVeilPhase;
+    if (!isPaused && phase is! RunningPhase) {
       return Scaffold(
         backgroundColor: tokens.bgPage,
         body: const SizedBox.shrink(),
       );
     }
 
-    final bool showBottomBar = phase.section == SectionKind.listening ||
-        phase.section == SectionKind.reading;
+    final bool showBottomBar = !isPaused &&
+        ((phase as RunningPhase).section == SectionKind.listening ||
+            phase.section == SectionKind.reading);
+    final String bodyKey = isPaused
+        ? 'exam-paused-${phase.resumeTo.section.name}'
+        : 'exam-${(phase as RunningPhase).section.name}-'
+            '${phase.section == SectionKind.reading ? state.activeReadingSubType.name : 'all'}';
 
     return Scaffold(
       backgroundColor: tokens.bgPage,
@@ -191,7 +176,35 @@ class _ExamScreenState extends State<ExamScreen> {
           if (widget.controller.errorMessage != null)
             _buildErrorBanner(tokens, widget.controller.errorMessage!, s),
           Expanded(
-            child: _buildSectionBody(context, tokens, state, phase, paper),
+            child: AnimatedSwitcher(
+              duration: AkCetMotion.of(context, AkCetMotion.normal),
+              switchInCurve: AkCetMotion.curve,
+              switchOutCurve: Curves.easeInCubic,
+              transitionBuilder: (Widget child, Animation<double> animation) {
+                return AkCetMotion.fadeSlideTransition(
+                  child,
+                  animation,
+                  beginOffset: const Offset(0, 0.018),
+                );
+              },
+              child: KeyedSubtree(
+                key: ValueKey<String>(bodyKey),
+                child: isPaused
+                    ? _PausedVeilOverlay(
+                        paperTitle: paper.summary.title,
+                        section: phase.resumeTo.section,
+                        tokens: tokens,
+                        onResume: _onResumeFromPause,
+                      )
+                    : _buildSectionBody(
+                        context,
+                        tokens,
+                        state,
+                        phase as RunningPhase,
+                        paper,
+                      ),
+              ),
+            ),
           ),
           if (showBottomBar)
             ExamBottomBar(controller: widget.controller, state: state),
@@ -1147,27 +1160,33 @@ class _SpeedChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: selected ? tokens.accentTint : tokens.bgSubtle,
-      shape: RoundedRectangleBorder(
+    return AnimatedContainer(
+      duration: AkCetMotion.of(context, AkCetMotion.fast),
+      curve: AkCetMotion.curve,
+      decoration: BoxDecoration(
+        color: selected ? tokens.accentTint : tokens.bgSubtle,
         borderRadius: BorderRadius.circular(8),
-        side: BorderSide(
+        border: Border.all(
           color: selected ? tokens.accent : tokens.borderHairline,
         ),
       ),
-      child: InkWell(
+      child: Material(
+        color: Colors.transparent,
         borderRadius: BorderRadius.circular(8),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
-          child: Text(
-            '${speed.toStringAsFixed(1)}x',
-            style: AkCetTheme.tabularStyle(
-              (Theme.of(context).textTheme.labelMedium ??
-                      const TextStyle(fontSize: 12))
-                  .copyWith(
-                color: selected ? tokens.accent : tokens.textPrimary,
-                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(8),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
+            child: Text(
+              '${speed.toStringAsFixed(1)}x',
+              style: AkCetTheme.tabularStyle(
+                (Theme.of(context).textTheme.labelMedium ??
+                        const TextStyle(fontSize: 12))
+                    .copyWith(
+                  color: selected ? tokens.accent : tokens.textPrimary,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                ),
               ),
             ),
           ),

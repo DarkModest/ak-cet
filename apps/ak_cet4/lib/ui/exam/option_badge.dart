@@ -54,23 +54,32 @@ class OptionLetterBadge extends StatelessWidget {
     final TextStyle baseStyle =
         Theme.of(context).textTheme.labelLarge ?? const TextStyle(fontSize: 13);
 
-    return Container(
-      width: size,
-      height: size,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: border, width: borderWidth),
-      ),
-      child: Text(
-        letter.trim().toUpperCase(),
-        style: baseStyle.copyWith(
-          color: fg,
-          fontSize: fontSize,
-          fontWeight: FontWeight.w700,
-          decoration: decoration,
-          height: 1.0,
+    return AnimatedScale(
+      scale: isSelected ? 1.06 : 1.0,
+      duration: AkCetMotion.of(context, AkCetMotion.fast),
+      curve: AkCetMotion.curve,
+      child: AnimatedContainer(
+        duration: AkCetMotion.of(context, AkCetMotion.fast),
+        curve: AkCetMotion.curve,
+        width: size,
+        height: size,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(6),
+          border: Border.all(color: border, width: borderWidth),
+        ),
+        child: AnimatedDefaultTextStyle(
+          duration: AkCetMotion.of(context, AkCetMotion.fast),
+          curve: AkCetMotion.curve,
+          style: baseStyle.copyWith(
+            color: fg,
+            fontSize: fontSize,
+            fontWeight: FontWeight.w700,
+            decoration: decoration,
+            height: 1.0,
+          ),
+          child: Text(letter.trim().toUpperCase()),
         ),
       ),
     );
@@ -117,57 +126,68 @@ class McqOptionRow extends StatelessWidget {
           onEliminate();
         }
       },
-      child: Material(
-        color: bg,
-        shape: RoundedRectangleBorder(
+      child: AnimatedContainer(
+        duration: AkCetMotion.of(context, AkCetMotion.fast),
+        curve: AkCetMotion.curve,
+        decoration: BoxDecoration(
+          color: bg,
           borderRadius: BorderRadius.circular(8),
-          side: BorderSide(color: border, width: isSelected ? 1.5 : 1),
+          border: Border.all(color: border, width: isSelected ? 1.5 : 1),
         ),
-        child: InkWell(
+        child: Material(
+          color: Colors.transparent,
           borderRadius: BorderRadius.circular(8),
-          onTap: onTap,
-          onLongPress: onEliminate,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                OptionLetterBadge(
-                  letter: letter,
-                  isSelected: isSelected,
-                  isEliminated: isEliminated,
-                  tokens: tokens,
-                  size: (24 * fontScale).clamp(22.0, 30.0),
-                  fontSize: (13 * fontScale).clamp(12.0, 16.0),
-                  idleBackgroundColor: tokens.bgSurface,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    text,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: fg,
-                          fontSize: 14 * fontScale,
-                          height: textHeight,
-                          decoration:
-                              isEliminated ? TextDecoration.lineThrough : null,
-                        ),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(8),
+            onTap: onTap,
+            onLongPress: onEliminate,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  OptionLetterBadge(
+                    letter: letter,
+                    isSelected: isSelected,
+                    isEliminated: isEliminated,
+                    tokens: tokens,
+                    size: (24 * fontScale).clamp(22.0, 30.0),
+                    fontSize: (13 * fontScale).clamp(12.0, 16.0),
+                    idleBackgroundColor: tokens.bgSurface,
                   ),
-                ),
-                const SizedBox(width: 6),
-                InkWell(
-                  onTap: onEliminate,
-                  borderRadius: BorderRadius.circular(4),
-                  child: Padding(
-                    padding: const EdgeInsets.all(2),
-                    child: Icon(
-                      Icons.close,
-                      size: 16,
-                      color: isEliminated ? tokens.statusError : tokens.textMuted,
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: AnimatedDefaultTextStyle(
+                      duration: AkCetMotion.of(context, AkCetMotion.fast),
+                      curve: AkCetMotion.curve,
+                      style: (Theme.of(context).textTheme.bodyMedium ??
+                              const TextStyle())
+                          .copyWith(
+                        color: fg,
+                        fontSize: 14 * fontScale,
+                        height: textHeight,
+                        decoration:
+                            isEliminated ? TextDecoration.lineThrough : null,
+                      ),
+                      child: Text(text),
                     ),
                   ),
-                ),
-              ],
+                  const SizedBox(width: 6),
+                  InkWell(
+                    onTap: onEliminate,
+                    borderRadius: BorderRadius.circular(4),
+                    child: Padding(
+                      padding: const EdgeInsets.all(2),
+                      child: Icon(
+                        Icons.close,
+                        size: 16,
+                        color:
+                            isEliminated ? tokens.statusError : tokens.textMuted,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

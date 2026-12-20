@@ -112,14 +112,31 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     controller.errorMessage!,
                     s,
                   ),
-                if (controller.pendingResume != null)
-                  _buildResumeBanner(
-                    context,
-                    tokens,
-                    controller,
-                    controller.pendingResume!,
-                    s,
+                AnimatedSize(
+                  duration: AkCetMotion.of(context, AkCetMotion.normal),
+                  curve: AkCetMotion.curve,
+                  alignment: Alignment.topCenter,
+                  child: AnimatedSwitcher(
+                    duration: AkCetMotion.of(context, AkCetMotion.fast),
+                    transitionBuilder: AkCetMotion.fadeSlideTransition,
+                    child: controller.pendingResume != null
+                        ? KeyedSubtree(
+                            key: ValueKey<String>(
+                              'resume-${controller.pendingResume!.paperId}',
+                            ),
+                            child: _buildResumeBanner(
+                              context,
+                              tokens,
+                              controller,
+                              controller.pendingResume!,
+                              s,
+                            ),
+                          )
+                        : const SizedBox.shrink(
+                            key: ValueKey<String>('resume-empty'),
+                          ),
                   ),
+                ),
                 if (controller.isLoading)
                   LinearProgressIndicator(
                     minHeight: 2,
@@ -127,26 +144,46 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     backgroundColor: tokens.bgSubtle,
                   ),
                 Expanded(
-                  child: switch (_activeTab) {
-                    _LibraryTab.papers => _buildPapersTab(
-                      context,
-                      tokens,
-                      controller,
-                      s,
+                  child: AnimatedSwitcher(
+                    duration: AkCetMotion.of(context, AkCetMotion.normal),
+                    switchInCurve: AkCetMotion.curve,
+                    switchOutCurve: Curves.easeInCubic,
+                    transitionBuilder: (
+                      Widget child,
+                      Animation<double> animation,
+                    ) {
+                      return AkCetMotion.fadeSlideTransition(
+                        child,
+                        animation,
+                        beginOffset: const Offset(0, 0.02),
+                      );
+                    },
+                    child: KeyedSubtree(
+                      key: ValueKey<String>(
+                        'tab-${_activeTab.name}-${_level.name}',
+                      ),
+                      child: switch (_activeTab) {
+                        _LibraryTab.papers => _buildPapersTab(
+                          context,
+                          tokens,
+                          controller,
+                          s,
+                        ),
+                        _LibraryTab.mistakes => _buildMistakesTab(
+                          context,
+                          tokens,
+                          controller,
+                          s,
+                        ),
+                        _LibraryTab.history => _buildHistoryTab(
+                          context,
+                          tokens,
+                          controller,
+                          s,
+                        ),
+                      },
                     ),
-                    _LibraryTab.mistakes => _buildMistakesTab(
-                      context,
-                      tokens,
-                      controller,
-                      s,
-                    ),
-                    _LibraryTab.history => _buildHistoryTab(
-                      context,
-                      tokens,
-                      controller,
-                      s,
-                    ),
-                  },
+                  ),
                 ),
               ],
             ),
@@ -425,12 +462,16 @@ class _LibraryScreenState extends State<LibraryScreen> {
     return InkWell(
       borderRadius: BorderRadius.circular(6),
       onTap: active ? null : () => _setLevel(level),
-      child: Container(
+      child: AnimatedContainer(
+        duration: AkCetMotion.of(context, AkCetMotion.fast),
+        curve: AkCetMotion.curve,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
           color: active ? tokens.bgSurface : Colors.transparent,
           borderRadius: BorderRadius.circular(6),
-          border: active ? Border.all(color: tokens.borderHairline) : null,
+          border: Border.all(
+            color: active ? tokens.borderHairline : Colors.transparent,
+          ),
         ),
         child: Text(
           s.levelLabel(level),
@@ -501,12 +542,16 @@ class _LibraryScreenState extends State<LibraryScreen> {
     return InkWell(
       borderRadius: BorderRadius.circular(6),
       onTap: () => setState(() => _activeTab = tab),
-      child: Container(
+      child: AnimatedContainer(
+        duration: AkCetMotion.of(context, AkCetMotion.fast),
+        curve: AkCetMotion.curve,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
           color: active ? tokens.bgSurface : Colors.transparent,
           borderRadius: BorderRadius.circular(6),
-          border: active ? Border.all(color: tokens.borderHairline) : null,
+          border: Border.all(
+            color: active ? tokens.borderHairline : Colors.transparent,
+          ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -698,14 +743,39 @@ class _LibraryScreenState extends State<LibraryScreen> {
                       s,
                       isHorizontal: isHorizontal,
                     ),
-                    if (selectedPaper != null) ...<Widget>[
-                      const SizedBox(height: 16),
-                      _SelectedPaperPanel(
-                        key: ValueKey<String>(selectedPaper.id.value),
-                        controller: controller,
-                        summary: selectedPaper,
+                    AnimatedSize(
+                      duration: AkCetMotion.of(context, AkCetMotion.normal),
+                      curve: AkCetMotion.curve,
+                      alignment: Alignment.topCenter,
+                      child: AnimatedSwitcher(
+                        duration: AkCetMotion.of(context, AkCetMotion.normal),
+                        transitionBuilder: (
+                          Widget child,
+                          Animation<double> animation,
+                        ) {
+                          return AkCetMotion.fadeSlideTransition(
+                            child,
+                            animation,
+                            beginOffset: const Offset(0, 0.03),
+                          );
+                        },
+                        child: selectedPaper != null
+                            ? Padding(
+                                key: ValueKey<String>(
+                                  'paper-panel-${selectedPaper.id.value}',
+                                ),
+                                padding: const EdgeInsets.only(top: 16),
+                                child: _SelectedPaperPanel(
+                                  key: ValueKey<String>(selectedPaper.id.value),
+                                  controller: controller,
+                                  summary: selectedPaper,
+                                ),
+                              )
+                            : const SizedBox.shrink(
+                                key: ValueKey<String>('paper-panel-empty'),
+                              ),
                       ),
-                    ],
+                    ),
                   ],
                 ),
               ),

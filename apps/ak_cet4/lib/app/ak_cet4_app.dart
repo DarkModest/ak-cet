@@ -34,7 +34,28 @@ class AkCetApp extends StatelessWidget {
             theme: AkCetTheme.light(),
             darkTheme: AkCetTheme.dark(),
             themeMode: controller.isDarkMode ? ThemeMode.dark : ThemeMode.light,
-            home: _buildHome(),
+            themeAnimationDuration: AkCetMotion.normal,
+            themeAnimationCurve: AkCetMotion.curve,
+            home: Builder(
+              builder: (BuildContext context) {
+                return AnimatedSwitcher(
+                  duration: AkCetMotion.of(context, AkCetMotion.normal),
+                  switchInCurve: AkCetMotion.curve,
+                  switchOutCurve: Curves.easeInCubic,
+                  transitionBuilder: (
+                    Widget child,
+                    Animation<double> animation,
+                  ) {
+                    return AkCetMotion.fadeSlideTransition(
+                      child,
+                      animation,
+                      beginOffset: const Offset(0, 0.02),
+                    );
+                  },
+                  child: _buildHome(),
+                );
+              },
+            ),
           ),
         );
       },
@@ -44,6 +65,7 @@ class AkCetApp extends StatelessWidget {
   Widget _buildHome() {
     if (controller.isLoading && controller.papers.isEmpty) {
       return const Scaffold(
+        key: ValueKey<String>('home-loading'),
         body: Center(
           child: CircularProgressIndicator(),
         ),
@@ -52,14 +74,21 @@ class AkCetApp extends StatelessWidget {
 
     final ExamState? state = controller.examState;
     if (state == null || state.phase is LibraryPhase) {
-      return LibraryScreen(controller: controller);
+      return LibraryScreen(
+        key: const ValueKey<String>('home-library'),
+        controller: controller,
+      );
     }
 
     if (state.phase is GradedPhase) {
-      return ResultsScreen(controller: controller);
+      return ResultsScreen(
+        key: const ValueKey<String>('home-results'),
+        controller: controller,
+      );
     }
 
     return ExamShortcuts(
+      key: const ValueKey<String>('home-exam'),
       controller: controller,
       child: ExamScreen(controller: controller),
     );
