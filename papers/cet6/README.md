@@ -225,6 +225,11 @@ from `TESSERACT_CMD`, `PATH`, then `%PROGRAMFILES%\Tesseract-OCR`.
     guessing, left flagged.
   - 2025.06 (esp. set 3): scanned PDF OCR is weak — set 3 listening options are
     empty.  Needs higher-quality re-OCR / manual repair.
+  - **Writing prompts missing (2025.06 sets 1–3)**: `papers/cet6/2025_06/cet6_2025_06_{1,2,3}.txt`
+    have an empty `WRITING` section.  The source PDFs are not materialised
+    locally (`raw/` is gitignored and absent), so the prompts cannot be
+    recovered without re-fetching; they are left blank rather than fabricated.
+    `completeness.md` shows `Writing ❌` for these three.
   - a few 24/25 option blocks, 8-9/10 matching statements, 9/10 cloze blanks.
 * **Answers / transcripts**: 28 full + 15 partial dual-source key sets written
   (43/68 papers; see `completeness.md`); 25 papers still `answer_source: missing`;

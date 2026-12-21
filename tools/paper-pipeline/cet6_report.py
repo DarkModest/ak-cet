@@ -375,6 +375,19 @@ def main(argv: list[str] | None = None) -> int:
             f"{'—' if r.audio_missing else f'{r.audio_bvid} P{r.audio_page}'}"
             + (f' / {r.audio_file} ({r.audio_actual_dur:.0f}s)' if r.audio_file else '') + " |"
         )
+    # Human-readable notes about deliberately-empty sections.
+    missing_writing = [r.id for r in reports if not r.writing]
+    if missing_writing:
+        lines.append("")
+        lines.append("## Notes")
+        lines.append("")
+        lines.append(
+            "* **Writing prompt missing**: "
+            + ", ".join(f"`{i}`" for i in missing_writing)
+            + ". The `WRITING` section is empty and no usable source text was "
+            "available, so the prompt is left blank rather than fabricated. "
+            "Recover it by re-fetching the raw PDF and re-running the OCR build."
+        )
     _atomic_write_text(out_md, "\n".join(lines) + "\n")
 
     # Console summary (ASCII-safe).

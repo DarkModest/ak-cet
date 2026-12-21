@@ -70,3 +70,7 @@
 | cet6_2026_06_1 | 2026.06 | ✅ | ✅ | 25/25 | 15/10 | 10/10 | 10/10 | ✅ | ✅ | ❌ | BV1Ffz3Y6EMJ P1 / papers/cet6/audio/2026_06/cet6_2026_06_1.mp3 (1548s) |
 | cet6_2026_06_2 | 2026.06 | ✅ | ✅ | 25/25 | 15/10 | 10/10 | 10/10 | ✅ | ✅ | ❌ | BV1Ffz3Y6EMJ P2 / papers/cet6/audio/2026_06/cet6_2026_06_2.mp3 (1569s) |
 | cet6_2026_06_3 | 2026.06 | ✅ | ✅ | 25/25 | 15/10 | 10/10 | 10/10 | ✅ | ✅ | ❌ | BV1Ffz3Y6EMJ P2 / papers/cet6/audio/2026_06/cet6_2026_06_2.mp3 (1569s) |
+
+## Notes
+
+* **Writing prompt missing**: `cet6_2025_06_1`, `cet6_2025_06_2`, `cet6_2025_06_3`. The `WRITING` section is empty and no usable source text was available, so the prompt is left blank rather than fabricated. Recover it by re-fetching the raw PDF and re-running the OCR build.
