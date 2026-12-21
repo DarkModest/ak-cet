@@ -1512,7 +1512,7 @@
     "bili_bvid": "BV1Ffz3Y6EMJ",
     "audio_file": "papers/cet6/audio/2020_12/cet6_2020_12_1.mp3",
     "audio_duration_s": 1540.5,
-    "answer_source": "exam_db+koolearn_legacy+quiz_js+repo_pdf",
+    "answer_source": "exam_db+koolearn_legacy+quiz_js+repo_pdf+aron0525_repo",
     "has_listening_keys": true,
     "has_reading_keys": true,
     "has_ref_writing": false,
@@ -1520,11 +1520,11 @@
     "path": "cet6/2020_12/cet6_2020_12_1.txt",
     "warnings": [
       "keys_listening=25/25",
-      "keys_reading=29/30"
+      "keys_reading=30/30"
     ],
     "listening_keys_count": 25,
-    "reading_keys_count": 29,
-    "keys_state": "partial"
+    "reading_keys_count": 30,
+    "keys_state": "full"
   },
   {
     "id": "2020_12_2",
@@ -3086,7 +3086,7 @@
     "bili_bvid": "BV1Ffz3Y6EMJ",
     "audio_file": "papers/cet6/audio/2025_12/cet6_2025_12_2.mp3",
     "audio_duration_s": 1554.3,
-    "answer_source": "drhm_repo+exam_db+quiz_js+repo_pdf",
+    "answer_source": "drhm_repo+exam_db+quiz_js+repo_pdf+aron0525_repo",
     "has_listening_keys": true,
     "has_reading_keys": true,
     "has_ref_writing": false,
@@ -3094,12 +3094,12 @@
     "path": "cet6/2025_12/cet6_2025_12_3.txt",
     "warnings": [
       "keys_listening=25/25",
-      "keys_reading=28/30",
+      "keys_reading=30/30",
       "inherited_listening_from:2025_12_1"
     ],
     "listening_keys_count": 25,
-    "reading_keys_count": 28,
-    "keys_state": "partial"
+    "reading_keys_count": 30,
+    "keys_state": "full"
   },
   {
     "id": "2026_06_1",

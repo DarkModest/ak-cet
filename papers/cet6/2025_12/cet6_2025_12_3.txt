@@ -9,7 +9,7 @@ source_mode: pdf-merged
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 4
-answer_source: drhm_repo+exam_db+quiz_js+repo_pdf
+answer_source: drhm_repo+exam_db+quiz_js+repo_pdf+aron0525_repo
 shared: inherited_listening_from:2025_12_1
 
 === WRITING ===
@@ -297,9 +297,11 @@ D) We may not awake in time to the danger digital tech poses to us.
 33: C
 34: D
 35: B
+36: Q
 37: I
 38: A
 39: J
+40: R
 41: L
 42: F
 43: K
@@ -315,4 +317,3 @@ D) We may not awake in time to the danger digital tech poses to us.
 53: B
 54: A
 55: D
-

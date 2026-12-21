@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 24
-answer_source: exam_db+koolearn_legacy+quiz_js+repo_pdf
+answer_source: exam_db+koolearn_legacy+quiz_js+repo_pdf+aron0525_repo
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay on why students should be encouraged to develop creativity.You should write at least 150 words but no more than 200 words.
@@ -296,6 +296,7 @@ D) Study the long-term impact of climate change on food production.
 38: E
 39: N
 40: F
+41: Q
 42: H
 43: C
 44: K

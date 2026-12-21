@@ -75,7 +75,7 @@ def join_sections(order, sections):
 def section_letters(lines):
     s = set()
     for ln in lines:
-        m = re.match(r'^([A-P])\)', ln.strip())
+        m = re.match(r'^([A-Z])\)', ln.strip())
         if m:
             s.add(m.group(1))
     return s
@@ -87,7 +87,7 @@ def allowed(q, domains):
     if q in CLOZE:
         return domains['cloze'] or set('ABCDEFGHIJKLMNO')
     if q in MATCH:
-        return domains['match'] or set('ABCDEFGHIJKLMNOP')
+        return domains['match'] or set('ABCDEFGHIJKLMNOPQRSTUVWXYZ')
     if q in CAREFUL:
         return set('ABCD')
     return set()

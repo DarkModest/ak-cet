@@ -82,11 +82,12 @@ def _paper_text(
     shared_reading_from: str | None = None,
     include_reading: bool = True,
     cloze: str | None = None,
+    match_count: int = 9,
 ) -> str:
     bank_lines = [f"{chr(ord('A') + i)}) word{chr(ord('a') + i)}" for i in range(15)]
     match_passages = [
         f"{chr(ord('A') + i)}) Paragraph {chr(ord('A') + i)} sample content for validation."
-        for i in range(9)
+        for i in range(match_count)
     ]
     match_statements = [f"{n}. Statement {n} sample." for n in range(36, 46)]
 
@@ -351,6 +352,32 @@ class StrictIndexValidationTests(unittest.TestCase):
             self.assertEqual(self._run(root), 1)
             report = _read_report(root)
             self.assertIn("KEYS:Reading missing/invalid Qs: [36]", report)
+
+    def test_eighteen_match_paragraphs_a_to_r_are_accepted(self) -> None:
+        """A genuine A)-R) (18-paragraph) match section must validate.
+
+        Real CET-6 papers can print up to 18 match paragraphs; the reader must
+        accept A-Z letters while still enforcing contiguity and >=9 paragraphs.
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            entry = _entry("2026_06_1", "2026_06/2026_06_1.txt")
+            self._write(root, entry, _paper_text("2026_06_1", match_count=18))
+            self._write_index(root, [entry])
+            self.assertEqual(self._run(root), 0)
+
+    def test_match_paragraph_gap_still_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            entry = _entry("2026_06_1", "2026_06/2026_06_1.txt")
+            text = _paper_text("2026_06_1", match_count=18).replace(
+                "K) Paragraph K sample content for validation.\n", ""
+            )
+            self._write(root, entry, text)
+            self._write_index(root, [entry])
+            self.assertEqual(self._run(root), 1)
+            report = _read_report(root)
+            self.assertIn("non-contiguous", report)
 
 
 # --- CET-6 validation coverage ---------------------------------------------

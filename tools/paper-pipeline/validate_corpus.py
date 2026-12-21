@@ -249,7 +249,7 @@ def _validate_reading(
     mp_body = sections.get("READING:Match:Passages", "")
     mp_letters: list[str] = []
     for ln in mp_body.splitlines():
-        pm = re.match(r"^([A-P])\)\s*\S", ln.strip())
+        pm = re.match(r"^([A-Z])\)\s*\S", ln.strip())
         if pm:
             mp_letters.append(pm.group(1))
     res.match_passages_count = len(mp_letters)

@@ -66,7 +66,7 @@ class Cet6KeysTests(unittest.TestCase):
                 if 26 <= q <= 35:
                     self.assertIn(answer, "ABCDEFGHIJKLMNO", entry["id"])
                 elif 36 <= q <= 45:
-                    self.assertIn(answer, "ABCDEFGHIJKLMNOP", entry["id"])
+                    self.assertIn(answer, "ABCDEFGHIJKLMNOPQRSTUVWXYZ", entry["id"])
                 else:
                     self.assertIn(answer, "ABCD", entry["id"])
             if listening or reading:
