@@ -96,6 +96,8 @@ D) It radically transformed the state's economy .
 16.
 A) Insufficient motivation .
 B) Tough regulations .
+C) Unsuitable jobs .
+D) Bad managers .
 17.
 A) Ineffective training .
 B) Toxic company culture .
@@ -143,7 +145,7 @@ C) Provide better training for drivers.
 D) Impose heavier penalties on speeding.
 
 === READING:Cloze ===
-A new study has drawn a bleak picture of cultural inclusiveness reflected in the children's literature available in Australia. Dr . Helen Adam from Edith Cowan University's School of Education [26] the cultural diversity of children's books. She examined the books [27] in the kindergarten rooms of four day-'care centers in Western Australia. Just 18 percent of 2,413 books in the total collection contained any [28] of nonwhite people. Minority cultures were often featured in stereotypical or tokenistic ways, for example, by [29] Asian culture with chopsticks and traditional dress. Characters that did represent a minority culture usually had [30] roles in the books. The main characters were mostly Caucasian. This causes concern as it can lead to an impression that whiteness is of greater value. Dr . Adam said children formed impressions about 'difference' and identity from a very young age. Evidence has shown they develop own-race . [31] from as young as three months of age. The books we share with young children can be a valuable opportunity to develop children's understanding of themselves and others. Books can also allow children to see diversity. They discover both similarities and differences between themselves and others. This can help develop understanding, acceptance and of diversity. Census data has shown Australians come from more than 200 countries. They speak over 300 languages at home. Additionally, Australians belong to more than 100 different religious groups. They also work in more than 1, OOO different occupations. "Australia is a multicultural society. The current [33] promotion of white middle-class ideas and lifestyles risks [34] children from minority groups. This can give white middle-class children a sense of [35] or privilege," Dr. Adam said.
+A new study has drawn a bleak picture of cultural inclusiveness reflected in the children's literature available in Australia. Dr . Helen Adam from Edith Cowan University's School of Education [26] the cultural diversity of children's books. She examined the books [27] in the kindergarten rooms of four day-'care centers in Western Australia. Just 18 percent of 2,413 books in the total collection contained any [28] of nonwhite people. Minority cultures were often featured in stereotypical or tokenistic ways, for example, by [29] Asian culture with chopsticks and traditional dress. Characters that did represent a minority culture usually had [30] roles in the books. The main characters were mostly Caucasian. This causes concern as it can lead to an impression that whiteness is of greater value. Dr . Adam said children formed impressions about 'difference' and identity from a very young age. Evidence has shown they develop own-race . [31] from as young as three months of age. The books we share with young children can be a valuable opportunity to develop children's understanding of themselves and others. Books can also allow children to see diversity. They discover both similarities and differences between themselves and others. This can help develop understanding, acceptance and [32] of diversity. Census data has shown Australians come from more than 200 countries. They speak over 300 languages at home. Additionally, Australians belong to more than 100 different religious groups. They also work in more than 1, OOO different occupations. "Australia is a multicultural society. The current [33] promotion of white middle-class ideas and lifestyles risks [34] children from minority groups. This can give white middle-class children a sense of [35] or privilege," Dr. Adam said.
 
 === READING:ClozeBank ===
 A) alienating
@@ -232,6 +234,11 @@ A) elevate its tourism to international standards They don't seem to care about 
 B) improve the welfare of its maintenance workers They don't seem to mind paying for additional services .
 C) promote its cultural exchange with other nations They deem travel an important part of their life .
 D) ease its financial burden of providing local services 54, What does the author sa-y about Western tourists? They subject the effects of tourism to scrutiny .
+54. What does the author say about Western tourists?
+A) They don't seem to care about the social cost of tourism.
+B) They don't seem to mind paying for additional services.
+C) They deem travel an important part of their life.
+D) They subject the effects of tourism to scrutiny.
 55. What are UK people's opinions about the levy of tourist tax?
 A) Supportive .
 B) Skeptical .
@@ -257,6 +264,7 @@ D) Unclear .
 13: D
 14: C
 15: D
+16: D
 17: B
 18: A
 19: D
@@ -296,5 +304,6 @@ D) Unclear .
 51: B
 52: C
 53: D
+54: A
 55: C
 
