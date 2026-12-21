@@ -150,9 +150,13 @@ def rebuild(pid, path, cand, votes_q, apply, prov, report):
                             'section': 'Listening' if q in LISTEN else 'Reading'}
         if src == 'repo_pdf':
             used_families.add('repo_pdf')
-        else:
+        elif fams:
             for n in fams:
                 used_families.add(n)
+        else:
+            # Explicit candidate source (e.g. aron0525_repo): record the
+            # family name so answer_source reflects the actual contributor.
+            used_families.add(src)
 
     if not prov_add:
         return False
