@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 22
-answer_source: exam_db+koolearn+quiz_js
+answer_source: exam_db+koolearn+quiz_js+aron0525_repo
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay based on the graph below . You should start your essay with a brief description of the graph and comment on China's achievements in urbanization . You should write at least 150 words but no more than200 words . Degree of urbanization in China from 1980 to 2019 70% 60% .J 50% 'a 1 40% J30% 10% 1980 1985 1990 1995 2000 2005 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 Part Ⅱ Listening Comprehension (30 minutes)

@@ -9,7 +9,7 @@ source_mode: ocr
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 17
-answer_source: exam_db+koolearn+quiz_js
+answer_source: exam_db+koolearn+quiz_js+aron0525_repo
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay that begins with the sentence “In an era of information explosion, it is vitally important to develop the ability to think critically and make rational choices.” You can make statements, give reasons, or cite examples to develop your essay. You should write at least 150 words but no more than 200 words.
