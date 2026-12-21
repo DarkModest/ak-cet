@@ -3118,5 +3118,13 @@
    "source": "repo_pdf",
    "via": "ocr_answer_analysis:2019.12 set3"
   }
+ },
+ "cet6_2020_12_1": {
+  "43": {
+   "families": [],
+   "section": "Reading",
+   "source": "exam_db",
+   "via": "inline_参考答案:2020.12_1.txt"
+  }
  }
 }
