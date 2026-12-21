@@ -698,6 +698,55 @@ class CheckModeAndIgnoredDirsTests(unittest.TestCase):
         self.assertTrue(args.strict)
         self.assertEqual(args.level, "cet4")
 
+    def test_parse_args_accepts_known_failures_and_print_errors(self) -> None:
+        args = validate_corpus.parse_args(
+            ["--level", "cet6", "--strict", "--check", "--known-failures", "base.txt", "--print-errors"]
+        )
+        self.assertEqual(args.known_failures, "base.txt")
+        self.assertTrue(args.print_errors)
+
+    def _write_failing_corpus(self, root: Path) -> str:
+        entry = _entry("2026_06_1", "2026_06/2026_06_1.txt")
+        text = _paper_text("2026_06_1").replace(
+            "Write an essay discussing the role of technology in modern higher education for at least sixty chars.\n",
+            "",
+        )
+        path = root / str(entry["path"])
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        (root / "papers_index.json").write_text(json.dumps([entry]), encoding="utf-8")
+        return str(entry["id"])
+
+    def test_known_failures_baseline_suppresses_listed_paper(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as btmp:
+            root = Path(tmp)
+            failing_id = self._write_failing_corpus(root)
+            baseline = Path(btmp) / "known.txt"
+            baseline.write_text(f"# baseline\n{failing_id}\n", encoding="utf-8")
+            without = validate_corpus.run_validation(
+                argparse.Namespace(papers_dir=str(root), strict=True, check=True)
+            )
+            self.assertEqual(without, 1)
+            with_baseline = validate_corpus.run_validation(
+                argparse.Namespace(
+                    papers_dir=str(root), strict=True, check=True, known_failures=str(baseline)
+                )
+            )
+            self.assertEqual(with_baseline, 0)
+
+    def test_known_failures_baseline_flags_new_failure(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as btmp:
+            root = Path(tmp)
+            self._write_failing_corpus(root)
+            baseline = Path(btmp) / "known.txt"
+            baseline.write_text("# nothing known-failing here\n", encoding="utf-8")
+            rc = validate_corpus.run_validation(
+                argparse.Namespace(
+                    papers_dir=str(root), strict=True, check=True, known_failures=str(baseline)
+                )
+            )
+            self.assertEqual(rc, 1)
+
     def test_skips_raw_and_work_dirs_in_validation_and_zip(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

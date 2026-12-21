@@ -720,8 +720,81 @@ def run_validation(args: argparse.Namespace) -> int:
         f"Validated {len(results)} papers: {passed} passed, {len(results) - passed} with errors, "
         f"zip={zip_bytes:,} bytes. {report_note}"
     )
+    if (getattr(args, "print_errors", False) or args.strict) and total_errors > 0:
+        _print_failure_digest(results, index_errors)
+    known_failures = getattr(args, "known_failures", None)
     if args.strict and total_errors > 0:
+        if known_failures:
+            return _compare_known_failures(known_failures, results, index_errors)
         return 1
+    if known_failures and total_errors == 0:
+        print("No strict failures; known-failure baseline is fully satisfied.")
+    return 0
+
+
+def _print_failure_digest(
+    results: list[ValidationResult], index_errors: list[str]
+) -> None:
+    """Print at most the first three errors for each failing paper."""
+    failing = [r for r in results if r.errors]
+    print(
+        f"Validation failures: {len(failing)} paper(s), "
+        f"{sum(len(r.errors) for r in failing)} paper error(s), "
+        f"{len(index_errors)} index error(s)."
+    )
+    for err in index_errors:
+        print(f"  INDEX: {err}")
+    for res in failing:
+        print(
+            f"  {res.level.upper()} {res.paper_id} (session {res.session}, "
+            f"set {res.set_num}): {len(res.errors)} error(s)"
+        )
+        for message in res.errors[:3]:
+            print(f"    - {message}")
+        if len(res.errors) > 3:
+            print(f"    ... {len(res.errors) - 3} more")
+
+
+def _load_known_failure_ids(path: str) -> set[str]:
+    known: set[str] = set()
+    for raw in Path(path).read_text(encoding="utf-8").splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if line:
+            known.add(line)
+    return known
+
+
+def _compare_known_failures(
+    known_failures_path: str,
+    results: list[ValidationResult],
+    index_errors: list[str],
+) -> int:
+    """Fail only when strict failures appear outside the known baseline."""
+    known = _load_known_failure_ids(known_failures_path)
+    failing_ids = {r.paper_id for r in results if r.errors}
+    new_failures = sorted(failing_ids - known)
+    recovered = sorted(known & (set(r.paper_id for r in results if not r.errors)))
+    if index_errors:
+        print(
+            f"FAIL: {len(index_errors)} index-level error(s) are not covered by "
+            f"the known-failure baseline {known_failures_path}."
+        )
+        return 1
+    if recovered:
+        print(
+            "Note: these known-failure papers now pass; prune them from "
+            f"{known_failures_path}: {', '.join(recovered)}"
+        )
+    if new_failures:
+        print(
+            f"FAIL: {len(new_failures)} new CET-6 strict failure(s) beyond the "
+            f"known baseline {known_failures_path}: {', '.join(new_failures)}"
+        )
+        return 1
+    print(
+        f"OK: {len(failing_ids)} known CET-6 strict failure(s) within the "
+        f"baseline {known_failures_path}; no new failures."
+    )
     return 0
 
 
@@ -743,6 +816,20 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--check",
         action="store_true",
         help="Validate in read-only mode without writing proofread_report.md.",
+    )
+    p.add_argument(
+        "--print-errors",
+        action="store_true",
+        help="Print up to three errors per failing paper even without --strict.",
+    )
+    p.add_argument(
+        "--known-failures",
+        default=None,
+        help=(
+            "Path to a baseline file listing paper ids allowed to fail strict "
+            "validation. With --strict, only failures outside this baseline "
+            "return a non-zero exit code (new-regression gate)."
+        ),
     )
     return p.parse_args(argv)
 
