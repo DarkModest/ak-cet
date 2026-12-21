@@ -18,7 +18,6 @@ import collections
 import json
 import os
 import re
-import subprocess
 import sys
 from pathlib import Path
 
@@ -64,6 +63,18 @@ def cjk_count(s):
 DIG = {'1': '一', '2': '二', '3': '三', '4': '四'}
 
 
+def _name_is_set(name, set_num):
+    """True only when *name* references this set by number next to 套.
+
+    Accepts 第{set_num}套, 第{中文}套, or a bare {set_num}套 whose digits are not
+    part of a larger run, so year/month digits (2016.12, 2018.12, ...) never match.
+    """
+    zh = DIG.get(str(set_num))
+    if f'第{set_num}套' in name or (zh and f'第{zh}套' in name):
+        return True
+    return re.search(rf'(?<!\d)0*{set_num}套', name) is not None
+
+
 def find_source(src, session, set_num):
     """Locate docx/pdf for a session+set inside a local clone rooted at src."""
     if not src or not Path(src).exists():
@@ -87,7 +98,7 @@ def find_source(src, session, set_num):
     pdf = None
     pdfs = [p for p in base.rglob('*.pdf') if session in str(p) and '真题PDF' in str(p) and '四级' not in str(p)]
     for p in pdfs:
-        if (f'第{set_num}套' in p.name or f'套' in p.name and str(set_num) in p.name):
+        if _name_is_set(p.name, set_num):
             pdf = p
             break
     return docx, pdf
@@ -124,6 +135,23 @@ def classify(errors):
     return keys, structure
 
 
+def validator_report_text():
+    """Render the CET-6 strict proofread report into a string.
+
+    Calls validate_corpus in-process with its report writer redirected to a
+    capture buffer so papers/proofread_report.md is never modified.
+    """
+    import validate_corpus as vc
+    captured = {}
+    original = vc.atomic_write_text
+    vc.atomic_write_text = lambda path, text: captured.setdefault('text', text)
+    try:
+        vc.run_validation(vc.parse_args(['--level', 'cet6', '--strict']))
+    finally:
+        vc.atomic_write_text = original
+    return captured.get('text', '')
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--src', default=str(Path.home() / 'repo_src'),
@@ -136,12 +164,8 @@ def main(argv=None):
     prov = json.loads((META / 'answer_provenance.json').read_text(encoding='utf-8')) \
         if (META / 'answer_provenance.json').exists() else {}
 
-    # 1. run validator, parse errors
-    subprocess.run([sys.executable, str(ROOT / 'tools' / 'paper-pipeline' / 'validate_corpus.py'),
-                    '--level', 'cet6', '--strict'], cwd=str(ROOT),
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    rep = (ROOT / 'papers' / 'proofread_report.md')
-    txt = rep.read_text(encoding='utf-8') if rep.exists() else ''
+    # 1. run validator in-memory (never overwrites papers/proofread_report.md)
+    txt = validator_report_text()
     errors_by_id = {}
     for block in re.split(r'\n### ', txt)[1:]:
         pid = block.split('\n', 1)[0].strip()
@@ -178,7 +202,8 @@ def main(argv=None):
         for line in sec.get('META', '').splitlines():
             if line.startswith('answer_source:'):
                 src_line = line.split(':', 1)[1].strip()
-        if src_line and src_line.replace('missing', '').strip() == 'repo_pdf':
+        src_parts = {s.strip() for s in src_line.split('+') if s.strip() and s.strip() != 'missing'}
+        if src_parts == {'repo_pdf'}:
             written = {q for q, _ in kl + kr}
             pv = set(int(q) for q in prov.get(pid, {}))
             miss_prov = sorted(written - pv)
