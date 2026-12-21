@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:cet_core/src/model/models.dart';
@@ -31,6 +32,7 @@ void main() {
     test('index reports real keys and concrete answer sources', () {
       expect(cet6Entries, hasLength(68));
 
+      // Multi-source paper: still reported as a complete key set.
       final PaperSummary full = cet6Entries.firstWhere(
         (PaperSummary e) => e.id == const PaperId('cet6_2019_12_1'),
       );
@@ -38,19 +40,36 @@ void main() {
       expect(full.hasReadingKeys, isTrue);
       expect(full.answerSource, 'exam_db+repo_pdf');
 
-      final PaperSummary partial = cet6Entries.firstWhere(
+      // Audited 2026-12-21: cet6_2019_12_2 reading keys were completed to 30,
+      // so it is now a full-key paper rather than a reading-partial one.
+      final PaperSummary second = cet6Entries.firstWhere(
         (PaperSummary e) => e.id == const PaperId('cet6_2019_12_2'),
       );
-      expect(partial.hasListeningKeys, isTrue);
-      expect(partial.hasReadingKeys, isFalse);
-      expect(partial.answerSource, 'exam_db+repo_pdf');
+      expect(second.hasListeningKeys, isTrue);
+      expect(second.hasReadingKeys, isTrue);
+      expect(second.answerSource, 'exam_db+repo_pdf');
 
-      final PaperSummary missing = cet6Entries.firstWhere(
+      // Audited 2026-12-21: cet6_2015_06_1 was completed from the repo_pdf
+      // answer book, so it now carries a full key set. Assert coverage from
+      // the actual data (and that the index agrees with the parsed paper)
+      // instead of pinning the old 'missing' snapshot, so this cannot drift.
+      final PaperSummary completed = cet6Entries.firstWhere(
         (PaperSummary e) => e.id == const PaperId('cet6_2015_06_1'),
       );
-      expect(missing.hasListeningKeys, isFalse);
-      expect(missing.hasReadingKeys, isFalse);
-      expect(missing.answerSource, 'missing');
+      expect(completed.hasListeningKeys, isTrue);
+      expect(completed.hasReadingKeys, isTrue);
+      expect(completed.answerSource, isNot('missing'));
+
+      final ExamPaper completedPaper = PaperCorpusParser.parsePaper(
+        File('${papersDir.path}/cet6/2015_06/cet6_2015_06_1.txt')
+            .readAsStringSync(),
+      );
+      expect(completedPaper.listeningKeys, hasLength(25));
+      expect(completedPaper.readingKeys, hasLength(30));
+      expect(
+          completedPaper.summary.hasListeningKeys, completed.hasListeningKeys);
+      expect(completedPaper.summary.hasReadingKeys, completed.hasReadingKeys);
+      expect(completedPaper.summary.answerSource, completed.answerSource);
     });
 
     test('parser reads concrete CET-6 listening and reading keys', () {
@@ -63,25 +82,63 @@ void main() {
       expect(full.listeningKeys[const QuestionNum(1)], isNotNull);
       expect(full.readingKeys[const QuestionNum(55)], isNotNull);
 
-      final ExamPaper partial = PaperCorpusParser.parsePaper(
+      final ExamPaper second = PaperCorpusParser.parsePaper(
         File('${papersDir.path}/cet6/2019_12/cet6_2019_12_2.txt')
             .readAsStringSync(),
       );
-      expect(partial.listeningKeys, hasLength(25));
-      expect(partial.readingKeys, hasLength(27));
-      expect(partial.readingKeys[const QuestionNum(26)], isNotNull);
-      expect(partial.readingKeys[const QuestionNum(29)], isNull);
+      expect(second.listeningKeys, hasLength(25));
+      // Audited 2026-12-21: reading keys for 2019_12_2 were completed to 30.
+      expect(second.readingKeys, hasLength(30));
+      expect(second.readingKeys[const QuestionNum(26)], isNotNull);
+      expect(second.readingKeys[const QuestionNum(55)], isNotNull);
     });
 
-    test('every full-key CET-6 entry cites at least two source families', () {
+    test('single-source CET-6 entries carry full per-question provenance', () {
+      // Audited 2026-12-21: mirrors tools/paper-pipeline/test_cet6_keys.py.
+      // A single source family is allowed only for auditable repo_pdf, and
+      // only when per-question provenance covers every written key in that
+      // paper; anything else must cite at least two source families.
+      final Map<String, dynamic> provenance = <String, dynamic>{};
+      final File provenanceFile =
+          File('${papersDir.path}/cet6/_meta/answer_provenance.json');
+      if (provenanceFile.existsSync()) {
+        provenance.addAll(
+          jsonDecode(provenanceFile.readAsStringSync()) as Map<String, dynamic>,
+        );
+      }
+
       for (final PaperSummary entry in cet6Entries) {
         if (!entry.hasListeningKeys || !entry.hasReadingKeys) {
           continue;
         }
+        final List<String> families = entry.answerSource
+            .split('+')
+            .where((String s) => s.isNotEmpty)
+            .toList(growable: false);
+        if (families.length >= 2) {
+          continue;
+        }
+        expect(families, <String>['repo_pdf'], reason: entry.id.value);
+
+        final ExamPaper paper = PaperCorpusParser.parsePaper(
+          File('${papersDir.path}/${entry.path}').readAsStringSync(),
+        );
+        final Set<String> written = <String>{
+          ...paper.listeningKeys.keys
+              .map((QuestionNum q) => q.value.toString()),
+          ...paper.readingKeys.keys.map((QuestionNum q) => q.value.toString()),
+        };
+        final Set<String> covered = <String>{
+          ...((provenance[entry.id.value] as Map<String, dynamic>?)?.keys ??
+              const <String>[]),
+        };
+        final List<String> missing = written.difference(covered).toList()
+          ..sort();
         expect(
-          entry.answerSource.split('+').where((String s) => s.isNotEmpty),
-          hasLength(greaterThanOrEqualTo(2)),
-          reason: entry.id.value,
+          missing,
+          isEmpty,
+          reason: '${entry.id.value}: single-source repo_pdf lacks provenance '
+              'for $missing',
         );
       }
     });
