@@ -190,6 +190,41 @@ final class SubmitAttempt extends ExamCommand {
   final SectionKind? section;
 }
 
+/// Localisation-neutral status emitted by the practice reducer.
+///
+/// The core never builds user-facing prose; the UI maps [code] + arguments to
+/// a translated string so English builds no longer leak Chinese text.
+enum PracticeStatusCode { clozeWordAlreadyUsed, matchSelectedNext, matchAllMatched }
+
+final class PracticeStatus {
+  const PracticeStatus.clozeWordAlreadyUsed({required this.word, required this.blank})
+      : code = PracticeStatusCode.clozeWordAlreadyUsed,
+        from = null,
+        letter = null,
+        next = null;
+
+  const PracticeStatus.matchSelectedNext({
+    required this.from,
+    required this.letter,
+    required this.next,
+  })  : code = PracticeStatusCode.matchSelectedNext,
+        word = null,
+        blank = null;
+
+  const PracticeStatus.matchAllMatched({required this.from, required this.letter})
+      : code = PracticeStatusCode.matchAllMatched,
+        word = null,
+        blank = null,
+        next = null;
+
+  final PracticeStatusCode code;
+  final String? word;
+  final int? blank;
+  final int? from;
+  final String? letter;
+  final int? next;
+}
+
 final class ExamState {
   const ExamState({
     this.paper,
@@ -214,8 +249,7 @@ final class ExamState {
     this.selectedClozeBlank,
     this.selectedMatchQuestion,
     this.activeCarefulPassage = 0,
-    this.statusMessage,
-    this.statusIsWarning = false,
+    this.status,
   });
 
   static const Object _unset = Object();
@@ -237,8 +271,7 @@ final class ExamState {
   final QuestionNum? selectedClozeBlank;
   final QuestionNum? selectedMatchQuestion;
   final int activeCarefulPassage;
-  final String? statusMessage;
-  final bool statusIsWarning;
+  final PracticeStatus? status;
 
   ExamState copyWith({
     Object? paper = _unset,
@@ -258,8 +291,7 @@ final class ExamState {
     Object? selectedClozeBlank = _unset,
     Object? selectedMatchQuestion = _unset,
     int? activeCarefulPassage,
-    Object? statusMessage = _unset,
-    bool? statusIsWarning,
+    Object? status = _unset,
   }) {
     return ExamState(
       paper: identical(paper, _unset) ? this.paper : paper as ExamPaper?,
@@ -283,10 +315,7 @@ final class ExamState {
           ? this.selectedMatchQuestion
           : selectedMatchQuestion as QuestionNum?,
       activeCarefulPassage: activeCarefulPassage ?? this.activeCarefulPassage,
-      statusMessage: identical(statusMessage, _unset)
-          ? this.statusMessage
-          : statusMessage as String?,
-      statusIsWarning: statusIsWarning ?? this.statusIsWarning,
+      status: identical(status, _unset) ? this.status : status as PracticeStatus?,
     );
   }
 }

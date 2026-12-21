@@ -906,6 +906,25 @@ final class AppStrings {
       ? '部分答案（L $listening/25 · R $reading/30）'
       : 'Partial keys (L $listening/25 · R $reading/30)';
 
+  /// Maps a core [PracticeStatus] to a localised message instead of letting the
+  /// core emit Chinese prose into English builds.
+  String practiceStatus(PracticeStatus status) {
+    switch (status.code) {
+      case PracticeStatusCode.clozeWordAlreadyUsed:
+        return isZh
+            ? '词「${status.word}」已用于第 ${status.blank} 空，请先清除或换一个词。'
+            : 'The word "${status.word}" is already used in blank ${status.blank}. Clear it or pick another word.';
+      case PracticeStatusCode.matchSelectedNext:
+        return isZh
+            ? '${status.from} → ${status.letter}，已选中 ${status.next}'
+            : '${status.from} → ${status.letter}, next up ${status.next}';
+      case PracticeStatusCode.matchAllMatched:
+        return isZh
+            ? '${status.from} → ${status.letter}，全部题目已匹配'
+            : '${status.from} → ${status.letter}, all statements matched';
+    }
+  }
+
   String yourAnswerLabel(String answer) =>
       isZh ? '你的作答：$answer' : 'Your answer: $answer';
 
