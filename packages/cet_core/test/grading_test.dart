@@ -19,7 +19,7 @@ Map<String, dynamic> _loadBaselineResults() {
   );
 }
 
-ExamPaper _buildFixturePaper() {
+ExamPaper _buildFixturePaper({KeysState keysState = KeysState.unknown}) {
   final List<McqQuestion> listeningQuestions = <McqQuestion>[
     for (int i = 1; i <= 25; i++)
       McqQuestion(
@@ -38,8 +38,8 @@ ExamPaper _buildFixturePaper() {
   };
 
   return ExamPaper(
-    summary: const PaperSummary(
-      id: PaperId('cet4_2026_06_1'),
+    summary: PaperSummary(
+      id: const PaperId('cet4_2026_06_1'),
       title: '2026年6月四级真题第1套',
       session: '2026.06',
       setNumber: 1,
@@ -52,6 +52,7 @@ ExamPaper _buildFixturePaper() {
       hasRefWriting: false,
       hasRefTranslation: false,
       path: 'papers/cet4_2026_06_1.txt',
+      keysState: keysState,
     ),
     writingPrompt:
         'Suppose the university newspaper is inviting submissions from the students for its coming edition on future applications of artificial intelligence.',
@@ -521,6 +522,27 @@ void main() {
       );
       expect(scorecard.total710, greaterThan(710));
       expect(scorecard.total710Text, '710');
+    });
+
+    test('a partial-answer paper marks its score as an estimate', () {
+      final ExamPaper paper =
+          _buildFixturePaper(keysState: KeysState.partial);
+      final GradingResult result = _gradeFixturePaper(paper);
+      final SectionScorecard scorecard = _fixtureScorecard(
+        paper,
+        result: result,
+      );
+
+      expect(scorecard.usesPartialAnswerKeys, isTrue);
+      final String markdown = MarkdownReportBuilder.build(
+        paper: paper,
+        state: ExamState(paper: paper),
+        result: result,
+        reportDate: DateTime(2026, 12, 21),
+      );
+      expect(markdown, contains('估算：本卷仅提供部分答案'));
+      expect(markdown, contains('听力已判 ${result.lTotal}/25'));
+      expect(markdown, contains('阅读已判 ${result.rTotal}/30'));
     });
 
     test('listening without answer keys is noKey, not a zero score', () {

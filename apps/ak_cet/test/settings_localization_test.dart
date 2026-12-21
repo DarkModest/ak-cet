@@ -316,6 +316,12 @@ void main() {
     expect(zh.aiConfidence('low'), 'AI 自评置信度：低');
     expect(en.aiConfidence('high'), 'AI confidence: high');
     expect(zh.aiRequestError('invalidBaseUrl', 'fallback'), contains('API 地址无效'));
+    expect(zh.aiRequestError('invalidBaseUrl', 'fallback'), contains('https://'));
+    expect(zh.estimatedScoreLabel, '估算');
+    expect(en.estimatedScoreLabel, 'Estimated');
+    expect(zh.partialKeysEstimateNote(18, 24), contains('听力已判 18/25'));
+    expect(zh.partialKeysEstimateNote(18, 24), contains('阅读已判 24/30'));
+    expect(en.partialKeysEstimateNote(18, 24), contains('listening graded 18/25'));
     expect(zh.aiRequestError('timeout', 'fallback'), contains('超时'));
   });
 

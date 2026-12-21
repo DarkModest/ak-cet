@@ -1266,6 +1266,17 @@ class _LibraryScreenState extends State<LibraryScreen> {
                         ),
                       ),
                     ),
+                  if (isMock &&
+                      totalText != null &&
+                      (view?.scorecard.usesPartialAnswerKeys ?? false))
+                    Text(
+                      s.estimatedScoreLabel,
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: tokens.statusFlag,
+                      ),
+                    ),
                   if (isMock && totalText != null && !result.hasAudio)
                     Text(
                       s.noAudioRawSubtotal(view!.scorecard.rawSubtotalText),

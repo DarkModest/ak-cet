@@ -475,6 +475,16 @@ abstract final class MarkdownReportBuilder {
           '($tier，${profile.passLineLabel})$noAudioNote\n',
         );
       }
+      if (scorecard.usesPartialAnswerKeys) {
+        final int listeningGraded =
+            scorecard.forSection(SectionKind.listening)?.graded ?? 0;
+        final int readingGraded =
+            scorecard.forSection(SectionKind.reading)?.graded ?? 0;
+        buf.write(
+          '- 估算：本卷仅提供部分答案（听力已判 $listeningGraded/25 · '
+          '阅读已判 $readingGraded/30），总分按已判题目折算，仅供参考。\n',
+        );
+      }
     } else {
       buf.write(
         '- 本次为专项练习（${scope.label}），不计 710 总分，也不判定是否通过；以下只列出已练习 Section 的得分\n',
