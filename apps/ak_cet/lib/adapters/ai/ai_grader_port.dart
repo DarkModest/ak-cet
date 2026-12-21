@@ -76,8 +76,10 @@ final class OpenAiCompatibleAiGrader implements AiGraderPort {
   /// Normalizes a user-supplied base URL into a chat completions endpoint.
   ///
   /// Accepts both `https://api.example.com/v1` and full
-  /// `https://api.example.com/v1/chat/completions` URLs. Returns `null` when
-  /// the value is empty or not an HTTP(S) URL with a host.
+  /// `https://api.example.com/v1/chat/completions` URLs. Remote endpoints must
+  /// use HTTPS; plain HTTP is accepted only for loopback hosts (localhost,
+  /// 127.0.0.1, ::1). Returns `null` when the value is empty, not an HTTP(S)
+  /// URL with a host, or an insecure remote HTTP URL.
   static Uri? resolveChatCompletionsUri(String rawBaseUrl) {
     final String trimmed = rawBaseUrl.trim();
     if (trimmed.isEmpty) {
@@ -89,6 +91,9 @@ final class OpenAiCompatibleAiGrader implements AiGraderPort {
         parsed.host.isEmpty) {
       return null;
     }
+    if (parsed.scheme == 'http' && !isLoopbackHost(parsed.host)) {
+      return null;
+    }
     final String path = parsed.path.replaceAll(RegExp(r'/+$'), '');
     final String nextPath = path.endsWith('/chat/completions')
         ? path
@@ -96,6 +101,16 @@ final class OpenAiCompatibleAiGrader implements AiGraderPort {
         ? '/v1/chat/completions'
         : '$path/chat/completions';
     return parsed.replace(path: nextPath);
+  }
+
+  /// Whether [host] names the local machine, where plain HTTP is allowed.
+  static bool isLoopbackHost(String host) {
+    final String lower = host.toLowerCase();
+    return lower == 'localhost' ||
+        lower == '127.0.0.1' ||
+        lower == '::1' ||
+        lower == '[::1]' ||
+        lower.endsWith('.localhost');
   }
 
   /// Extracts assistant text from an OpenAI-compatible chat completion JSON map.
@@ -189,7 +204,9 @@ final class OpenAiCompatibleAiGrader implements AiGraderPort {
     final Uri? endpoint = resolveChatCompletionsUri(baseUrl);
     if (endpoint == null) {
       return const AiGradeRequestFailure(
-        message: 'Invalid API base URL. Use an http:// or https:// URL.',
+        message:
+            'Invalid API base URL. Remote endpoints must use https://; '
+            'http:// is only allowed for localhost.',
         kind: AiGradeRequestErrorKind.invalidBaseUrl,
       );
     }

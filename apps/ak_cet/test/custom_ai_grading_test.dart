@@ -196,7 +196,41 @@ void main() {
         OpenAiCompatibleAiGrader.resolveChatCompletionsUri('ftp://bad/url'),
         isNull,
       );
+      expect(
+        OpenAiCompatibleAiGrader.resolveChatCompletionsUri(
+          'http://api.example.com/v1',
+        ),
+        isNull,
+        reason: 'remote HTTP must be rejected',
+      );
+      expect(
+        OpenAiCompatibleAiGrader.resolveChatCompletionsUri(
+          'http://localhost:8080/v1',
+        ).toString(),
+        'http://localhost:8080/v1/chat/completions',
+      );
+      expect(
+        OpenAiCompatibleAiGrader.resolveChatCompletionsUri(
+          'http://127.0.0.1:11434/v1',
+        ).toString(),
+        'http://127.0.0.1:11434/v1/chat/completions',
+      );
       expect(OpenAiCompatibleAiGrader.resolveChatCompletionsUri('   '), isNull);
+    });
+
+    test('sendPrompt rejects remote http before any request', () async {
+      final OpenAiCompatibleAiGrader grader = OpenAiCompatibleAiGrader();
+      final AiGradeRequestResult result = await grader.sendPrompt(
+        baseUrl: 'http://api.example.com/v1',
+        apiKey: 'sk-test',
+        model: 'gpt-test',
+        prompt: 'hello',
+      );
+      expect(result, isA<AiGradeRequestFailure>());
+      expect(
+        (result as AiGradeRequestFailure).kind,
+        AiGradeRequestErrorKind.invalidBaseUrl,
+      );
     });
 
     test('extractReplyText handles string and content block lists', () {
