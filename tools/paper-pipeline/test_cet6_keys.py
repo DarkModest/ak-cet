@@ -44,8 +44,19 @@ class Cet6KeysTests(unittest.TestCase):
             reading = validate_corpus.parse_keys_section(
                 sections.get("KEYS:Reading", "")
             )
-            self.assertEqual(entry["has_listening_keys"], len(listening) == 25, entry["id"])
-            self.assertEqual(entry["has_reading_keys"], len(reading) == 30, entry["id"])
+            self.assertEqual(entry["has_listening_keys"], len(listening) > 0, entry["id"])
+            self.assertEqual(entry["has_reading_keys"], len(reading) > 0, entry["id"])
+            self.assertEqual(
+                entry["listening_keys_count"], len(listening), entry["id"]
+            )
+            self.assertEqual(entry["reading_keys_count"], len(reading), entry["id"])
+            if not listening and not reading:
+                expected_state = "none"
+            elif len(listening) == 25 and len(reading) == 30:
+                expected_state = "full"
+            else:
+                expected_state = "partial"
+            self.assertEqual(entry["keys_state"], expected_state, entry["id"])
             self.assertEqual(entry["answer_source"], meta.get("answer_source"), entry["id"])
             for q, answer in listening.items():
                 self.assertIn(q, range(1, 26), entry["id"])

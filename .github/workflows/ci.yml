@@ -32,9 +32,25 @@ jobs:
         run: python -m pip install --requirement tools/paper-pipeline/requirements.txt
 
       - name: Validate paper corpus
-        # CET-4 stays strictly gated on every run; CET-6 corpus completion is tracked separately.
+        # CET-4 stays strictly gated on every run. CET-6 is gated by a warning
+        # step plus a known-failure baseline (below).
         # Run in --check (read-only) mode so validation does not overwrite papers/proofread_report.md.
         run: python tools/paper-pipeline/validate_corpus.py --level cet4 --strict --check
+
+      - name: Validate CET-6 corpus (warning gate)
+        # Non-strict: records per-paper issues in the job summary but never fails
+        # the build. New strict regressions are caught by the baseline step.
+        run: |
+          {
+            echo "## CET-6 corpus warnings (non-strict)"
+            echo '```'
+            python tools/paper-pipeline/validate_corpus.py --level cet6 --check --print-errors
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Check CET-6 strict failures against known baseline
+        # Allow the ~35 known-incomplete papers; fail only on NEW strict failures.
+        run: python tools/paper-pipeline/validate_corpus.py --level cet6 --strict --check --known-failures tools/paper-pipeline/cet6_known_failures.txt
 
       - name: Run paper pipeline tests
         run: python -m unittest discover -s tools/paper-pipeline -p "test_*.py" -v

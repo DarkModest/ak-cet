@@ -88,10 +88,16 @@ final class ExamProfile {
     required this.aiSchema,
     required this.aiPersona,
     required this.promptVersion,
+    this.appVersion = defaultAppVersion,
   });
 
   /// Default prompt layout version shared with [MarkdownReportBuilder].
   static const String defaultPromptVersion = '2';
+
+  /// Product version shown in AI prompt footers. Keep in sync with
+  /// apps/ak_cet/pubspec.yaml `version:` and [AppVersion]; app_version_test
+  /// enforces the match.
+  static const String defaultAppVersion = '1.0.2';
 
   static const ExamProfile cet4 = ExamProfile(
     level: ExamLevel.cet4,
@@ -236,6 +242,7 @@ final class ExamProfile {
   final String aiPersona;
 
   final String promptVersion;
+  final String appVersion;
 
   static ExamProfile of(ExamLevel level) => switch (level) {
         ExamLevel.cet4 => cet4,

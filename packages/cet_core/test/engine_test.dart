@@ -261,7 +261,7 @@ void main() {
       );
       expect(fill26.state.readingAnswers[const QuestionNum(26)], 'abundant');
       expect(fill26.state.selectedClozeBlank, isNull);
-      expect(fill26.state.statusIsWarning, isFalse);
+      expect(fill26.state.status, isNull);
 
       final ReduceOutput dup27 = ExamReducer.reduce(
         fill26.state,
@@ -269,8 +269,8 @@ void main() {
       );
       expect(dup27.state.readingAnswers.containsKey(const QuestionNum(27)),
           isFalse);
-      expect(dup27.state.statusIsWarning, isTrue);
-      expect(dup27.state.statusMessage, isNotNull);
+      expect(dup27.state.status?.code, PracticeStatusCode.clozeWordAlreadyUsed);
+      expect(dup27.state.status?.code, PracticeStatusCode.clozeWordAlreadyUsed);
 
       final ReduceOutput cleared26 = ExamReducer.reduce(
         dup27.state,
@@ -279,14 +279,14 @@ void main() {
       expect(cleared26.state.readingAnswers.containsKey(const QuestionNum(26)),
           isFalse);
       expect(cleared26.state.selectedClozeBlank, const QuestionNum(26));
-      expect(cleared26.state.statusIsWarning, isFalse);
+      expect(cleared26.state.status, isNull);
 
       final ReduceOutput reuse27 = ExamReducer.reduce(
         cleared26.state,
         const PickOption(num: QuestionNum(27), option: 'abundant'),
       );
       expect(reuse27.state.readingAnswers[const QuestionNum(27)], 'abundant');
-      expect(reuse27.state.statusIsWarning, isFalse);
+      expect(reuse27.state.status, isNull);
     });
 
     test('Match auto-advances and wraps around to next unanswered statement',
@@ -306,7 +306,7 @@ void main() {
       );
       expect(pick37.state.readingAnswers[const QuestionNum(37)], 'D');
       expect(pick37.state.selectedMatchQuestion, const QuestionNum(38));
-      expect(pick37.state.statusMessage, isNotNull);
+      expect(pick37.state.status?.code, PracticeStatusCode.matchSelectedNext);
 
       final ReduceOutput pick38 = ExamReducer.reduce(
         pick37.state,
@@ -1258,7 +1258,7 @@ void main() {
         letterDup.state.readingAnswers.containsKey(const QuestionNum(27)),
         isFalse,
       );
-      expect(letterDup.state.statusIsWarning, isTrue);
+      expect(letterDup.state.status?.code, PracticeStatusCode.clozeWordAlreadyUsed);
 
       final ReduceOutput letterPick = ExamReducer.reduce(
         clozeStart,
@@ -1272,7 +1272,7 @@ void main() {
         wordDup.state.readingAnswers.containsKey(const QuestionNum(27)),
         isFalse,
       );
-      expect(wordDup.state.statusIsWarning, isTrue);
+      expect(wordDup.state.status?.code, PracticeStatusCode.clozeWordAlreadyUsed);
     });
 
     test(
@@ -1477,7 +1477,7 @@ void main() {
         pickWord.state,
         const PickOption(num: QuestionNum(27), option: 'A'),
       );
-      expect(dupLetterA.state.statusIsWarning, isTrue);
+      expect(dupLetterA.state.status?.code, PracticeStatusCode.clozeWordAlreadyUsed);
       expect(
         dupLetterA.state.readingAnswers.containsKey(const QuestionNum(27)),
         isFalse,

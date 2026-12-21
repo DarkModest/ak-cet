@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Zu411x7k4
 bili_page: 50
-answer_source: missing
+answer_source: repo_pdf
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay commenting on Albert Einstein's remark "I have no special talents. I am only passionately curious."You can give an example or two to illustrate your point of view. You should write at least 150 words but no more than 200 words.
@@ -251,6 +251,222 @@ D) Look beyond the few supposedly thrilling options.
 汉朝是中国历史上最重要的朝代之一。汉朝统治期间有很多显著的成就。它最先向其他文化敞开大门,对外贸易兴旺。汉朝开拓的丝绸之路通向了中西亚乃至罗马。各类艺术一派繁荣,涌现了很多文学、历史.哲学巨著。公元100年中国第一部字典编纂完成,收人9000个字,提供释义并列举不同的写法。其间,科技方面也取得了很大进步,发明了纸张、水钟、日暑(sundials )以及测量地震的仪器。汉朝历经400年,但统治者的腐败最终导致了它的灭亡。
 
 === KEYS:Listening ===
-
-
+1: B
+2: D
+3: C
+5: D
+6: C
+7: D
+8: C
+9: D
+10: C
+11: C
+12: A
+13: D
+14: A
+15: B
+16: A
+17: B
+18: D
+19: C
+20: A
+21: B
+22: B
+23: C
+24: A
+25: D
 === KEYS:Reading ===
+26: J
+28: B
+29: D
+30: L
+31: K
+33: F
+34: A
+35: N
+36: C
+37: A
+38: E
+39: I
+40: B
+41: P
+42: M
+43: F
+44: N
+45: K
+46: B
+47: D
+48: A
+49: D
+50: C
+51: B
+52: A
+53: C
+54: D
+55: B
+
+=== TRANSCRIPT ===
+Listening Comprehension
+Section A
+Conversation One
+'w: Now, could you tell me where the idea for the business first came from?
+: M: Well, the original shop was opened by a retired printer by the name of Gruby. [1]J Mr. Gruby, being left-
+handed himself, thought of the idea to trying promote a few products for left-handers.
+: W: And how did he then go about actually setting up the business?
+: M: Well, he looked for any left-handed products that might already be on the market, which were very few, and :
+then contacted the manufacturers with the idea of having products produced for him, mainly in the scissor :
+range to start with.
+: W: Right. So you do commission some part of your stock.
+: M: Yes, very much so. [2] About 75 percent of our stock is specially made for us.
+: W: And the rest of it?
+: M: [3] Hmm, the rest of it now, some 25, 30 years after Mr. Gruby's initial efforts, there are more left-
+handed products actually on the market. Manufacturers are now beginning to see that there is a market for :
+left-handed products.
+: W: And what's the range of your stock?
+: M: The range consists of a variety of scissors, from children scissors to scissors for tailors, hairdressers, etc. We
+also have a large range of kitchenware.
+: W: What's the competition like? Do you have quite a lot of competition?
+: M: [4] There are other people in the business now as specialists, but only as mail order outlets. But we have
+a shop here in central London plus a mail order outlet. And we are without any doubt the largest :
+supplier of left-handed items.
+What kind of business is the man engaged in?
+What does the man say about his stock of products?
+What can we know about the business of left-handed products?
+What does the man say about other people in his line of business?
+Conversation Two
+' M: Can we make you an offer? [5] We would like to run the campaign forfour extra weeks.
+important trade fairs. The ads also did not appear into key magazines. As a result, the campaign failed. Do you :
+accept that summary of what happened?
+: M: Well, the delay wasn't entirely our fault. [6] You did in fact make late changes to the specifications of the :
+advertisements.
+: W: Um, actually, you were late with the initial proposals so you have very little time and in fact, we only asked for :
+small changes.
+: M: Well, whatever. Can we repeat our offer to run the campaign for four extra weeks?
+: W: That's not really the point. The campaign missed two key trade fairs. [7] Because of this, we are asking you :
+either to repeat the campaign next year for free, or we only pay 50 % of the fee for this year.
+: M: Could we suggest a 20% reduction to the fee together with the four weeks' extension to the campaign?
+: W: We are not happy. We lost business.
+: M: I think we both made mistakes. The responsibility is on both sides.
+: W: OK, let's suggest a new solution. How about a 40% cut in fee, or a free repeat campaign?
+: M: [8] Well, let's take a break. We're not getting very far. Perhaps we should think about this.
+What do we learn about the man's company?
+Why was the campaign delayed according to the man?
+What does the woman propose as a solution to the problem?
+What does the man suggest they do at the end of the conversation?
+changes)。
+(reflect on)。
+Section B
+Passage One
+The University of Tennessee's Walters Life Sciences Building is a model animal facility, spotlessly clean,
+careful in obtaining prior approval for experiments from an animal-care committee. Of the 15,000 mice housed
+there in a typical year, [9] most give their lives for humanity. These are “"good” mice and as such won
+the protection of the animal-care committee. At any given time, however, some mice escape and run free. These
+mice are “pests". [ 10] They can disrupt experiments with the bacteria organisms they carry. They are
+“bad" mice and must be captured and destroyed. Usually, this is accomplished by means of sticky traps, a kind
+behaviorist Herzog, is that the labels we put on things can affect our moral responses to them. Using stick traps
+or the more deadly snap traps would be deemed unacceptable for good mice. [11] Yet the killing of bad
+mice requires no prior approval. Once a research animal hits the floor and becomes an escapee, says
+Herzog, its moral standing is instantly diminished. In Herzog's own home, there was a more ironic example:
+garden. [ 12 J Yet even as they mourned Willy, says Herzog, he and his wife were setting snap traps to kill
+the pest mice in their kitchen. With the bare change in labeis from “pet" to “pest", the kitchen mice
+obtainedtotally different moral status.
+9.What does the passage say about most of the mice used for experiments?
+10. Why did the so-called bad mice have to be captured and destroyed?
+11. When are mice killed without prior approval?
+12. Why does the speaker say what the Herzogs did at home is ironical?
+cause damage to the environment)。
+Passage Two
+There are roughly three New Yorks. [13] There is, first, the New York of the man or woman who was
+born here, who takes the city for granted and accepts its size and its turbulence as natural and inevitable.
+Second, there is the New York of the commuter, the city that is swallowed up by locusts each day and spat out each
+night. Third, there is the New York of the person who was born somewhere else and came to New York in quest of
+something. Of these three trembling cities the greatest is the last, the city of final destination, the city that is a goal.
+It is this third city that accounts for New York's high-strung disposition, its'dedication to the arts, and its
+incomparable achievements. [14 ] Commuters give the city its tidal restlessness; natives give it solidity and
+continuity; but the settlers give it passion. And whether it is a farmer arriving from Italy to set up a small grocery
+store in a slum, or a young girl arriving from a small town in Mississippi to escape the indignity of being observed
+by her neighbors, or a boy arriving from the Corn Belt with a manuscript in his suitcase and a pain in his heart, it
+makes no difference: [15] each embraces New York with the intense excitement of first love; each absorbs
+Edison Company.
+13. What does the speaker say about the natives of New York?
+14. What does the speaker say commuters give to New York?
+15. What do we learn about the settlers of New York?
+most)。
+(adventurers)。
+Section C
+Recording One
+Moderator:
+Good evening, ladies and gentleman. Today we are honored to have Professor Dreiser from the Johns
+Hopkins University. He will introduce to us the study of the relationship between health and nutrition-utilization.
+Professor Dreiser, please.
+Professor Dreiser:
+Thank you for your introduction, Cara. Well, the study of the relationship between health and how the body
+takes in and utilizes food substances can be divided into four distinct eras:
+recognized for the first time that food contained components that were essential for human function and that
+different foods provided different amounts of these essential agents. [ 16] Near the end of this era, research
+studies demonstrated that rapid weight loss was associated with nutrition imbalance and could only be
+rectified by providing adequate dietary protein associated with certain foods.
+The second era was initiated in the early decades of the twentieth century and might be called the vitamin
+condition for which there had been no previous effective treatment might be responsive to vitamin therapy. [17]
+At that point in time, medical schools started to become more interested in having their curricula integrate
+nutritional concepts into the basic sciences. Much of the focus of this education was on the recognition of
+vitamin deficiency symptoms. Herein lay the beginning of what ultimately turned from ignorance to denial of the
+value of nutritional therapies in medicine. Reckless claims were made for effects of vitamins that went far beyond
+what could actually be achieved from the use of them.
+In the third era of nutritional history in the early 1950s to mid-1960s, vitamin therapy began to fall into
+disrepute. Together with this, nutrition education in medical schools also became less popular. It was just a decade
+before this that many drug companies had found their vitamin sales skyrocketing and were quick to supply
+practicing physicians with generous samples of vitamins. [18] Expectations as to the success of vitamins in
+disease control were exaggerated. As is known in retrospect, vitamin and mineral therapies are much less
+effective when applied to health-crisis conditions than when applied to long-term problems of undernutrition that
+lead to chronic health problems.
+And the fourth era...
+16. According to Professor Dreiser, which of the following discoveries was made during the first era in the history
+of nutrition?
+17. What is the purpose of teaching concepts of nutrition in medical schools?
+18. Why did vitamin therapy become less popular in the 1950s?
+Recording Two
+[19] Long before they can actually speak, babies pay special attention to the speech they hear around
+. them. Within the first month of their lives, babies' responses to the sound of the human voice will be different from
+their responses to other sorts of sounds. [ 20 ] They will stop crying when they hear a person talking, but
+not if they hear a bell ring. At first, the sounds that an infant notices might be only those words that receive the
+heaviest emphasis and that often occur at the ends of sentences. By the time they are six or seven weeks old, babies
+can detect the difference between the rising and falling of tones. Very soon, these differences in adults' stress and
+tones can influence babies' emotional states and behavior. Long before they develop actual language
+so on, merely based on the rate, volume, and melody of adults' speech.
+Adults make it as easy as they can for babies to pick up a language by exaggerating such characteristics. [21]
+One researcher observed babies and their mothers in six diverse cultures and found that, in all six languages, the
+mothers used simplified grammar, short sentences, and transformed certain sounds into baby talk. Other
+investigators have found that when mothers talk to babies who are only a few months old, they often raise their
+volume, and speak slowly. They also exaggerate their facial expressions, and emphasize certain words.
+babies can make relatively fine distinctions between speech sounds. In other words, babies enter the world with the
+ability to make precisely those perceptual discriminations that are necessary if they are to acquire aural language.
+Babies obviously derive pleasure from sound input, too: at even as young as nine months they will listen to
+sensory-motor delight rather than the route to dull meaning that it often is for adults.
+19. What does the talk mainly discuss?
+20. Why does the speaker mention the ringing of a bell?
+21. What can we learn from the findings of babies and their mothers in six diverse cultures?
+22. According to the talk, why do babies listen to songs and stories, even though they cannot understand them?
+Recording Three
+The history of the cinema in its first thirty years is one of major and, to this day, unparalleled expansion and
+growth. Beginning as something unusual in a handful of big cities-New York, London, Paris and Berlin-the new
+medium quickly found its way across the world, attracting larger and larger audiences wherever it was shown and
+replacing other forms of entertainment as it did so. Meanwhile, films themselves developed from being short
+“attractions" only a couple of minutes long, to the full-length feature that has dominated the world's screens up to
+the present day.
+[23] Although French, German, American and British pioneers have all been credited with the
+invention of cinema, the British and the Germans played a relatively small role in its world-wide
+exploitation. It was above all the French, followed closely by the Americans, who were the most passionate
+exporters of the new invention, helping to start cinema in China, Japan, Latin America and Russia. In terms of
+artistic development, it was again the French and the Americans who took the lead, though in the years before the
+First World War, Italy, Denmark and Russia also played a part.
+In the end, it was the United States that was to become, and remain, the largest single market for films. By
+protecting their own market and pursuing a vigorous export policy, [24] the Americans achieved a dominant
+position on the world market by the start of the First World War. The centre of film-making had moved
+westwards, to Hollywood, and it was films from these new Hollywood studios that flooded onto the world's film
+domination, few film industries proved competitive. The Italian industry almost collapsed. In Scandinavia, the
+Swedish cinema had a brief period of glory, notably with powerful epic films and comedies. Even the French
+and in Japan the development of the cinema took place in conditions of commercial isolation.
+23. According to the talk, which country played a leading role in the invention and promotion of cinema?
+24. According to the talk, what can we learn about the film market back then?
+25. What is the speaker's attitude towards the film industry?

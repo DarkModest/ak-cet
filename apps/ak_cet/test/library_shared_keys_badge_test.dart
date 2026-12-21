@@ -30,8 +30,11 @@ Map<String, Object?> _entry({
   required String? sharedReadingFrom,
   required bool hasListeningKeys,
   required bool hasReadingKeys,
+  String? keysState,
+  int? listeningKeysCount,
+  int? readingKeysCount,
 }) {
-  return <String, Object?>{
+  final Map<String, Object?> entry = <String, Object?>{
     'id': id,
     'title': title,
     'session': '2022.09',
@@ -49,6 +52,16 @@ Map<String, Object?> _entry({
     'path': '$id.txt',
     'warnings': <String>[],
   };
+  if (keysState != null) {
+    entry['keys_state'] = keysState;
+  }
+  if (listeningKeysCount != null) {
+    entry['listening_keys_count'] = listeningKeysCount;
+  }
+  if (readingKeysCount != null) {
+    entry['reading_keys_count'] = readingKeysCount;
+  }
+  return entry;
 }
 
 String _raw(String id, String listeningMode, String? sharedReadingFrom) {
@@ -79,6 +92,7 @@ Future<void> _pumpLibrary(WidgetTester tester) async {
   const String sourceId = 'shared_src_2022_09_1';
   const String childId = 'shared_child_2022_09_2';
   const String keylessId = 'keyless_2022_09_3';
+  const String partialId = 'partial_keys_2022_09_4';
   final String index = jsonEncode(<Map<String, Object?>>[
     _entry(
       id: sourceId,
@@ -107,6 +121,18 @@ Future<void> _pumpLibrary(WidgetTester tester) async {
       hasListeningKeys: false,
       hasReadingKeys: false,
     ),
+    _entry(
+      id: partialId,
+      title: 'Partial Keys Paper',
+      set: 4,
+      listeningMode: 'standard',
+      sharedReadingFrom: null,
+      hasListeningKeys: true,
+      hasReadingKeys: true,
+      keysState: 'partial',
+      listeningKeysCount: 24,
+      readingKeysCount: 29,
+    ),
   ]);
 
   final FlutterPaperAssetSource source = FlutterPaperAssetSource(
@@ -115,6 +141,7 @@ Future<void> _pumpLibrary(WidgetTester tester) async {
       'assets/papers/$sourceId.txt': _raw(sourceId, 'standard', null),
       'assets/papers/$childId.txt': _raw(childId, 'standard', sourceId),
       'assets/papers/$keylessId.txt': _raw(keylessId, 'none', null),
+      'assets/papers/$partialId.txt': _raw(partialId, 'standard', null),
     }),
   );
   final InMemoryAudioEnginePort audioEngine = InMemoryAudioEnginePort();
@@ -172,5 +199,10 @@ void main() {
     await _selectSet(tester, currentLabel: 'Set 2', set: 3);
     expect(find.text('September 2022 · Paper 3'), findsOneWidget);
     expect(find.text('No Keys'), findsOneWidget);
+
+    await _selectSet(tester, currentLabel: 'Set 3', set: 4);
+    expect(find.text('September 2022 · Paper 4'), findsOneWidget);
+    expect(find.text('Partial keys (L 24/25 · R 29/30)'), findsOneWidget);
+    expect(find.text('No Keys'), findsNothing);
   });
 }

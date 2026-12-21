@@ -9,6 +9,9 @@ import shutil
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_HTML_PATH = REPO_ROOT / "ak-cet4.html"
+# Checked-in snapshot of the Bilibili part map; the corpus build reads this,
+# never the 2 MB HTML web build (which can be replaced by a new web release).
+DEFAULT_BILI_PARTS_PATH = REPO_ROOT / "tools" / "paper-pipeline" / "bili_parts.json"
 DEFAULT_OUT_DIR = REPO_ROOT / "papers"
 
 

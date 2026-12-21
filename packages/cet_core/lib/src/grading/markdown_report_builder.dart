@@ -370,8 +370,8 @@ abstract final class MarkdownReportBuilder {
       ..write('---\n\n')
       ..write(
         scope.isStrictMock
-            ? '> 以上数据由 ${profile.platformLabel} (v1.3.1 · prompt v${profile.promptVersion}) 自动生成。请你根据 SYSTEM INSTRUCTION 中的要求，为学生输出一份完整的成绩分析报告。\n'
-            : '> 以上数据由 ${profile.platformLabel} (v1.3.1 · prompt v${profile.promptVersion}) 自动生成。请你根据 SYSTEM INSTRUCTION 中的要求，为这次专项练习（${scope.label}）输出一份只覆盖所选题型的分析报告。\n',
+            ? '> 以上数据由 ${profile.platformLabel} (v${profile.appVersion} · prompt v${profile.promptVersion}) 自动生成。请你根据 SYSTEM INSTRUCTION 中的要求，为学生输出一份完整的成绩分析报告。\n'
+            : '> 以上数据由 ${profile.platformLabel} (v${profile.appVersion} · prompt v${profile.promptVersion}) 自动生成。请你根据 SYSTEM INSTRUCTION 中的要求，为这次专项练习（${scope.label}）输出一份只覆盖所选题型的分析报告。\n',
       )
       ..write(_gradingContractSection(scope, profile));
 
@@ -473,6 +473,16 @@ abstract final class MarkdownReportBuilder {
         buf.write(
           '- 总分: $total / ${profile.max710Text} '
           '($tier，${profile.passLineLabel})$noAudioNote\n',
+        );
+      }
+      if (scorecard.usesPartialAnswerKeys) {
+        final int listeningGraded =
+            scorecard.forSection(SectionKind.listening)?.graded ?? 0;
+        final int readingGraded =
+            scorecard.forSection(SectionKind.reading)?.graded ?? 0;
+        buf.write(
+          '- 估算：本卷仅提供部分答案（听力已判 $listeningGraded/25 · '
+          '阅读已判 $readingGraded/30），总分按已判题目折算，仅供参考。\n',
         );
       }
     } else {

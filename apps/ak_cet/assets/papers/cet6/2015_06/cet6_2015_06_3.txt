@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Zu411x7k4
 bili_page: 51
-answer_source: missing
+answer_source: repo_pdf
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay commenting on the saying"If you cannot do great things, do small things in a great way."You can cite examples to illustrate your point of view.You should write at least 150 words but no more than 200 words.
@@ -250,6 +250,239 @@ D) By increasing the efficiency of technology transfer agencies.
 中国传统的待客之道要求饭菜丰富多样，让客人吃不完。中国宴席上典型的菜单包括开席的一套凉菜及其后的热菜，例如肉类、鸡鸭、蔬菜等。大多数宴席上,全鱼被认为是必不可少的,除非已经上过各式海鲜。如今，中国人喜欢把西方特色菜与传统中式菜肴融于一席,因此牛排上桌也不少见。沙拉也已流行起来,尽管传统上中国人一般不吃任何未经烹饪的菜肴。宴席通常至少有一道汤，可以最先或最后上桌。甜点和水果通常标志宴席的结束。
 
 === KEYS:Listening ===
-
-
+1: B
+2: A
+3: D
+4: C
+5: A
+6: C
+7: B
+8: C
+9: C
+10: A
+11: B
+12: B
+13: D
+14: A
+15: B
+16: C
+17: B
+18: B
+19: D
+20: B
+21: A
+22: D
+23: A
+24: B
+25: B
 === KEYS:Reading ===
+26: C
+27: L
+28: M
+29: K
+30: E
+31: A
+32: F
+33: B
+34: H
+35: E
+36: H
+37: B
+38: G
+39: C
+40: A
+41: I
+42: D
+43: L
+44: F
+45: O
+46: C
+47: A
+48: C
+49: C
+50: B
+51: A
+52: B
+53: A
+54: A
+55: C
+
+=== TRANSCRIPT ===
+Listening Comprehension
+Section A
+Conversation One
+:' M: I'd like to go to the States, but if I took the job there, I wouldn't get a very good salary.
+: W: Really? I thought salaries were high there, but there would be some fringe benefits presumably.
+: M: Oh, yes. [i] It'd be stimulating and it has some advantages.
+: W: What else do you have in mind?
+: M: Well, there's a position in Portugal.
+: W: How does it compare?
+: M: It'd offer greater security, because it'd be on a homebase contract.
+: W: And salary?
+: M: Much better. I'll get an overseas allowance plus free accommodation from the firm.
+: W: Presumably you'd be given moving expenses for the Portugal job?
+: M: Yes, but just to complicate matters, there's a possibility of a post in Sao Paulo.
+: W: That's Brazil, isn't it?
+: M: Yes. [2] I'd get promotion if I took a post there.
+: W: I'd love to go to Brazil.
+: M: [3] But there are some disadvantages. I'd have to do a five-year term there.
+: W: Personal problem surely?
+: M: Well, not at the moment. But if there were a change in family circumstances, I'd be a long way from home.
+: W: But if you're worried about distance, isn't that the same problem with the States?
+: M: Yes, but in the States I'd be on an annual contract, so I could leave fairly quickly if I needed to.
+: W: In Portugal?
+: M: Well, that's almost next door, isn't it? I could visit home every few months if necessary.
+: W: I can see you've got a difficult choice to make.
+: M: [4] Well, fortunately I don't have to make up my mind about any of them yet. In fact, I haven't even been :
+called for an interview.
+What does the man say about the job in the States?
+What benefit would the man get if he took the post in Sao Paulo?
+What does the man say is the disadvantage of working in Brazil?
+What do we learn from the end of the conversation?
+promotion, lighterworkload)。
+Conversation Two
+: W: Good morning, High Mountain Savings and Loan. How may we help you?
+: M: [5] Well, I'm looking for the highest rate possible on a short-term certificate to deposit an account.
+: W: Well, let's see what we can do for you. High Mountain is currently offering a rate of 6.4% on a thirteen-week :
+account for the minimum deposit of only 12,000 dollars, 6.55% on a minimum deposit of 25,000 dollars and :
+6.7% on a deposit of 50,000 dollars. Those will have yields of 6.55%, 6.71% and 6.87% respectively.
+: M: Rate and yield? I'm afraid I don't understand the difference.
+: W: Well, sir. [6] The rate is the percentage of simple interest paid on your money, and the yield is the total :
+percentage you will receive on your account if you leave your money with us, for at least a year, at the :
+same interest rate.
+: M: [7] Oh, well..Um...But I'm not interested in long-term investing and three months sounds just fine.
+: W: Then perhaps you'd like to open one of our high finance money market checking accounts. With the minimum :
+balance of only 50,000 dollars, you'll get interest of 6.1% on any amount over that, for a yearly yield of :
+6.27%.Ofcourse,there'snopenaltyforearlywithdrawal.
+: W: [8] Or, could we persuade you to save with us if we offered you a dinning coupon book that will get you
+a 25% discount at many of the area's leading restaurants and cost you only 12 dollars and 95 cents?
+: M: Look, I...I think I'll just call around for more information. Thank you for your time.
+What is the man's purpose in making the phone call?
+What can we know about rate and yield?
+What is the man most interested in?
+What did the woman do to persuade the man to deposit in her bank?
+Section B
+Passage One
+Vaukin de Silva is a Brazilian who lives and works in New York. Brazil's most important product is coffee
+and coffee is Vaukin's business. He works for an international coffee institute. [9] It represents Brazil and
+several other countries that export coffee. The institute wants more people to drink more coffee. That hasn't
+been easy to do for the last few months.
+[10] A period of freezing weather destroyed a large part of Brazil's coffee crop. As a result, there has
+talking about giving up coffee until the prices come down again. All the countries that are represented in the
+institute want people to continue drinking coffee. They spend a lot of'time explaining the recent rise in price to
+newspaper reporters. They want the public to understand the reason for the shortage. A month ago, Vaukin was put
+in charge of an advertising campaign. The campaign will try to encourage people to keep on drinking coffee.
+Sometimes, Vaukin misses the beaches and tropical weather in Rio de Janeiro, but he likes life in New York.
+[11] He's young, only 27 years old, and he's a good-looking bachelor. There are a lot of women to meet in New
+York and a lot of places to go with them. When he misses home, there are several Brazilian restaurants where he
+can go and speak Portuguese, his native language. [12] The last few weeks, however, he's been too busy to
+think about anything except coffee prices and his advertising campaign.
+9. What does the passage say about the international coffee institute?
+10. What caused the recent shortage of coffee throughout the world?
+11. What do we learn about Vaukin de Silva?
+12. What has occupied Vaukin's mind for the last few weeks?
+global warming)
+Passage Two
+Last summer, my wife and I had saved for a year to be able to take a romantic cruise to several Caribbean
+islands. Because the train was scheduled to arrive in Miami, Florida several hours before the sailing, we didn't
+think we'd have any reason to worry about getting to the dock on time. [ 13] We should've known that long
+distance trains are often many hours late. We should've taken an earlier one to allow extra time. We should
+have, but we didn't and we missed the boat. Because there wouldn't be a refund of our cruise fare if we returned
+home, we had to pay for a hotel room and meals in the city and an air fare to fly to the first island on the shipped
+route two days later. We missed half the cruise.
+This year, we decided to let an experienced travel agent do our vacation planning for us. We had to pay the
+full price in advance for an escorted tour. We should be joining that relaxing well-planned trip right now. [14]
+How could we have known there would be a strike against our airline? And why haven't anyone advised us
+reserved hotels, the tour boat's company and so on?
+To avoid trouble like this, we ought to get more travel experience. But to tell you the truth, we don't want to
+go anywhere. [ 15 J We're planning to spend our vacations at home for a long time to come.
+13. Why did the couple fail to get to the cruise in time?
+14. What does the speaker say about their trip this year?
+15. What will the speaker do in the future for a vacation?
+terrible weather)。
+Section C
+Recording One
+Moderator:
+Good evening, ladies and gentleman. Today we are honored to have Professor Barnett who is an expert in
+dolphin study. And he will introduce to us the unique characteristics and living conditions of dolphins. Professor
+Barnett, please.
+ProfessorBarnett:
+Thank you for your introduction, Lisa. Well, one of the most intelligent animals on the planet is the dolphin.
+These unique animals have been regarded highly by humans for many centuries. In ancient Greece, if sailors saw
+dolphins swim by their ships when they were starting out on a voyage, they believed they would have good luck.
+[16] One unique characteristic that makes them different from other sea animals is the way that they
+communicate. Dolphins use'sound, touch and taste in order to learn about their world; however, unlike dogs,
+dolphins cannot smell. They use a whistle or sound waves to see and feel their way around their environment. This
+makes them different from many other sea animals and also helps them communicate with people.
+Another unique thing about dolphins is that the bones in their fins are similar to those in human arms and
+hands. However, the connective tissue that surrounds the bones forms a flipper instead of a hand with individual
+water from the wide variety of creatures they eat.
+[17] Loving a dolphin is an easy thing to do but, unlike a dog or a cat, the dolphin cannot come home
+with you from the ocean. That is why many people like collecting dolphin souvenirs. One can find many such
+things in almost every shop around the world. [ 18] Even the ancient people painted the images of dolphins on
+their vases.
+However, dolphins are sometimes hunted in places like Japan, in an activity known as dolphin drive hunting.
+[19] Besides drive hunting, they also face threats from habitat loss and marine pollution. Dolphins have been
+depicted in various cultures worldwide. Dolphins occasionally feature in literature and film. Dolphins are
+sometimes kept in captivity and trained to perform tricks, but breeding success has been poor and the animals often
+die within a few months of capture. The most common dolphins kept are the killer whales and bottlenose dolphins.
+16. What makes dolphins different from other sea animals?
+17. Why do many people enjoy collecting dolphin souvenirs?
+18. What did ancient people do with dolphins?
+19. What's happening to the dolphins?
+Recording Two
+British scientists are preparing to launch trials of a radical new way to fight cancer, which kills tumours by
+infecting them with viruses like the common cold. If successful, virus therapy could eventually form a third pillar
+alongside radiotherapy and chemotherapy in the standard arsenal against cancer, while avoiding some of the side-
+effects.
+Leonard Seymour, a professor of gene therapy at Oxford University, will lead the trials later this year. One of
+the country's leading geneticists, Prof. Seymour has been working with viruses that kill cancer cells directly, while
+avoiding harm to healthy tissue.“In principle, you've got something which could be many times more effective
+than regular chemotherapy," he said.
+Preliminary research on mice shows that the viruses work well on tumours resistant to standard cancer drugs.
+[ 20 ] “It's an interesting possibility that they may have an advantage in killing drug-resistant tumours, which
+could be quite different to anything we've had before."
+Researchershaveknownfor sometimethatviruses cankill tumour cellsand someaspects of theworkhave
+already been published in scientific journals. American scientists have previously injected viruses directly into
+tumours but this technique will not work if the cancer is inaccessible or has spread throughout the body.
+Prof. Seymour's innovative solution is to mask the virus from the body's immune system, effectively allowing
+the viruses to do what chemotherapy drugs dospread through the blood and reach tumours wherever they are.
+[21] The big hurdle has always been to find a way to deliver viruses to tumours via the bloodstream without
+the body's immune system destroying them on the way.
+The therapy would be especially useful for secondary cancers, which sometimes spread around the body after
+the first tumour appears. “There's an awful statistic of patients in the west...with malignant cancers; 75% of them
+go on to die from secondary cancers," said Prof. Seymour.
+Several more years of trials will be needed, before the therapy can be considered for use in the NHS. [22]
+Though the approach will be examined at first for cancers that do not respond to conventional treatments,
+Prof. Seymour hopes that one day it will be applied to all cancers.
+20. What's the possible advantage of virus therapy according to Prof. Seymour?
+21. What's the big challenge facing virus therapy?
+22. What does Prof. Seymour want to do with virus therapy?
+Recording Three
+Amazon.com launched its Kindle library-lending service in the United States. [ 23J Millions of users of the
+Kindle reader and app can now borrow Kindle books from their local public library. The service will be
+available through the websites of more than eleven thousand local libraries across the country.
+Users of other devices have already been able to borrow library books. Experts say Amazon's entry is likely
+to reopen a debate between publishers and libraries over e-book lending.
+Bill Rosenblatt is president of Giant Steps Media Technology Strategies, a consulting company. He says,
+"Publishers and libraries are enemies that occur in nature like snakes and monkeys. Libraries would like to be able
+to make books available to everyone, all the time, with no limitations. And publishers, of course, would like to sell
+more books to the public."
+Mr. Rosenblatt says the debate in the United States centers on what is known as the law of first sale. Once you
+buy any kind of media product such as a book or a CD or a DVD or anything like that, you can do whatever you
+want with it. You can read it, you can give it away, you can lend it, you can resell it, you can burn itwhatever
+you want. This law is referred to as ‘first sale.'"
+[24] This law is what permits libraries to lend books over and over again without having to pay
+publishers each time. But Bill Rosenblatt points out that it does not include digital products. Technology
+known as digital rights management can make e-books unreadable once they have reached a certain time or user
+limit.
+[25] Mr. Rosenblatt says, “"Several months ago, one of the major publishers, HarperCollins, which is a
+division of News Corp, announced that they were only going to allow e-books to be lent out twenty-six times,
+and then they would have to be purchased by the libraries again. Apart from. HarperCollins, publishers are
+allowing libraries to purchase e-books for lending in perpetuity, meaning as many times as anyone wants to borrow
+them."
+HarperCollins says it took the action to protect the growing e-book industry and its own book sales. But Bill
+Rosenblatt says critics did not see it that way. They believe a digital book should be lendable forever.
+23. What can be learnt about Amazon.com's Kindle library-lending service?
+24. What can libraries do according to the “first sale" law?
+25. How did HarperCollins protect the e-book industry and its own book sales?

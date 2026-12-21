@@ -902,6 +902,35 @@ final class AppStrings {
           ? '1 warning'
           : '$count warnings';
 
+  String partialKeysBadge(int listening, int reading) => isZh
+      ? '部分答案（L $listening/25 · R $reading/30）'
+      : 'Partial keys (L $listening/25 · R $reading/30)';
+
+  String get estimatedScoreLabel => isZh ? '估算' : 'Estimated';
+
+  String partialKeysEstimateNote(int listeningGraded, int readingGraded) => isZh
+      ? '估算：本卷仅提供部分答案（听力已判 $listeningGraded/25 · 阅读已判 $readingGraded/30），总分按已判题目折算，仅供参考。'
+      : 'Estimated: this paper only has partial answer keys (listening graded $listeningGraded/25 · reading graded $readingGraded/30). The total is pro-rated from graded questions and is for reference only.';
+
+  /// Maps a core [PracticeStatus] to a localised message instead of letting the
+  /// core emit Chinese prose into English builds.
+  String practiceStatus(PracticeStatus status) {
+    switch (status.code) {
+      case PracticeStatusCode.clozeWordAlreadyUsed:
+        return isZh
+            ? '词「${status.word}」已用于第 ${status.blank} 空，请先清除或换一个词。'
+            : 'The word "${status.word}" is already used in blank ${status.blank}. Clear it or pick another word.';
+      case PracticeStatusCode.matchSelectedNext:
+        return isZh
+            ? '${status.from} → ${status.letter}，已选中 ${status.next}'
+            : '${status.from} → ${status.letter}, next up ${status.next}';
+      case PracticeStatusCode.matchAllMatched:
+        return isZh
+            ? '${status.from} → ${status.letter}，全部题目已匹配'
+            : '${status.from} → ${status.letter}, all statements matched';
+    }
+  }
+
   String yourAnswerLabel(String answer) =>
       isZh ? '你的作答：$answer' : 'Your answer: $answer';
 
@@ -1021,7 +1050,7 @@ final class AppStrings {
       return fallback;
     }
     return switch (kind) {
-      'invalidBaseUrl' => 'API 地址无效，请使用 http:// 或 https:// 开头。',
+      'invalidBaseUrl' => 'API 地址无效；远程地址请使用 https://（本机 localhost 可用 http://）。',
       'missingApiKey' => '请先填写 API Key。',
       'missingModel' => '请先填写模型 ID。',
       'emptyResponse' => '响应中没有包含助手回复内容。',

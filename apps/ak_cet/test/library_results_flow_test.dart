@@ -2449,6 +2449,30 @@ void main() {
       },
     );
 
+    test('AppStrings.practiceStatus localizes core status codes', () {
+      const AppStrings en = AppStrings.en();
+      const AppStrings zh = AppStrings.zh();
+      const PracticeStatus cloze = PracticeStatus.clozeWordAlreadyUsed(
+        word: 'abundant',
+        blank: 27,
+      );
+      const PracticeStatus match = PracticeStatus.matchSelectedNext(
+        from: 37,
+        letter: 'D',
+        next: 38,
+      );
+
+      expect(en.practiceStatus(cloze), contains('abundant'));
+      expect(en.practiceStatus(cloze), contains('27'));
+      expect(en.practiceStatus(cloze), isNot(contains('已')));
+      expect(zh.practiceStatus(cloze), contains('已用于'));
+
+      expect(en.practiceStatus(match), contains('37'));
+      expect(en.practiceStatus(match), contains('38'));
+      expect(en.practiceStatus(match), isNot(contains('已选中')));
+      expect(zh.practiceStatus(match), contains('已选中'));
+    });
+
     test('AppStrings.aiGradeRejected formats schema mismatch clearly', () {
       const AppStrings en = AppStrings.en();
       const AppStrings zh = AppStrings.zh();

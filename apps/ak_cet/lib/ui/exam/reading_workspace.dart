@@ -304,10 +304,12 @@ class _ReadingWorkspaceState extends State<ReadingWorkspace> {
             ],
           ),
         ),
-        if (widget.state.statusMessage != null)
+        if (widget.state.status != null)
           _StatusBanner(
-            message: widget.state.statusMessage!,
-            isWarning: widget.state.statusIsWarning,
+            message: s.practiceStatus(widget.state.status!),
+            isWarning:
+                widget.state.status!.code ==
+                PracticeStatusCode.clozeWordAlreadyUsed,
             tokens: tokens,
           ),
         Expanded(
@@ -582,10 +584,12 @@ class _ReadingWorkspaceState extends State<ReadingWorkspace> {
             ],
           ),
         ),
-        if (widget.state.statusMessage != null)
+        if (widget.state.status != null)
           _StatusBanner(
-            message: widget.state.statusMessage!,
-            isWarning: widget.state.statusIsWarning,
+            message: s.practiceStatus(widget.state.status!),
+            isWarning:
+                widget.state.status!.code ==
+                PracticeStatusCode.clozeWordAlreadyUsed,
             tokens: tokens,
           ),
         Expanded(

@@ -459,8 +459,7 @@ abstract final class ExamReducer {
                 activeCarefulPassage: running.activeCarefulPassage,
                 elapsed: running.elapsed,
               ),
-              statusMessage: null,
-              statusIsWarning: false,
+              status: null,
             );
           case ReadingSubType.match:
             return state.copyWith(
@@ -472,8 +471,7 @@ abstract final class ExamReducer {
                 activeCarefulPassage: running.activeCarefulPassage,
                 elapsed: running.elapsed,
               ),
-              statusMessage: null,
-              statusIsWarning: false,
+              status: null,
             );
           case ReadingSubType.careful:
             final int passageIdx =
@@ -488,8 +486,7 @@ abstract final class ExamReducer {
                 activeCarefulPassage: passageIdx,
                 elapsed: running.elapsed,
               ),
-              statusMessage: null,
-              statusIsWarning: false,
+              status: null,
             );
         }
     }
@@ -590,8 +587,7 @@ abstract final class ExamReducer {
             activeCarefulPassage: running.activeCarefulPassage,
             elapsed: running.elapsed,
           ),
-          statusMessage: null,
-          statusIsWarning: false,
+          status: null,
         );
         final List<ExamEvent> events = <ExamEvent>[];
         final SessionMode mode = state.mode;
@@ -675,8 +671,10 @@ abstract final class ExamReducer {
       if (existing.isNotEmpty && existing == normalizedValue) {
         return ReduceOutput(
           state: state.copyWith(
-            statusMessage: '词「$value」已用于第 ${blank.value} 空，请先清除或换一个词。',
-            statusIsWarning: true,
+            status: PracticeStatus.clozeWordAlreadyUsed(
+              word: value,
+              blank: blank.value,
+            ),
           ),
         );
       }
@@ -694,8 +692,7 @@ abstract final class ExamReducer {
         activeCarefulPassage: running.activeCarefulPassage,
         elapsed: running.elapsed,
       ),
-      statusMessage: null,
-      statusIsWarning: false,
+      status: null,
     );
 
     final List<ExamEvent> events = <ExamEvent>[];
@@ -734,9 +731,13 @@ abstract final class ExamReducer {
       nextAnswers,
       afterNum: num,
     );
-    final String status = nextMatch != null
-        ? '${num.value} → $letter，已选中 ${nextMatch.value}'
-        : '${num.value} → $letter，全部题目已匹配';
+    final PracticeStatus status = nextMatch != null
+        ? PracticeStatus.matchSelectedNext(
+            from: num.value,
+            letter: letter,
+            next: nextMatch.value,
+          )
+        : PracticeStatus.matchAllMatched(from: num.value, letter: letter);
 
     ExamState nextState = state.copyWith(
       readingAnswers: Map<QuestionNum, String>.unmodifiable(nextAnswers),
@@ -748,8 +749,7 @@ abstract final class ExamReducer {
         activeCarefulPassage: running.activeCarefulPassage,
         elapsed: running.elapsed,
       ),
-      statusMessage: status,
-      statusIsWarning: false,
+      status: status,
     );
 
     final List<ExamEvent> events = <ExamEvent>[];
@@ -804,8 +804,7 @@ abstract final class ExamReducer {
         activeCarefulPassage: passageIdx,
         elapsed: running.elapsed,
       ),
-      statusMessage: null,
-      statusIsWarning: false,
+      status: null,
     );
 
     final List<ExamEvent> events = <ExamEvent>[];
@@ -893,8 +892,7 @@ abstract final class ExamReducer {
                 activeCarefulPassage: running.activeCarefulPassage,
                 elapsed: running.elapsed,
               ),
-              statusMessage: null,
-              statusIsWarning: false,
+              status: null,
             );
           case ReadingSubType.match:
             return state.copyWith(
@@ -908,15 +906,13 @@ abstract final class ExamReducer {
                 activeCarefulPassage: running.activeCarefulPassage,
                 elapsed: running.elapsed,
               ),
-              statusMessage: null,
-              statusIsWarning: false,
+              status: null,
             );
           case ReadingSubType.careful:
             return state.copyWith(
               readingAnswers:
                   Map<QuestionNum, String>.unmodifiable(nextAnswers),
-              statusMessage: null,
-              statusIsWarning: false,
+              status: null,
             );
         }
     }
@@ -945,8 +941,7 @@ abstract final class ExamReducer {
         return state.copyWith(
           readingAnswers: Map<QuestionNum, String>.unmodifiable(nextAnswers),
           selectedClozeBlank: null,
-          statusMessage: null,
-          statusIsWarning: false,
+          status: null,
         );
       case ReadingSubType.match:
         final List<QuestionNum> matchNums = _sortedMatchNums(paper);
@@ -967,8 +962,7 @@ abstract final class ExamReducer {
                   elapsed: running.elapsed,
                 )
               : running,
-          statusMessage: null,
-          statusIsWarning: false,
+          status: null,
         );
       case ReadingSubType.careful:
         final CarefulSection? careful = paper.careful;
@@ -981,8 +975,7 @@ abstract final class ExamReducer {
         }
         return state.copyWith(
           readingAnswers: Map<QuestionNum, String>.unmodifiable(nextAnswers),
-          statusMessage: null,
-          statusIsWarning: false,
+          status: null,
         );
     }
   }
@@ -1034,8 +1027,7 @@ abstract final class ExamReducer {
         elapsed: elapsed,
       ),
       selectedMatchQuestion: selectedMatch,
-      statusMessage: null,
-      statusIsWarning: false,
+      status: null,
     );
   }
 
@@ -1083,8 +1075,7 @@ abstract final class ExamReducer {
         activeCarefulPassage: nextPassage,
         elapsed: running.elapsed,
       ),
-      statusMessage: null,
-      statusIsWarning: false,
+      status: null,
     );
   }
 
@@ -1112,8 +1103,7 @@ abstract final class ExamReducer {
         activeCarefulPassage: running.activeCarefulPassage,
         elapsed: running.elapsed,
       ),
-      statusMessage: null,
-      statusIsWarning: false,
+      status: null,
     );
   }
 
@@ -1144,8 +1134,7 @@ abstract final class ExamReducer {
         activeCarefulPassage: passageIndex,
         elapsed: running.elapsed,
       ),
-      statusMessage: null,
-      statusIsWarning: false,
+      status: null,
     );
   }
 
@@ -1420,8 +1409,7 @@ abstract final class ExamReducer {
             elapsed: nextElapsed,
           ),
           selectedMatchQuestion: selectedMatch,
-          statusMessage: null,
-          statusIsWarning: false,
+          status: null,
         ),
         events: events,
       );
@@ -1497,8 +1485,7 @@ abstract final class ExamReducer {
         sectionSubmitted: Map<SectionKind, bool>.unmodifiable(updatedSubmitted),
         sectionElapsed: immutableElapsed,
         phase: GradedPhase(result: result),
-        statusMessage: null,
-        statusIsWarning: false,
+        status: null,
       ),
       events: events,
     );

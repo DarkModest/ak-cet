@@ -33,4 +33,4 @@ section shows `awaitingAi` and no total is shown.
 
 Evidence: `packages/cet_core/lib/src/grading/ai_grade_parser.dart`,
 `lib/src/model/ai_grade.dart`, `lib/src/grading/markdown_report_builder.dart`,
-and the grammar-checker removal recorded in `decisions.tsv` (2026-12-10).
+and the grammar-checker removal recorded in `docs/decisions.tsv` (2026-12-10).

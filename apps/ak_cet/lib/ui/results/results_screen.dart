@@ -577,6 +577,27 @@ class _ResultsScreenState extends State<ResultsScreen> {
               ),
             ),
           ],
+          if (scorecard.usesPartialAnswerKeys) ...<Widget>[
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: tokens.statusFlagBg,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                s.partialKeysEstimateNote(
+                  scorecard.forSection(SectionKind.listening)?.graded ?? 0,
+                  scorecard.forSection(SectionKind.reading)?.graded ?? 0,
+                ),
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: tokens.statusFlag,
+                ),
+              ),
+            ),
+          ],
           if (!scope.showsTotal710) ...<Widget>[
             const SizedBox(height: 12),
             Container(
@@ -718,6 +739,25 @@ class _ResultsScreenState extends State<ResultsScreen> {
                           ),
                         ),
                       ),
+                      if (scorecard.usesPartialAnswerKeys)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: tokens.statusFlagBg,
+                            borderRadius: BorderRadius.circular(99),
+                          ),
+                          child: Text(
+                            s.estimatedScoreLabel,
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                              color: tokens.statusFlag,
+                            ),
+                          ),
+                        ),
                       _buildTag(
                         label: tierLabel,
                         fg: totalColor,

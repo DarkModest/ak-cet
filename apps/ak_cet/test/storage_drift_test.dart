@@ -127,6 +127,49 @@ void main() {
     await database.close();
   });
 
+  group('Legacy database rename', () {
+    test('renames ak_cet4.sqlite and sidecars to ak_cet.sqlite', () {
+      final Directory dir =
+          Directory.systemTemp.createTempSync('ak_cet_rename');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      File(p.join(dir.path, 'ak_cet4.sqlite')).writeAsStringSync('main');
+      File(p.join(dir.path, 'ak_cet4.sqlite-wal')).writeAsStringSync('wal');
+      File(p.join(dir.path, 'ak_cet4.sqlite-shm')).writeAsStringSync('shm');
+
+      AppDatabase.migrateLegacyDatabaseName(dir);
+
+      expect(
+        File(p.join(dir.path, 'ak_cet.sqlite')).readAsStringSync(),
+        'main',
+      );
+      expect(
+        File(p.join(dir.path, 'ak_cet.sqlite-wal')).readAsStringSync(),
+        'wal',
+      );
+      expect(
+        File(p.join(dir.path, 'ak_cet.sqlite-shm')).readAsStringSync(),
+        'shm',
+      );
+      expect(File(p.join(dir.path, 'ak_cet4.sqlite')).existsSync(), isFalse);
+    });
+
+    test('does not overwrite an existing ak_cet.sqlite', () {
+      final Directory dir =
+          Directory.systemTemp.createTempSync('ak_cet_rename_keep');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      File(p.join(dir.path, 'ak_cet.sqlite')).writeAsStringSync('current');
+      File(p.join(dir.path, 'ak_cet4.sqlite')).writeAsStringSync('legacy');
+
+      AppDatabase.migrateLegacyDatabaseName(dir);
+
+      expect(
+        File(p.join(dir.path, 'ak_cet.sqlite')).readAsStringSync(),
+        'current',
+      );
+      expect(File(p.join(dir.path, 'ak_cet4.sqlite')).existsSync(), isTrue);
+    });
+  });
+
   group('Preferences', () {
     test('loadPreferences returns defaults when no row is stored', () async {
       final UserPreferences preferences = await port.loadPreferences();

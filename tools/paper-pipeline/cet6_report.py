@@ -58,6 +58,20 @@ def _parse_keys_lines(lines: list[str]) -> dict[int, str]:
     return keys
 
 
+def _derive_keys_state(listening_count: int, reading_count: int) -> str:
+    """Return ``full``/``partial``/``none`` from key counts.
+
+    A paper is ``full`` only when both the listening (25) and reading (30)
+    keys are complete; ``none`` when neither section has a single key; any
+    other combination is ``partial``.
+    """
+    if listening_count == 0 and reading_count == 0:
+        return "none"
+    if listening_count == 25 and reading_count == 30:
+        return "full"
+    return "partial"
+
+
 @dataclass
 class PaperReport:
     id: str
@@ -92,6 +106,7 @@ class PaperReport:
     reading_keys_count: int = 0
     has_listening_keys: bool = False
     has_reading_keys: bool = False
+    keys_state: str = "none"
     has_ref_writing: bool = False
     has_ref_translation: bool = False
     path: str = ""
@@ -201,8 +216,11 @@ def build_report(
     reading_keys = _parse_keys_lines(sec.get("KEYS:Reading", []))
     listening_keys_count = len(listening_keys)
     reading_keys_count = len(reading_keys)
-    has_listening_keys = listening_keys_count == 25
-    has_reading_keys = reading_keys_count == 30
+    # ``has_*_keys`` means "at least one key is present" (any partial answer
+    # counts); completeness is expressed separately via ``keys_state``.
+    has_listening_keys = listening_keys_count > 0
+    has_reading_keys = reading_keys_count > 0
+    keys_state = _derive_keys_state(listening_keys_count, reading_keys_count)
     answers = bool(listening_keys or reading_keys)
     if listening_keys:
         flags.append(f"keys_listening={listening_keys_count}/25")
@@ -256,6 +274,7 @@ def build_report(
         reading_keys_count=reading_keys_count,
         has_listening_keys=has_listening_keys,
         has_reading_keys=has_reading_keys,
+        keys_state=keys_state,
         has_ref_writing=has_ref_writing,
         has_ref_translation=has_ref_translation,
         path=cet6_path,
@@ -281,6 +300,9 @@ def build_index_entry(r: PaperReport, meta: dict[str, str]) -> dict[str, object]
         "answer_source": r.answer_source,
         "has_listening_keys": r.has_listening_keys,
         "has_reading_keys": r.has_reading_keys,
+        "listening_keys_count": r.listening_keys_count,
+        "reading_keys_count": r.reading_keys_count,
+        "keys_state": r.keys_state,
         "has_ref_writing": r.has_ref_writing,
         "has_ref_translation": r.has_ref_translation,
         "path": r.path,
@@ -352,6 +374,19 @@ def main(argv: list[str] | None = None) -> int:
             f"{ok(r.translation)} | {ok(r.answers)} | {ok(r.transcript)} | "
             f"{'—' if r.audio_missing else f'{r.audio_bvid} P{r.audio_page}'}"
             + (f' / {r.audio_file} ({r.audio_actual_dur:.0f}s)' if r.audio_file else '') + " |"
+        )
+    # Human-readable notes about deliberately-empty sections.
+    missing_writing = [r.id for r in reports if not r.writing]
+    if missing_writing:
+        lines.append("")
+        lines.append("## Notes")
+        lines.append("")
+        lines.append(
+            "* **Writing prompt missing**: "
+            + ", ".join(f"`{i}`" for i in missing_writing)
+            + ". The `WRITING` section is empty and no usable source text was "
+            "available, so the prompt is left blank rather than fabricated. "
+            "Recover it by re-fetching the raw PDF and re-running the OCR build."
         )
     _atomic_write_text(out_md, "\n".join(lines) + "\n")
 

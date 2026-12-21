@@ -18,6 +18,7 @@ import pymupdf
 
 
 from pipeline_paths import (
+    DEFAULT_BILI_PARTS_PATH,
     DEFAULT_CACHE_ROOT,
     DEFAULT_HTML_PATH,
     DEFAULT_OUT_DIR,
@@ -127,8 +128,13 @@ def atomic_write_text(path: Path, text: str) -> None:
         raise
 
 
-def load_bili_parts(html_path: Path) -> dict[tuple[str, int], str]:
-    """Parse BILI_PARTS from ak-cet4.html into {(session, set_num): page_str}."""
+def extract_bili_parts_from_html(html_path: Path) -> dict[tuple[str, int], str]:
+    """Regenerate the Bilibili part map from a legacy ak-cet4.html web build.
+
+    Kept only as a migration/regeneration helper. The corpus build itself reads
+    the checked-in ``bili_parts.json`` so a new web release cannot silently
+    change the bvid/page data the corpus is built from.
+    """
     mapping: dict[tuple[str, int], str] = {}
     if not html_path.exists():
         return mapping
@@ -145,6 +151,30 @@ def load_bili_parts(html_path: Path) -> dict[tuple[str, int], str]:
         sm = re.search(r"第([一二三四1234])套", label)
         set_num = CN_NUM_MAP[sm.group(1)] if sm else 1
         mapping[(sess, set_num)] = page
+    return mapping
+
+
+def load_bili_parts(parts_path: Path) -> dict[tuple[str, int], str]:
+    """Load the checked-in Bilibili part map from JSON.
+
+    Keys are ``"<session>:<set>"`` (e.g. ``"2016.06:1"``); a ``"//"`` note key
+    is ignored. Returns ``{}`` when the file is missing or malformed.
+    """
+    if not parts_path.exists():
+        return {}
+    try:
+        raw = json.loads(parts_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {}
+    mapping: dict[tuple[str, int], str] = {}
+    for key, page in raw.items():
+        if key.startswith("//") or not isinstance(page, str):
+            continue
+        session, _, set_str = key.partition(":")
+        try:
+            mapping[(session, int(set_str))] = page
+        except ValueError:
+            continue
     return mapping
 
 
@@ -1643,8 +1673,17 @@ def merge_index_entries(
     return sorted(merged, key=lambda entry: str(entry.get("id", "")))
 
 
+def _derive_keys_state(listening_count: int, reading_count: int) -> str:
+    """Return ``full``/``partial``/``none`` from key counts."""
+    if listening_count == 0 and reading_count == 0:
+        return "none"
+    if listening_count == 25 and reading_count == 30:
+        return "full"
+    return "partial"
+
+
 def run_build(args: argparse.Namespace) -> int:
-    bili_parts = load_bili_parts(Path(args.html_path))
+    bili_parts = load_bili_parts(Path(args.bili_parts))
     sess_filter = {s.strip() for s in args.sessions.split(",") if s.strip()} if args.sessions else None
     cache_root = Path(args.cache_root)
     specs = discover_paper_specs(
@@ -1691,8 +1730,15 @@ def run_build(args: argparse.Namespace) -> int:
         entry.update(
             {
                 "answer_source": content.answer_source,
-                "has_listening_keys": len(content.listening_keys) == 25,
-                "has_reading_keys": len(content.reading_keys) == 30,
+                "listening_keys_count": len(content.listening_keys),
+                "reading_keys_count": len(content.reading_keys),
+                # ``has_*_keys`` is "any key present"; completeness is
+                # reported separately via ``keys_state``.
+                "has_listening_keys": len(content.listening_keys) > 0,
+                "has_reading_keys": len(content.reading_keys) > 0,
+                "keys_state": _derive_keys_state(
+                    len(content.listening_keys), len(content.reading_keys)
+                ),
                 "has_ref_writing": bool(content.ref_writing),
                 "has_ref_translation": bool(content.ref_translation),
                 "path": rel_path,
@@ -1724,7 +1770,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--papers-root", default=str(DEFAULT_PAPERS_ROOT))
     p.add_argument("--sparse-root", default=str(DEFAULT_SPARSE_ROOT))
     p.add_argument("--cache-root", default=str(DEFAULT_CACHE_ROOT))
-    p.add_argument("--html-path", default=str(DEFAULT_HTML_PATH))
+    p.add_argument("--bili-parts", default=str(DEFAULT_BILI_PARTS_PATH))
     p.add_argument("--out-dir", default=str(DEFAULT_OUT_DIR))
     p.add_argument("--sessions", default="", help="Comma-separated sessions filter, e.g. 2016.06,2026.06")
     p.add_argument("--skip-missing-ocr", action="store_true")

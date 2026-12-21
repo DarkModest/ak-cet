@@ -82,6 +82,7 @@ final class SectionScorecard {
     this.scores, {
     required this.hasAudio,
     this.profile = ExamProfile.cet4,
+    this.usesPartialAnswerKeys = false,
   });
 
   factory SectionScorecard.of({
@@ -179,6 +180,7 @@ final class SectionScorecard {
       ],
       hasAudio: result.hasAudio,
       profile: profile,
+      usesPartialAnswerKeys: paper.summary.keysState == KeysState.partial,
     );
   }
 
@@ -190,6 +192,11 @@ final class SectionScorecard {
 
   /// The paper's exam level rules for the scale and the no-listening base.
   final ExamProfile profile;
+
+  /// Whether the objective answers came from a paper whose keys are only
+  /// partially available. Scores are still computed from the graded subset,
+  /// but callers must label them as estimates.
+  final bool usesPartialAnswerKeys;
 
   /// The attempt's 710 total, or null while a subjective section waits for AI.
   ///

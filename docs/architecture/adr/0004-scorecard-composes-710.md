@@ -29,4 +29,4 @@ each maximum through `displayScore`; the stored grade is not rewritten.
 
 Evidence: `packages/cet_core/lib/src/grading/exam_grader.dart`,
 `section_scorecard.dart`, `packages/cet_core/lib/src/model/grading.dart`, and
-`decisions.tsv` rows for 2026-12-10.
+`docs/decisions.tsv` rows for 2026-12-10.

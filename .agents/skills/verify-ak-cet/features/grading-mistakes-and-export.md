@@ -5,6 +5,7 @@ Submitting an exam moves the user to a score breakdown and objective-question re
 ## Sub-features
 
 - `grading-score` shows the total and score breakdown after a graded attempt.
+- `partial-answer-estimate` labels any scorecard built from partial answer keys (`SectionScorecard.usesPartialAnswerKeys`, set when `PaperSummary.keysState == partial`) with an `估算`/`Estimated` badge plus note on the results page and on the library attempt row, and adds an estimate line to the Markdown report stating `听力已判 x/25 · 阅读已判 y/30` (H2). The pro-rated scoring formula is unchanged.
 - `objective-review` filters review with `All`, `Wrong only`, and `Flagged only` and exposes answer details.
 - `mistake-notebook` shows unmastered mistakes by default (`Mistakes (N)` counts unmastered entries only), supports `Unmastered only` filtering and `Mastered`/`Active` toggling, and renders a flat newest-first list ordered by `recordedAt` descending.
 - `attempt-history` lists saved attempts under `History (N)` with `Copy MD` and a `View Markdown Report` tooltip.
@@ -33,7 +34,7 @@ Preconditions:
 ## Gotchas
 
 - A submitted attempt changes the UI into graded results; use a disposable session and start a new one for additional exam paths.
-- Objective question grading can require answer keys; inspect result metadata rather than assuming a visible answer means the answer key existed.
+- Objective question grading can require answer keys; inspect result metadata rather than assuming a visible answer means the answer key existed. A partial-keys attempt is scored pro-rated over the graded questions and flagged with the `估算`/`Estimated` badge (H2); read that note before treating the total as a full-paper score.
 - `Export .md` may be cancelled or may fail at the external file-save boundary. Only `ExportSaved` plus an independently checked file proves an export.
 - `Copy AI Prompt` uses clipboard boundary behavior; a success snackbar alone does not prove the OS clipboard outside the injected adapter test.
 - The real-assets end-to-end proof is focused on library/resume persistence, not a complete graded attempt or native file dialog. Use the mapped grading and adapter tests for their own behaviors.
