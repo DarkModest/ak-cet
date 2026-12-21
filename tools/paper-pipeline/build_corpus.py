@@ -1643,6 +1643,15 @@ def merge_index_entries(
     return sorted(merged, key=lambda entry: str(entry.get("id", "")))
 
 
+def _derive_keys_state(listening_count: int, reading_count: int) -> str:
+    """Return ``full``/``partial``/``none`` from key counts."""
+    if listening_count == 0 and reading_count == 0:
+        return "none"
+    if listening_count == 25 and reading_count == 30:
+        return "full"
+    return "partial"
+
+
 def run_build(args: argparse.Namespace) -> int:
     bili_parts = load_bili_parts(Path(args.html_path))
     sess_filter = {s.strip() for s in args.sessions.split(",") if s.strip()} if args.sessions else None
@@ -1691,8 +1700,15 @@ def run_build(args: argparse.Namespace) -> int:
         entry.update(
             {
                 "answer_source": content.answer_source,
-                "has_listening_keys": len(content.listening_keys) == 25,
-                "has_reading_keys": len(content.reading_keys) == 30,
+                "listening_keys_count": len(content.listening_keys),
+                "reading_keys_count": len(content.reading_keys),
+                # ``has_*_keys`` is "any key present"; completeness is
+                # reported separately via ``keys_state``.
+                "has_listening_keys": len(content.listening_keys) > 0,
+                "has_reading_keys": len(content.reading_keys) > 0,
+                "keys_state": _derive_keys_state(
+                    len(content.listening_keys), len(content.reading_keys)
+                ),
                 "has_ref_writing": bool(content.ref_writing),
                 "has_ref_translation": bool(content.ref_translation),
                 "path": rel_path,

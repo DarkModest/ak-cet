@@ -59,6 +59,9 @@ abstract final class PaperCorpusParser {
           hasReadingKeys: item['has_reading_keys'] == true,
           hasRefWriting: item['has_ref_writing'] == true,
           hasRefTranslation: item['has_ref_translation'] == true,
+          listeningKeysCount: _optionalInt(item['listening_keys_count']),
+          readingKeysCount: _optionalInt(item['reading_keys_count']),
+          keysState: _parseKeysState(item['keys_state']),
           path: path,
           warnings: _parseWarnings(item['warnings']),
           examLevel: examLevel,
@@ -157,6 +160,12 @@ abstract final class PaperCorpusParser {
       answerSource: meta['answer_source'] ?? '',
       hasListeningKeys: listeningKeys.isNotEmpty,
       hasReadingKeys: readingKeys.isNotEmpty,
+      listeningKeysCount: listeningKeys.length,
+      readingKeysCount: readingKeys.length,
+      keysState: _keysStateFromCounts(
+        listeningKeys.length,
+        readingKeys.length,
+      ),
       hasRefWriting: refWriting != null,
       hasRefTranslation: refTranslation != null,
       path: meta['path'] ?? '',
@@ -312,6 +321,50 @@ abstract final class PaperCorpusParser {
       throw FormatException('Expected string for field: $fieldName.');
     }
     return value;
+  }
+
+  /// Optional non-negative integer field; missing or malformed values
+  /// fall back to 0 so legacy index entries stay loadable.
+  static int _optionalInt(Object? value) {
+    if (value is int) {
+      return value < 0 ? 0 : value;
+    }
+    if (value is num) {
+      final int truncated = value.toInt();
+      return truncated < 0 ? 0 : truncated;
+    }
+    if (value is String) {
+      final int? parsed = int.tryParse(value.trim());
+      if (parsed != null && parsed >= 0) {
+        return parsed;
+      }
+    }
+    return 0;
+  }
+
+  /// Parse an explicit ``keys_state`` string; returns [KeysState.unknown]
+  /// when absent so callers can fall back to legacy badge logic.
+  static KeysState _parseKeysState(Object? value) {
+    switch (value) {
+      case 'full':
+        return KeysState.full;
+      case 'partial':
+        return KeysState.partial;
+      case 'none':
+        return KeysState.none;
+      default:
+        return KeysState.unknown;
+    }
+  }
+
+  static KeysState _keysStateFromCounts(int listening, int reading) {
+    if (listening == 0 && reading == 0) {
+      return KeysState.none;
+    }
+    if (listening == 25 && reading == 30) {
+      return KeysState.full;
+    }
+    return KeysState.partial;
   }
 
   static int _parseSetNumber(Object? value, {bool allowMissing = false}) {

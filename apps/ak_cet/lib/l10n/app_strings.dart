@@ -902,6 +902,10 @@ final class AppStrings {
           ? '1 warning'
           : '$count warnings';
 
+  String partialKeysBadge(int listening, int reading) => isZh
+      ? '部分答案（L $listening/25 · R $reading/30）'
+      : 'Partial keys (L $listening/25 · R $reading/30)';
+
   String yourAnswerLabel(String answer) =>
       isZh ? '你的作答：$answer' : 'Your answer: $answer';
 

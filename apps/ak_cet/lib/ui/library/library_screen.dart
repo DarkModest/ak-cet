@@ -2071,6 +2071,36 @@ class _SelectedPaperPanelState extends State<_SelectedPaperPanel> {
     );
   }
 
+  (String, Color, Color) _keysBadge(
+    AkCetTokens tokens,
+    PaperSummary summary,
+    AppStrings s,
+  ) {
+    switch (summary.keysState) {
+      case KeysState.full:
+        return (s.answerKeysBadge, tokens.statusPass, tokens.statusPassBg);
+      case KeysState.partial:
+        return (
+          s.partialKeysBadge(summary.listeningKeysCount, summary.readingKeysCount),
+          tokens.statusFlag,
+          tokens.statusFlagBg,
+        );
+      case KeysState.none:
+        return (s.noKeysBadge, tokens.statusError, tokens.statusErrorBg);
+      case KeysState.unknown:
+        // Legacy index entries without keys-state metadata (CET-4) keep the
+        // original objective-key badge logic unchanged.
+        if (!widget.controller.paperHasObjectiveKeys(summary)) {
+          return (s.noKeysBadge, tokens.statusError, tokens.statusErrorBg);
+        }
+        if (summary.listeningSource is! NoListening &&
+            !summary.hasListeningKeys) {
+          return (s.noListeningKeysBadge, tokens.statusFlag, tokens.statusFlagBg);
+        }
+        return (s.answerKeysBadge, tokens.statusPass, tokens.statusPassBg);
+    }
+  }
+
   Widget _buildMetadataBadges(
     AkCetTokens tokens,
     PaperSummary summary,
@@ -2097,11 +2127,7 @@ class _SelectedPaperPanelState extends State<_SelectedPaperPanel> {
       String keysLabel,
       Color keysFg,
       Color keysBg,
-    ) = !widget.controller.paperHasObjectiveKeys(summary)
-        ? (s.noKeysBadge, tokens.statusError, tokens.statusErrorBg)
-        : (summary.listeningSource is! NoListening && !summary.hasListeningKeys)
-        ? (s.noListeningKeysBadge, tokens.statusFlag, tokens.statusFlagBg)
-        : (s.answerKeysBadge, tokens.statusPass, tokens.statusPassBg);
+    ) = _keysBadge(tokens, summary, s);
 
     return Wrap(
       spacing: 6,

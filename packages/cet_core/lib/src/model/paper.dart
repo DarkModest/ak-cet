@@ -1,6 +1,14 @@
 import 'exam_profile.dart';
 import 'primitives.dart';
 
+/// Completeness of a paper's objective answer keys.
+///
+/// * [full] — both listening (25) and reading (30) keys are complete.
+/// * [partial] — at least one key is present but not all sections are complete.
+/// * [none] — no objective keys at all.
+/// * [unknown] — index entry predates keys-state tracking (legacy CET-4 data).
+enum KeysState { full, partial, none, unknown }
+
 final class PaperSummary {
   const PaperSummary({
     required this.id,
@@ -19,6 +27,9 @@ final class PaperSummary {
     required this.hasRefTranslation,
     required this.path,
     this.warnings = const <String>[],
+    this.listeningKeysCount = 0,
+    this.readingKeysCount = 0,
+    this.keysState = KeysState.unknown,
   });
 
   final PaperId id;
@@ -37,6 +48,15 @@ final class PaperSummary {
   final bool hasRefTranslation;
   final String path;
   final List<String> warnings;
+
+  /// Number of listening answer keys present (0-25).
+  final int listeningKeysCount;
+
+  /// Number of reading answer keys present (0-30).
+  final int readingKeysCount;
+
+  /// Completeness of the objective answer keys.
+  final KeysState keysState;
 }
 
 final class PaperKeyIndex {
