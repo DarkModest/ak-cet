@@ -455,7 +455,7 @@ Teachers are highly respected in Chinese culture because they pass on knowledge 
 
 ---
 
-> 以上数据由 CET-4 全真模拟考试平台 (v1.3.1 · prompt v2) 自动生成。请你根据 SYSTEM INSTRUCTION 中的要求，为学生输出一份完整的成绩分析报告。
+> 以上数据由 CET-4 全真模拟考试平台 (v1.0.1 · prompt v2) 自动生成。请你根据 SYSTEM INSTRUCTION 中的要求，为学生输出一份完整的成绩分析报告。
 
 ## 评分契约
 

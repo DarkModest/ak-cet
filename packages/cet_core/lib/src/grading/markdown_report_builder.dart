@@ -370,8 +370,8 @@ abstract final class MarkdownReportBuilder {
       ..write('---\n\n')
       ..write(
         scope.isStrictMock
-            ? '> 以上数据由 ${profile.platformLabel} (v1.3.1 · prompt v${profile.promptVersion}) 自动生成。请你根据 SYSTEM INSTRUCTION 中的要求，为学生输出一份完整的成绩分析报告。\n'
-            : '> 以上数据由 ${profile.platformLabel} (v1.3.1 · prompt v${profile.promptVersion}) 自动生成。请你根据 SYSTEM INSTRUCTION 中的要求，为这次专项练习（${scope.label}）输出一份只覆盖所选题型的分析报告。\n',
+            ? '> 以上数据由 ${profile.platformLabel} (v${profile.appVersion} · prompt v${profile.promptVersion}) 自动生成。请你根据 SYSTEM INSTRUCTION 中的要求，为学生输出一份完整的成绩分析报告。\n'
+            : '> 以上数据由 ${profile.platformLabel} (v${profile.appVersion} · prompt v${profile.promptVersion}) 自动生成。请你根据 SYSTEM INSTRUCTION 中的要求，为这次专项练习（${scope.label}）输出一份只覆盖所选题型的分析报告。\n',
       )
       ..write(_gradingContractSection(scope, profile));
 
