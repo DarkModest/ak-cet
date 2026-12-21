@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 44
-answer_source: eol_web+hujiang_web+koolearn_legacy
+answer_source: eol_web+hujiang_web+koolearn_legacy+repo_pdf
 
 === WRITING ===
 For this part,you are allowed 30 minutes to write a short essay on living in the virtual world.Try to imagine what will happen when people spend more and more time in the virtual world instead of interacting in the real world.You are required to write at least l50 words but no more than 200 words.
@@ -271,7 +271,16 @@ D) To alert American workers to the urgency for adaptation.
 13: D
 14: D
 15: B
-
+16: D
+17: B
+18: A
+19: C
+20: C
+21: D
+22: D
+23: A
+24: A
+25: C
 === KEYS:Reading ===
 26: O
 27: K
@@ -283,6 +292,17 @@ D) To alert American workers to the urgency for adaptation.
 33: M
 34: D
 35: B
+36: I
+37: C
+38: L
+39: D
+40: K
+41: E
+42: G
+43: A
+44: N
+45: J
+46: C
 47: C
 48: C
 49: B
@@ -292,4 +312,3 @@ D) To alert American workers to the urgency for adaptation.
 53: A
 54: A
 55: C
-

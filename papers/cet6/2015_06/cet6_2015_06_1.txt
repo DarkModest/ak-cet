@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Zu411x7k4
 bili_page: 52
-answer_source: missing
+answer_source: repo_pdf
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay commenting on the saying "Knowledge is a treasure, but practice is the key to it. " You can cite one example or two to illustrate your point of view. You should write at least 150 words but no more than 200 words.
@@ -247,6 +247,59 @@ D) Allocate the resources.
 年是中国城市化(urbanization)进程中的历史性时刻,其城市人口首次超过农村人口。在未来20年里,预计约有3.5亿农村人口将移居到城市。如此规模的城市发展对城市交通来说既是挑战，也是机遇。中国政府一直提倡"以人为本"的发展理念,强调人们以公交而不是私家车出行。它还号召建设"资源节约和环境友好型"社会。有了这个明确的目标,中国城市就可以更好地规划其发展，并把大量投资转向安全、清洁和经济型交通系统的发展上。
 
 === KEYS:Listening ===
-
-
+1: C
+2: B
+3: A
+4: C
+5: C
+6: D
+7: B
+8: A
+9: A
+10: D
+11: B
+12: B
+13: A
+14: D
+15: C
+16: D
+17: A
+18: B
+19: A
+20: B
+21: D
+22: C
+23: D
+24: A
+25: B
 === KEYS:Reading ===
+26: N
+27: B
+28: I
+29: H
+30: C
+31: F
+32: M
+33: A
+34: E
+35: D
+36: E
+37: B
+38: H
+39: C
+40: K
+41: D
+42: L
+43: F
+44: J
+45: I
+46: C
+47: D
+48: B
+49: C
+50: A
+51: A
+52: C
+53: B
+54: D
+55: C

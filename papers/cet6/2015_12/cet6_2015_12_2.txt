@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Zu411x7k4
 bili_page: 47
-answer_source: missing
+answer_source: repo_pdf
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write a short essay based on the picture below. You should focus on the impact of social networking websites on reading. You are required to write at least 150 words but no more than 200 words. My favorite book is Facebook *." *Facebook is the name of a social networking website.
@@ -250,6 +250,59 @@ D) It is better to start from the community to help poor children move up the so
 在帮助国际社会于2030年前消除极端贫困过程中，中国正扮演着越来越重要的角色。自20世纪70年代末实施改革开放以来,中国已使多达四亿人摆脱了贫困。在未来五年中，中国将向其他发展中国家在减少贫困、发展教育、农业现代化、环境保护和医疗保健等方面提供援助。中国在减少贫困方面取得了显著进步,并在促进经济增长方面做出了不懈努力,这将鼓励其他贫困国家应对自身发展中的挑战。在寻求具有自身特色的发展道路时,这些国家可以借鉴中国的经验。
 
 === KEYS:Listening ===
-
-
+1: D
+2: B
+3: C
+4: A
+5: D
+6: A
+7: B
+8: A
+9: C
+10: C
+11: D
+12: A
+13: D
+14: D
+15: C
+16: A
+17: C
+18: B
+19: B
+20: D
+21: B
+22: A
+23: D
+24: C
+25: A
 === KEYS:Reading ===
+26: E
+27: E
+28: K
+29: L
+30: A
+31: F
+32: H
+33: I
+34: C
+35: D
+36: H
+37: C
+38: B
+39: N
+40: A
+41: I
+42: G
+43: O
+44: D
+45: M
+46: C
+47: B
+48: A
+49: D
+50: C
+51: A
+52: B
+53: C
+54: A
+55: D

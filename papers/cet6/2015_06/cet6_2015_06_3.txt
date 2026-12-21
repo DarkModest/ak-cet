@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Zu411x7k4
 bili_page: 51
-answer_source: missing
+answer_source: repo_pdf
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay commenting on the saying"If you cannot do great things, do small things in a great way."You can cite examples to illustrate your point of view.You should write at least 150 words but no more than 200 words.
@@ -250,6 +250,59 @@ D) By increasing the efficiency of technology transfer agencies.
 中国传统的待客之道要求饭菜丰富多样，让客人吃不完。中国宴席上典型的菜单包括开席的一套凉菜及其后的热菜，例如肉类、鸡鸭、蔬菜等。大多数宴席上,全鱼被认为是必不可少的,除非已经上过各式海鲜。如今，中国人喜欢把西方特色菜与传统中式菜肴融于一席,因此牛排上桌也不少见。沙拉也已流行起来,尽管传统上中国人一般不吃任何未经烹饪的菜肴。宴席通常至少有一道汤，可以最先或最后上桌。甜点和水果通常标志宴席的结束。
 
 === KEYS:Listening ===
-
-
+1: B
+2: A
+3: D
+4: C
+5: A
+6: C
+7: B
+8: C
+9: C
+10: A
+11: B
+12: B
+13: D
+14: A
+15: B
+16: C
+17: B
+18: B
+19: D
+20: B
+21: A
+22: D
+23: A
+24: B
+25: B
 === KEYS:Reading ===
+26: C
+27: L
+28: M
+29: K
+30: E
+31: A
+32: F
+33: B
+34: H
+35: E
+36: H
+37: B
+38: G
+39: C
+40: A
+41: I
+42: D
+43: L
+44: F
+45: O
+46: C
+47: A
+48: C
+49: C
+50: B
+51: A
+52: B
+53: A
+54: A
+55: C

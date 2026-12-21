@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 45
-answer_source: missing
+answer_source: repo_pdf
 
 === WRITING ===
 For this part,you are allowed 30 minutes to write a short essay on the use of robots. Try to imagine what will happen when more and more robots take the place of human beings in industry as well as people's daily lives. You are required to write at least 150 words but no more than 200 words.
@@ -247,6 +247,59 @@ D) It totally ignores students' initiative in the learning process.
 旗袍(qipao)是一种雅致的中国服饰, 源于中国的满族(Manchu Nationality)。在清代, 旗袍是王室女性穿着的宽松长袍。上世纪20年代, 受西方服饰影响, 旗袍发生了一些变化。袖口(cuffs)变窄, 袍身变短。这些变化使女性美得以充分展现。如今, 旗袍经常出现在世界级的时装秀上。中国女性出席重要社交聚会时, 旗袍往往是她们的首选。很多中国新娘也会选择旗袍作为结婚礼服。一些有影响的人士甚至建议将旗袍作为中国女性的民族服饰。
 
 === KEYS:Listening ===
-
-
+1: B
+2: B
+3: C
+4: D
+5: A
+6: B
+7: B
+8: C
+9: C
+10: D
+11: B
+12: A
+13: D
+14: A
+15: C
+16: A
+17: B
+18: C
+19: D
+20: D
+21: C
+22: D
+23: B
+24: D
+25: A
 === KEYS:Reading ===
+26: N
+27: I
+28: D
+29: C
+30: B
+31: L
+32: E
+33: H
+34: A
+35: J
+36: I
+37: B
+38: F
+39: D
+40: C
+41: K
+42: A
+43: L
+44: E
+45: J
+46: C
+47: D
+48: C
+49: A
+50: B
+51: B
+52: B
+53: C
+54: D
+55: A

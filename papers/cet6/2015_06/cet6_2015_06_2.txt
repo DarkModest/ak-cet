@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Zu411x7k4
 bili_page: 50
-answer_source: missing
+answer_source: repo_pdf
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay commenting on Albert Einstein's remark "I have no special talents. I am only passionately curious."You can give an example or two to illustrate your point of view. You should write at least 150 words but no more than 200 words.
@@ -251,6 +251,56 @@ D) Look beyond the few supposedly thrilling options.
 汉朝是中国历史上最重要的朝代之一。汉朝统治期间有很多显著的成就。它最先向其他文化敞开大门,对外贸易兴旺。汉朝开拓的丝绸之路通向了中西亚乃至罗马。各类艺术一派繁荣,涌现了很多文学、历史.哲学巨著。公元100年中国第一部字典编纂完成,收人9000个字,提供释义并列举不同的写法。其间,科技方面也取得了很大进步,发明了纸张、水钟、日暑(sundials )以及测量地震的仪器。汉朝历经400年,但统治者的腐败最终导致了它的灭亡。
 
 === KEYS:Listening ===
-
-
+1: B
+2: D
+3: B
+5: D
+6: C
+7: D
+8: C
+9: D
+10: C
+11: C
+12: A
+13: D
+14: A
+15: B
+16: A
+17: B
+18: D
+19: C
+20: A
+21: B
+22: B
+23: C
+24: A
+25: D
 === KEYS:Reading ===
+26: J
+28: B
+29: D
+30: L
+31: K
+33: F
+34: A
+35: N
+36: C
+37: A
+38: E
+39: I
+40: B
+41: P
+42: M
+43: F
+44: N
+45: K
+46: B
+47: D
+48: A
+49: D
+50: C
+51: B
+52: A
+53: C
+54: D
+55: B
