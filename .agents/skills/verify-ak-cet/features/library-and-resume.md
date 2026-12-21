@@ -6,14 +6,14 @@ The library selects a paper through a centered cascading Year / Month / NO. drop
 
 - `library-cascade-selector` filters papers sequentially by `YEAR` (descending), `MONTH` (`<MM>月`, descending), and `NO.` (`Set <N> (第<N>套)`, ascending), with tooltip `Clear selection` resetting all three to empty.
 - `library-tabs` switches between `Papers (N)` (total papers), `Mistakes (N)` (unmastered mistakes only), and `History (N)` (saved attempts).
-- `session-launch` reveals the inline selected-paper panel with metadata badges (`Legacy`, `No Listening` / `Standard Audio`, `No Keys` / `No Listening Keys` / `Answer Keys`, `<N> warning(s)`) and starts `Start Strict Mock`, `Pre-fetch Audio` (when listening exists), or `Start Practice` (whose `Count-up Timer` and `Instant Answer Reveal` toggles seed from `UserPreferences`).
+- `session-launch` reveals the inline selected-paper panel with metadata badges (`Legacy`, `No Listening` / `Standard Audio`, a single answer-key badge driven by `PaperSummary.keysState`, and `<N> warning(s)`) and starts `Start Strict Mock`, `Pre-fetch Audio` (when listening exists), or `Start Practice` (whose `Count-up Timer` and `Instant Answer Reveal` toggles seed from `UserPreferences`). The answer-key badge is green `Answer Keys` when `keysState == full`, amber `Partial keys (L x/25 · R y/30)` / `部分答案（L x/25 · R y/30）` when `partial` (H1), red `No Keys` when `none`, and for legacy `unknown` index entries falls back to `No Listening Keys` (listening scheduled but no own listening keys) or `No Keys`.
 - `session-resume` returns to the active paper in `RunningPhase` and restores saved section, active question, careful passage, elapsed/submitted maps, drafts, answers, eliminations, flags, reveals, and reading subtype.
 - `session-discard` removes a pending session from storage.
 
 ## How to get to it (user POV)
 
 - Open the `Papers (N)` tab (newest paper pre-selected by default); choose a year from `YEAR`, then a month from `MONTH`, then a set from `NO.`, or tap tooltip `Clear selection` to reset.
-- Choose the `Papers (N)`, `Mistakes (N)`, or `History (N)` tab, verify the `v1.0.1` badge beside `AK CET`, switch `CET-4` / `CET-6` (persisted as `defaultExamLevel`), or adjust `A-`, `<N>%`, `A+`, light/dark theme, and the `Settings` icon button in the top bar (which opens `SettingsDialog` for `English`/`中文`, optional `Custom AI Grading Provider`, `Version v1.0.1`, and preferences).
+- Choose the `Papers (N)`, `Mistakes (N)`, or `History (N)` tab, verify the `v1.0.2` badge beside `AK CET`, switch `CET-4` / `CET-6` (persisted as `defaultExamLevel`), or adjust `A-`, `<N>%`, `A+`, light/dark theme, and the `Settings` icon button in the top bar (which opens `SettingsDialog` for `English`/`中文`, optional `Custom AI Grading Provider`, `Version v1.0.2`, and preferences).
 - Once a paper is selected, inspect its inline metadata badges and warnings, choose `Start Strict Mock`, optionally tap `Pre-fetch Audio`, or configure `Practice Builder` and choose `Start Practice`.
 - Leave an active exam using the header tooltip `Back to Library`; choose `Resume` or `Discard` in the in-progress banner.
 
@@ -32,7 +32,7 @@ Preconditions:
 ## Gotchas
 
 - `MONTH` stays disabled until a `YEAR` is selected, and `NO.` stays disabled until a `MONTH` is selected; changing `YEAR` clears `MONTH` and `NO.`, and changing `MONTH` clears `NO.`.
-- `No Keys` is shown only when no objective keys resolve: `PaperKeyIndex.hasObjectiveKeys` accepts the paper's own listening keys or reading keys inherited through `sharedReadingFrom`. A child paper with inherited reading keys shows `No Listening Keys` instead of `No Keys`; `Answer Keys` needs the paper's own listening keys.
+- `No Keys` is shown only when no objective keys resolve and `keysState` is `none`/`unknown`: CET-6 index entries now carry an explicit `keys_state` (H1); `PaperKeyIndex.hasObjectiveKeys` still accepts the paper's own listening keys or reading keys inherited through `sharedReadingFrom`. A `partial` paper shows the amber `Partial keys (L x/25 · R y/30)` badge with the exact per-skill key counts; a child paper with inherited reading keys but no own listening keys shows `No Listening Keys` instead of `No Keys`, and `Answer Keys` (green) requires `keysState == full`.
 - `No Listening` and `Pre-fetch Audio` follow the paper's `listeningSource` metadata, not its parsed questions: `Pre-fetch Audio` appears for any non-`NoListening` paper, including one without a Bilibili page where the tap performs no fetch.
 - In widget tests, selecting a paper from the dropdowns reveals the inline panel directly below the selector; scroll a button like `Start Practice` into view on shorter viewports before tapping it.
 - Returning from `ExamScreen` recreates `LibraryScreen` with the dropdown selection reset to empty.

@@ -34,7 +34,7 @@ Preconditions:
 - A paper or practice mode may omit a subtype; only visible, available subtype chips are reachable.
 - The active blank and active question are subtype-specific. Verify the selected blank/statement rather than assuming the same question number across parts.
 - Cloze letters come from the parsed word bank (bundled banks use `A`–`O` to match 15 words); `P` applies only to Match paragraphs. Keyboard elimination (`Shift+A`–`D` / `Shift+1`–`4`) covers `A`–`D` only; eliminating Cloze `E`–`O` or Match `E`–`P` requires right-click or long-press. Unmodified `F` can be a Cloze answer.
-- Match and Careful paragraph highlights and notes persist only in session memory (`AkCetController`) and reset on `startExam`; `ExamReducer` Cloze-duplicate and Match-assignment `statusMessage` banners remain Chinese in both locales.
+- Match and Careful paragraph highlights and notes persist only in session memory (`AkCetController`) and reset on `startExam`. Cloze-duplicate and Match-assignment practice-status text is no longer emitted as Chinese prose from `ExamReducer`; the core returns typed `PracticeStatus` codes localized in `AppStrings` (M6), so those banners follow the active EN/ZH locale.
 - `Reading` and `Translation` share one 70-minute timer pool in `StrictMockMode`, and when both sections are scheduled; elapsed time carries across the two sections.
 - Match `P` behavior depends on paragraph P existing; otherwise `P` toggles pause.
 - Existing shortcut tests prove their synthetic fixtures, not the complete question content in every bundled `.txt`.

@@ -6,14 +6,14 @@
   "type": "tree",
   "quality": "showcase",
   "specification": {
-    "path": "<repo>\\docs\\architecture\\ak-cet-feature-map.tree.json",
-    "sha256": "ac0a9dea42b1ecbc5e09fd1845f696dd6010a893060f3b9852d3a9fe8e8f7133",
-    "bytes": 18710
+    "path": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.tree.json",
+    "sha256": "29d2a1ac63e9e1ce1ab761b28b890a7e5c8cfeeeea87757a4f6be413f6106629",
+    "bytes": 18969
   },
   "artifact": {
-    "path": "<repo>\\docs\\architecture\\ak-cet-feature-map.html",
-    "sha256": "e3949d7c5152de2813866c650d24e4ef7b2ae65b828bbae2ffa7559cdf1b3213",
-    "bytes": 1034846
+    "path": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.html",
+    "sha256": "3d27e6539f5e3bbd61fecaee2137358cf664d5b051f8edbe3174d87a0369af91",
+    "bytes": 1020256
   },
   "gates": {
     "validate": "pass",
@@ -28,33 +28,32 @@
     "truncated": false
   },
   "evidence": {
-    "receipt": "<repo>\\docs\\architecture\\ak-cet-feature-map.finalize.json",
-    "summaryReceipt": "<repo>\\docs\\architecture\\ak-cet-feature-map.finalize-summary.json",
-    "browserCheckReceipt": "<repo>\\docs\\architecture\\ak-cet-feature-map.browser-check.json"
+    "receipt": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.finalize.json",
+    "summaryReceipt": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.finalize-summary.json",
+    "browserCheckReceipt": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.browser-check.json"
   },
   "repositoryReferences": {
-    "status": "verified-in-place-sync",
-    "revision": "bafe7189a3b6d984befe3988a3c0d2472bc6be5a",
+    "status": "verified",
+    "revision": "3c1a3e9b50a577ab22a310b8fcce47472a6aaa90",
     "count": 55
   },
   "update": {
     "status": "update_available",
     "installedVersion": "3.3.4",
-    "availableVersion": "3.3.5",
-    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "availableVersion": "3.4.0",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.4.0",
     "severity": "normal",
-    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
-    "checkedAt": "2026-12-10T01:47:07.137Z",
-    "source": "network",
+    "summary": "Ships offline Direct Edit, four hand-drawn presets, Direction 1 icons, .pptx/.excalidraw export, Big-3 layout upgrades, and Kotlin/TS fixes.",
+    "checkedAt": "2026-12-21T14:12:42.764Z",
+    "source": "cache",
     "noticeRequired": true,
-    "noticeText": "Archify update: 3.3.4 → 3.3.5. A newer release is available. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
-    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+    "noticeText": "Archify update: 3.3.4 → 3.4.0. A previous check at 2026-12-21T14:12:42.764Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.4.0. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:559015d0ad1e863ad381d6fe42c0b7362a966a5d3ac41b161681603213dfa799"
   },
   "visualReview": "not-requested",
-  "durationMs": 2875,
+  "durationMs": 3047,
   "browserCheck": {
     "requested": true,
     "ran": true
-  },
-  "syncNote": "Updated tree.json, static HTML labels/cards, and archify-source-evidence-data in-place at bafe718 (138 papers, schema v6, 5 tables, core_ai_grading, AkCetMotion). Archify CLI browser-check was not re-run in this session."
+  }
 }

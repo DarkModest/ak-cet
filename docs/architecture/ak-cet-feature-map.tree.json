@@ -3,7 +3,7 @@
   "diagram_type": "tree",
   "meta": {
     "title": "AK CET feature map",
-    "subtitle": "Repository-backed capability breakdown at commit bafe718: Flutter app (CET-4 & CET-6), pure-Dart exam core, corpus pipeline, animations, verification and release.",
+    "subtitle": "Repository-backed capability breakdown at commit 3c1a3e9: Flutter app (CET-4 & CET-6), pure-Dart exam core, corpus pipeline, animations, verification and release.",
     "locale": "en",
     "quality_profile": "showcase",
     "output": "docs/architecture/ak-cet-feature-map.html",
@@ -11,7 +11,7 @@
       "url": "https://github.com/darkmodest/ak-cet4",
       "provider": "github",
       "link_mode": "web",
-      "revision": "bafe7189a3b6d984befe3988a3c0d2472bc6be5a"
+      "revision": "3c1a3e9b50a577ab22a310b8fcce47472a6aaa90"
     }
   },
   "layout": {
@@ -21,7 +21,7 @@
     {
       "id": "ak_cet",
       "label": "AK CET",
-      "sublabel": "Cross-platform CET-4 & CET-6 mock exam app + pure-Dart core",
+      "sublabel": "Cross-platform CET-4 & CET-6 mock exam app (v1.0.2) + pure-Dart core",
       "sources": [
         {
           "path": "README.md",
@@ -65,7 +65,7 @@
       "id": "library_badges",
       "label": "Metadata badges and key inheritance",
       "parent": "library",
-      "sublabel": "Legacy, audio, answer-key and warning status",
+      "sublabel": "Legacy, audio, keys-state answer badge (full/partial/none) and warnings",
       "sources": [
         {
           "path": "apps/ak_cet/lib/ui/library/library_screen.dart",
@@ -96,7 +96,7 @@
       "id": "library_settings",
       "label": "Settings, bilingual UI and motion",
       "parent": "library",
-      "sublabel": "EN/ZH, theme, text scale, AkCetMotion animations",
+      "sublabel": "EN/ZH, theme, text scale, localized practice-status banners, AkCetMotion",
       "sources": [
         {
           "path": "apps/ak_cet/lib/ui/settings/settings_dialog.dart",
@@ -233,7 +233,7 @@
       "id": "core_reducer",
       "label": "ExamReducer state machine",
       "parent": "core",
-      "sublabel": "Typed commands, phases, timers and idempotent section submit",
+      "sublabel": "Typed commands, phases, timers, idempotent submit and typed practice status",
       "sources": [
         {
           "path": "packages/cet_core/lib/src/engine/exam_reducer.dart",
@@ -259,7 +259,7 @@
       "id": "core_grading",
       "label": "710-point grader",
       "parent": "core",
-      "sublabel": "CET-4/CET-6 rubrics and cloze-scoped objective grading",
+      "sublabel": "CET-4/CET-6 rubrics, cloze-scoped grading and partial-key estimate scorecards",
       "sources": [
         {
           "path": "packages/cet_core/lib/src/grading/exam_grader.dart",
@@ -272,7 +272,7 @@
       "id": "core_ai_grading",
       "label": "AI grading contract and Markdown report",
       "parent": "core",
-      "sublabel": "Level-scoped AI schema parser, 710 scorecard and review prompt",
+      "sublabel": "Level-scoped AI schema parser, 710 scorecard, review prompt, https-only remote base URLs",
       "sources": [
         {
           "path": "packages/cet_core/lib/src/grading/ai_grade_parser.dart",
@@ -308,7 +308,7 @@
       "id": "storage",
       "label": "Local data and resume",
       "parent": "ak_cet",
-      "sublabel": "Drift SQLite schema v6 persistence",
+      "sublabel": "Drift SQLite schema v7 persistence (ak_cet.sqlite; legacy ak_cet4.sqlite auto-renamed)",
       "sources": [
         {
           "path": "apps/ak_cet/lib/adapters/storage/app_database.dart",
@@ -321,7 +321,7 @@
       "id": "storage_schema",
       "label": "Five SQLite tables",
       "parent": "storage",
-      "sublabel": "Active sessions, attempts, mistakes, user keys, prefs",
+      "sublabel": "Five SQLite tables: sessions, attempts, mistakes, user keys, prefs",
       "sources": [
         {
           "path": "apps/ak_cet/lib/adapters/storage/app_database.dart",
@@ -479,7 +479,7 @@
       "id": "corpus_build",
       "label": "Paper build and extraction",
       "parent": "corpus",
-      "sublabel": "PDF/DOCX extraction, CET-6 build/audio/report tools",
+      "sublabel": "PDF/DOCX extraction, CET-6 build/audio tools and per-level proofread reports",
       "sources": [
         {
           "path": "tools/paper-pipeline/build_corpus.py",
@@ -518,7 +518,7 @@
       "id": "corpus_tests",
       "label": "Pipeline tests",
       "parent": "corpus",
-      "sublabel": "82 unit tests across validator, sync, CET-6 and paths",
+      "sublabel": "91 unit tests across validator, sync, CET-6 and paths",
       "sources": [
         {
           "path": "tools/paper-pipeline/test_validate_corpus.py",
@@ -544,7 +544,7 @@
       "id": "verify_e2e",
       "label": "verify-ak-cet",
       "parent": "verification",
-      "sublabel": "Headless Flutter journey, animations test and SQLite v6 proof",
+      "sublabel": "Headless Flutter journey, animations test and SQLite v7 proof",
       "sources": [
         {
           "path": ".agents/skills/verify-ak-cet/SKILL.md",
@@ -562,7 +562,7 @@
       "id": "verify_formal",
       "label": "verify-exam-engine",
       "parent": "verification",
-      "sublabel": "TLA+/TLC invariants plus Dart engine tests",
+      "sublabel": "TLA+/TLC invariants (280,788 states) plus Dart engine tests",
       "sources": [
         {
           "path": ".agents/skills/verify-exam-engine/SKILL.md",
@@ -629,7 +629,7 @@
         "Flutter app: 22 non-generated Dart library files (23 incl. Drift .g.dart) across app, UI, adapters and theme",
         "Pure-Dart core: 26 Dart library files with parser, reducer, grader, AI contract and ports",
         "Corpus: 138 indexed papers (70 CET-4 + 68 CET-6), mirrored into bundled Flutter assets",
-        "Storage: Drift SQLite schema v6 with five tables (audio_cache removed)",
+        "Storage: Drift SQLite schema v7 with five tables (audio_cache removed, custom-provider cols added)",
         "Motion: zero-dependency AkCetMotion transitions, animated OptionLetterBadge, pause veil and 710 score bar"
       ]
     },
@@ -637,9 +637,9 @@
       "dot": "emerald",
       "title": "How it is verified",
       "items": [
-        "verify-ak-cet drives the real AkCetApp through a headless Flutter test and snapshots an isolated schema v6 SQLite database",
+        "verify-ak-cet drives the real AkCetApp through a headless Flutter test and snapshots an isolated schema v7 SQLite database",
         "verify-exam-engine model-checks ExamReducer with TLA+/TLC and runs the Dart engine suite",
-        "82 Python pipeline tests, CET-4 strict --check validator, asset sync check and CI workflows cover data and builds"
+        "91 Python pipeline tests, CET-4 strict --check validator, asset sync check and CI workflows cover data and builds"
       ]
     }
   ]

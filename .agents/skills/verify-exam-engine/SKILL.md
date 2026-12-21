@@ -13,7 +13,7 @@ Unit tests verify scripted transitions, while TLC exhaustively checks all reacha
 
 ## Sync-Commit SHA
 
-- **Verified code baseline:** `6c5cd7f` (checked 2026-12-10 on `main`: `ExamReducer.tla`/`.cfg` and the mapping below still describe `exam_reducer.dart`, `/statechart` Mode 1 reached the same 280,788 distinct states with all eight rules holding, and `dart test test/engine_test.dart` passed).
+- **Verified code baseline:** `3c1a3e9` (checked 2026-12-21 on `fix/glm54-top10`, `v1.0.2` tree: `ExamReducer.tla`/`.cfg` and the mapping below still describe `exam_reducer.dart`, TLC reached the same 280,788 distinct states (1,925,128 generated, depth 16) with all eight rules holding, and `dart test test/engine_test.dart` passed 31 tests). Re-verified after the GLM-5.4 Top-10 changes: `exam_reducer.dart`/`exam_controller.dart` changed only profile wiring, typed `PracticeStatus` UI codes, and paused-phase restore reconciliation (already modeled by `TogglePause`/`DoSubmitPool`); no state-transition or invariant change, so the model needed no update. See `receipts/report.md` for the drift review.
 - Advance this SHA only after confirming the TLA+ model, code-to-model mapping, and Dart tests still match the code at the new commit (see `/maintain-formal-verification-skill`).
 
 ## Coverage Map
