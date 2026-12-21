@@ -295,19 +295,20 @@
     "bili_bvid": "BV1Ffz3Y6EMJ",
     "audio_file": "papers/cet6/audio/2016_06/cet6_2016_06_3.mp3",
     "audio_duration_s": 1597.8,
-    "answer_source": "eol_web+koolearn_legacy",
-    "has_listening_keys": false,
+    "answer_source": "eol_web+koolearn_legacy+aron0525_repo",
+    "has_listening_keys": true,
     "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
     "path": "cet6/2016_06/cet6_2016_06_3.txt",
     "warnings": [
-      "keys_reading=10/30",
+      "keys_listening=25/25",
+      "keys_reading=30/30",
       "inherited_listening_from:2016_06_2"
     ],
-    "listening_keys_count": 0,
-    "reading_keys_count": 10,
-    "keys_state": "partial"
+    "listening_keys_count": 25,
+    "reading_keys_count": 30,
+    "keys_state": "full"
   },
   {
     "id": "2016_12_1",
@@ -342,16 +343,19 @@
     "bili_bvid": "BV1Ffz3Y6EMJ",
     "audio_file": "papers/cet6/audio/2016_12/cet6_2016_12_1.mp3",
     "audio_duration_s": 1617.4,
-    "answer_source": "missing",
-    "has_listening_keys": false,
-    "has_reading_keys": false,
+    "answer_source": "aron0525_repo",
+    "has_listening_keys": true,
+    "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
     "path": "cet6/2016_12/cet6_2016_12_1.txt",
-    "warnings": [],
-    "listening_keys_count": 0,
-    "reading_keys_count": 0,
-    "keys_state": "none"
+    "warnings": [
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30,
+    "keys_state": "full"
   },
   {
     "id": "2016_12_2",
@@ -617,16 +621,19 @@
     "bili_bvid": "BV1Ffz3Y6EMJ",
     "audio_file": "papers/cet6/audio/2017_12/cet6_2017_12_1.mp3",
     "audio_duration_s": 1615.6,
-    "answer_source": "missing",
-    "has_listening_keys": false,
-    "has_reading_keys": false,
+    "answer_source": "aron0525_repo",
+    "has_listening_keys": true,
+    "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
     "path": "cet6/2017_12/cet6_2017_12_1.txt",
-    "warnings": [],
-    "listening_keys_count": 0,
-    "reading_keys_count": 0,
-    "keys_state": "none"
+    "warnings": [
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30,
+    "keys_state": "full"
   },
   {
     "id": "2017_12_2",
@@ -661,16 +668,19 @@
     "bili_bvid": "BV1Ffz3Y6EMJ",
     "audio_file": "papers/cet6/audio/2017_12/cet6_2017_12_2.mp3",
     "audio_duration_s": 1638.4,
-    "answer_source": "missing",
-    "has_listening_keys": false,
-    "has_reading_keys": false,
+    "answer_source": "aron0525_repo",
+    "has_listening_keys": true,
+    "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
     "path": "cet6/2017_12/cet6_2017_12_2.txt",
-    "warnings": [],
-    "listening_keys_count": 0,
-    "reading_keys_count": 0,
-    "keys_state": "none"
+    "warnings": [
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30,
+    "keys_state": "full"
   },
   {
     "id": "2017_12_3",
@@ -887,16 +897,19 @@
     "bili_bvid": "BV1Ffz3Y6EMJ",
     "audio_file": "papers/cet6/audio/2018_12/cet6_2018_12_1.mp3",
     "audio_duration_s": 1616.4,
-    "answer_source": "missing",
-    "has_listening_keys": false,
-    "has_reading_keys": false,
+    "answer_source": "aron0525_repo",
+    "has_listening_keys": true,
+    "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
     "path": "cet6/2018_12/cet6_2018_12_1.txt",
-    "warnings": [],
-    "listening_keys_count": 0,
-    "reading_keys_count": 0,
-    "keys_state": "none"
+    "warnings": [
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30,
+    "keys_state": "full"
   },
   {
     "id": "2018_12_2",
@@ -1021,16 +1034,19 @@
     "bili_bvid": "BV1Ffz3Y6EMJ",
     "audio_file": "papers/cet6/audio/2019_06/cet6_2019_06_1.mp3",
     "audio_duration_s": 1653.5,
-    "answer_source": "missing",
-    "has_listening_keys": false,
-    "has_reading_keys": false,
+    "answer_source": "aron0525_repo",
+    "has_listening_keys": true,
+    "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
     "path": "cet6/2019_06/cet6_2019_06_1.txt",
-    "warnings": [],
-    "listening_keys_count": 0,
-    "reading_keys_count": 0,
-    "keys_state": "none"
+    "warnings": [
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30,
+    "keys_state": "full"
   },
   {
     "id": "2019_06_2",
@@ -1065,16 +1081,19 @@
     "bili_bvid": "BV1Ffz3Y6EMJ",
     "audio_file": "papers/cet6/audio/2019_06/cet6_2019_06_2.mp3",
     "audio_duration_s": 1672.0,
-    "answer_source": "missing",
-    "has_listening_keys": false,
-    "has_reading_keys": false,
+    "answer_source": "aron0525_repo",
+    "has_listening_keys": true,
+    "has_reading_keys": true,
     "has_ref_writing": false,
     "has_ref_translation": false,
     "path": "cet6/2019_06/cet6_2019_06_2.txt",
-    "warnings": [],
-    "listening_keys_count": 0,
-    "reading_keys_count": 0,
-    "keys_state": "none"
+    "warnings": [
+      "keys_listening=25/25",
+      "keys_reading=30/30"
+    ],
+    "listening_keys_count": 25,
+    "reading_keys_count": 30,
+    "keys_state": "full"
   },
   {
     "id": "2019_06_3",
@@ -1345,7 +1364,7 @@
     "bili_bvid": "BV1Ffz3Y6EMJ",
     "audio_file": "papers/cet6/audio/2020_09/cet6_2020_09_1.mp3",
     "audio_duration_s": 1565.6,
-    "answer_source": "exam_db+quiz_js",
+    "answer_source": "exam_db+quiz_js+aron0525_repo",
     "has_listening_keys": true,
     "has_reading_keys": true,
     "has_ref_writing": false,
@@ -1353,11 +1372,11 @@
     "path": "cet6/2020_09/cet6_2020_09_1.txt",
     "warnings": [
       "keys_listening=25/25",
-      "keys_reading=27/30"
+      "keys_reading=30/30"
     ],
     "listening_keys_count": 25,
-    "reading_keys_count": 27,
-    "keys_state": "partial"
+    "reading_keys_count": 30,
+    "keys_state": "full"
   },
   {
     "id": "2020_09_2",
@@ -1392,7 +1411,7 @@
     "bili_bvid": "BV1Ffz3Y6EMJ",
     "audio_file": "papers/cet6/audio/2020_09/cet6_2020_09_1.mp3",
     "audio_duration_s": 1565.6,
-    "answer_source": "exam_db+quiz_js",
+    "answer_source": "exam_db+quiz_js+aron0525_repo",
     "has_listening_keys": true,
     "has_reading_keys": true,
     "has_ref_writing": false,
@@ -1400,12 +1419,12 @@
     "path": "cet6/2020_09/cet6_2020_09_2.txt",
     "warnings": [
       "keys_listening=25/25",
-      "keys_reading=25/30",
+      "keys_reading=30/30",
       "inherited_listening_from:2020_09_1"
     ],
     "listening_keys_count": 25,
-    "reading_keys_count": 25,
-    "keys_state": "partial"
+    "reading_keys_count": 30,
+    "keys_state": "full"
   },
   {
     "id": "2020_09_3",
@@ -1440,7 +1459,7 @@
     "bili_bvid": "BV1Ffz3Y6EMJ",
     "audio_file": "papers/cet6/audio/2020_09/cet6_2020_09_1.mp3",
     "audio_duration_s": 1565.6,
-    "answer_source": "exam_db+quiz_js",
+    "answer_source": "exam_db+quiz_js+aron0525_repo",
     "has_listening_keys": true,
     "has_reading_keys": true,
     "has_ref_writing": false,
@@ -1448,13 +1467,13 @@
     "path": "cet6/2020_09/cet6_2020_09_3.txt",
     "warnings": [
       "keys_listening=25/25",
-      "keys_reading=25/30",
+      "keys_reading=30/30",
       "inherited_listening_from:2020_09_2",
       "inherited_reading_from:2020_09_2"
     ],
     "listening_keys_count": 25,
-    "reading_keys_count": 25,
-    "keys_state": "partial"
+    "reading_keys_count": 30,
+    "keys_state": "full"
   },
   {
     "id": "2020_12_1",

@@ -3,26 +3,16 @@
 # and prune ids whose papers now pass. One paper id per line; '#' starts a comment.
 cet6_2015_06_2
 cet6_2015_12_1
-cet6_2016_06_3
-cet6_2016_12_1
 cet6_2016_12_2
 cet6_2016_12_3
 cet6_2017_06_3
-cet6_2017_12_1
-cet6_2017_12_2
 cet6_2017_12_3
 cet6_2018_06_1
 cet6_2018_06_2
 cet6_2018_06_3
-cet6_2018_12_1
 cet6_2018_12_2
 cet6_2018_12_3
-cet6_2019_06_1
-cet6_2019_06_2
 cet6_2019_06_3
-cet6_2020_09_1
-cet6_2020_09_2
-cet6_2020_09_3
 cet6_2020_12_1
 cet6_2021_06_1
 cet6_2021_06_2

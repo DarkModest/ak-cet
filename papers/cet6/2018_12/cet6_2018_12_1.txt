@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 32
-answer_source: missing
+answer_source: aron0525_repo
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay on how to balance work and leisure. You should write at least 150 words but no more than 200 words.
@@ -255,10 +255,62 @@ D) Improve their communication skills.
 近年来，中国越来越多的博物馆免费向公众开放。博物馆展览次数和参观人数都明显增长。在一些广受欢迎的博物馆门前，排长队已很常见。这些博物馆必须采取措施限制参观人数。如今，展览形式越来越多样。一些大型博物馆利用多媒体和虚拟现实等先进技术，使展览更具吸引力。不少博物馆还举办在线展览，人们可在网上观赏珍稀展品。然而，现场观看展品的体验对大多数参观者还是更具吸引力。
 
 === KEYS:Listening ===
-
-
+1: A
+2: B
+3: C
+4: D
+5: D
+6: A
+7: B
+8: C
+9: A
+10: C
+11: B
+12: C
+13: D
+14: A
+15: B
+16: A
+17: D
+18: C
+19: D
+20: A
+21: B
+22: D
+23: A
+24: C
+25: B
 === KEYS:Reading ===
-
+26: F
+27: B
+28: L
+29: H
+30: D
+31: A
+32: M
+33: K
+34: E
+35: G
+36: H
+37: M
+38: N
+39: E
+40: B
+41: A
+42: J
+43: L
+44: G
+45: D
+46: B
+47: A
+48: C
+49: D
+50: A
+51: D
+52: B
+53: A
+54: C
+55: D
 === TRANSCRIPT ===
 Listening Comprehension
 Section A

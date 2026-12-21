@@ -35,6 +35,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2015_06/cet6_2015_06_1.txt"
@@ -73,8 +74,9 @@
   ],
   "listening_keys_count": 24,
   "reading_keys_count": 28,
-  "has_listening_keys": false,
-  "has_reading_keys": false,
+  "has_listening_keys": true,
+  "has_reading_keys": true,
+  "keys_state": "partial",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2015_06/cet6_2015_06_2.txt"
@@ -115,6 +117,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2015_06/cet6_2015_06_3.txt"
@@ -155,7 +158,8 @@
   "listening_keys_count": 25,
   "reading_keys_count": 29,
   "has_listening_keys": true,
-  "has_reading_keys": false,
+  "has_reading_keys": true,
+  "keys_state": "partial",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2015_12/cet6_2015_12_1.txt"
@@ -196,6 +200,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2015_12/cet6_2015_12_2.txt"
@@ -236,6 +241,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2015_12/cet6_2015_12_3.txt"
@@ -276,6 +282,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2016_06/cet6_2016_06_1.txt"
@@ -316,6 +323,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2016_06/cet6_2016_06_2.txt"
@@ -338,7 +346,7 @@
   "careful_questions": 10,
   "translation": true,
   "answers": true,
-  "answer_source": "eol_web+koolearn_legacy",
+  "answer_source": "eol_web+koolearn_legacy+aron0525_repo",
   "transcript": false,
   "source_mode": "docx",
   "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -349,13 +357,15 @@
   "audio_actual_dur": 1597.8,
   "audio_size": 13345272,
   "flags": [
-   "keys_reading=10/30",
+   "keys_listening=25/25",
+   "keys_reading=30/30",
    "inherited_listening_from:2016_06_2"
   ],
-  "listening_keys_count": 0,
-  "reading_keys_count": 10,
-  "has_listening_keys": false,
-  "has_reading_keys": false,
+  "listening_keys_count": 25,
+  "reading_keys_count": 30,
+  "has_listening_keys": true,
+  "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2016_06/cet6_2016_06_3.txt"
@@ -377,8 +387,8 @@
   "match_passages": 12,
   "careful_questions": 10,
   "translation": true,
-  "answers": false,
-  "answer_source": "missing",
+  "answers": true,
+  "answer_source": "aron0525_repo",
   "transcript": false,
   "source_mode": "docx",
   "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -388,11 +398,15 @@
   "audio_file": "papers/cet6/audio/2016_12/cet6_2016_12_1.mp3",
   "audio_actual_dur": 1617.4,
   "audio_size": 15819648,
-  "flags": [],
-  "listening_keys_count": 0,
-  "reading_keys_count": 0,
-  "has_listening_keys": false,
-  "has_reading_keys": false,
+  "flags": [
+   "keys_listening=25/25",
+   "keys_reading=30/30"
+  ],
+  "listening_keys_count": 25,
+  "reading_keys_count": 30,
+  "has_listening_keys": true,
+  "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2016_12/cet6_2016_12_1.txt"
@@ -430,6 +444,7 @@
   "reading_keys_count": 0,
   "has_listening_keys": false,
   "has_reading_keys": false,
+  "keys_state": "none",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2016_12/cet6_2016_12_2.txt"
@@ -469,6 +484,7 @@
   "reading_keys_count": 0,
   "has_listening_keys": false,
   "has_reading_keys": false,
+  "keys_state": "none",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2016_12/cet6_2016_12_3.txt"
@@ -509,6 +525,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2017_06/cet6_2017_06_1.txt"
@@ -549,6 +566,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2017_06/cet6_2017_06_2.txt"
@@ -589,6 +607,7 @@
   "reading_keys_count": 0,
   "has_listening_keys": false,
   "has_reading_keys": false,
+  "keys_state": "none",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2017_06/cet6_2017_06_3.txt"
@@ -610,8 +629,8 @@
   "match_passages": 15,
   "careful_questions": 10,
   "translation": true,
-  "answers": false,
-  "answer_source": "missing",
+  "answers": true,
+  "answer_source": "aron0525_repo",
   "transcript": false,
   "source_mode": "docx",
   "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -621,11 +640,15 @@
   "audio_file": "papers/cet6/audio/2017_12/cet6_2017_12_1.mp3",
   "audio_actual_dur": 1615.6,
   "audio_size": 14463432,
-  "flags": [],
-  "listening_keys_count": 0,
-  "reading_keys_count": 0,
-  "has_listening_keys": false,
-  "has_reading_keys": false,
+  "flags": [
+   "keys_listening=25/25",
+   "keys_reading=30/30"
+  ],
+  "listening_keys_count": 25,
+  "reading_keys_count": 30,
+  "has_listening_keys": true,
+  "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2017_12/cet6_2017_12_1.txt"
@@ -647,8 +670,8 @@
   "match_passages": 16,
   "careful_questions": 10,
   "translation": true,
-  "answers": false,
-  "answer_source": "missing",
+  "answers": true,
+  "answer_source": "aron0525_repo",
   "transcript": false,
   "source_mode": "docx",
   "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -658,11 +681,15 @@
   "audio_file": "papers/cet6/audio/2017_12/cet6_2017_12_2.mp3",
   "audio_actual_dur": 1638.4,
   "audio_size": 14083056,
-  "flags": [],
-  "listening_keys_count": 0,
-  "reading_keys_count": 0,
-  "has_listening_keys": false,
-  "has_reading_keys": false,
+  "flags": [
+   "keys_listening=25/25",
+   "keys_reading=30/30"
+  ],
+  "listening_keys_count": 25,
+  "reading_keys_count": 30,
+  "has_listening_keys": true,
+  "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2017_12/cet6_2017_12_2.txt"
@@ -702,6 +729,7 @@
   "reading_keys_count": 0,
   "has_listening_keys": false,
   "has_reading_keys": false,
+  "keys_state": "none",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2017_12/cet6_2017_12_3.txt"
@@ -741,6 +769,7 @@
   "reading_keys_count": 0,
   "has_listening_keys": false,
   "has_reading_keys": false,
+  "keys_state": "none",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2018_06/cet6_2018_06_1.txt"
@@ -778,6 +807,7 @@
   "reading_keys_count": 0,
   "has_listening_keys": false,
   "has_reading_keys": false,
+  "keys_state": "none",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2018_06/cet6_2018_06_2.txt"
@@ -817,6 +847,7 @@
   "reading_keys_count": 0,
   "has_listening_keys": false,
   "has_reading_keys": false,
+  "keys_state": "none",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2018_06/cet6_2018_06_3.txt"
@@ -838,8 +869,8 @@
   "match_passages": 14,
   "careful_questions": 10,
   "translation": true,
-  "answers": false,
-  "answer_source": "missing",
+  "answers": true,
+  "answer_source": "aron0525_repo",
   "transcript": true,
   "source_mode": "docx",
   "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -849,11 +880,15 @@
   "audio_file": "papers/cet6/audio/2018_12/cet6_2018_12_1.mp3",
   "audio_actual_dur": 1616.4,
   "audio_size": 16061448,
-  "flags": [],
-  "listening_keys_count": 0,
-  "reading_keys_count": 0,
-  "has_listening_keys": false,
-  "has_reading_keys": false,
+  "flags": [
+   "keys_listening=25/25",
+   "keys_reading=30/30"
+  ],
+  "listening_keys_count": 25,
+  "reading_keys_count": 30,
+  "has_listening_keys": true,
+  "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2018_12/cet6_2018_12_1.txt"
@@ -891,6 +926,7 @@
   "reading_keys_count": 0,
   "has_listening_keys": false,
   "has_reading_keys": false,
+  "keys_state": "none",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2018_12/cet6_2018_12_2.txt"
@@ -930,6 +966,7 @@
   "reading_keys_count": 0,
   "has_listening_keys": false,
   "has_reading_keys": false,
+  "keys_state": "none",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2018_12/cet6_2018_12_3.txt"
@@ -951,8 +988,8 @@
   "match_passages": 15,
   "careful_questions": 10,
   "translation": true,
-  "answers": false,
-  "answer_source": "missing",
+  "answers": true,
+  "answer_source": "aron0525_repo",
   "transcript": false,
   "source_mode": "docx",
   "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -962,11 +999,15 @@
   "audio_file": "papers/cet6/audio/2019_06/cet6_2019_06_1.mp3",
   "audio_actual_dur": 1653.5,
   "audio_size": 16808472,
-  "flags": [],
-  "listening_keys_count": 0,
-  "reading_keys_count": 0,
-  "has_listening_keys": false,
-  "has_reading_keys": false,
+  "flags": [
+   "keys_listening=25/25",
+   "keys_reading=30/30"
+  ],
+  "listening_keys_count": 25,
+  "reading_keys_count": 30,
+  "has_listening_keys": true,
+  "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2019_06/cet6_2019_06_1.txt"
@@ -988,8 +1029,8 @@
   "match_passages": 15,
   "careful_questions": 10,
   "translation": true,
-  "answers": false,
-  "answer_source": "missing",
+  "answers": true,
+  "answer_source": "aron0525_repo",
   "transcript": false,
   "source_mode": "docx",
   "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -999,11 +1040,15 @@
   "audio_file": "papers/cet6/audio/2019_06/cet6_2019_06_2.mp3",
   "audio_actual_dur": 1672.0,
   "audio_size": 15273000,
-  "flags": [],
-  "listening_keys_count": 0,
-  "reading_keys_count": 0,
-  "has_listening_keys": false,
-  "has_reading_keys": false,
+  "flags": [
+   "keys_listening=25/25",
+   "keys_reading=30/30"
+  ],
+  "listening_keys_count": 25,
+  "reading_keys_count": 30,
+  "has_listening_keys": true,
+  "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2019_06/cet6_2019_06_2.txt"
@@ -1043,6 +1088,7 @@
   "reading_keys_count": 0,
   "has_listening_keys": false,
   "has_reading_keys": false,
+  "keys_state": "none",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2019_06/cet6_2019_06_3.txt"
@@ -1083,6 +1129,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2019_12/cet6_2019_12_1.txt"
@@ -1123,6 +1170,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2019_12/cet6_2019_12_2.txt"
@@ -1164,6 +1212,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2019_12/cet6_2019_12_3.txt"
@@ -1204,6 +1253,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2020_07/cet6_2020_07_1.txt"
@@ -1226,7 +1276,7 @@
   "careful_questions": 10,
   "translation": true,
   "answers": true,
-  "answer_source": "exam_db+quiz_js",
+  "answer_source": "exam_db+quiz_js+aron0525_repo",
   "transcript": false,
   "source_mode": "docx",
   "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1238,12 +1288,13 @@
   "audio_size": 14747208,
   "flags": [
    "keys_listening=25/25",
-   "keys_reading=27/30"
+   "keys_reading=30/30"
   ],
   "listening_keys_count": 25,
-  "reading_keys_count": 27,
+  "reading_keys_count": 30,
   "has_listening_keys": true,
-  "has_reading_keys": false,
+  "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2020_09/cet6_2020_09_1.txt"
@@ -1266,7 +1317,7 @@
   "careful_questions": 10,
   "translation": true,
   "answers": true,
-  "answer_source": "exam_db+quiz_js",
+  "answer_source": "exam_db+quiz_js+aron0525_repo",
   "transcript": false,
   "source_mode": "docx",
   "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1278,13 +1329,14 @@
   "audio_size": 14747208,
   "flags": [
    "keys_listening=25/25",
-   "keys_reading=25/30",
+   "keys_reading=30/30",
    "inherited_listening_from:2020_09_1"
   ],
   "listening_keys_count": 25,
-  "reading_keys_count": 25,
+  "reading_keys_count": 30,
   "has_listening_keys": true,
-  "has_reading_keys": false,
+  "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2020_09/cet6_2020_09_2.txt"
@@ -1307,7 +1359,7 @@
   "careful_questions": 10,
   "translation": true,
   "answers": true,
-  "answer_source": "exam_db+quiz_js",
+  "answer_source": "exam_db+quiz_js+aron0525_repo",
   "transcript": false,
   "source_mode": "docx",
   "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -1319,14 +1371,15 @@
   "audio_size": 14747208,
   "flags": [
    "keys_listening=25/25",
-   "keys_reading=25/30",
+   "keys_reading=30/30",
    "inherited_listening_from:2020_09_2",
    "inherited_reading_from:2020_09_2"
   ],
   "listening_keys_count": 25,
-  "reading_keys_count": 25,
+  "reading_keys_count": 30,
   "has_listening_keys": true,
-  "has_reading_keys": false,
+  "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2020_09/cet6_2020_09_3.txt"
@@ -1367,7 +1420,8 @@
   "listening_keys_count": 25,
   "reading_keys_count": 29,
   "has_listening_keys": true,
-  "has_reading_keys": false,
+  "has_reading_keys": true,
+  "keys_state": "partial",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2020_12/cet6_2020_12_1.txt"
@@ -1408,6 +1462,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2020_12/cet6_2020_12_2.txt"
@@ -1449,6 +1504,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2020_12/cet6_2020_12_3.txt"
@@ -1490,8 +1546,9 @@
   ],
   "listening_keys_count": 24,
   "reading_keys_count": 29,
-  "has_listening_keys": false,
-  "has_reading_keys": false,
+  "has_listening_keys": true,
+  "has_reading_keys": true,
+  "keys_state": "partial",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2021_06/cet6_2021_06_1.txt"
@@ -1532,8 +1589,9 @@
   ],
   "listening_keys_count": 24,
   "reading_keys_count": 29,
-  "has_listening_keys": false,
-  "has_reading_keys": false,
+  "has_listening_keys": true,
+  "has_reading_keys": true,
+  "keys_state": "partial",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2021_06/cet6_2021_06_2.txt"
@@ -1577,6 +1635,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2021_06/cet6_2021_06_3.txt"
@@ -1617,6 +1676,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2022_06/cet6_2022_06_1.txt"
@@ -1658,6 +1718,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2022_06/cet6_2022_06_2.txt"
@@ -1700,6 +1761,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2022_06/cet6_2022_06_3.txt"
@@ -1740,6 +1802,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2022_09/cet6_2022_09_1.txt"
@@ -1781,6 +1844,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2022_12/cet6_2022_12_1.txt"
@@ -1819,8 +1883,9 @@
   ],
   "listening_keys_count": 24,
   "reading_keys_count": 30,
-  "has_listening_keys": false,
+  "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "partial",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2022_12/cet6_2022_12_2.txt"
@@ -1861,7 +1926,8 @@
   "listening_keys_count": 25,
   "reading_keys_count": 29,
   "has_listening_keys": true,
-  "has_reading_keys": false,
+  "has_reading_keys": true,
+  "keys_state": "partial",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2022_12/cet6_2022_12_3.txt"
@@ -1904,6 +1970,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2023_06/cet6_2023_06_1.txt"
@@ -1943,7 +2010,8 @@
   "listening_keys_count": 25,
   "reading_keys_count": 29,
   "has_listening_keys": true,
-  "has_reading_keys": false,
+  "has_reading_keys": true,
+  "keys_state": "partial",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2023_06/cet6_2023_06_2.txt"
@@ -1985,6 +2053,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2023_06/cet6_2023_06_3.txt"
@@ -2025,6 +2094,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2023_12/cet6_2023_12_1.txt"
@@ -2065,6 +2135,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2023_12/cet6_2023_12_2.txt"
@@ -2106,6 +2177,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2023_12/cet6_2023_12_3.txt"
@@ -2146,6 +2218,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2024_06/cet6_2024_06_1.txt"
@@ -2186,6 +2259,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2024_06/cet6_2024_06_2.txt"
@@ -2227,6 +2301,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2024_06/cet6_2024_06_3.txt"
@@ -2267,6 +2342,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2024_12/cet6_2024_12_1.txt"
@@ -2307,6 +2383,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2024_12/cet6_2024_12_2.txt"
@@ -2348,6 +2425,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2024_12/cet6_2024_12_3.txt"
@@ -2391,6 +2469,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2025_06/cet6_2025_06_1.txt"
@@ -2431,7 +2510,8 @@
   "listening_keys_count": 25,
   "reading_keys_count": 27,
   "has_listening_keys": true,
-  "has_reading_keys": false,
+  "has_reading_keys": true,
+  "keys_state": "partial",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2025_06/cet6_2025_06_2.txt"
@@ -2474,6 +2554,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2025_06/cet6_2025_06_3.txt"
@@ -2514,6 +2595,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2025_12/cet6_2025_12_1.txt"
@@ -2554,6 +2636,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2025_12/cet6_2025_12_2.txt"
@@ -2594,7 +2677,8 @@
   "listening_keys_count": 25,
   "reading_keys_count": 28,
   "has_listening_keys": true,
-  "has_reading_keys": false,
+  "has_reading_keys": true,
+  "keys_state": "partial",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2025_12/cet6_2025_12_3.txt"
@@ -2635,6 +2719,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2026_06/cet6_2026_06_1.txt"
@@ -2675,6 +2760,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2026_06/cet6_2026_06_2.txt"
@@ -2716,6 +2802,7 @@
   "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2026_06/cet6_2026_06_3.txt"

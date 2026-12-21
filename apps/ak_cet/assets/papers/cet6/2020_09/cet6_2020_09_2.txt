@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 26
-answer_source: exam_db+quiz_js
+answer_source: exam_db+quiz_js+aron0525_repo
 shared: inherited_listening_from:2020_09_1
 
 === WRITING ===
@@ -282,7 +282,6 @@ D) Organic farming does long-term good to the ecosystem.
 23: C
 24: A
 25: C
-
 === KEYS:Reading ===
 26: C
 27: H
@@ -309,4 +308,8 @@ D) Organic farming does long-term good to the ecosystem.
 48: A
 49: C
 50: B
-
+51: B
+52: D
+53: C
+54: B
+55: D
