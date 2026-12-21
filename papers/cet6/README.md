@@ -158,8 +158,8 @@ altering the answer-key set for any other paper.
 `答案解析` PDFs plus at least one independent public source and checked with
 question-content alignment; only consensus answers were written.
 
-* **28/68 papers have complete dual-source keys** (listening 1–25 + reading
-  26–55), **15/68 have partial keys**, and **25/68 remain missing**.  Per-paper
+* **38/68 papers have complete dual-source keys** (listening 1–25 + reading
+  26–55), **14/68 have partial keys**, and **16/68 remain missing**.  Per-paper
   counts and `keys_*` / `keys_skipped` flags are in `completeness.md/.json`.
 * Source families recorded in `answer_source`: `exam_db` (practice-question
   database), `repo_pdf` (0609x/CET46-Resources official answer PDFs, including
@@ -231,8 +231,8 @@ from `TESSERACT_CMD`, `PATH`, then `%PROGRAMFILES%\Tesseract-OCR`.
     recovered without re-fetching; they are left blank rather than fabricated.
     `completeness.md` shows `Writing ❌` for these three.
   - a few 24/25 option blocks, 8-9/10 matching statements, 9/10 cloze blanks.
-* **Answers / transcripts**: 28 full + 15 partial dual-source key sets written
-  (43/68 papers; see `completeness.md`); 25 papers still `answer_source: missing`;
+* **Answers / transcripts**: 38 full + 14 partial dual-source key sets written
+  (52/68 papers; see `completeness.md`); 16 papers still `answer_source: missing`;
   transcripts remain absent (never fabricated).
 * Source binaries (`papers/cet6/raw/`, ~185 MB) and audio are gitignored and not
   committed.
