@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 40
-answer_source: missing
+answer_source: repo_pdf
 
 === WRITING ===
 Suppose you are asked to give advice on whether to attend a vocational college or a university, write an essay to state your opinion. You are required to write at least 150 words but no more than 200 words. Part II Listening Comprehension (30 minutes)
@@ -125,7 +125,8 @@ C) Reviewing your lessons where the exam is to take place.
 D) Making sensible decisions while choosing your answers.
 22.
 A) Discover when you can learn best.
-B) Change your time of study daily. Give yourself a double bonus afterwards.
+B) Change your time of study daily.
+C) Give yourself a double bonus afterwards.
 D) Follow the example of a marathon runner.
 23.
 A) He is a politician.
@@ -248,6 +249,59 @@ D) The damaging effect on bio-diversity.
 宋朝始于960年，一直延续到1279年。这一时期，中国经济大幅增长，成为世界上最先进的经济体，科学、技术、哲学和数学蓬勃发展。宋代中国是世界历史上首先发行纸币的国家。宋朝还最早使用火药并发明了活字（movable-type）印刷。人口增长迅速，越来越多的人住进城市，那里有热闹的娱乐场所。社会生活多种多样。人们聚集在一起观看和交易珍贵艺术品。宋朝的政府体制在当时也是先进的。政府官员均通过竞争性考试选拔任用。
 
 === KEYS:Listening ===
-
-
+1: A
+2: D
+3: A
+4: D
+5: C
+6: D
+7: C
+8: A
+9: B
+10: D
+11: C
+12: B
+13: D
+14: D
+15: C
+16: B
+17: A
+18: A
+19: D
+20: B
+21: C
+22: A
+23: C
+24: D
+25: B
 === KEYS:Reading ===
+26: K
+27: O
+28: M
+29: H
+30: I
+31: E
+32: L
+33: G
+34: B
+35: J
+36: F
+37: A
+38: I
+39: G
+40: L
+41: E
+42: J
+43: B
+44: M
+45: H
+46: B
+47: D
+48: C
+49: A
+50: C
+51: D
+52: D
+53: B
+54: C
+55: A

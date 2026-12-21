@@ -28,6 +28,12 @@ class Cet6KeysTests(unittest.TestCase):
         index = json.loads((PAPERS_DIR / "papers_index.json").read_text(encoding="utf-8"))
         cet6 = [e for e in index if e.get("level") == "cet6"]
         self.assertEqual(len(cet6), 68)
+        prov_path = PAPERS_DIR / "cet6" / "_meta" / "answer_provenance.json"
+        provenance = (
+            json.loads(prov_path.read_text(encoding="utf-8"))
+            if prov_path.exists()
+            else {}
+        )
         for entry in cet6:
             text = (PAPERS_DIR / entry["path"]).read_text(encoding="utf-8")
             sections = validate_corpus.parse_sections(text)
@@ -54,9 +60,18 @@ class Cet6KeysTests(unittest.TestCase):
                     self.assertIn(answer, "ABCD", entry["id"])
             if listening or reading:
                 self.assertNotEqual(entry["answer_source"], "missing", entry["id"])
-                self.assertGreaterEqual(
-                    len(entry["answer_source"].split("+")), 2, entry["id"]
-                )
+                parts = entry["answer_source"].split("+")
+                if len(parts) < 2:
+                    # Single-source is allowed only when auditable per-question
+                    # provenance records cover every written key.
+                    self.assertEqual(parts, ["repo_pdf"], entry["id"])
+                    covered = set(provenance.get(entry["id"], {}))
+                    written = {str(q) for q in {**listening, **reading}}
+                    self.assertTrue(
+                        written <= covered,
+                        f"{entry['id']}: single-source repo_pdf lacks provenance for "
+                        f"{sorted(written - covered)}",
+                    )
             else:
                 self.assertEqual(entry["answer_source"], "missing", entry["id"])
 

@@ -279,8 +279,8 @@ D) Only a few of its islands can serve as huge breeding grounds for king penguin
 23: B
 24: D
 25: C
-
 === KEYS:Reading ===
+26: E
 27: L
 28: H
 29: A
@@ -310,4 +310,3 @@ D) Only a few of its islands can serve as huge breeding grounds for king penguin
 53: D
 54: A
 55: D
-

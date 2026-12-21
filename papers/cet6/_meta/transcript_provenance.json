@@ -1,0 +1,87 @@
+{
+  "cet6_2015_06_1": {
+    "source": "ocr",
+    "via": "ocr_answer_analysis:2015.06_1.txt",
+    "chars": 13782
+  },
+  "cet6_2015_06_2": {
+    "source": "ocr",
+    "via": "ocr_answer_analysis:2015.06_2.txt",
+    "chars": 13235
+  },
+  "cet6_2015_06_3": {
+    "source": "ocr",
+    "via": "ocr_answer_analysis:2015.06_3.txt",
+    "chars": 14061
+  },
+  "cet6_2015_12_1": {
+    "source": "ocr",
+    "via": "ocr_answer_analysis:2015.12_1.txt",
+    "chars": 15383
+  },
+  "cet6_2015_12_2": {
+    "source": "ocr",
+    "via": "ocr_answer_analysis:2015.12_2.txt",
+    "chars": 15864
+  },
+  "cet6_2015_12_3": {
+    "source": "ocr",
+    "via": "ocr_answer_analysis:2015.12_3.txt",
+    "chars": 14983
+  },
+  "cet6_2016_06_1": {
+    "source": "ocr",
+    "via": "ocr_answer_analysis:2016.06_1.txt",
+    "chars": 14286
+  },
+  "cet6_2016_06_2": {
+    "source": "ocr",
+    "via": "ocr_answer_analysis:2016.06_2.txt",
+    "chars": 15960
+  },
+  "cet6_2018_06_1": {
+    "source": "ocr",
+    "via": "ocr_answer_analysis:2018.06_1.txt",
+    "chars": 14938
+  },
+  "cet6_2018_06_2": {
+    "source": "ocr",
+    "via": "ocr_answer_analysis:2018.06_2.txt",
+    "chars": 15188
+  },
+  "cet6_2018_12_1": {
+    "source": "ocr",
+    "via": "ocr_answer_analysis:2018.12_1.txt",
+    "chars": 11198
+  },
+  "cet6_2018_12_2": {
+    "source": "ocr",
+    "via": "ocr_answer_analysis:2018.12_2.txt",
+    "chars": 12037
+  },
+  "cet6_2022_06_1": {
+    "source": "pdf",
+    "via": "answer_analysis_pdf:2022.06/1.pdf",
+    "chars": 15344
+  },
+  "cet6_2023_12_1": {
+    "source": "pdf",
+    "via": "answer_analysis_pdf:2023.12/1.pdf",
+    "chars": 14961
+  },
+  "cet6_2023_12_2": {
+    "source": "pdf",
+    "via": "answer_analysis_pdf:2023.12/2.pdf",
+    "chars": 14947
+  },
+  "cet6_2024_06_1": {
+    "source": "pdf",
+    "via": "answer_analysis_pdf:2024.06/1.pdf",
+    "chars": 15321
+  },
+  "cet6_2024_06_2": {
+    "source": "pdf",
+    "via": "answer_analysis_pdf:2024.06/2.pdf",
+    "chars": 15141
+  }
+}
