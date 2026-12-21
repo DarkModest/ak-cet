@@ -706,13 +706,19 @@ def run_validation(args: argparse.Namespace) -> int:
 
     report = render_report(results, zip_bytes, index_errors, zip_limit)
     check_only = bool(getattr(args, "check", False))
+    # Level-specific runs must never overwrite another level's report: a CET-6
+    # run used to clobber the tracked CET-4 papers/proofread_report.md.
+    if level == "cet6":
+        report_path = papers_dir / "proofread_report_cet6.md"
+    else:
+        report_path = papers_dir / "proofread_report.md"
     if not check_only:
-        atomic_write_text(papers_dir / "proofread_report.md", report)
+        atomic_write_text(report_path, report)
 
     total_errors = len(index_errors) + sum(len(r.errors) for r in results)
     passed = sum(1 for r in results if not r.errors)
     report_note = (
-        f"Report: {papers_dir / 'proofread_report.md'}"
+        f"Report: {report_path}"
         if not check_only
         else "Report write skipped (--check)"
     )

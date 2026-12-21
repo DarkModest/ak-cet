@@ -22,6 +22,19 @@ def _write_paper(papers_dir: Path, name: str, body: str, newline: str) -> None:
     target.write_bytes(body.replace("\n", newline).encode("utf-8"))
 
 
+def _read_report(root: Path) -> str:
+    """Read whichever report file this run wrote (auto vs per-level)."""
+    for name in (
+        "proofread_report.md",
+        "proofread_report_cet6.md",
+        "proofread_report_cet4.md",
+    ):
+        path = root / name
+        if path.exists():
+            return path.read_text(encoding="utf-8")
+    raise FileNotFoundError(f"no proofread report under {root}")
+
+
 class ComputeZipBytesTests(unittest.TestCase):
     def test_crlf_and_lf_checkouts_report_identical_sizes(self) -> None:
         """A CRLF checkout must not inflate the measured bundle size.
@@ -197,7 +210,7 @@ class StrictIndexValidationTests(unittest.TestCase):
             root = Path(tmp)
             self._write_index(root, [])
             self.assertEqual(self._run(root), 1)
-            report = (root / "proofread_report.md").read_text(encoding="utf-8")
+            report = _read_report(root)
             self.assertIn("no entries", report)
 
     def test_unindexed_paper_text_fails(self) -> None:
@@ -210,7 +223,7 @@ class StrictIndexValidationTests(unittest.TestCase):
                 _paper_text("2026_06_2"), encoding="utf-8"
             )
             self.assertEqual(self._run(root), 1)
-            report = (root / "proofread_report.md").read_text(encoding="utf-8")
+            report = _read_report(root)
             self.assertIn("Unindexed paper text", report)
 
     def test_missing_runtime_fields_fail(self) -> None:
@@ -223,7 +236,7 @@ class StrictIndexValidationTests(unittest.TestCase):
                     self._write(root, entry, _paper_text("2026_06_1"))
                     self._write_index(root, [entry])
                     self.assertEqual(self._run(root), 1)
-                    report = (root / "proofread_report.md").read_text(encoding="utf-8")
+                    report = _read_report(root)
                     self.assertIn(f"missing required field: {field}", report)
 
     def test_duplicate_ids_fail(self) -> None:
@@ -235,7 +248,7 @@ class StrictIndexValidationTests(unittest.TestCase):
             self._write(root, second, _paper_text("2026_06_1"))
             self._write_index(root, [first, second])
             self.assertEqual(self._run(root), 1)
-            report = (root / "proofread_report.md").read_text(encoding="utf-8")
+            report = _read_report(root)
             self.assertIn("Duplicate index id", report)
 
     def test_index_meta_mismatch_fails(self) -> None:
@@ -249,7 +262,7 @@ class StrictIndexValidationTests(unittest.TestCase):
             self._write(root, entry, _paper_text("2026_06_1"))
             self._write_index(root, [entry])
             self.assertEqual(self._run(root), 1)
-            report = (root / "proofread_report.md").read_text(encoding="utf-8")
+            report = _read_report(root)
             self.assertIn("Index/META mismatch for title", report)
 
     def test_path_escape_fails(self) -> None:
@@ -260,7 +273,7 @@ class StrictIndexValidationTests(unittest.TestCase):
                     entry = _entry("2026_06_1", bad_path)
                     self._write_index(root, [entry])
                     self.assertEqual(self._run(root), 1)
-                    report = (root / "proofread_report.md").read_text(encoding="utf-8")
+                    report = _read_report(root)
                     self.assertIn("Index path escapes papers directory", report)
 
     def test_shared_reading_self_loop_and_cycle_fail(self) -> None:
@@ -283,7 +296,7 @@ class StrictIndexValidationTests(unittest.TestCase):
                         entries.append(entry)
                     self._write_index(root, entries)
                     self.assertEqual(self._run(root), 1)
-                    report = (root / "proofread_report.md").read_text(encoding="utf-8")
+                    report = _read_report(root)
                     self.assertIn("Cyclic shared_reading_from chain", report)
 
     def test_shared_reading_source_without_reading_content_fails(self) -> None:
@@ -307,7 +320,7 @@ class StrictIndexValidationTests(unittest.TestCase):
             )
             self._write_index(root, [source, shared])
             self.assertEqual(self._run(root), 1)
-            report = (root / "proofread_report.md").read_text(encoding="utf-8")
+            report = _read_report(root)
             self.assertIn("Cloze blanks must be 26-35 exactly once", report)
 
     def test_shared_reading_chain_to_complete_paper_passes(self) -> None:
@@ -336,7 +349,7 @@ class StrictIndexValidationTests(unittest.TestCase):
             self._write(root, entry, text)
             self._write_index(root, [entry])
             self.assertEqual(self._run(root), 1)
-            report = (root / "proofread_report.md").read_text(encoding="utf-8")
+            report = _read_report(root)
             self.assertIn("KEYS:Reading missing/invalid Qs: [36]", report)
 
 
@@ -505,7 +518,7 @@ class CET6ValidationTests(unittest.TestCase):
         (root / "papers_index.json").write_text(json.dumps(entries), encoding="utf-8")
 
     def _report(self, root: Path) -> str:
-        return (root / "proofread_report.md").read_text(encoding="utf-8")
+        return _read_report(root)
 
     def _assert_fails(
         self,
@@ -522,6 +535,23 @@ class CET6ValidationTests(unittest.TestCase):
             self._write_index(root, [entry])
             self.assertEqual(self._run(root, level=level), 1)
             self.assertIn(needle, self._report(root))
+
+    def test_cet6_run_does_not_overwrite_cet4_report(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            entry = _cet6_entry()
+            self._write(root, entry, _cet6_paper())
+            self._write_index(root, [entry])
+            sentinel = "# CET-4 report sentinel\n"
+            (root / "proofread_report.md").write_text(sentinel, encoding="utf-8")
+            self.assertEqual(self._run(root, level="cet6"), 0)
+            self.assertEqual(
+                (root / "proofread_report.md").read_text(encoding="utf-8"), sentinel
+            )
+            self.assertIn(
+                "AK-CET6 Phase 1",
+                (root / "proofread_report_cet6.md").read_text(encoding="utf-8"),
+            )
 
     def test_valid_cet6_paper_passes_under_auto(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -641,7 +671,7 @@ class LevelProfileGateTests(unittest.TestCase):
             root = Path(tmp)
             self._write_2015_paper(root)
             self.assertEqual(self._run(root, "cet6"), 0)
-            report = (root / "proofread_report.md").read_text(encoding="utf-8")
+            report = _read_report(root)
             self.assertNotIn("Session out of range", report)
 
     def test_cet4_rejects_2015_sessions(self) -> None:
@@ -649,7 +679,7 @@ class LevelProfileGateTests(unittest.TestCase):
             root = Path(tmp)
             self._write_2015_paper(root)
             self.assertEqual(self._run(root, "cet4"), 1)
-            report = (root / "proofread_report.md").read_text(encoding="utf-8")
+            report = _read_report(root)
             self.assertIn("pre-2016.06", report)
 
     def test_zip_ceiling_is_per_level(self) -> None:
@@ -815,7 +845,7 @@ class CheckModeAndIgnoredDirsTests(unittest.TestCase):
                 argparse.Namespace(papers_dir=str(root), strict=True)
             )
             self.assertEqual(rc, 1)
-            report = (root / "proofread_report.md").read_text(encoding="utf-8")
+            report = _read_report(root)
             self.assertIn("Index path escapes papers directory: cet4/2026_06", report)
 
     def test_multilevel_scope_entries_follow_path_prefix(self) -> None:
