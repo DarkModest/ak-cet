@@ -174,18 +174,26 @@ class AppDatabase extends _$AppDatabase {
 
   static Future<AppDatabase> openDefault() async {
     final Directory dir = await getApplicationSupportDirectory();
+    migrateLegacyDatabaseName(dir);
+    final File file = File(p.join(dir.path, 'ak_cet.sqlite'));
+    return AppDatabase(NativeDatabase.createInBackground(file));
+  }
+
+  /// Renames a pre-rename `ak_cet4.sqlite` (plus `-wal`/`-shm` sidecars) to
+  /// `ak_cet.sqlite` when the new file does not exist yet.
+  static void migrateLegacyDatabaseName(Directory dir) {
     final File file = File(p.join(dir.path, 'ak_cet.sqlite'));
     final File legacy = File(p.join(dir.path, 'ak_cet4.sqlite'));
-    if (!file.existsSync() && legacy.existsSync()) {
-      legacy.renameSync(file.path);
-      for (final String suffix in const <String>['-wal', '-shm']) {
-        final File legacySidecar = File('${legacy.path}$suffix');
-        if (legacySidecar.existsSync()) {
-          legacySidecar.renameSync('${file.path}$suffix');
-        }
+    if (file.existsSync() || !legacy.existsSync()) {
+      return;
+    }
+    legacy.renameSync(file.path);
+    for (final String suffix in const <String>['-wal', '-shm']) {
+      final File legacySidecar = File('${legacy.path}$suffix');
+      if (legacySidecar.existsSync()) {
+        legacySidecar.renameSync('${file.path}$suffix');
       }
     }
-    return AppDatabase(NativeDatabase.createInBackground(file));
   }
 
   @override
