@@ -33,4 +33,4 @@ in place.
   the domain objects, not the database.
 
 Evidence: `app_database.dart` (`schemaVersion => 4`), `drift_app_storage_port.dart`,
-`storage_drift_test.dart`, and the schema v4 row in `decisions.tsv`.
+`storage_drift_test.dart`, and the schema v4 row in `docs/decisions.tsv`.

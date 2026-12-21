@@ -82,6 +82,7 @@
 
 - 在线使用：<https://darkmodest.github.io/ak-cet4/ak-cet4.html>
 - 离线使用：下载仓库根目录的 [`ak-cet4.html`](ak-cet4.html)，双击用浏览器打开即可（支持自己导入 PDF 真题）。
+- 说明：`ak-cet4.html` 是历史单文件网页构建产物，仅用于分发网页版。题库构建不再从它读取数据；Bilibili 分 P 映射的权威来源是 `tools/paper-pipeline/bili_parts.json`（由 `extract_bili_parts.py` 生成），因此重新构建网页不会悄悄改变真题的 bvid/分 P 数据。
 
 ## 版权说明
 
