@@ -13,7 +13,7 @@ The library selects a paper through a centered cascading Year / Month / NO. drop
 ## How to get to it (user POV)
 
 - Open the `Papers (N)` tab (newest paper pre-selected by default); choose a year from `YEAR`, then a month from `MONTH`, then a set from `NO.`, or tap tooltip `Clear selection` to reset.
-- Choose the `Papers (N)`, `Mistakes (N)`, or `History (N)` tab, verify the `v1.0.2` badge beside `AK CET`, switch `CET-4` / `CET-6` (persisted as `defaultExamLevel`), or adjust `A-`, `<N>%`, `A+`, light/dark theme, and the `Settings` icon button in the top bar (which opens `SettingsDialog` for `English`/`中文`, optional `Custom AI Grading Provider`, `Version v1.0.2`, and preferences).
+- Choose the `Papers (N)`, `Mistakes (N)`, or `History (N)` tab, verify the `v1.0.3` badge beside `AK CET`, switch `CET-4` / `CET-6` (persisted as `defaultExamLevel`), or adjust `A-`, `<N>%`, `A+`, light/dark theme, and the `Settings` icon button in the top bar (which opens `SettingsDialog` for `English`/`中文`, optional `Custom AI Grading Provider`, `Version v1.0.3`, and preferences).
 - Once a paper is selected, inspect its inline metadata badges and warnings, choose `Start Strict Mock`, optionally tap `Pre-fetch Audio`, or configure `Practice Builder` and choose `Start Practice`.
 - Leave an active exam using the header tooltip `Back to Library`; choose `Resume` or `Discard` in the in-progress banner.
 
