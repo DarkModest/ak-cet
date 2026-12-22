@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 41
-answer_source: missing
+answer_source: guojiya_web:https://www.guojiya.cn/exam/cet6_2017_06_2/answers
 shared: inherited_listening_from:2017_06_2
 
 === WRITING ===
@@ -252,6 +252,60 @@ D) Italian architects were hired to design houses and gardens.
 唐朝始于618年，终于907年，是中国历史上最灿烂的时期。经过近三百年的发展，唐代中国成为世界上最繁荣的强国，其首都长安是当时世界上最大的都市。这一时期，经济发达、商业繁荣、社会秩序稳定，甚至边境也对外开放。随着城市化和财富的增加，艺术和文学也繁荣起来。李白和杜甫是以作品简洁自然而著称的诗人。他们的诗歌打动了学者和普通人的心。即使在今天，他们的许多诗歌仍广为儿童及成人阅读背诵。
 
 === KEYS:Listening ===
-
+1: A
+2: D
+3: A
+4: D
+5: C
+6: D
+7: C
+8: A
+9: B
+10: D
+11: C
+12: B
+13: D
+14: B
+15: C
+16: B
+17: A
+18: A
+19: D
+20: B
+21: C
+22: A
+23: C
+24: D
+25: B
 
 === KEYS:Reading ===
+26: F
+27: L
+28: O
+29: H
+30: J
+31: M
+32: A
+33: C
+34: D
+35: N
+36: G
+37: F
+38: M
+39: D
+40: G
+41: O
+42: K
+43: H
+44: B
+45: P
+46: A
+47: B
+48: C
+49: A
+50: D
+51: B
+52: C
+53: D
+54: B
+55: A
