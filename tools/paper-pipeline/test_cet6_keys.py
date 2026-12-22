@@ -71,23 +71,55 @@ class Cet6KeysTests(unittest.TestCase):
                     self.assertIn(answer, "ABCD", entry["id"])
             if listening or reading:
                 self.assertNotEqual(entry["answer_source"], "missing", entry["id"])
-                parts = entry["answer_source"].split("+")
-                if len(parts) < 2:
-                    # Single-source is allowed only for auditable families
-                    # (repo_pdf OCR, aron0525_repo machine-readable answers),
-                    # and only when per-question provenance covers every key.
+                families = validate_corpus.source_families(entry["answer_source"])
+                if len(families) < 2:
+                    # A single source family is allowed only for an auditable
+                    # family, and only when per-question provenance covers every
+                    # written key. A same-family string such as
+                    # ``guojiya_web:<urlA>+guojiya_web:<urlB>`` counts as ONE
+                    # family (two pages of the same site), not as a
+                    # cross-checked multi-source consensus.
+                    family = families[0] if families else ""
                     self.assertIn(
-                        parts, [['repo_pdf'], ['aron0525_repo']], entry['id']
+                        family,
+                        ("repo_pdf", "aron0525_repo", "guojiya_web"),
+                        entry["id"],
                     )
+                    if family == "guojiya_web":
+                        urls = [
+                            p.split(":", 1)[1]
+                            for p in entry["answer_source"].split("+")
+                            if p.strip().startswith("guojiya_web:")
+                        ]
+                        self.assertTrue(
+                            urls and all(u.strip() for u in urls),
+                            f"{entry['id']}: guojiya_web source missing URL",
+                        )
                     covered = set(provenance.get(entry["id"], {}))
                     written = {str(q) for q in {**listening, **reading}}
                     self.assertTrue(
                         written <= covered,
-                        f"{entry['id']}: single-source {parts[0]} lacks provenance for "
+                        f"{entry['id']}: single-source {family} lacks provenance for "
                         f"{sorted(written - covered)}",
                     )
             else:
                 self.assertEqual(entry["answer_source"], "missing", entry["id"])
+
+    def test_source_families_treats_same_site_urls_as_one_family(self) -> None:
+        self.assertEqual(
+            validate_corpus.source_families(
+                "guojiya_web:https://a/answers+guojiya_web:https://b/answers"
+            ),
+            ["guojiya_web"],
+        )
+        self.assertEqual(
+            validate_corpus.source_families("repo_pdf+exam_db"),
+            ["repo_pdf", "exam_db"],
+        )
+        self.assertEqual(
+            validate_corpus.source_families("guojiya_web:https://a/answers"),
+            ["guojiya_web"],
+        )
 
     def test_completeness_counts_match_keys(self) -> None:
         rows = json.loads(

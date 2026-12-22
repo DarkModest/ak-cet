@@ -1,0 +1,951 @@
+{
+ "url": "https://www.guojiya.cn/exam/cet6_2018_12_2/answers",
+ "captured_at": "2026-12-22T05:17:19.444743+00:00",
+ "questions": [
+  {
+   "q": 1,
+   "stem": "1. What does the man ask the woman to do?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Stop worrying about him.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Keep away from the statue.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Take a picture of him. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "D",
+     "text": "D) Put on a smile for the photo.",
+     "correct": false
+    }
+   ],
+   "top": 1446
+  },
+  {
+   "q": 2,
+   "stem": "2. What does the man dream of?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Gaining great fame on the Internet. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "B",
+     "text": "B) Publishing a collection of his photos.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Collecting the best photos in the world.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Becoming a professional photographer.",
+     "correct": false
+    }
+   ],
+   "top": 1904
+  },
+  {
+   "q": 3,
+   "stem": "3. What has the man been busy doing recently?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Surfing various websites and collecting photos.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Editing his pictures and posting them online. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "C",
+     "text": "C) Following similar accounts to compare notes.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Studying the pictures in popular social media.",
+     "correct": false
+    }
+   ],
+   "top": 2362
+  },
+  {
+   "q": 4,
+   "stem": "4. What does the woman say about her photos?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) They are far from satisfactory. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "B",
+     "text": "B) They are mostly taken by her mom.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) They make an impressive album.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) They record her fond memories.",
+     "correct": false
+    }
+   ],
+   "top": 2819
+  },
+  {
+   "q": 5,
+   "stem": "5. What does the man say is Physics Today?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) A journal reporting the latest progress in physics.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) An introductory course of modern physics.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) An occasion for physicists to exchange ideas.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) A series of interviews with outstanding physicists. ✓ 正确答案",
+     "correct": true
+    }
+   ],
+   "top": 3396
+  },
+  {
+   "q": 6,
+   "stem": "6. What is the woman physicist's main research area?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) The future of the physical world.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) The origin of the universe. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "C",
+     "text": "C) Sources of radiation.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Particle theory.",
+     "correct": false
+    }
+   ],
+   "top": 3853
+  },
+  {
+   "q": 7,
+   "stem": "7. What is the woman interested in?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) How matter collides with anti-matter.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Whether the universe will turn barren.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Why there exists anti-matter.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Why there is a universe at all. ✓ 正确答案",
+     "correct": true
+    }
+   ],
+   "top": 4311
+  },
+  {
+   "q": 8,
+   "stem": "8. What seems to be the finding of the recent study?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Matter and anti-matter are opposites of each other.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Anti-matter allowed humans to come into existence.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) The universe formed due to a sufficient amount of matter. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "D",
+     "text": "D) Anti-matter exists in very high-temperature environments.",
+     "correct": false
+    }
+   ],
+   "top": 4769
+  },
+  {
+   "q": 9,
+   "stem": "9. What happened to Michelle Myers one day?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) She found herself speaking a foreign language.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) She woke up speaking with a different accent. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "C",
+     "text": "C) She found some symptoms of her illness gone.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) She woke up finding herself in another country.",
+     "correct": false
+    }
+   ],
+   "top": 5496
+  },
+  {
+   "q": 10,
+   "stem": "10. What does the passage say about Foreign Accent Syndrome?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) It is usually caused by a stroke or brain injury. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "B",
+     "text": "B) It has not yet found any effective treatment.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) It leaves the patient with a distorted memory.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) It often happens to people with speech defects.",
+     "correct": false
+    }
+   ],
+   "top": 5953
+  },
+  {
+   "q": 11,
+   "stem": "11. What accent did another American woman speak with after a head injury?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) British.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Irish.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Russian. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "D",
+     "text": "D) Australian.",
+     "correct": false
+    }
+   ],
+   "top": 6411
+  },
+  {
+   "q": 12,
+   "stem": "12. What has become so popular recently?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Water sports.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Racing in rivers.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Stories about women swimmers.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Books about swimming. ✓ 正确答案",
+     "correct": true
+    }
+   ],
+   "top": 6988
+  },
+  {
+   "q": 13,
+   "stem": "13. What did Jenny Landreth do recently?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) She succeeded in swimming across the English Channel.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) She published a guide to London's best swimming spots. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "C",
+     "text": "C) She told her story of adventures to some young swimmers.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) She wrote a book about the history of swimwear in the UK.",
+     "correct": false
+    }
+   ],
+   "top": 7445
+  },
+  {
+   "q": 14,
+   "stem": "14. What do we learn about women in the Victorian era?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) They loved vacationing on the seashore.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) They had a unique notion of modesty.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) They were prohibited from swimming.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) They were fully dressed when swimming. ✓ 正确答案",
+     "correct": true
+    }
+   ],
+   "top": 7903
+  },
+  {
+   "q": 15,
+   "stem": "15. What does the passage say about Gertrude Ederle?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) She designed lots of appropriate swimwear for women.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) She once successfully competed against men in swimming.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) She was the first woman to swim across the English Channel. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "D",
+     "text": "D) She was an advocate of women's right to swim in public pools.",
+     "correct": false
+    }
+   ],
+   "top": 8360
+  },
+  {
+   "q": 16,
+   "stem": "16. What have researchers and law enforcement agencies tried to do?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Build a machine that can detect lies. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "B",
+     "text": "B) Develop a magnetic brain scanner.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Test the credibility of court evidence.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Win people's complete trust in them.",
+     "correct": false
+    }
+   ],
+   "top": 9088
+  },
+  {
+   "q": 17,
+   "stem": "17. How do many brain scientists respond to the Massachusetts company's so-called technological breakthrough?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) They are optimistic about its potential.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) They are sceptical of its reliability. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "C",
+     "text": "C) They think it is just business promotion.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) They celebrate it with great enthusiasm.",
+     "correct": false
+    }
+   ],
+   "top": 9545
+  },
+  {
+   "q": 18,
+   "stem": "18. What does the speaker think of using a high-tech test to determine whether a person is telling the truth?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) It is not to be trusted at all. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "B",
+     "text": "B) It does not sound economical.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) It may intrude into people's privacy.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) It may lead to overuse in court trials.",
+     "correct": false
+    }
+   ],
+   "top": 10030
+  },
+  {
+   "q": 19,
+   "stem": "19. What does the speaker say about the island of Makalua?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Most of its residents speak several languages.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Some of its indigenous languages are dying out.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Each village there speaks a totally different language. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "D",
+     "text": "D) Its languages have interested researchers the world over.",
+     "correct": false
+    }
+   ],
+   "top": 10634
+  },
+  {
+   "q": 20,
+   "stem": "20. What do we learn from the talk about languages in the world?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) They are spread randomly across the world.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Some are more difficult to learn than others.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) More are found in tropical regions than in the mild zones. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "D",
+     "text": "D) They enrich and impact each other in more ways than one.",
+     "correct": false
+    }
+   ],
+   "top": 11091
+  },
+  {
+   "q": 21,
+   "stem": "21. What have the diverse team of researchers found about the previous studies on language diversity?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) They used different methods to collect and analyze data.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) They identified distinct patterns of language distribution.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Their conclusions do not correspond to their original hypotheses.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) There is no conclusive account for the cause of language diversity. ✓ 正确答案",
+     "correct": true
+    }
+   ],
+   "top": 11549
+  },
+  {
+   "q": 22,
+   "stem": "22. What do the surveys show about America according to the speaker?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Its middle-class is disappearing. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "B",
+     "text": "B) Its wealth is rationally distributed.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Its population is rapidly growing.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Its cherished dream is coming true.",
+     "correct": false
+    }
+   ],
+   "top": 12176
+  },
+  {
+   "q": 23,
+   "stem": "23. What did Americans used to believe?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Success was but a dream without conscientious effort.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) They could realize their dreams through hard work. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "C",
+     "text": "C) A few dollars could go a long way.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Wealth was shared by all citizens.",
+     "correct": false
+    }
+   ],
+   "top": 12633
+  },
+  {
+   "q": 24,
+   "stem": "24. What do low-income people aspire to?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Better working conditions.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Better-paying jobs.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) High social status.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Full employment. ✓ 正确答案",
+     "correct": true
+    }
+   ],
+   "top": 13091
+  },
+  {
+   "q": 25,
+   "stem": "25. What do businesses do to increase their revenues?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Reduce the administrative costs.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Adopt effective business models.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Hire part-time employees only. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "D",
+     "text": "D) Make use of the latest technology.",
+     "correct": false
+    }
+   ],
+   "top": 13571
+  },
+  {
+   "q": 46,
+   "stem": "46. What does the author say about ordinary Americans?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) They struggle to solve math problems.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) They think math is a complex subject.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) They find high-level math of little use. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "D",
+     "text": "D) They work hard to learn high-level math.",
+     "correct": false
+    }
+   ],
+   "top": 25637
+  },
+  {
+   "q": 47,
+   "stem": "47. What is the general complaint about America's math education according to Hacker?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) America is not doing as well as China. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "B",
+     "text": "B) Math professors are not doing a good job.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) It doesn't help students develop their literacy.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) There has hardly been any innovation for years.",
+     "correct": false
+    }
+   ],
+   "top": 26079
+  },
+  {
+   "q": 48,
+   "stem": "48. What does Andrew Hacker's Numeracy 101 aim to do?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Allow students to learn high-level math step by step.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Enable students to make practical use of basic math. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "C",
+     "text": "C) Lay a solid foundation for advanced math studies.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Help students to develop their analytical abilities.",
+     "correct": false
+    }
+   ],
+   "top": 26526
+  },
+  {
+   "q": 49,
+   "stem": "49. What does Maria Droujkova suggest math teachers do in class?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Make complex concepts easy to understand.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Start teaching children math at an early age.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Help children work wonders with calculus.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Try to arouse students' curiosity in math. ✓ 正确答案",
+     "correct": true
+    }
+   ],
+   "top": 26968
+  },
+  {
+   "q": 50,
+   "stem": "50. What does Pamela Harris think should be the goal of math education?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) To enable learners to understand the world better. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "B",
+     "text": "B) To help learners to tell fake math from real math.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) To broaden Americans' perspectives on math.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) To exert influence on world development.",
+     "correct": false
+    }
+   ],
+   "top": 27388
+  },
+  {
+   "q": 51,
+   "stem": "51. What does the author say about Japan?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) It delivers the best medications for the elderly.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) It takes the lead in providing robotic care. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "C",
+     "text": "C) It provides retraining for registered nurses.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) It sets the trend in future robotics technology.",
+     "correct": false
+    }
+   ],
+   "top": 29058
+  },
+  {
+   "q": 52,
+   "stem": "52. What do we learn about the robot Terapio?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) It has been put to use in many Japanese hospitals.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) It provides specific individualized care to patients.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) It does not have much direct contact with patients. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "D",
+     "text": "D) It has not revolutionized medical service in Japan.",
+     "correct": false
+    }
+   ],
+   "top": 29477
+  },
+  {
+   "q": 53,
+   "stem": "53. What are telepresence robots designed to do?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Directly interact with patients to prevent them from feeling lonely.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Cater to the needs of patients for recovering their cognitive capacity.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Closely monitor the patients' movements and conditions around the clock.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Facilitate communication between patients and doctors or family members. ✓ 正确答案",
+     "correct": true
+    }
+   ],
+   "top": 29897
+  },
+  {
+   "q": 54,
+   "stem": "54. What is one special feature of the robot Actroid F?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) It interacts with patients just like a human companion. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "B",
+     "text": "B) It operates quietly without patients realizing its presence.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) It likes to engage in everyday conversations with patients.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) It uses body language even more effectively than words.",
+     "correct": false
+    }
+   ],
+   "top": 30316
+  },
+  {
+   "q": 55,
+   "stem": "55. What can we infer from the last paragraph?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Doctors and surgeons will soon be laid off.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) The robotics industry will soon take off.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Robots will not make nurses redundant. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "D",
+     "text": "D) Collaboration will not replace competition.",
+     "correct": false
+    }
+   ],
+   "top": 30736
+  }
+ ]
+}

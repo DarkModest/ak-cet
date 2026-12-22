@@ -1,0 +1,471 @@
+{
+ "generated_at": "2026-12-22T05:26:07.919927+00:00",
+ "source_family": "guojiya_web",
+ "note": "Per-page answer evidence captured from the live guojiya answer pages; the *_answers.log / *_questions.json carry every per-question answer, the *.png shots show the answer region with the site correct marker.",
+ "files": [
+  {
+   "file": "guojiya_cet6_2016_12_2_answers.log",
+   "page": "cet6_2016_12_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2016_12_2/answers",
+   "kind": "page text (answers)",
+   "sha256": "7792b79602468ccd3f29b5e34f1a344014e377e0372090d1cb357149f884ee41",
+   "bytes": 42830
+  },
+  {
+   "file": "guojiya_cet6_2016_12_2_careful.png",
+   "page": "cet6_2016_12_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2016_12_2/answers",
+   "kind": "careful.png answer screenshot",
+   "sha256": "c7d10de38335ffd4d46ec0ca6d96e0fa263279ac3e05100362c888cd04fc20a3",
+   "bytes": 301681
+  },
+  {
+   "file": "guojiya_cet6_2016_12_2_cloze.png",
+   "page": "cet6_2016_12_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2016_12_2/answers",
+   "kind": "cloze.png answer screenshot",
+   "sha256": "2fdabe5ac18285af7fb31a183e7b9eb6d1e1be8f9b2b3b674f32277a46df124a",
+   "bytes": 200564
+  },
+  {
+   "file": "guojiya_cet6_2016_12_2_listening.png",
+   "page": "cet6_2016_12_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2016_12_2/answers",
+   "kind": "listening.png answer screenshot",
+   "sha256": "470100a497334707aad77ad2d4737eb2b11f7f8041fcaf4d95aae314de948a22",
+   "bytes": 229582
+  },
+  {
+   "file": "guojiya_cet6_2016_12_2_match.png",
+   "page": "cet6_2016_12_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2016_12_2/answers",
+   "kind": "match.png answer screenshot",
+   "sha256": "dd4e5e8efdd61c365d68bf52223826459ed7d46c0a3f903eb9471a2133b2d126",
+   "bytes": 250522
+  },
+  {
+   "file": "guojiya_cet6_2016_12_2_questions.json",
+   "page": "cet6_2016_12_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2016_12_2/answers",
+   "kind": "structured questions",
+   "sha256": "3d05a10a0adccdb999af21682a4c07cf88b375d5386393c44396a21d4842bb5d",
+   "bytes": 23196
+  },
+  {
+   "file": "guojiya_cet6_2016_12_3_answers.log",
+   "page": "cet6_2016_12_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2016_12_3/answers",
+   "kind": "page text (answers)",
+   "sha256": "dc13d16ce4d86292f680d4219f8fb60c668c2e5827e50b6e74c5898a909cf14a",
+   "bytes": 42951
+  },
+  {
+   "file": "guojiya_cet6_2016_12_3_careful.png",
+   "page": "cet6_2016_12_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2016_12_3/answers",
+   "kind": "careful.png answer screenshot",
+   "sha256": "36755ccf7026bbe50b26ba2e2d213db14067e5951d6d4c810debd512c0c73552",
+   "bytes": 300642
+  },
+  {
+   "file": "guojiya_cet6_2016_12_3_cloze.png",
+   "page": "cet6_2016_12_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2016_12_3/answers",
+   "kind": "cloze.png answer screenshot",
+   "sha256": "a21e68315019cfc5edb7425806e7faee21ac9c6f3e87c449422a08c4803427ff",
+   "bytes": 205644
+  },
+  {
+   "file": "guojiya_cet6_2016_12_3_match.png",
+   "page": "cet6_2016_12_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2016_12_3/answers",
+   "kind": "match.png answer screenshot",
+   "sha256": "438c03958541530d21d0203e6f7f1f657b5cf6ffe1119ec0be2189fd97b95b9a",
+   "bytes": 236161
+  },
+  {
+   "file": "guojiya_cet6_2016_12_3_questions.json",
+   "page": "cet6_2016_12_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2016_12_3/answers",
+   "kind": "structured questions",
+   "sha256": "8c4f97d765a33a5fdad3160aad0488ec204b3889ac674c2d0bd023aea144e7fb",
+   "bytes": 22994
+  },
+  {
+   "file": "guojiya_cet6_2017_06_2_answers.log",
+   "page": "cet6_2017_06_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2017_06_2/answers",
+   "kind": "page text (answers)",
+   "sha256": "a37b500907193d6127b84982a8c85285a0a255c15a0430dbb621e6f586bb0435",
+   "bytes": 42819
+  },
+  {
+   "file": "guojiya_cet6_2017_06_2_careful.png",
+   "page": "cet6_2017_06_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2017_06_2/answers",
+   "kind": "careful.png answer screenshot",
+   "sha256": "a89a8bc16167d20c81e90e0a004ec7f936aab6861699d22f91ef12c08fe02d71",
+   "bytes": 305231
+  },
+  {
+   "file": "guojiya_cet6_2017_06_2_cloze.png",
+   "page": "cet6_2017_06_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2017_06_2/answers",
+   "kind": "cloze.png answer screenshot",
+   "sha256": "af8a91da112a7ebeccb1c6c9418713b4cd8690fca28af64a9a275e618b1c6eee",
+   "bytes": 210982
+  },
+  {
+   "file": "guojiya_cet6_2017_06_2_listening.png",
+   "page": "cet6_2017_06_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2017_06_2/answers",
+   "kind": "listening.png answer screenshot",
+   "sha256": "14cb8f7aee5252d72af97a6c1b23ffc21be5058e98720ca9bf9c94c81ff0be3f",
+   "bytes": 241313
+  },
+  {
+   "file": "guojiya_cet6_2017_06_2_match.png",
+   "page": "cet6_2017_06_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2017_06_2/answers",
+   "kind": "match.png answer screenshot",
+   "sha256": "c86e428efb1b2dbebcbd0026c1b750df6545033a30a931a5c2afd3edac8c7b74",
+   "bytes": 247033
+  },
+  {
+   "file": "guojiya_cet6_2017_06_2_questions.json",
+   "page": "cet6_2017_06_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2017_06_2/answers",
+   "kind": "structured questions",
+   "sha256": "52825795170afaff8eafd15181994b099a243ce159616c934917285f2711467c",
+   "bytes": 22300
+  },
+  {
+   "file": "guojiya_cet6_2017_06_3_answers.log",
+   "page": "cet6_2017_06_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2017_06_3/answers",
+   "kind": "page text (answers)",
+   "sha256": "09376af06d2c3fe2f2377393821bf890ea5c54fdf70b287dd143835b5439fd92",
+   "bytes": 42041
+  },
+  {
+   "file": "guojiya_cet6_2017_06_3_listening.png",
+   "page": "cet6_2017_06_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2017_06_3/answers",
+   "kind": "listening.png answer screenshot",
+   "sha256": "00412298ac16fa45fd924fce51dd407ba9119fd8a80b7886bfd54ee709592311",
+   "bytes": 244662
+  },
+  {
+   "file": "guojiya_cet6_2017_06_3_questions.json",
+   "page": "cet6_2017_06_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2017_06_3/answers",
+   "kind": "structured questions",
+   "sha256": "a96a20a3a232deb589309598b7534778ab3bce3dace66be3d6ac4a534411a2e9",
+   "bytes": 22103
+  },
+  {
+   "file": "guojiya_cet6_2017_12_2_answers.log",
+   "page": "cet6_2017_12_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2017_12_2/answers",
+   "kind": "page text (answers)",
+   "sha256": "263757eb6b5adec239b1292e604e2a6b0e4a9133beae31baee6f01a76b54a382",
+   "bytes": 41872
+  },
+  {
+   "file": "guojiya_cet6_2017_12_2_listening.png",
+   "page": "cet6_2017_12_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2017_12_2/answers",
+   "kind": "listening.png answer screenshot",
+   "sha256": "825515b422f3fd877491a08580036a581c941f6aee5e4e479ff5e7613c12f9bf",
+   "bytes": 256229
+  },
+  {
+   "file": "guojiya_cet6_2017_12_2_questions.json",
+   "page": "cet6_2017_12_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2017_12_2/answers",
+   "kind": "structured questions",
+   "sha256": "95f454b28159d3a19636b2dc127de4ef57978bfdf2936bd3547c1110e4e68dcd",
+   "bytes": 22573
+  },
+  {
+   "file": "guojiya_cet6_2017_12_3_answers.log",
+   "page": "cet6_2017_12_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2017_12_3/answers",
+   "kind": "page text (answers)",
+   "sha256": "e49b9972f8cc80ecac2fb9f6da9aae1ccb61b33ec50ffe7e3bead4ec891a7718",
+   "bytes": 42759
+  },
+  {
+   "file": "guojiya_cet6_2017_12_3_careful.png",
+   "page": "cet6_2017_12_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2017_12_3/answers",
+   "kind": "careful.png answer screenshot",
+   "sha256": "75e36e6d6db951603ea6ac9afe55f86033080b349bb06b9047b3d64604108f1d",
+   "bytes": 293655
+  },
+  {
+   "file": "guojiya_cet6_2017_12_3_cloze.png",
+   "page": "cet6_2017_12_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2017_12_3/answers",
+   "kind": "cloze.png answer screenshot",
+   "sha256": "d7cfbe4da7d06c41a5d89c798f0ec32b0e45011588f8e1f5b0b3708b89233c9e",
+   "bytes": 189016
+  },
+  {
+   "file": "guojiya_cet6_2017_12_3_match.png",
+   "page": "cet6_2017_12_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2017_12_3/answers",
+   "kind": "match.png answer screenshot",
+   "sha256": "a87d13bf92717f7e1e0fc18cf8bd0afb4c89e6ccf236e904693b5a59824bcfa1",
+   "bytes": 238295
+  },
+  {
+   "file": "guojiya_cet6_2017_12_3_questions.json",
+   "page": "cet6_2017_12_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2017_12_3/answers",
+   "kind": "structured questions",
+   "sha256": "6763f7abb3b1a40fdc5df6a4c11cb8c803d1ab64a032a10f77ad54790bdcf33d",
+   "bytes": 22747
+  },
+  {
+   "file": "guojiya_cet6_2018_06_2_answers.log",
+   "page": "cet6_2018_06_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2018_06_2/answers",
+   "kind": "page text (answers)",
+   "sha256": "d97d6d58347669f4c0c897c65124108bc02f9ec6def76284bf47e8fe34cfd6c5",
+   "bytes": 43041
+  },
+  {
+   "file": "guojiya_cet6_2018_06_2_listening.png",
+   "page": "cet6_2018_06_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2018_06_2/answers",
+   "kind": "listening.png answer screenshot",
+   "sha256": "017f7ba694c079072f16fa72f8971254459a82e5f101dffd10f974ccb6fe5923",
+   "bytes": 245851
+  },
+  {
+   "file": "guojiya_cet6_2018_06_2_questions.json",
+   "page": "cet6_2018_06_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2018_06_2/answers",
+   "kind": "structured questions",
+   "sha256": "c328066b79ca126ef101db67d5ba0374e3588662439e6b220eba805370080cc1",
+   "bytes": 22658
+  },
+  {
+   "file": "guojiya_cet6_2018_06_3_answers.log",
+   "page": "cet6_2018_06_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2018_06_3/answers",
+   "kind": "page text (answers)",
+   "sha256": "0d9682176aae1263e314d4b6f4b37db06746d05931888d8ad67b9e270ed9c15b",
+   "bytes": 42261
+  },
+  {
+   "file": "guojiya_cet6_2018_06_3_careful.png",
+   "page": "cet6_2018_06_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2018_06_3/answers",
+   "kind": "careful.png answer screenshot",
+   "sha256": "cac0e69a92c9e8fc14af593aad805c940c7e320ebfa01e71c179eb0683aa72cb",
+   "bytes": 297496
+  },
+  {
+   "file": "guojiya_cet6_2018_06_3_cloze.png",
+   "page": "cet6_2018_06_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2018_06_3/answers",
+   "kind": "cloze.png answer screenshot",
+   "sha256": "a01a6ef3f2320d2a3771ce66981fcc61b027474b4f1178d139f60756232fd000",
+   "bytes": 189788
+  },
+  {
+   "file": "guojiya_cet6_2018_06_3_match.png",
+   "page": "cet6_2018_06_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2018_06_3/answers",
+   "kind": "match.png answer screenshot",
+   "sha256": "565892c6a3f18b1bf5435db374501e51c47652541c3c6925f6d1a87e1552dfaa",
+   "bytes": 236038
+  },
+  {
+   "file": "guojiya_cet6_2018_06_3_questions.json",
+   "page": "cet6_2018_06_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2018_06_3/answers",
+   "kind": "structured questions",
+   "sha256": "9ba2e3c8f831633210fafb4901d8a0b65ea7c8c14130f3d6ebaa02b46b004cbf",
+   "bytes": 22651
+  },
+  {
+   "file": "guojiya_cet6_2018_12_2_answers.log",
+   "page": "cet6_2018_12_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2018_12_2/answers",
+   "kind": "page text (answers)",
+   "sha256": "81746c5d9b3a0f4a18cab070b206b87ee7ac00f517f63c3148578497a15b61fa",
+   "bytes": 42872
+  },
+  {
+   "file": "guojiya_cet6_2018_12_2_careful.png",
+   "page": "cet6_2018_12_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2018_12_2/answers",
+   "kind": "careful.png answer screenshot",
+   "sha256": "d04e7db28f1e032b7adfd2659f911abd8f7aaa31fdccb96009eebde21d453710",
+   "bytes": 297692
+  },
+  {
+   "file": "guojiya_cet6_2018_12_2_cloze.png",
+   "page": "cet6_2018_12_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2018_12_2/answers",
+   "kind": "cloze.png answer screenshot",
+   "sha256": "0914719bc2ad72b1ab426d165d317622f7dbc98b40a5f6ccf46f32e129e6f797",
+   "bytes": 210966
+  },
+  {
+   "file": "guojiya_cet6_2018_12_2_listening.png",
+   "page": "cet6_2018_12_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2018_12_2/answers",
+   "kind": "listening.png answer screenshot",
+   "sha256": "3d4bfd6e0be791681c43bab083bf8cc7aeefc9c523769b2070b2d3ce7572dd1c",
+   "bytes": 238393
+  },
+  {
+   "file": "guojiya_cet6_2018_12_2_match.png",
+   "page": "cet6_2018_12_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2018_12_2/answers",
+   "kind": "match.png answer screenshot",
+   "sha256": "b9865179aee156a16e56a02b0322b8bc53883367c1c57ea92e43cc953b61f225",
+   "bytes": 223856
+  },
+  {
+   "file": "guojiya_cet6_2018_12_2_questions.json",
+   "page": "cet6_2018_12_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2018_12_2/answers",
+   "kind": "structured questions",
+   "sha256": "c86f0d927885f75b11b7a970181329e817bf0d47ae0a66d36e972f072f6f8b9e",
+   "bytes": 22482
+  },
+  {
+   "file": "guojiya_cet6_2018_12_3_answers.log",
+   "page": "cet6_2018_12_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2018_12_3/answers",
+   "kind": "page text (answers)",
+   "sha256": "94aaa9b4659dd99f22b9ff0dd0f3fc3273dddefa8ee619c8211c847fe095961a",
+   "bytes": 42981
+  },
+  {
+   "file": "guojiya_cet6_2018_12_3_careful.png",
+   "page": "cet6_2018_12_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2018_12_3/answers",
+   "kind": "careful.png answer screenshot",
+   "sha256": "179d51edd19e6f5c1ac72ee118c95dca8d7ec7a5b470105fbe315e2bb59e16be",
+   "bytes": 319304
+  },
+  {
+   "file": "guojiya_cet6_2018_12_3_cloze.png",
+   "page": "cet6_2018_12_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2018_12_3/answers",
+   "kind": "cloze.png answer screenshot",
+   "sha256": "f5fade063f2f71ea347d4eb3595107ef22de84e97a851eeee634efcd0929702b",
+   "bytes": 216949
+  },
+  {
+   "file": "guojiya_cet6_2018_12_3_match.png",
+   "page": "cet6_2018_12_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2018_12_3/answers",
+   "kind": "match.png answer screenshot",
+   "sha256": "a2a26167d4c5cd41d094000e5f7084c7075d0f35990ca2914342a5d38173b151",
+   "bytes": 226028
+  },
+  {
+   "file": "guojiya_cet6_2018_12_3_questions.json",
+   "page": "cet6_2018_12_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2018_12_3/answers",
+   "kind": "structured questions",
+   "sha256": "101adcb0709a21b0379c89f4f79960109e4fe2c419a66934ce1b924a7266bb33",
+   "bytes": 22955
+  },
+  {
+   "file": "guojiya_cet6_2019_06_2_answers.log",
+   "page": "cet6_2019_06_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2019_06_2/answers",
+   "kind": "page text (answers)",
+   "sha256": "c6276b2b155c34e0def3b8d72860248a140cecc6d5b7603c7d13bfd435179b7f",
+   "bytes": 41857
+  },
+  {
+   "file": "guojiya_cet6_2019_06_2_listening.png",
+   "page": "cet6_2019_06_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2019_06_2/answers",
+   "kind": "listening.png answer screenshot",
+   "sha256": "c5763cccb19ccd838b3b213bafc7d4c96b1433e41f80c4a6cf8a80016b8df03b",
+   "bytes": 271525
+  },
+  {
+   "file": "guojiya_cet6_2019_06_2_questions.json",
+   "page": "cet6_2019_06_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2019_06_2/answers",
+   "kind": "structured questions",
+   "sha256": "def693e3c1f4396cd0b3832abb5e327c2fd039c61e72ae6874a2c2829a7385dd",
+   "bytes": 22710
+  },
+  {
+   "file": "guojiya_cet6_2019_06_3_answers.log",
+   "page": "cet6_2019_06_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2019_06_3/answers",
+   "kind": "page text (answers)",
+   "sha256": "11245a2643ab3b2670d5d65d9df2e8ba520ffb7114874da2789d01f827adb720",
+   "bytes": 42271
+  },
+  {
+   "file": "guojiya_cet6_2019_06_3_careful.png",
+   "page": "cet6_2019_06_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2019_06_3/answers",
+   "kind": "careful.png answer screenshot",
+   "sha256": "d686208ed0ef5b0746ac03d2e2a08c3c452ec81e321d358cdd0e1866fbdbe0c3",
+   "bytes": 344331
+  },
+  {
+   "file": "guojiya_cet6_2019_06_3_cloze.png",
+   "page": "cet6_2019_06_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2019_06_3/answers",
+   "kind": "cloze.png answer screenshot",
+   "sha256": "dd2667a5e0d070a872813ef38dfb6be44392c021b07f034a20afa36d56cad452",
+   "bytes": 198248
+  },
+  {
+   "file": "guojiya_cet6_2019_06_3_match.png",
+   "page": "cet6_2019_06_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2019_06_3/answers",
+   "kind": "match.png answer screenshot",
+   "sha256": "880ddcc06be1a2fd6993c7ef24355329c52656409a4ac5a283df016833a22d42",
+   "bytes": 233831
+  },
+  {
+   "file": "guojiya_cet6_2019_06_3_questions.json",
+   "page": "cet6_2019_06_3",
+   "url": "https://www.guojiya.cn/exam/cet6_2019_06_3/answers",
+   "kind": "structured questions",
+   "sha256": "b4ff0dc66aaff3e7aeb4c6385ce9753ab6a2a8346a21edf0045fe88536742607",
+   "bytes": 22629
+  },
+  {
+   "file": "guojiya_cet6_2023_06_2_answers.log",
+   "page": "cet6_2023_06_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2023_06_2/answers",
+   "kind": "page text (answers)",
+   "sha256": "829e0778a5537c064aa4f43844526c064ab843b5487206aec849e215d83d053b",
+   "bytes": 43468
+  },
+  {
+   "file": "guojiya_cet6_2023_06_2_listening.png",
+   "page": "cet6_2023_06_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2023_06_2/answers",
+   "kind": "listening.png answer screenshot",
+   "sha256": "e390128627f8ac9b13ee6efb97e2ee8aec5b4f0e7b7f9835d1b6a92b19fbc018",
+   "bytes": 268154
+  },
+  {
+   "file": "guojiya_cet6_2023_06_2_questions.json",
+   "page": "cet6_2023_06_2",
+   "url": "https://www.guojiya.cn/exam/cet6_2023_06_2/answers",
+   "kind": "structured questions",
+   "sha256": "f079e066c00c77c5da22e491ca16800bede4bb01ccd7a038d3d76f6d0cf4a97e",
+   "bytes": 23709
+  }
+ ]
+}

@@ -726,7 +726,7 @@ void main() {
       expect(
         md,
         contains(
-          'CET-4 全真模拟考试平台 (v1.0.3 · prompt v${MarkdownReportBuilder.promptVersion})',
+          'CET-4 全真模拟考试平台 (v1.0.4 · prompt v${MarkdownReportBuilder.promptVersion})',
         ),
       );
 
@@ -1118,7 +1118,7 @@ void main() {
       expect(
         md,
         contains(
-          'CET-4 全真模拟考试平台 (v1.0.3 · prompt v${MarkdownReportBuilder.promptVersion})',
+          'CET-4 全真模拟考试平台 (v1.0.4 · prompt v${MarkdownReportBuilder.promptVersion})',
         ),
       );
       expect(md, isNot(contains('- 总分:')));

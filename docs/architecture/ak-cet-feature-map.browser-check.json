@@ -6,10 +6,10 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "e7f30b96-1776-4f50-93c8-315ef394810e",
+  "deliveryReceiptId": "92a31136-5dff-4796-8e81-99e5f2f57a2e",
   "artifact": {
-    "path": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.html",
-    "sha256": "1c91b0a903059b9445cae9d1df75ee57bc9d82c07cdccaead4c25d21de3b54de",
+    "path": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.html",
+    "sha256": "6ae3b599ccc40c59e0f15cf90393a3e55e53c90fdd7214ae47f38e3f256fe0d3",
     "bytes": 1027027
   },
   "state": {
@@ -55,7 +55,7 @@
         "minimumProjectedNodeTextPx": 7.264965652600589,
         "minimumProjectedNonEdgeTextPx": 7.264965652600589,
         "minimumProjectedEdgeTextPx": null,
-        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.3) + pure-Dart core",
+        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -105,7 +105,7 @@
         "minimumProjectedNodeTextPx": 8.12855740922473,
         "minimumProjectedNonEdgeTextPx": 8.12855740922473,
         "minimumProjectedEdgeTextPx": null,
-        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.3) + pure-Dart core",
+        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -155,7 +155,7 @@
         "minimumProjectedNodeTextPx": 9.855740922473013,
         "minimumProjectedNonEdgeTextPx": 9.855740922473013,
         "minimumProjectedEdgeTextPx": null,
-        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.3) + pure-Dart core",
+        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -205,7 +205,7 @@
         "minimumProjectedNodeTextPx": 10.001472031403337,
         "minimumProjectedNonEdgeTextPx": 10.001472031403337,
         "minimumProjectedEdgeTextPx": null,
-        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.3) + pure-Dart core",
+        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -308,7 +308,7 @@
         "minimumProjectedNodeTextPx": 7.264965652600589,
         "minimumProjectedNonEdgeTextPx": 7.264965652600589,
         "minimumProjectedEdgeTextPx": null,
-        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.3) + pure-Dart core",
+        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -358,7 +358,7 @@
         "minimumProjectedNodeTextPx": 8.12855740922473,
         "minimumProjectedNonEdgeTextPx": 8.12855740922473,
         "minimumProjectedEdgeTextPx": null,
-        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.3) + pure-Dart core",
+        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -408,7 +408,7 @@
         "minimumProjectedNodeTextPx": 9.855740922473013,
         "minimumProjectedNonEdgeTextPx": 9.855740922473013,
         "minimumProjectedEdgeTextPx": null,
-        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.3) + pure-Dart core",
+        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -458,7 +458,7 @@
         "minimumProjectedNodeTextPx": 10.001472031403337,
         "minimumProjectedNonEdgeTextPx": 10.001472031403337,
         "minimumProjectedEdgeTextPx": null,
-        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.3) + pure-Dart core",
+        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -513,7 +513,7 @@
         "minimumProjectedNodeTextPx": 7.264965652600589,
         "minimumProjectedNonEdgeTextPx": 7.264965652600589,
         "minimumProjectedEdgeTextPx": null,
-        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.3) + pure-Dart core",
+        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -563,7 +563,7 @@
         "minimumProjectedNodeTextPx": 8.12855740922473,
         "minimumProjectedNonEdgeTextPx": 8.12855740922473,
         "minimumProjectedEdgeTextPx": null,
-        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.3) + pure-Dart core",
+        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -613,7 +613,7 @@
         "minimumProjectedNodeTextPx": 9.855740922473013,
         "minimumProjectedNonEdgeTextPx": 9.855740922473013,
         "minimumProjectedEdgeTextPx": null,
-        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.3) + pure-Dart core",
+        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -663,7 +663,7 @@
         "minimumProjectedNodeTextPx": 10.001472031403337,
         "minimumProjectedNonEdgeTextPx": 10.001472031403337,
         "minimumProjectedEdgeTextPx": null,
-        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.3) + pure-Dart core",
+        "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",

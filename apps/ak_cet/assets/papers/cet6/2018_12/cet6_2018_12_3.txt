@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 33
-answer_source: missing
+answer_source: guojiya_web:https://www.guojiya.cn/exam/cet6_2018_12_2/answers+guojiya_web:https://www.guojiya.cn/exam/cet6_2018_12_3/answers
 shared: inherited_listening_from:2018_12_2
 
 === WRITING ===
@@ -249,6 +249,60 @@ D) They are mainly targeted towards undergraduates.
 近年来，中国政府进一步加大体育馆建设投资，以更好地满足人们快速增长的健身需求。除了新建体育馆外，许多城市换采取了改造旧工厂和商业建筑等措施，来增加当地体育馆的数量。在政府资金的支持下，越来越多的体育馆向公众免费开放，或者只收取少量费用。许多体育馆通过应用现代信息技术大大提高了服务质量。人民可以方便地在线预订场地和付费。可以预见，随着运动设施的不断改善，愈来愈多的人将会去体育馆健身。
 
 === KEYS:Listening ===
-
+1: C
+2: A
+3: B
+4: A
+5: D
+6: B
+7: D
+8: C
+9: B
+10: A
+11: C
+12: D
+13: B
+14: D
+15: C
+16: A
+17: B
+18: A
+19: C
+20: C
+21: D
+22: A
+23: B
+24: D
+25: C
 
 === KEYS:Reading ===
+26: A
+27: I
+28: F
+29: J
+30: B
+31: G
+32: K
+33: M
+34: D
+35: E
+36: D
+37: J
+38: L
+39: A
+40: E
+41: K
+42: I
+43: B
+44: G
+45: C
+46: B
+47: C
+48: D
+49: A
+50: D
+51: C
+52: D
+53: B
+54: A
+55: B

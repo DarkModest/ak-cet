@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Zu411x7k4
 bili_page: 32
-answer_source: missing
+answer_source: guojiya_web:https://www.guojiya.cn/exam/cet6_2019_06_2/answers+guojiya_web:https://www.guojiya.cn/exam/cet6_2019_06_3/answers
 shared: inherited_listening_from:2019_06_2
 
 === WRITING ===
@@ -255,6 +255,60 @@ D) By providing value with our creativity.
 汉语现在是世界上用作本族语人数最多的语言。汉语与西方语言的一个重要区别在于它是以方块字(character)而不是以字母构成的。目前仍在使用的书写系统中，汉语是最古老的。在中国，来自不同地区的人可能听不懂对方的方言，但由于汉子有统一的书写形式，他们交流起来几乎没有任何困难。汉语历史上对团结中华民族发挥了重要作用。今天，随着中国经济的快速增长和全球影响力的增强，越来越多其他国家的人也开始学习汉语。
 
 === KEYS:Listening ===
-
+1: D
+2: B
+3: A
+4: D
+5: A
+6: C
+7: B
+8: D
+9: C
+10: B
+11: A
+12: C
+13: A
+14: D
+15: B
+16: A
+17: D
+18: C
+19: B
+20: A
+21: B
+22: C
+23: D
+24: C
+25: B
 
 === KEYS:Reading ===
+26: A
+27: J
+28: B
+29: E
+30: I
+31: N
+32: C
+33: G
+34: H
+35: K
+36: I
+37: C
+38: B
+39: E
+40: K
+41: F
+42: L
+43: G
+44: D
+45: J
+46: D
+47: A
+48: B
+49: C
+50: D
+51: B
+52: C
+53: D
+54: A
+55: D

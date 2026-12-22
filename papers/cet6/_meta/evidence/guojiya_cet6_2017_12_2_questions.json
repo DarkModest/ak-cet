@@ -1,0 +1,951 @@
+{
+ "url": "https://www.guojiya.cn/exam/cet6_2017_12_2/answers",
+ "captured_at": "2026-12-22T05:15:59.816891+00:00",
+ "questions": [
+  {
+   "q": 1,
+   "stem": "1. What is the man asked to do this evening?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Say a few words to thank the speaker. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "B",
+     "text": "B) Introduce the speaker to the audience.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Give a lecture on the history of the town.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Host a talk on how to give a good speech.",
+     "correct": false
+    }
+   ],
+   "top": 1560
+  },
+  {
+   "q": 2,
+   "stem": "2. What do we learn about the man?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) He was the founder of the local history society.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) He has worked with Miss Bligh for 20 years.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) He has published a book on public speaking.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) He joined the local history society when young. ✓ 正确答案",
+     "correct": true
+    }
+   ],
+   "top": 2018
+  },
+  {
+   "q": 3,
+   "stem": "3. What does the man say about Miss Bligh?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) She was obviously better at talking than writing.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) She had a good knowledge of the town's history. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "C",
+     "text": "C) Her speech was so funny as to amuse the audience.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Her ancestors came to the town in the 18th century.",
+     "correct": false
+    }
+   ],
+   "top": 2475
+  },
+  {
+   "q": 4,
+   "stem": "4. What does the man say about the first time he gave a speech of thanks?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) He read exactly what was written in his notes.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) He kept forgetting what he was going to say.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) He made an embarrassing remark. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "D",
+     "text": "D) He was too nervous to speak up.",
+     "correct": false
+    }
+   ],
+   "top": 2933
+  },
+  {
+   "q": 5,
+   "stem": "5. What does the woman think the man should know?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) What their retailers demand.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) What their rivals are doing. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "C",
+     "text": "C) How they are going to beat their rivals.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) How dramatically the market is changing.",
+     "correct": false
+    }
+   ],
+   "top": 3532
+  },
+  {
+   "q": 6,
+   "stem": "6. What does the woman think of Barrett's company?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) They should be taken seriously. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "B",
+     "text": "B) They are rapidly catching up.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Their business strategy is quite effective.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Their potential has been underestimated.",
+     "correct": false
+    }
+   ],
+   "top": 3990
+  },
+  {
+   "q": 7,
+   "stem": "7. What did the woman say about the letter from the tax revenue office?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) She had given it to Tom.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) It simply made her go frantic.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) She had not seen it yet. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "D",
+     "text": "D) It was not much of a big concern.",
+     "correct": false
+    }
+   ],
+   "top": 4470
+  },
+  {
+   "q": 8,
+   "stem": "8. What is the man thinking of doing?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Restructuring the whole company.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Employing more forwarding agents.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Promoting cooperation with Jayal Motors.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Exporting their motorbikes to Indonesia. ✓ 正确答案",
+     "correct": true
+    }
+   ],
+   "top": 4928
+  },
+  {
+   "q": 9,
+   "stem": "9. What do we learn about the report released this month?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) It makes claims in conflict with the existing research.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) It focuses on the link between bedtime and nutrition. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "C",
+     "text": "C) It cautions against the overuse of coffee and alcohol.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) It shows that \"night owls\" work much less efficiently.",
+     "correct": false
+    }
+   ],
+   "top": 5632
+  },
+  {
+   "q": 10,
+   "stem": "10. What does the study from the University of California, Berkeley, find about teens who go to bed late?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) They pay greater attention to food choice.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) They tend to achieve less than their peers.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) They run a higher risk of gaining weight. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "D",
+     "text": "D) They stand a greater chance to fall sick.",
+     "correct": false
+    }
+   ],
+   "top": 6090
+  },
+  {
+   "q": 11,
+   "stem": "11. What should night owls do to reduce their consumption of unhealthy food?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Get up late.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Sleep 8 hours a day.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Exercise more.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Go to bed earlier. ✓ 正确答案",
+     "correct": true
+    }
+   ],
+   "top": 6575
+  },
+  {
+   "q": 12,
+   "stem": "12. Why has the Oscars ceremony been criticized?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) All of the acting nominees are white. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "B",
+     "text": "B) It has got too much publicity on TV.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) It is prejudiced against foreign films.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Only 7% of the nominees are female.",
+     "correct": false
+    }
+   ],
+   "top": 7151
+  },
+  {
+   "q": 13,
+   "stem": "13. What do we learn from the research?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) 22 percent of movie directors were people of color.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Half of the TV programs were ethnically balanced.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Only one-fifth of TV shows had black characters.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Only 3.4 percent of film directors were women. ✓ 正确答案",
+     "correct": true
+    }
+   ],
+   "top": 7632
+  },
+  {
+   "q": 14,
+   "stem": "14. Who are regarded as largely invisible on TV shows?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Non-white males.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Program creators.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Females of color over 40. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "D",
+     "text": "D) Asian speaking characters.",
+     "correct": false
+    }
+   ],
+   "top": 8089
+  },
+  {
+   "q": 15,
+   "stem": "15. What does the speaker say about Hispanics?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) They constitute 17% of Hollywood movie characters.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) They are most underrepresented across TV and film. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "C",
+     "text": "C) They contribute little to the U.S. film industry.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) They account for 8.5% of the U.S. population.",
+     "correct": false
+    }
+   ],
+   "top": 8547
+  },
+  {
+   "q": 16,
+   "stem": "16. What life insurance should a single person buy according to the speaker?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) One that can provide for emergency needs.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) One that can pay for their medical expenses.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) One that covers their debts and burial expenses. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "D",
+     "text": "D) One that ensures a healthy life for their later years.",
+     "correct": false
+    }
+   ],
+   "top": 9251
+  },
+  {
+   "q": 17,
+   "stem": "17. What should people do as their family increases in size?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Purchase insurance for their children.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Save sufficient money for a rainy day.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Buy a home with a small down payment.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Add more insurance on the breadwinner. ✓ 正确答案",
+     "correct": true
+    }
+   ],
+   "top": 9732
+  },
+  {
+   "q": 18,
+   "stem": "18. When should one change their life insurance?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) When their children grow up and leave home. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "B",
+     "text": "B) When they have saved enough for retirement.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) When their family moves to a different place.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) When they have found better-paying jobs.",
+     "correct": false
+    }
+   ],
+   "top": 10189
+  },
+  {
+   "q": 19,
+   "stem": "19. What does the speaker say about stereotypes?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) They do more harm than good.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) They have often been ignored.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) They do not help build friendship.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) They may not always be negative. ✓ 正确答案",
+     "correct": true
+    }
+   ],
+   "top": 10766
+  },
+  {
+   "q": 20,
+   "stem": "20. What leads to the bias of stereotypes?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Biased sources of information. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "B",
+     "text": "B) Ignorance of cultural differences.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Misinterpretation of Shakespeare.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Tendency to jump to conclusions.",
+     "correct": false
+    }
+   ],
+   "top": 11223
+  },
+  {
+   "q": 21,
+   "stem": "21. What does the speaker say is a problem with stereotypes?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) They are hard to dismiss once attached to a certain group.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) They may have a negative impact on people they apply to. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "C",
+     "text": "C) They persist even when circumstances have changed.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) They are often applied to minorities and ethnic people.",
+     "correct": false
+    }
+   ],
+   "top": 11681
+  },
+  {
+   "q": 22,
+   "stem": "22. What did one recent study find about stereotypes?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) They impact people more or less in the same way.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Some people are more sensitive to them than others.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) A positive stereotype may help one achieve better results. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "D",
+     "text": "D) A negative stereotype sticks while a positive one does not.",
+     "correct": false
+    }
+   ],
+   "top": 12139
+  },
+  {
+   "q": 23,
+   "stem": "23. What does the speaker say you should do when you have an adverse reaction?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Use some over-the-counter medicine instead.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Quit taking the medicine immediately. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "C",
+     "text": "C) Take some drug to relieve the side effects.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Ask your pharmacist to explain why it occurs.",
+     "correct": false
+    }
+   ],
+   "top": 12738
+  },
+  {
+   "q": 24,
+   "stem": "24. What does the speaker say about alcohol drinking?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) It may help patients fall asleep.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) It may lead to mental problems.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) It may cause serious harm to one's liver.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) It may increase the effect of certain drugs. ✓ 正确答案",
+     "correct": true
+    }
+   ],
+   "top": 13223
+  },
+  {
+   "q": 25,
+   "stem": "25. What does the speaker call on parents to do at the end of the talk?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Tell their children to treat medicines with respect. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "B",
+     "text": "B) Keep medicines out of the reach of their children.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Make sure their children use quality medicines.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Ask their children to use legitimate medicines.",
+     "correct": false
+    }
+   ],
+   "top": 13680
+  },
+  {
+   "q": 46,
+   "stem": "46. What question does the example in the movie raise?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Whether robots can reach better decisions. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "B",
+     "text": "B) Whether robots follow Asimov's \"zero\" law.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) How robots may make bad judgments.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) How robots should be programmed.",
+     "correct": false
+    }
+   ],
+   "top": 25412
+  },
+  {
+   "q": 47,
+   "stem": "47. What does the author think of Asimov's three laws of robotics?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) They are apparently divorced from reality.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) They did not follow the coding system of robotics.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) They laid a solid foundation for robotics.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) They did not take moral issues into consideration. ✓ 正确答案",
+     "correct": true
+    }
+   ],
+   "top": 25855
+  },
+  {
+   "q": 48,
+   "stem": "48. What does the author say about Asimov's robots?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) They know what is good or bad for human beings.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) They are programmed not to hurt human beings. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "C",
+     "text": "C) They perform duties in their owners' best interest.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) They stop working when a moral issue is involved.",
+     "correct": false
+    }
+   ],
+   "top": 26274
+  },
+  {
+   "q": 49,
+   "stem": "49. What does the author want to say by mentioning the word \"harm\" in Asimov's laws?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Abstract concepts are hard to program. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "B",
+     "text": "B) It is hard for robots to make decisions.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Robots may do harm in certain situations.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Asimov's laws use too many vague terms.",
+     "correct": false
+    }
+   ],
+   "top": 26694
+  },
+  {
+   "q": 50,
+   "stem": "50. What has the roboticist at the Bristol Robotics Laboratory found in his experiment?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Robots can be made as intelligent as human beings some day.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Robots can have moral issues encoded into their program.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Robots can have trouble making decisions in complex scenarios. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "D",
+     "text": "D) Robots can be programmed to perceive potential perils.",
+     "correct": false
+    }
+   ],
+   "top": 27140
+  },
+  {
+   "q": 51,
+   "stem": "51. What does the example of iPhone 6s serve to show?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) The huge capacity of the smartphones people now use.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) The widespread use of smartphones all over the world.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) The huge impact of new technology on people's everyday life.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) The rapid technological progress in a very short period of time. ✓ 正确答案",
+     "correct": true
+    }
+   ],
+   "top": 28891
+  },
+  {
+   "q": 52,
+   "stem": "52. What can we expect to see by the year 2020?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Apps for the internet of Things.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) The popularization of smart homes. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "C",
+     "text": "C) The emergence of Millennials.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) Total globalization of the world.",
+     "correct": false
+    }
+   ],
+   "top": 29310
+  },
+  {
+   "q": 53,
+   "stem": "53. What will business owners do when they become aware of the benefits of the internet of Things?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) Employ fewer workers in their operations.",
+     "correct": false
+    },
+    {
+     "letter": "B",
+     "text": "B) Gain automatic control of their businesses.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) Invest in more smart buildings and cities. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "D",
+     "text": "D) Embrace whatever new technology there is.",
+     "correct": false
+    }
+   ],
+   "top": 29730
+  },
+  {
+   "q": 54,
+   "stem": "54. What is the most exciting challenge when we possess more and more data?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) How to turn it to profitable use. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "B",
+     "text": "B) How to do real time data analysis.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) How to link the actionable systems.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) How to devise new ways to store it.",
+     "correct": false
+    }
+   ],
+   "top": 30177
+  },
+  {
+   "q": 55,
+   "stem": "55. What does the author think about working from anywhere and at any time?",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A) It is feasible with a connection to the internet. ✓ 正确答案",
+     "correct": true
+    },
+    {
+     "letter": "B",
+     "text": "B) It will thrive in smart buildings, cities and homes.",
+     "correct": false
+    },
+    {
+     "letter": "C",
+     "text": "C) It is still a distant utopian dream for ordinary workers.",
+     "correct": false
+    },
+    {
+     "letter": "D",
+     "text": "D) It will deliver tangible benefits to both boss and worker.",
+     "correct": false
+    }
+   ],
+   "top": 30619
+  }
+ ]
+}

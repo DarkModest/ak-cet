@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 38
-answer_source: missing
+answer_source: guojiya_web:https://www.guojiya.cn/exam/cet6_2017_12_2/answers+guojiya_web:https://www.guojiya.cn/exam/cet6_2017_12_3/answers
 shared: inherited_listening_from:2017_12_2
 
 === WRITING ===
@@ -258,6 +258,54 @@ D) Avoid appearing busy when we are not.
 洞庭湖位于湖南省东北部，面积很大，但湖水很浅。洞庭湖是长江的蓄洪池，湖的大校很大程度上取决于季节变化，湖北和湖南两省因其与湖的相对位置而得名，湖北意为"湖的北边"，而湖南则为"湖的南边"。洞庭湖作为龙舟赛的发源地，在中国文化中享有盛名。据说龙舟赛始于洞庭湖东岸。为的是搜寻楚国爱国诗人屈原的遗体。龙舟赛与洞庭湖及周边的美景，每年都吸引着成千上万来自全国和世界各地的游客。
 
 === KEYS:Listening ===
-
+1: A
+2: D
+3: B
+4: C
+5: B
+6: A
+7: C
+8: D
+9: B
+10: C
+11: D
+12: A
+13: D
+14: C
+15: B
+16: C
+17: D
+18: A
+19: D
+20: A
+21: B
+22: C
+23: B
+24: D
+25: A
 
 === KEYS:Reading ===
+26: O
+27: L
+28: H
+29: D
+30: G
+31: A
+32: J
+33: B
+34: K
+35: F
+38: C
+39: H
+42: G
+43: P
+44: I
+45: D
+46: A
+47: C
+48: B
+49: A
+50: D
+51: B
+52: C
+53: A

@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 43
-answer_source: missing
+answer_source: guojiya_web:https://www.guojiya.cn/exam/cet6_2016_12_2/answers+guojiya_web:https://www.guojiya.cn/exam/cet6_2016_12_3/answers
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write a short essay on innovation. Your essay should include the importance of innovation and measures to be taken to encourage innovation. You are required to write at least 150 words but no more than 200 words.
@@ -254,6 +254,59 @@ D) Racial terms are still useful in certain fields of study.
 随着中国经济的蓬勃发展，学汉语的人数迅速增加，使汉语成了世界上人们最爱学的语言之一。近年来，中国大学在国际上的排名也有了明显的提高。由于中国教育的巨大进步，中国成为最受海外学生欢迎的留学目的地之一就不足为奇了。2015年，近四十万国际学生蜂拥来到中国学习。他们学习的科目已不再限于中国语言和文化，而包括科学与工程。在全球教育市场上，美国和英国仍占主导地位，但中国正在迅速赶上。
 
 === KEYS:Listening ===
-
+1: A
+2: D
+3: C
+4: D
+5: B
+6: C
+7: A
+8: D
+9: B
+10: C
+11: A
+12: C
+13: A
+14: B
+16: A
+17: C
+18: D
+19: A
+20: B
+21: B
+22: D
+23: A
+24: D
+25: C
 
 === KEYS:Reading ===
+26: D
+27: C
+28: A
+29: K
+30: E
+31: M
+32: J
+33: H
+34: L
+35: N
+36: F
+37: B
+38: M
+39: H
+40: E
+41: K
+42: C
+43: J
+44: D
+45: B
+46: B
+47: D
+48: C
+49: A
+50: A
+51: C
+52: B
+53: C
+54: A
+55: D

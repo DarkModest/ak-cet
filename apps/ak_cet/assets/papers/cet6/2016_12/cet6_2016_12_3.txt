@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Zu411x7k4
 bili_page: 43
-answer_source: missing
+answer_source: guojiya_web:https://www.guojiya.cn/exam/cet6_2016_12_2/answers
 shared: inherited_listening_from:2016_12_2
 
 === WRITING ===
@@ -258,6 +258,57 @@ D) The prestige of the university influences employers' recruitment decisions.
 农业是中国的一个重要产业，从业者超过3亿。中国农业产量全球第一，主要生产水稻、小麦和豆类。虽然中国的农业用地仅占世界的百分之十，但为世界百分之二十的人口提供了粮食。中国7700年前开始种植水稻。早在使用机械和化肥之前，勤劳和富有创造性的中国农民就已经采用各种各样的方法来增加农作物产量。中国农业最新的发展是推进有机农业。有机农业可以同时服务于多种目的，包括食品安全、大众健康和可持续发展。
 
 === KEYS:Listening ===
-
+1: A
+2: D
+3: C
+4: D
+5: B
+6: C
+7: A
+8: D
+9: B
+10: C
+11: A
+12: C
+13: A
+14: B
+16: A
+17: C
+18: D
+19: A
+20: B
+21: B
+22: D
+23: A
+24: D
+25: C
 
 === KEYS:Reading ===
+26: O
+27: M
+28: D
+29: K
+30: H
+31: L
+32: E
+33: F
+34: B
+35: G
+36: J
+37: C
+38: E
+40: D
+41: I
+42: B
+43: H
+45: L
+46: D
+47: A
+48: B
+49: A
+50: C
+51: A
+52: D
+53: C
+54: B
+55: D
