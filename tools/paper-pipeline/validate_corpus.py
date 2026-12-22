@@ -154,6 +154,26 @@ def parse_keys_section(body: str) -> dict[int, str]:
     return keys
 
 
+def source_families(answer_source: str) -> list[str]:
+    """Return the distinct source families named in an ``answer_source`` string.
+
+    An answer source is a ``+``-joined list of source tags such as
+    ``repo_pdf``, ``aron0525_repo``, or ``guojiya_web:<url>``. Several tags can
+    belong to the same family (for example two ``guojiya_web:`` answer pages of
+    the same site); those collapse to one family so that a same-site multi-URL
+    source is not mistaken for a genuinely cross-checked multi-family consensus.
+    """
+    families: list[str] = []
+    for part in answer_source.split("+"):
+        part = part.strip()
+        if not part:
+            continue
+        family = part.split(":", 1)[0].strip()
+        if family and family not in families:
+            families.append(family)
+    return families
+
+
 def _option_pollution_hits(text: str) -> list[str]:
     """Return pollution labels found in an MC option body (A-D).
 

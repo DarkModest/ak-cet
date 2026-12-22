@@ -96,9 +96,12 @@ void main() {
     test('single-source CET-6 entries carry full per-question provenance', () {
       // Audited 2026-12-21: mirrors tools/paper-pipeline/test_cet6_keys.py.
       // A single source family is allowed only for an auditable family
-      // (repo_pdf OCR, aron0525_repo machine-readable answers), and only when
-      // per-question provenance covers every written key in that paper;
-      // anything else must cite at least two source families.
+      // (repo_pdf OCR, aron0525_repo machine-readable answers, guojiya_web
+      // scraped answer pages), and only when per-question provenance covers
+      // every written key in that paper; anything else must cite at least two
+      // source families. Several tags of the SAME family (e.g. two
+      // guojiya_web: URLs for one paper) count as one family, so a same-site
+      // multi-page source cannot masquerade as a multi-family consensus.
       final Map<String, dynamic> provenance = <String, dynamic>{};
       final File provenanceFile =
           File('${papersDir.path}/cet6/_meta/answer_provenance.json');
@@ -112,10 +115,14 @@ void main() {
         if (!entry.hasListeningKeys || !entry.hasReadingKeys) {
           continue;
         }
-        final List<String> families = entry.answerSource
+        final List<String> parts = entry.answerSource
             .split('+')
             .where((String s) => s.isNotEmpty)
             .toList(growable: false);
+        final Set<String> families = parts
+            .map((String s) => s.split(':').first.trim())
+            .where((String s) => s.isNotEmpty)
+            .toSet();
         if (families.length >= 2) {
           continue;
         }
@@ -123,8 +130,18 @@ void main() {
         final String family = families.first;
         final bool auditedSingleSource = family == 'repo_pdf' ||
             family == 'aron0525_repo' ||
-            family.startsWith('guojiya_web:');
+            family == 'guojiya_web';
         expect(auditedSingleSource, isTrue, reason: entry.id.value);
+        if (family == 'guojiya_web') {
+          final Iterable<String> urls = parts
+              .where((String s) => s.startsWith('guojiya_web:'))
+              .map((String s) => s.substring('guojiya_web:'.length).trim());
+          expect(
+            urls.isNotEmpty && urls.every((String u) => u.isNotEmpty),
+            isTrue,
+            reason: '${entry.id.value}: guojiya_web source missing URL',
+          );
+        }
 
         final ExamPaper paper = PaperCorpusParser.parsePaper(
           File('${papersDir.path}/${entry.path}').readAsStringSync(),
@@ -143,10 +160,25 @@ void main() {
         expect(
           missing,
           isEmpty,
-          reason: '${entry.id.value}: single-source repo_pdf lacks provenance '
+          reason: '${entry.id.value}: single-source $family lacks provenance '
               'for $missing',
         );
       }
+    });
+
+    test('source family treats same-site URLs as one family', () {
+      List<String> familiesOf(String source) => source
+          .split('+')
+          .where((String s) => s.isNotEmpty)
+          .map((String s) => s.split(':').first.trim())
+          .where((String s) => s.isNotEmpty)
+          .toSet()
+          .toList()
+        ..sort();
+      expect(familiesOf('guojiya_web:https://a/answers+guojiya_web:https://b/answers'),
+          <String>['guojiya_web']);
+      expect(familiesOf('repo_pdf+exam_db'), <String>['exam_db', 'repo_pdf']);
+      expect(familiesOf('guojiya_web:https://a/answers'), <String>['guojiya_web']);
     });
   });
 }
