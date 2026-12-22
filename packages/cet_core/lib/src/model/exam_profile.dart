@@ -97,7 +97,7 @@ final class ExamProfile {
   /// Product version shown in AI prompt footers. Keep in sync with
   /// apps/ak_cet/pubspec.yaml `version:` and [AppVersion]; app_version_test
   /// enforces the match.
-  static const String defaultAppVersion = '1.0.3';
+  static const String defaultAppVersion = '1.0.4';
 
   static const ExamProfile cet4 = ExamProfile(
     level: ExamLevel.cet4,
