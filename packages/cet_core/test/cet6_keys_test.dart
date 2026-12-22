@@ -120,11 +120,11 @@ void main() {
           continue;
         }
         expect(families.length, 1, reason: entry.id.value);
-        expect(
-          families.first,
-          anyOf('repo_pdf', 'aron0525_repo'),
-          reason: entry.id.value,
-        );
+        final String family = families.first;
+        final bool auditedSingleSource = family == 'repo_pdf' ||
+            family == 'aron0525_repo' ||
+            family.startsWith('guojiya_web:');
+        expect(auditedSingleSource, isTrue, reason: entry.id.value);
 
         final ExamPaper paper = PaperCorpusParser.parsePaper(
           File('${papersDir.path}/${entry.path}').readAsStringSync(),

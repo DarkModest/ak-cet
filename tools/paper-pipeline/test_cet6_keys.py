@@ -74,10 +74,13 @@ class Cet6KeysTests(unittest.TestCase):
                 parts = entry["answer_source"].split("+")
                 if len(parts) < 2:
                     # Single-source is allowed only for auditable families
-                    # (repo_pdf OCR, aron0525_repo machine-readable answers),
+                    # (repo_pdf OCR, aron0525_repo machine-readable answers,
+                    # guojiya_web scraped answer pages with URL+screenshot),
                     # and only when per-question provenance covers every key.
-                    self.assertIn(
-                        parts, [['repo_pdf'], ['aron0525_repo']], entry['id']
+                    self.assertTrue(
+                        parts in (['repo_pdf'], ['aron0525_repo'])
+                        or parts[0].startswith('guojiya_web:'),
+                        entry['id'],
                     )
                     covered = set(provenance.get(entry["id"], {}))
                     written = {str(q) for q in {**listening, **reading}}
