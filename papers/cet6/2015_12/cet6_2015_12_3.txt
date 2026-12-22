@@ -34,7 +34,7 @@ D) The lever was beyond the dolphins' reach.
 A) Both the dolphins did a perfect job and were rewarded with fish.
 B) The male dolphin failed to press the levers in the correct order.
 C) The female dolphin made a mistake when communicating with the male dolphin.
-D) Dr. Bastian was surprised to see the dolphins weren't as smart as expected. Conversation Two
+D) Dr. Bastian was surprised to see the dolphins weren't as smart as expected.
 5.
 A) In a resort town.
 B) In a lecture room.
@@ -76,7 +76,7 @@ D) They broke up more often than same-race roommates.
 A) Their test scores rose gradually.
 B) They started doing similar activities.
 C) They grew bored of each other.
-D) Their racial attitudes improved. Passage Two
+D) Their racial attitudes improved.
 13.
 A) It can help solve global food crises.
 B) It will change the concept of food.
@@ -277,15 +277,15 @@ D) It is too risky to carry on.
 24: B
 25: B
 === KEYS:Reading ===
-26: B
-27: M
-28: D
-29: F
-30: C
-31: G
-32: E
-33: L
-34: H
+26: G
+27: C
+28: I
+29: K
+30: H
+31: L
+32: J
+33: B
+34: M
 35: E
 36: C
 37: L

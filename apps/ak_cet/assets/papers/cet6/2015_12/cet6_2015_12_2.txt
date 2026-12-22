@@ -34,7 +34,7 @@ D) There are wild fluctuations in the international money market.
 A) JL Motors is a company with the business of bicycle sales.
 B) The Indian rupee has been steady on the foreign exchange market.
 C) JL Motors is an Indian company with a promising prospect.
-D) The man doesn't agree to the woman's proposal. Conversation Two
+D) The man doesn't agree to the woman's proposal.
 5.
 A) They try to adapt to their changing roles.
 B) They form a more realistic picture of life.
@@ -71,7 +71,7 @@ D) What qualifications team members should be equipped with.
 A) A team manager must set very clear and high objectives.
 B) Teams must consist of members from different cultures.
 C) Team members should be knowledgeable and creative.
-D) A team manager should develop a certain set of skills. Passage Two
+D) A team manager should develop a certain set of skills.
 12.
 A) Word-of-mouth advertising.
 B) Distributing free trial products.
@@ -276,16 +276,16 @@ D) It is better to start from the community to help poor children move up the so
 24: C
 25: A
 === KEYS:Reading ===
-26: E
+26: J
 27: E
-28: K
-29: L
-30: A
-31: F
-32: H
-33: I
-34: C
-35: D
+28: A
+29: B
+30: F
+31: K
+32: M
+33: N
+34: H
+35: I
 36: H
 37: C
 38: B

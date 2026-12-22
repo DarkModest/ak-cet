@@ -12,7 +12,7 @@ bili_page: 28
 answer_source: exam_db+repo_pdf
 
 === WRITING ===
-For this part, you are allowed 30 minutes to write an essay on the importance of having a sense of social responsibility. You should write at least 150 words but no more than 200 words. Part II Listening Comprehension (30 minutes)
+For this part, you are allowed 30 minutes to write an essay on the importance of having a sense of social responsibility. You should write at least 150 words but no more than 200 words.
 === LISTENING:Section A ===
 1.
 A) Magazine reporter
@@ -151,7 +151,7 @@ D) conspicuously
 E) deficits
 F) designated
 G) detrimental
-H) digestionexclusivelyinnovated
+H) digestion
 I) excelling
 J) indulging
 K) loopholes

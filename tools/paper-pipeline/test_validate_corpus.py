@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 import tempfile
@@ -82,11 +83,12 @@ def _paper_text(
     shared_reading_from: str | None = None,
     include_reading: bool = True,
     cloze: str | None = None,
+    match_count: int = 9,
 ) -> str:
     bank_lines = [f"{chr(ord('A') + i)}) word{chr(ord('a') + i)}" for i in range(15)]
     match_passages = [
         f"{chr(ord('A') + i)}) Paragraph {chr(ord('A') + i)} sample content for validation."
-        for i in range(9)
+        for i in range(match_count)
     ]
     match_statements = [f"{n}. Statement {n} sample." for n in range(36, 46)]
 
@@ -352,6 +354,32 @@ class StrictIndexValidationTests(unittest.TestCase):
             report = _read_report(root)
             self.assertIn("KEYS:Reading missing/invalid Qs: [36]", report)
 
+    def test_eighteen_match_paragraphs_a_to_r_are_accepted(self) -> None:
+        """A genuine A)-R) (18-paragraph) match section must validate.
+
+        Real CET-6 papers can print up to 18 match paragraphs; the reader must
+        accept A-Z letters while still enforcing contiguity and >=9 paragraphs.
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            entry = _entry("2026_06_1", "2026_06/2026_06_1.txt")
+            self._write(root, entry, _paper_text("2026_06_1", match_count=18))
+            self._write_index(root, [entry])
+            self.assertEqual(self._run(root), 0)
+
+    def test_match_paragraph_gap_still_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            entry = _entry("2026_06_1", "2026_06/2026_06_1.txt")
+            text = _paper_text("2026_06_1", match_count=18).replace(
+                "K) Paragraph K sample content for validation.\n", ""
+            )
+            self._write(root, entry, text)
+            self._write_index(root, [entry])
+            self.assertEqual(self._run(root), 1)
+            report = _read_report(root)
+            self.assertIn("non-contiguous", report)
+
 
 # --- CET-6 validation coverage ---------------------------------------------
 #
@@ -473,7 +501,10 @@ def _cet6_paper(
             *[f"{n}: A" for n in range(1, 26)],
             "",
             "=== KEYS:Reading ===",
-            *[f"{n}: A" for n in range(26, 56)],
+            *[f"{n}: {chr(ord('A') + (n - 26))}" for n in range(26, 36)],
+            *[f"{n}: {chr(ord('A') + (n - 36))}" for n in range(36, 45)],
+            "45: A",
+            *[f"{n}: A" for n in range(46, 56)],
         ]
     )
     return "\n".join(parts) + "\n"
@@ -888,6 +919,299 @@ class CheckModeAndIgnoredDirsTests(unittest.TestCase):
             scoped, scoped_level = captured[0]
             self.assertEqual(scoped_level, "cet4")
             self.assertEqual([e["id"] for e in (scoped or [])], ["2026_06_1"])
+
+
+class ValidatorEnhancementTests(unittest.TestCase):
+    """New structural checks: garbage banks, duplicate letters/headers, dupes."""
+
+    def _run(self, root: Path, level: str = "cet6", **kwargs) -> int:
+        return validate_corpus.run_validation(
+            argparse.Namespace(papers_dir=str(root), strict=True, level=level, **kwargs)
+        )
+
+    def _write(self, root: Path, entry: dict[str, object], text: str) -> None:
+        path = root / str(entry["path"])
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    def _write_index(self, root: Path, entries: list[dict[str, object]]) -> None:
+        (root / "papers_index.json").write_text(json.dumps(entries), encoding="utf-8")
+
+    def _single(self, root: Path, text: str | None = None) -> dict[str, object]:
+        entry = _cet6_entry()
+        self._write(root, entry, text if text is not None else _cet6_paper())
+        self._write_index(root, [entry])
+        return entry
+
+    def _keep_first(self, text: str, old: str, new: str) -> str:
+        return text.replace(old, new, 1)
+
+    def test_cloze_duplicate_answer_letters_fail_cet6(self) -> None:
+        text = _cet6_paper()
+        for n in range(27, 36):
+            text = self._keep_first(
+                text, f"{n}: {chr(ord('A') + (n - 26))}", f"{n}: A"
+            )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._single(root, text)
+            self.assertEqual(self._run(root), 1)
+            self.assertIn(
+                "Cloze 26-35 duplicate answer letters", self._report(root)
+            )
+
+    def test_cet4_duplicate_cloze_letters_not_enforced(self) -> None:
+        # CET-4 golden papers legitimately repeat cloze letters; the check is
+        # CET-6 only and must not start failing the CET-4 corpus.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            entry = _entry("2026_06_1", "2026_06/2026_06_1.txt")
+            self._write(root, entry, _paper_text("2026_06_1"))
+            self._write_index(root, [entry])
+            self.assertEqual(self._run(root, level="cet4"), 0)
+
+    def test_clozenbank_garbage_entry_fails(self) -> None:
+        text = self._keep_first(
+            _cet6_paper(), "H) wordh", "H) wordhexclusivelyinnovatedword"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._single(root, text)
+            self.assertEqual(self._run(root), 1)
+            self.assertIn("ClozeBank corrupted entries", self._report(root))
+
+    def test_duplicate_section_header_fails(self) -> None:
+        text = self._keep_first(
+            _cet6_paper(),
+            "=== TRANSLATION ===",
+            "=== WRITING ===\n\n=== TRANSLATION ===",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._single(root, text)
+            self.assertEqual(self._run(root), 1)
+            self.assertIn("Duplicate section headers", self._report(root))
+
+    def test_duplicate_of_paper_is_excluded_from_gate(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            primary = _cet6_entry(
+                paper_id="cet6_2025_12_1", path="2025_12/cet6_2025_12_1.txt"
+            )
+            self._write(root, primary, _cet6_paper(paper_id="cet6_2025_12_1"))
+            dup = _cet6_entry(
+                paper_id="cet6_2025_12_2", path="2025_12/cet6_2025_12_2.txt"
+            )
+            dup["duplicate_of"] = "cet6_2025_12_1"
+            broken = _cet6_paper(paper_id="cet6_2025_12_2").replace(
+                "Write an essay on the importance of lifelong learning. You should write at least 150 words but no more than 200 words. Make your essay coherent and well structured.",
+                "short",
+            )
+            self._write(root, dup, broken)
+            self._write_index(root, [primary, dup])
+            # The duplicate's WRITING error must not fail the gate.
+            self.assertEqual(self._run(root), 0)
+
+    def test_duplicate_of_missing_target_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            entry = _cet6_entry(
+                paper_id="cet6_2025_12_2", path="2025_12/cet6_2025_12_2.txt"
+            )
+            entry["duplicate_of"] = "does_not_exist"
+            self._write(root, entry, _cet6_paper(paper_id="cet6_2025_12_2"))
+            self._write_index(root, [entry])
+            self.assertEqual(self._run(root), 1)
+            self.assertIn("duplicate_of target missing", self._report(root))
+
+    def test_identical_objective_sections_warn_without_failing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            first = _cet6_entry(
+                paper_id="cet6_2025_12_1", path="2025_12/cet6_2025_12_1.txt"
+            )
+            second = _cet6_entry(
+                paper_id="cet6_2025_12_2", path="2025_12/cet6_2025_12_2.txt"
+            )
+            self._write(root, first, _cet6_paper(paper_id="cet6_2025_12_1"))
+            self._write(root, second, _cet6_paper(paper_id="cet6_2025_12_2"))
+            self._write_index(root, [first, second])
+            self.assertEqual(self._run(root), 0)
+            self.assertIn("Objective sections identical", self._report(root))
+
+    def test_provenance_via_missing_file_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._single(root)
+            prov_dir = root / "cet6" / "_meta"
+            prov_dir.mkdir(parents=True, exist_ok=True)
+            (prov_dir / "answer_provenance.json").write_text(
+                json.dumps(
+                    {
+                        "2025_12_6_1": {
+                            "1": {"via": "aron0525_repo:answers/__missing__.json"}
+                        }
+                    }
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(self._run(root), 1)
+            self.assertIn("provenance via source missing", self._report(root))
+
+    def test_provenance_via_existing_file_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._single(root)
+            prov_dir = root / "cet6" / "_meta"
+            prov_dir.mkdir(parents=True, exist_ok=True)
+            (prov_dir / "answer_provenance.json").write_text(
+                json.dumps(
+                    {
+                        "2025_12_6_1": {
+                            "1": {"via": "aron0525_repo:answers/2017-12_01.json"}
+                        }
+                    }
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(self._run(root), 0)
+
+    # --- option-text pollution (CET-6) -----------------------------------
+
+    def test_option_pollution_rubric_line_fails(self) -> None:
+        text = self._keep_first(
+            _cet6_paper(),
+            "A) Option A",
+            "A) Then mark the corresponding letter on Answer Sheet 1.",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._single(root, text)
+            self.assertEqual(self._run(root), 1)
+            self.assertIn("polluted", self._report(root))
+
+    def test_option_pollution_directions_and_group_glue_fails(self) -> None:
+        text = self._keep_first(
+            _cet6_paper(),
+            "D) Option D",
+            "D) Being misunderstood by people around. Directions: In this section, "
+            "you will hear ... Questions 23 t025 are based on the recording.",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._single(root, text)
+            self.assertEqual(self._run(root), 1)
+            report = self._report(root)
+            self.assertIn("Directions:", report)
+            self.assertIn("Questions N to M", report)
+
+    def test_option_pollution_conversation_tail_fails(self) -> None:
+        text = self._keep_first(
+            _cet6_paper(),
+            "D) Option D",
+            "D) Consult financial experts. Conversation Two",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._single(root, text)
+            self.assertEqual(self._run(root), 1)
+            self.assertIn("Conversation Two", self._report(root))
+
+    def test_option_pollution_not_checked_for_cet4(self) -> None:
+        # The same rubric-line defect exists in frozen CET-4 papers; the new
+        # check is CET-6 only and must not move the CET-4 gate.
+        text = _paper_text("2026_06_1").replace(
+            "A) Option A",
+            "A) Then mark the corresponding letter on Answer Sheet 1.",
+            1,
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            entry = _entry("2026_06_1", "2026_06/2026_06_1.txt")
+            self._write(root, entry, text)
+            self._write_index(root, [entry])
+            self.assertEqual(self._run(root, level="cet4"), 0)
+
+    # --- provenance suffix-less and spaced OCR tails ---------------------
+
+    def _prov_root(self, filename: str) -> tuple[tempfile.TemporaryDirectory, Path]:
+        tmp = tempfile.TemporaryDirectory()
+        src = Path(tmp.name)
+        (src / filename).write_text("x", encoding="utf-8")
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.environ.pop, "CET_SOURCE_ROOTS", None)
+        os.environ["CET_SOURCE_ROOTS"] = str(src)
+        return tmp, src
+
+    def test_provenance_suffixless_ocr_book_resolves(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._single(root)
+            self._prov_root("2016.06_2.txt")
+            prov_dir = root / "cet6" / "_meta"
+            prov_dir.mkdir(parents=True, exist_ok=True)
+            (prov_dir / "answer_provenance.json").write_text(
+                json.dumps(
+                    {"2025_12_6_1": {"1": {"via": "ocr_answer_book:2016.06_2"}}}
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(self._run(root), 0)
+
+    def test_provenance_suffixless_ocr_book_missing_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._single(root)
+            self._prov_root("unrelated.txt")
+            prov_dir = root / "cet6" / "_meta"
+            prov_dir.mkdir(parents=True, exist_ok=True)
+            (prov_dir / "answer_provenance.json").write_text(
+                json.dumps(
+                    {"2025_12_6_1": {"1": {"via": "ocr_answer_book:2016.06_9"}}}
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(self._run(root), 1)
+            self.assertIn("provenance via source missing", self._report(root))
+
+    def test_provenance_spaced_set_tail_normalises(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._single(root)
+            self._prov_root("2019.12_2.txt")
+            prov_dir = root / "cet6" / "_meta"
+            prov_dir.mkdir(parents=True, exist_ok=True)
+            (prov_dir / "answer_provenance.json").write_text(
+                json.dumps(
+                    {"2025_12_6_1": {"1": {"via": "ocr_answer_analysis:2019.12 set2"}}}
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(self._run(root), 0)
+
+    # --- duplicate_of objective fingerprint ------------------------------
+
+    def test_duplicate_of_objective_mismatch_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            primary = _cet6_entry(
+                paper_id="cet6_2025_12_1", path="2025_12/cet6_2025_12_1.txt"
+            )
+            self._write(root, primary, _cet6_paper(paper_id="cet6_2025_12_1"))
+            dup = _cet6_entry(
+                paper_id="cet6_2025_12_2", path="2025_12/cet6_2025_12_2.txt"
+            )
+            dup["duplicate_of"] = "cet6_2025_12_1"
+            altered = _cet6_paper(paper_id="cet6_2025_12_2").replace(
+                "A) Option A", "A) A different option body", 1
+            )
+            self._write(root, dup, altered)
+            self._write_index(root, [primary, dup])
+            self.assertEqual(self._run(root), 1)
+            self.assertIn("objective sections differ", self._report(root))
+
+    def _report(self, root: Path) -> str:
+        return _read_report(root)
 
 
 if __name__ == "__main__":

@@ -34,7 +34,7 @@ D) It is very difficult to find suitable local agents.
 A) Report to the management.
 B) Attract foreign investments.
 C) Conduct a feasibility study.
-D) Consult financial experts. Conversation Two
+D) Consult financial experts.
 5.
 A) Coal burnt daily for the comfort of our homes.
 B) Anything that can be used to produce power.
@@ -71,7 +71,7 @@ D) Purchasing handicrafts from all over the world.
 A) She has access to fashionable things.
 B) She is doing what she enjoys doing.
 C) She can enjoy life on a modest salary.
-D) She is free to do whatever she wants. Passage Two
+D) She is free to do whatever she wants.
 12.
 A) Join in neighborhood patrols.
 B) Get involved in his community.
@@ -273,16 +273,16 @@ D) Allocate the resources.
 24: A
 25: B
 === KEYS:Reading ===
-26: N
-27: B
-28: I
-29: H
-30: C
-31: F
-32: M
-33: A
-34: E
-35: D
+26: D
+27: G
+28: N
+29: M
+30: H
+31: K
+32: C
+33: F
+34: J
+35: I
 36: E
 37: B
 38: H

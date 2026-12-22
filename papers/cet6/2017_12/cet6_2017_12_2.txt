@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 37
-answer_source: missing
+answer_source: aron0525_repo
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay commenting on the saying "Seek to understand others,and you will be understood ". You can cite examples to illustrate your views. You should write at least 150 words but no more than 200.
@@ -257,6 +257,59 @@ D) It will deliver tangible benefits to both boss and worker.
 青海湖位于海拔3,205米、青海省省会西宁以西约100公里处，是中国最大的咸水湖，面积4,317平方公里，最深处25.5米。有23条河注入湖中，其中大部分是季节性的。百分之八十的湖水源于五条主要河流。青海湖位于跨越亚洲的几条候鸟迁徙路线的交叉处。许多鸟类把青海湖作为迁徙过程中的暂息地。湖的西侧是著名的"鸟岛"，吸引着来自世界各地的观鸟者。每年夏天，游客们也来这里观看国际自行车比赛。
 
 === KEYS:Listening ===
-
-
+1: A
+2: D
+3: B
+4: C
+5: B
+6: A
+7: C
+8: D
+9: B
+10: C
+11: D
+12: A
+13: D
+14: C
+15: B
+16: C
+17: D
+18: A
+19: D
+20: A
+21: B
+22: C
+23: B
+24: D
+25: A
 === KEYS:Reading ===
+26: I
+27: O
+28: F
+29: C
+30: D
+31: E
+32: G
+33: M
+34: J
+35: N
+36: M
+37: G
+38: D
+39: A
+40: P
+41: L
+42: B
+43: O
+44: I
+45: F
+46: D
+47: D
+48: B
+49: A
+50: C
+51: D
+52: B
+53: C
+54: A
+55: A

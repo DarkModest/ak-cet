@@ -12,7 +12,7 @@ bili_page: 27
 answer_source: exam_db+quiz_js
 
 === WRITING ===
-For this part, you are allowed 30 minutes to write an essay on the saying " The best preparation for tomorrow is doing your best today. " You should write at least 150 words but no more than 200 words. Part II Listening Comprehension (30 minutes)
+For this part, you are allowed 30 minutes to write an essay on the saying " The best preparation for tomorrow is doing your best today. " You should write at least 150 words but no more than 200 words.
 === LISTENING:Section A ===
 1.
 A) She is a great athlete.

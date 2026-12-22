@@ -13,20 +13,28 @@ answer_source: exam_db+koolearn+quiz_js
 shared: inherited_listening_from:2021_06_2
 
 === WRITING ===
-For this part, you are allowed 30 minutes to write an essay based on the chart below . You should start your essay with a brief description of the chart and comment on China's achievements in poverty alleviation . You should write at least 150 words but no more than 200 words . Rural population in poverty poverty headcount ratio (Million people) (% ofrural population) 100 .---———————————-. 12 15 50 25 Sources: China's National Bureau of Statistics, China's State Council Leading Group Office of Poverty Alleviation and Development Part ][ Listening Comprehension (30 minutes) 说明：由于2021年6月的六级考试全国共考了2套听力，本套真题听力与前两套内容完全一样，只是顺序 不一样，因此在本套真题中不再重复出现。 Part ][ Reading Comprehension (40 minutes)
+For this part, you are allowed 30 minutes to write an essay based on the chart below . You should start your essay with a brief description of the chart and comment on China's achievements in poverty alleviation . You should write at least 150 words but no more than 200 words . Rural population in poverty poverty headcount ratio (Million people) (% ofrural population) 100 .---———————————-. 12 15 50 25 Sources: China's National Bureau of Statistics, China's State Council Leading Group Office of Poverty Alleviation and Development
 === LISTENING:Section A ===
 1.
 A) Weird.
 B) Efficient.
+C) Tolerant.
+D) Toxic.
 2.
 A) They are arrogant.
 B) They are ignorant .
+C) They are ambitious.
+D) They are accommodating.
 3.
 A) They can think big.
 B) They can air their views.
+C) They can break conventions.
+D) They can work flexible hours.
 4.
 A) It can alter people's mindsets.
 B) It can lead to new discoveries.
+C) It enables people to learn and grow.
+D) It is conducive to critical thinking.
 5.
 A) He kept looking for the best place to stay.
 B) He met many tourists from other countries.
@@ -170,6 +178,7 @@ K) An unfamiliar digital human that has been created through CGI will also face 
 L) Webber expects that we will see more digital humans on screen . "It's happening because it can happen," he says . Referring to a line from JurassicPark (侏罗纪公园), he adds: "People are too busy thinking about what they c·an do to think about whether they should do it ." 7\f& 2021' &f: 6 JI 49 3B. There is an ongoing debate among the public as to whether the images of deceased celebrities should be recreated.
 
 === READING:Match:Statements ===
+36. There is an ongoing debate among the public as to whether the images of deceased celebrities should be recreated.
 37. The CGi technology allows the image of the deceased James Dean to be presented to young people in new settings .
 38. It is very likely that the CGi-recreated image of a deceased celebrity will fail to match the real actor especially in facial expressions.
 39. The use of digital technology can bring images of deceased celebrities back to the screen.
@@ -262,7 +271,7 @@ D) It may do harm as well as good .
 20: A
 21: D
 22: A
-23: C
+23: B
 24: C
 25: A
 

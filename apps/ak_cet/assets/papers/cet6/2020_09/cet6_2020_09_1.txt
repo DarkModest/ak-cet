@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 26
-answer_source: exam_db+quiz_js
+answer_source: exam_db+quiz_js+aron0525_repo
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay on the saying " Beauty of the soul is the essential beauty." . You should write at least 150 words but no more than 200 words.
@@ -156,7 +156,7 @@ D) heaving
 E) hospitalized
 F) labeled
 G) legacies
-H) masteringexclusivelyinnovated
+H) mastering
 I) momentum
 J) obsessed
 K) potential
@@ -282,7 +282,6 @@ D) It will win little support from environmental organisations.
 23: C
 24: A
 25: C
-
 === KEYS:Reading ===
 26: L
 27: C
@@ -301,6 +300,9 @@ D) It will win little support from environmental organisations.
 40: M
 41: E
 42: B
+43: P
+44: G
+45: N
 46: B
 47: A
 48: B
@@ -311,4 +313,3 @@ D) It will win little support from environmental organisations.
 53: A
 54: D
 55: C
-

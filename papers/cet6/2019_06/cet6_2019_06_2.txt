@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 31
-answer_source: missing
+answer_source: aron0525_repo
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay on the importance of mutual understanding and respect in interpersonal relationships. You should write at least 150 words but no more than 200 words.
@@ -156,7 +156,7 @@ D) glamour
 E) imminent
 F) odds
 G) opposites
-H) outrageousexclusivelyinnovated
+H) outrageous
 I) pouring
 J) prototypes
 K) random
@@ -256,6 +256,59 @@ D) Cooperate closely to retrieve space debris.
 中国幅员辽阔，人口众多，很多地方人们都说自己的方言。方言在发音上差别很大，词汇和语法差别较小。有些方言，特别是北方和南方的方言，差异很大，以致于说不同方言的人常常很难听懂彼此的讲话。方言被认为是当地文化的一个组成部分，但近年来能说方言的人数不断减少。为了鼓励人们更多说本地语言，一些地方政府已经采取措施，如在学校开设方言课，在广播和电视上播放方言节目，以期保存本地的文化遗产。
 
 === KEYS:Listening ===
-
-
+1: D
+2: B
+3: A
+4: D
+5: A
+6: C
+7: B
+8: D
+9: C
+10: B
+11: A
+12: C
+13: A
+14: D
+15: B
+16: A
+17: D
+18: C
+19: B
+20: A
+21: B
+22: C
+23: D
+24: C
+25: B
 === KEYS:Reading ===
+26: I
+27: O
+28: J
+29: B
+30: C
+31: K
+32: H
+33: D
+34: A
+35: F
+36: F
+37: C
+38: M
+39: E
+40: G
+41: N
+42: H
+43: B
+44: J
+45: D
+46: D
+47: A
+48: C
+49: A
+50: B
+51: D
+52: C
+53: A
+54: D
+55: B

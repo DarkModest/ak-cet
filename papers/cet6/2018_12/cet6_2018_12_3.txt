@@ -13,7 +13,7 @@ answer_source: missing
 shared: inherited_listening_from:2018_12_2
 
 === WRITING ===
-For this part, you are allowed 30 minutes to write an essay on how to balance work and leisure. You should write at least 150 words but no more than 200 words. Part II Listening Comprehension (30 minutes) 说明：由于2018年12月六级考试全国共考了2套听力，本套真题听力与前2套内容完全一样，只是顺序不一样，因此在本套真题中不再重复出现。 Part III Reading Comprehension (40 minutes)
+For this part, you are allowed 30 minutes to write an essay on how to balance work and leisure. You should write at least 150 words but no more than 200 words.
 === LISTENING:Section A ===
 1.
 A) Stop worrying about him.
@@ -208,8 +208,10 @@ B) There are more children with attention difficulties than previously thought.
 C) Attention deficit hyperactivity disorder accounts for most academic failures.
 D) Children's academic performance may suffer from even slight inattention.
 49. What does the Duke study find about children better accepted by peers?
-A) They do better academically.B)They are easy to get on with.
-C) They are teachers' favorites.D)They care less about grades.
+A) They do better academically.
+B) They are easy to get on with.
+C) They are teachers' favorites.
+D) They care less about grades.
 50. What can we conclude from the Duke study?
 A) Children's success is related to their learning environment.
 B) School curriculum should cover a greater variety of subjects.

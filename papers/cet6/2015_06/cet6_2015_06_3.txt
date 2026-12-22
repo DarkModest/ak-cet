@@ -34,7 +34,7 @@ D) He has to sign a long-term contract.
 A) The woman will help the man make a choice.
 B) The man is going to attend a job interview.
 C) The man is in the process of job hunting.
-D) The woman sympathizes with the man. Conversation Two
+D) The woman sympathizes with the man.
 5.
 A) To inquire about the interest rates at the woman's bank.
 B) To inquire about the current financial market situation.
@@ -76,7 +76,7 @@ D) He is tall, rich and intelligent.
 A) A visit to several coffee-growing plantations.
 B) Coffee prices and his advertising campaign.
 C) A vacation on some beautiful tropical beach.
-D) A quick promotion and a handsome income. Passage Two
+D) A quick promotion and a handsome income.
 13.
 A) They were held up in a traffic jam.
 B) They boarded a wrong coach in a hurry.
@@ -276,15 +276,15 @@ D) By increasing the efficiency of technology transfer agencies.
 24: B
 25: B
 === KEYS:Reading ===
-26: C
-27: L
-28: M
-29: K
-30: E
-31: A
-32: F
-33: B
-34: H
+26: H
+27: B
+28: C
+29: A
+30: J
+31: F
+32: K
+33: G
+34: M
 35: E
 36: H
 37: B

@@ -195,7 +195,7 @@ def build_report(
             r"(?m)^\[?(3[6-9]|4[0-5])\]?[\.\)\]]", match_stmt
         ))
     m_para = sum(
-        len(re.findall(r"(?m)^\[?[A-P]\]?[\.\)]", "\n".join(v)))
+        len(re.findall(r"(?m)^\[?[A-Z]\]?[\.\)]", "\n".join(v)))
         for k, v in sec.items() if k.startswith("READING:Match:Passages")
     )
     if m_stat != 10 and m_stat != 0:

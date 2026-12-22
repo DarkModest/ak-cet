@@ -95,9 +95,10 @@ void main() {
 
     test('single-source CET-6 entries carry full per-question provenance', () {
       // Audited 2026-12-21: mirrors tools/paper-pipeline/test_cet6_keys.py.
-      // A single source family is allowed only for auditable repo_pdf, and
-      // only when per-question provenance covers every written key in that
-      // paper; anything else must cite at least two source families.
+      // A single source family is allowed only for an auditable family
+      // (repo_pdf OCR, aron0525_repo machine-readable answers), and only when
+      // per-question provenance covers every written key in that paper;
+      // anything else must cite at least two source families.
       final Map<String, dynamic> provenance = <String, dynamic>{};
       final File provenanceFile =
           File('${papersDir.path}/cet6/_meta/answer_provenance.json');
@@ -118,7 +119,12 @@ void main() {
         if (families.length >= 2) {
           continue;
         }
-        expect(families, <String>['repo_pdf'], reason: entry.id.value);
+        expect(families.length, 1, reason: entry.id.value);
+        expect(
+          families.first,
+          anyOf('repo_pdf', 'aron0525_repo'),
+          reason: entry.id.value,
+        );
 
         final ExamPaper paper = PaperCorpusParser.parsePaper(
           File('${papersDir.path}/${entry.path}').readAsStringSync(),

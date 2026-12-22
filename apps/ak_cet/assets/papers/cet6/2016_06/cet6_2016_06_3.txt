@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 46
-answer_source: eol_web+koolearn_legacy
+answer_source: ocr_answer_book:2016.06_3+shared_listening:2016_06_2
 shared: inherited_listening_from:2016_06_2
 
 === WRITING ===
@@ -129,7 +129,7 @@ D) Arctic ice is essential to human survival.
 A) It will do a lot of harm to mankind.
 B) There is no easy technological solution to it.
 C) It will advance nuclear technology.
-D) There is no easy way.to understand it. Questions 23 t025 are based on the recording you have just heard.
+D) There is no easy way.to understand it.
 23.
 A) The reason why New Zealand children seem to have better self-control.
 B) The relation between children's self-control and their future success.
@@ -258,16 +258,60 @@ D) Many of its functions have changed greatly.
 深圳是中国广东省一座新开发的城市。在改革开放之前, 深圳不过是一个渔村, 仅有三万多人。20世纪80年代, 中国政府创建了深圳经济特区, 作为实施社会主义市场经济的试验田。如今, 深圳的人口已超过1000万, 整个城市发生了巨大的变化。到2014年, 深圳的人均(per-capital)GDP已达25000美元, 相当于世界上一些发达国家的水平。就综合经济实力而言, 深圳居于中国顶尖城市之列。由于其独特的地位, 深圳也是国内外企业家创
 
 === KEYS:Listening ===
+1: A
+2: B
+3: C
+4: D
+5: A
+6: B
+7: D
+8: C
+9: C
+10: D
+11: B
+12: A
+13: D
+14: A
+15: C
+16: A
+17: B
+18: C
+19: D
+20: D
+21: C
+22: B
+23: B
+24: D
+25: A
 
 === KEYS:Reading ===
-36: I
-37: C
-38: L
-39: D
-40: K
-41: E
-42: G
-43: A
-44: N
-45: J
-
+26: A
+27: D
+28: F
+29: O
+30: C
+31: H
+32: N
+33: J
+34: K
+35: L
+36: F
+37: J
+38: A
+39: G
+40: L
+41: H
+42: C
+43: I
+44: P
+45: K
+46: C
+47: C
+48: A
+49: B
+50: A
+51: D
+52: B
+53: D
+54: A
+55: B

@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "4f230614-472a-4997-84be-db23c8390475",
+  "receiptId": "e7f30b96-1776-4f50-93c8-315ef394810e",
   "status": "current",
   "command": "deliver",
   "type": "tree",
   "input": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.tree.json",
   "output": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.html",
   "specification": {
-    "sha256": "29d2a1ac63e9e1ce1ab761b28b890a7e5c8cfeeeea87757a4f6be413f6106629",
-    "bytes": 18969
+    "sha256": "e8d82fc9019cec976eca6a006d0a594a5bde827368d76e8f945b288dc134793d",
+    "bytes": 18347
   },
   "artifact": {
-    "sha256": "3d27e6539f5e3bbd61fecaee2137358cf664d5b051f8edbe3174d87a0369af91",
-    "bytes": 1020256
+    "sha256": "1c91b0a903059b9445cae9d1df75ee57bc9d82c07cdccaead4c25d21de3b54de",
+    "bytes": 1027027
   }
 }

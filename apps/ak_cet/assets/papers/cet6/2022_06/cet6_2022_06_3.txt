@@ -10,6 +10,7 @@ listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 19
 answer_source: exam_db+koolearn+quiz_js+repo_pdf
+duplicate_of: cet6_2022_06_2
 shared: inherited_listening_from:2022_06_2, inherited_reading_from:2022_06_2
 
 === WRITING ===

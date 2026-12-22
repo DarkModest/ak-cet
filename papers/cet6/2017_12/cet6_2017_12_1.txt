@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 36
-answer_source: missing
+answer_source: aron0525_repo
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay commenting on the saying "Respect others, and you will be respected. " you can cite examples to illustrate your views. you should write at least 150 words but no more than 200.
@@ -256,6 +256,59 @@ D) Better job opportunities.
 太湖是中国东部的一个淡水湖,占地面积2250平方公里,是中国第三大淡水湖,仅次于鄱阳和洞庭。太湖约有90个岛屿,大小从几平方米到几平方公里不等。太湖以其独特的"太湖石"而闻名,太湖石常用于装饰中国传统园林。太湖也以高产的捕鱼业闻名。自上世纪70年代后期以来,捕捞鱼蟹对沿湖的居民来说极为重要,并对周边地区的经济作出了重大贡献。太湖地区是中国陶瓷( ceramics)业基地之一,其中宜兴的陶瓷厂家生产举世闻名的宜兴紫砂壶( clay teapot,)
 
 === KEYS:Listening ===
-
-
+1: C
+2: B
+3: D
+4: A
+5: B
+6: D
+7: C
+8: D
+9: A
+10: D
+11: C
+12: A
+13: B
+14: B
+15: D
+16: D
+17: B
+18: A
+19: B
+20: C
+21: B
+22: A
+23: A
+24: C
+25: D
 === KEYS:Reading ===
+26: C
+27: D
+28: K
+29: I
+30: G
+31: F
+32: L
+33: N
+34: A
+35: J
+36: E
+37: L
+38: I
+39: O
+40: B
+41: J
+42: F
+43: D
+44: L
+45: G
+46: D
+47: C
+48: A
+49: D
+50: A
+51: C
+52: B
+53: D
+54: C
+55: D

@@ -128,7 +128,7 @@ D) Arctic ice is essential to human survival.
 A) It will do a lot of harm to mankind.
 B) There is no easy technological solution to it.
 C) It will advance nuclear technology.
-D) There is no easy way.to understand it. Questions 23 t025 are based on the recording you have just heard.
+D) There is no easy way.to understand it.
 23.
 A) The reason why New Zealand children seem to have better self-control.
 B) The relation between children's self-control and their future success.
@@ -253,7 +253,7 @@ D) It totally ignores students' initiative in the learning process.
 4: D
 5: A
 6: B
-7: B
+7: D
 8: C
 9: C
 10: D
@@ -268,10 +268,11 @@ D) It totally ignores students' initiative in the learning process.
 19: D
 20: D
 21: C
-22: D
+22: B
 23: B
 24: D
 25: A
+
 === KEYS:Reading ===
 26: N
 27: I

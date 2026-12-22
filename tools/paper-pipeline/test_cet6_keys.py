@@ -66,21 +66,24 @@ class Cet6KeysTests(unittest.TestCase):
                 if 26 <= q <= 35:
                     self.assertIn(answer, "ABCDEFGHIJKLMNO", entry["id"])
                 elif 36 <= q <= 45:
-                    self.assertIn(answer, "ABCDEFGHIJKLMNOP", entry["id"])
+                    self.assertIn(answer, "ABCDEFGHIJKLMNOPQRSTUVWXYZ", entry["id"])
                 else:
                     self.assertIn(answer, "ABCD", entry["id"])
             if listening or reading:
                 self.assertNotEqual(entry["answer_source"], "missing", entry["id"])
                 parts = entry["answer_source"].split("+")
                 if len(parts) < 2:
-                    # Single-source is allowed only when auditable per-question
-                    # provenance records cover every written key.
-                    self.assertEqual(parts, ["repo_pdf"], entry["id"])
+                    # Single-source is allowed only for auditable families
+                    # (repo_pdf OCR, aron0525_repo machine-readable answers),
+                    # and only when per-question provenance covers every key.
+                    self.assertIn(
+                        parts, [['repo_pdf'], ['aron0525_repo']], entry['id']
+                    )
                     covered = set(provenance.get(entry["id"], {}))
                     written = {str(q) for q in {**listening, **reading}}
                     self.assertTrue(
                         written <= covered,
-                        f"{entry['id']}: single-source repo_pdf lacks provenance for "
+                        f"{entry['id']}: single-source {parts[0]} lacks provenance for "
                         f"{sorted(written - covered)}",
                     )
             else:
