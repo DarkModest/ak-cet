@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 import tempfile
@@ -1074,6 +1075,140 @@ class ValidatorEnhancementTests(unittest.TestCase):
                 encoding="utf-8",
             )
             self.assertEqual(self._run(root), 0)
+
+    # --- option-text pollution (CET-6) -----------------------------------
+
+    def test_option_pollution_rubric_line_fails(self) -> None:
+        text = self._keep_first(
+            _cet6_paper(),
+            "A) Option A",
+            "A) Then mark the corresponding letter on Answer Sheet 1.",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._single(root, text)
+            self.assertEqual(self._run(root), 1)
+            self.assertIn("polluted", self._report(root))
+
+    def test_option_pollution_directions_and_group_glue_fails(self) -> None:
+        text = self._keep_first(
+            _cet6_paper(),
+            "D) Option D",
+            "D) Being misunderstood by people around. Directions: In this section, "
+            "you will hear ... Questions 23 t025 are based on the recording.",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._single(root, text)
+            self.assertEqual(self._run(root), 1)
+            report = self._report(root)
+            self.assertIn("Directions:", report)
+            self.assertIn("Questions N to M", report)
+
+    def test_option_pollution_conversation_tail_fails(self) -> None:
+        text = self._keep_first(
+            _cet6_paper(),
+            "D) Option D",
+            "D) Consult financial experts. Conversation Two",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._single(root, text)
+            self.assertEqual(self._run(root), 1)
+            self.assertIn("Conversation Two", self._report(root))
+
+    def test_option_pollution_not_checked_for_cet4(self) -> None:
+        # The same rubric-line defect exists in frozen CET-4 papers; the new
+        # check is CET-6 only and must not move the CET-4 gate.
+        text = _paper_text("2026_06_1").replace(
+            "A) Option A",
+            "A) Then mark the corresponding letter on Answer Sheet 1.",
+            1,
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            entry = _entry("2026_06_1", "2026_06/2026_06_1.txt")
+            self._write(root, entry, text)
+            self._write_index(root, [entry])
+            self.assertEqual(self._run(root, level="cet4"), 0)
+
+    # --- provenance suffix-less and spaced OCR tails ---------------------
+
+    def _prov_root(self, filename: str) -> tuple[tempfile.TemporaryDirectory, Path]:
+        tmp = tempfile.TemporaryDirectory()
+        src = Path(tmp.name)
+        (src / filename).write_text("x", encoding="utf-8")
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.environ.pop, "CET_SOURCE_ROOTS", None)
+        os.environ["CET_SOURCE_ROOTS"] = str(src)
+        return tmp, src
+
+    def test_provenance_suffixless_ocr_book_resolves(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._single(root)
+            self._prov_root("2016.06_2.txt")
+            prov_dir = root / "cet6" / "_meta"
+            prov_dir.mkdir(parents=True, exist_ok=True)
+            (prov_dir / "answer_provenance.json").write_text(
+                json.dumps(
+                    {"2025_12_6_1": {"1": {"via": "ocr_answer_book:2016.06_2"}}}
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(self._run(root), 0)
+
+    def test_provenance_suffixless_ocr_book_missing_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._single(root)
+            self._prov_root("unrelated.txt")
+            prov_dir = root / "cet6" / "_meta"
+            prov_dir.mkdir(parents=True, exist_ok=True)
+            (prov_dir / "answer_provenance.json").write_text(
+                json.dumps(
+                    {"2025_12_6_1": {"1": {"via": "ocr_answer_book:2016.06_9"}}}
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(self._run(root), 1)
+            self.assertIn("provenance via source missing", self._report(root))
+
+    def test_provenance_spaced_set_tail_normalises(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._single(root)
+            self._prov_root("2019.12_2.txt")
+            prov_dir = root / "cet6" / "_meta"
+            prov_dir.mkdir(parents=True, exist_ok=True)
+            (prov_dir / "answer_provenance.json").write_text(
+                json.dumps(
+                    {"2025_12_6_1": {"1": {"via": "ocr_answer_analysis:2019.12 set2"}}}
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(self._run(root), 0)
+
+    # --- duplicate_of objective fingerprint ------------------------------
+
+    def test_duplicate_of_objective_mismatch_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            primary = _cet6_entry(
+                paper_id="cet6_2025_12_1", path="2025_12/cet6_2025_12_1.txt"
+            )
+            self._write(root, primary, _cet6_paper(paper_id="cet6_2025_12_1"))
+            dup = _cet6_entry(
+                paper_id="cet6_2025_12_2", path="2025_12/cet6_2025_12_2.txt"
+            )
+            dup["duplicate_of"] = "cet6_2025_12_1"
+            altered = _cet6_paper(paper_id="cet6_2025_12_2").replace(
+                "A) Option A", "A) A different option body", 1
+            )
+            self._write(root, dup, altered)
+            self._write_index(root, [primary, dup])
+            self.assertEqual(self._run(root), 1)
+            self.assertIn("objective sections differ", self._report(root))
 
     def _report(self, root: Path) -> str:
         return _read_report(root)

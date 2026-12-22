@@ -154,6 +154,66 @@ def parse_keys_section(body: str) -> dict[int, str]:
     return keys
 
 
+def _option_pollution_hits(text: str) -> list[str]:
+    """Return pollution labels found in an MC option body (A-D).
+
+    These signatures mean the option text was overwritten by a rubric line,
+    a question-group instruction, a section direction, or the next
+    conversation/passage label. They indicate a data-extraction error: the
+    real option text is missing, so the paper must not silently pass.
+    """
+    hits: list[str] = []
+    for label, pat in _OPTION_POLLUTION_PATTERNS:
+        if pat.search(text):
+            hits.append(label)
+    return hits
+
+
+_OPTION_POLLUTION_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("Answer Sheet", re.compile(r"Answer Sheet")),
+    ("mark the corresponding", re.compile(r"mark the corresponding", re.I)),
+    ("through the cent", re.compile(r"through the cent", re.I)),
+    ("Questions N to M", re.compile(r"Questions?\s+\d+\s+t[o0]\s*\d+")),
+    ("Directions:", re.compile(r"Directions:")),
+    # Trailing conversation/passage label glued onto the last option of a
+    # section (e.g. "... Conversation Two" / "... Passage Two"). Kept because
+    # it flags only the six known 2015_06/2015_12 papers with no false hits.
+    ("Conversation Two/Passage Two", re.compile(r"(Conversation Two|Passage Two)\s*$")),
+]
+
+
+_OPTION_SECTION_PREFIXES = (
+    "LISTENING:Section",
+    "READING:Careful:Passage",
+)
+
+
+def _validate_option_pollution(
+    res: ValidationResult, sections: dict[str, str]
+) -> None:
+    """Reject MC option bodies polluted by rubric/direction/group text."""
+    for name, body in sections.items():
+        if not name.startswith(_OPTION_SECTION_PREFIXES):
+            continue
+        cur_q: int | None = None
+        for raw in body.splitlines():
+            s = raw.strip()
+            if not s:
+                continue
+            mq = re.match(r"^(\d{1,2})\.(?:\s|$)", s)
+            if mq:
+                cur_q = int(mq.group(1))
+                continue
+            mo = re.match(r"^([A-D])\)\s*(.*)$", s)
+            if mo and cur_q is not None:
+                hits = _option_pollution_hits(mo.group(2))
+                if hits:
+                    res.errors.append(
+                        f"{name} Q{cur_q} option {mo.group(1)} polluted "
+                        f"({', '.join(hits)}): {mo.group(2)[:80]!r}"
+                    )
+
+
 def _validate_listening(
     res: ValidationResult,
     sections: dict[str, str],
@@ -327,16 +387,18 @@ def _validate_reading(
         res.errors.append(f"KEYS:Reading missing/invalid Qs: {bad_rk}")
 
     if res.level == "cet6":
+        # Check duplicates across whichever cloze answers are present, so a
+        # partially-keyed paper still catches a repeated bank word.
         cloze_answers = [r_keys.get(q) for q in range(26, 36)]
-        if all(cloze_answers):
-            dup_ans = sorted(
-                {a for a in cloze_answers if cloze_answers.count(a) > 1}
+        present_ans = [a for a in cloze_answers if a]
+        dup_ans = sorted(
+            {a for a in present_ans if present_ans.count(a) > 1}
+        )
+        if dup_ans:
+            res.errors.append(
+                "Cloze 26-35 duplicate answer letters: "
+                f"{dup_ans} (each bank word is used once)"
             )
-            if dup_ans:
-                res.errors.append(
-                    "Cloze 26-35 duplicate answer letters: "
-                    f"{dup_ans} (each bank word is used once)"
-                )
 
 
 def validate_paper_file(
@@ -429,6 +491,15 @@ def validate_paper_file(
     if shared_source_sections is not None and not reading_keys.strip():
         reading_keys = shared_source_sections.get("KEYS:Reading", "")
     _validate_reading(res, reading_sections, reading_keys)
+
+    # 4b. Option-text pollution (CET-6 only this round; the same rubric-line
+    # defect exists in some CET-4 papers but touching CET-4 data is out of
+    # scope and would move its frozen 70/70 gate).
+    if res.level == "cet6":
+        merged_sections = dict(sections)
+        for k, v in reading_sections.items():
+            merged_sections.setdefault(k, v)
+        _validate_option_pollution(res, merged_sections)
 
     # 5. TRANSLATION
     trans = sections.get("TRANSLATION", "")
@@ -627,6 +698,7 @@ def _provenance_source_roots() -> list[Path]:
     candidates.extend(
         [
             Path("F:/AI/akcet-b1b2b4b5-work/ocr"),
+            Path("F:/AI/akcet-b1b2b4b5-work/txt"),
             Path("F:/AI/cet6-clean2"),
             Path("F:/AI/cet6-sources-2/aron/answers"),
         ]
@@ -676,8 +748,15 @@ def _validate_provenance(
             name: str | None = None
             if prefix == "aron0525_repo" and tail.endswith(".json"):
                 name = Path(tail).name
-            elif prefix in _PROVENANCE_FILE_PREFIXES and tail.endswith(".txt"):
-                name = Path(tail).name
+            elif prefix in ("ocr_answer_book", "ocr_answer_analysis") and tail.strip():
+                # These OCR provenance tails are often recorded without a
+                # suffix (e.g. ``ocr_answer_book:2016.06_2``), and analysis
+                # sources occasionally use a spaced ``YYYY.MM setN`` form.
+                # Normalise both shapes to the on-disk ``YYYY.MM_N.txt``.
+                base = re.sub(r"\s+set(\d+)$", r"_\1", Path(tail).name)
+                if not base.lower().endswith((".txt", ".json")):
+                    base += ".txt"
+                name = base
             if name is None:
                 continue
             if not any((root / name).is_file() for root in roots):
@@ -822,6 +901,15 @@ def run_validation(args: argparse.Namespace) -> int:
             index_errors.append(
                 f"{pid}: duplicate_of target is also a duplicate: {target}"
             )
+        if target in by_id and target != pid:
+            src_secs = sections_by_id.get(pid)
+            tgt_secs = sections_by_id.get(target)
+            if src_secs is not None and tgt_secs is not None:
+                if _objective_fingerprint(src_secs) != _objective_fingerprint(tgt_secs):
+                    index_errors.append(
+                        f"{pid}: duplicate_of objective sections differ from "
+                        f"target {target}"
+                    )
 
     fp_groups: dict[str, list[str]] = {}
     for res in results:
