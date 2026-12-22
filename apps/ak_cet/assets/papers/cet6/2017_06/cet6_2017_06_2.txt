@@ -262,7 +262,7 @@ D) The damaging effect on bio-diversity.
 11: C
 12: B
 13: D
-14: D
+14: B
 15: C
 16: B
 17: A
