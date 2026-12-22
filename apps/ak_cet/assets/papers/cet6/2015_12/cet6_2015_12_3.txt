@@ -277,15 +277,15 @@ D) It is too risky to carry on.
 24: B
 25: B
 === KEYS:Reading ===
-26: B
-27: M
-28: D
-29: F
-30: C
-31: G
-32: E
-33: L
-34: H
+26: G
+27: C
+28: I
+29: K
+30: H
+31: L
+32: J
+33: B
+34: M
 35: E
 36: C
 37: L

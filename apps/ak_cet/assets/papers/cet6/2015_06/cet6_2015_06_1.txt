@@ -273,16 +273,16 @@ D) Allocate the resources.
 24: A
 25: B
 === KEYS:Reading ===
-26: N
-27: B
-28: I
-29: H
-30: C
-31: F
-32: M
-33: A
-34: E
-35: D
+26: D
+27: G
+28: N
+29: M
+30: H
+31: K
+32: C
+33: F
+34: J
+35: I
 36: E
 37: B
 38: H

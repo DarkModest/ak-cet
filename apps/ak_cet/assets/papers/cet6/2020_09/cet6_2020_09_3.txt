@@ -10,6 +10,7 @@ listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 26
 answer_source: exam_db+quiz_js+aron0525_repo
+duplicate_of: cet6_2020_09_2
 shared: inherited_listening_from:2020_09_2, inherited_reading_from:2020_09_2
 
 === WRITING ===
@@ -157,7 +158,7 @@ D) hierarchy
 E) insight
 F) legislative
 G) leverage
-H) logisticalexclusivelyinnovated
+H) logistical
 I) magically
 J) outcomes
 K) patterns

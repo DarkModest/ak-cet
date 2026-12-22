@@ -276,16 +276,16 @@ D) It is better to start from the community to help poor children move up the so
 24: C
 25: A
 === KEYS:Reading ===
-26: E
+26: J
 27: E
-28: K
-29: L
-30: A
-31: F
-32: H
-33: I
-34: C
-35: D
+28: A
+29: B
+30: F
+31: K
+32: M
+33: N
+34: H
+35: I
 36: H
 37: C
 38: B
