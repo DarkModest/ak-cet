@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 35
-answer_source: missing
+answer_source: guojiya_web:https://www.guojiya.cn/exam/cet6_2018_06_2/answers+guojiya_web:https://www.guojiya.cn/exam/cet6_2018_06_3/answers
 shared: inherited_listening_from:2018_06_2
 
 === WRITING ===
@@ -256,6 +256,59 @@ D) It will more often than not end in regret.
 自行车曾经是中国城乡最主要的交通工具，中国一度被称为"自行车王国"。如今，随着城市交通拥堵和空气污染日益严重，骑自行车又开始起来。近来，中国企业家将移动互联网技术与传统自行车结合在一起，发明了一种称为共享单车（shared bikes）的商业模式。共享单车的出现使骑车出行更加方便，人们仅需一部手机就可以随时使用共享单车。为了鼓励人们骑车出行，很多城市修建了自行车道。现在，越来越多的中国人也喜欢通过骑车健身。
 
 === KEYS:Listening ===
-
+1: D
+2: A
+3: A
+4: C
+5: D
+6: B
+7: C
+8: B
+9: C
+10: B
+12: B
+13: C
+14: D
+15: B
+16: C
+17: D
+18: A
+19: A
+20: C
+21: D
+22: A
+23: B
+24: D
+25: C
 
 === KEYS:Reading ===
+26: D
+27: A
+28: N
+29: L
+30: F
+31: E
+32: C
+33: B
+34: J
+35: O
+36: J
+37: G
+38: C
+39: K
+40: B
+41: H
+42: N
+43: A
+44: E
+45: I
+46: A
+47: D
+48: B
+49: D
+50: C
+51: A
+52: C
+53: B
+54: D
+55: A
