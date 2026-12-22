@@ -6,13 +6,13 @@
   "type": "tree",
   "quality": "showcase",
   "specification": {
-    "path": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.tree.json",
-    "sha256": "e8d82fc9019cec976eca6a006d0a594a5bde827368d76e8f945b288dc134793d",
-    "bytes": 18347
+    "path": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.tree.json",
+    "sha256": "1c1fc54cf93df5bab615f8c6f2ee4e1241e5645639ac40b0f925bbddd9a95aec",
+    "bytes": 18993
   },
   "artifact": {
-    "path": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.html",
-    "sha256": "1c91b0a903059b9445cae9d1df75ee57bc9d82c07cdccaead4c25d21de3b54de",
+    "path": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.html",
+    "sha256": "6ae3b599ccc40c59e0f15cf90393a3e55e53c90fdd7214ae47f38e3f256fe0d3",
     "bytes": 1027027
   },
   "gates": {
@@ -28,13 +28,13 @@
     "truncated": false
   },
   "evidence": {
-    "receipt": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.finalize.json",
-    "summaryReceipt": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.finalize-summary.json",
-    "browserCheckReceipt": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.browser-check.json"
+    "receipt": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.finalize.json",
+    "summaryReceipt": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.finalize-summary.json",
+    "browserCheckReceipt": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.browser-check.json"
   },
   "repositoryReferences": {
     "status": "verified",
-    "revision": "31fc87eceb9927473ef703746a68c51c1d14946d",
+    "revision": "90e82729efed1ab99f26190216d880b2e1f8d1d0",
     "count": 55
   },
   "update": {
@@ -51,7 +51,7 @@
     "eventKey": "archify@sha256:559015d0ad1e863ad381d6fe42c0b7362a966a5d3ac41b161681603213dfa799"
   },
   "visualReview": "not-requested",
-  "durationMs": 3125,
+  "durationMs": 2891,
   "browserCheck": {
     "requested": true,
     "ran": true
