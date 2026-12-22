@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass, field
+import hashlib
 import io
 import json
 import os
@@ -245,6 +246,16 @@ def _validate_reading(
     missing_bank = [c for c in expected_bank if c not in bank_items]
     if missing_bank:
         res.errors.append(f"ClozeBank missing letters: {missing_bank}")
+    bad_bank: list[str] = []
+    for ln in bank_body.splitlines():
+        gm = re.match(r"^([A-O])\)\s*(.*)$", ln.strip())
+        if gm is None or not gm.group(2):
+            continue
+        entry = gm.group(2)
+        if not re.fullmatch(r"[A-Za-z][A-Za-z'’\-]*", entry) or len(entry) > 25:
+            bad_bank.append(f"{gm.group(1)} (len={len(entry)})")
+    if bad_bank:
+        res.errors.append(f"ClozeBank corrupted entries: {bad_bank}")
 
     mp_body = sections.get("READING:Match:Passages", "")
     mp_letters: list[str] = []
@@ -315,6 +326,18 @@ def _validate_reading(
     if bad_rk:
         res.errors.append(f"KEYS:Reading missing/invalid Qs: {bad_rk}")
 
+    if res.level == "cet6":
+        cloze_answers = [r_keys.get(q) for q in range(26, 36)]
+        if all(cloze_answers):
+            dup_ans = sorted(
+                {a for a in cloze_answers if cloze_answers.count(a) > 1}
+            )
+            if dup_ans:
+                res.errors.append(
+                    "Cloze 26-35 duplicate answer letters: "
+                    f"{dup_ans} (each bank word is used once)"
+                )
+
 
 def validate_paper_file(
     txt_path: Path,
@@ -327,6 +350,14 @@ def validate_paper_file(
     text = txt_path.read_text(encoding="utf-8")
     sections = parse_sections(text)
     meta = parse_meta(sections.get("META", ""))
+    header_names = [
+        m.group(1)
+        for raw in text.splitlines()
+        if (m := re.match(r"^===\s*(.+?)\s*==$", raw.strip()))
+    ]
+    duplicate_headers = sorted(
+        {h for h in header_names if header_names.count(h) > 1}
+    )
 
     resolved_level = detect_level(meta, index_entry) if level == "auto" else level
     profile = EXAM_PROFILES.get(resolved_level, CET4_PROFILE)
@@ -347,6 +378,9 @@ def validate_paper_file(
         has_ref_translation=bool(sections.get("REFERENCE:Translation", "").strip()),
         level=profile.level,
     )
+
+    if duplicate_headers:
+        res.errors.append(f"Duplicate section headers: {duplicate_headers}")
 
     if index_entry is not None:
         for field in ("id", "title", "session", "set", "listening_mode"):
@@ -458,9 +492,12 @@ def render_report(
     zip_bytes: int,
     index_errors: list[str],
     zip_limit: int,
+    duplicate_ids: set[str] | None = None,
 ) -> str:
-    total = len(results)
-    passed = sum(1 for r in results if not r.errors)
+    duplicates = duplicate_ids or set()
+    countable = [r for r in results if r.paper_id not in duplicates]
+    total = len(countable)
+    passed = sum(1 for r in countable if not r.errors)
     failed = total - passed
     levels = {r.level for r in results}
     title = (
@@ -474,6 +511,7 @@ def render_report(
         f"- **Total papers validated**: {total}",
         f"- **Passed strict schema**: {passed}",
         f"- **With errors**: {failed}",
+        f"- **Duplicates excluded**: {len(duplicates)}",
         f"- **Zip-compressed bundle size**: {zip_bytes:,} bytes ({zip_bytes / (1024 * 1024):.3f} MB / limit {zip_limit / (1024 * 1024):.3f} MB)",
         "",
     ]
@@ -492,7 +530,10 @@ def render_report(
         ]
     )
     for r in results:
-        status = "PASS" if not r.errors else f"FAIL ({len(r.errors)})"
+        if r.paper_id in duplicates:
+            status = "DUPLICATE"
+        else:
+            status = "PASS" if not r.errors else f"FAIL ({len(r.errors)})"
         shared = r.shared_reading_from or "-"
         ref_str = f"{'Y' if r.has_ref_writing else '-'}/{'Y' if r.has_ref_translation else '-'}"
         lines.append(
@@ -556,6 +597,92 @@ def _shared_source_id(
         if not target:
             return current, None
         current = target
+
+
+_OBJECTIVE_SECTION_PREFIXES = ("LISTENING:", "READING:")
+_PROVENANCE_FILE_PREFIXES = (
+    "ocr_answer_analysis",
+    "ocr_answer_book",
+    "aron0525_repo",
+)
+
+
+def _objective_fingerprint(sections: dict[str, str]) -> str:
+    """MD5 of a paper's objective (listening + reading) body, keys excluded."""
+    parts = [
+        f"{name}\n{body}"
+        for name, body in sorted(sections.items())
+        if name.startswith(_OBJECTIVE_SECTION_PREFIXES)
+    ]
+    return hashlib.md5("\n".join(parts).encode("utf-8")).hexdigest()
+
+
+def _provenance_source_roots() -> list[Path]:
+    """Existing source roots used to resolve provenance ``via`` filenames."""
+    candidates: list[Path] = []
+    env = os.environ.get("CET_SOURCE_ROOTS", "")
+    for part in env.split(os.pathsep):
+        if part.strip():
+            candidates.append(Path(part))
+    candidates.extend(
+        [
+            Path("F:/AI/akcet-b1b2b4b5-work/ocr"),
+            Path("F:/AI/cet6-clean2"),
+            Path("F:/AI/cet6-sources-2/aron/answers"),
+        ]
+    )
+    roots: list[Path] = []
+    seen: set[str] = set()
+    for cand in candidates:
+        if cand.is_dir():
+            key = str(cand.resolve())
+            if key not in seen:
+                seen.add(key)
+                roots.append(cand)
+    return roots
+
+
+def _validate_provenance(
+    papers_dir: Path, level: str, scope_ids: set[str]
+) -> list[str]:
+    """Every provenance ``via`` that names a source file must resolve to it.
+
+    Returns index-level errors. When no source root is mounted (e.g. CI without
+    the raw corpus) the existence check is skipped rather than failing.
+    """
+    prov_path = papers_dir / level / "_meta" / "answer_provenance.json"
+    if not prov_path.is_file():
+        return []
+    try:
+        prov = json.loads(prov_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"provenance unreadable: {exc}"]
+    if not isinstance(prov, dict):
+        return ["provenance must be a JSON object"]
+    roots = _provenance_source_roots()
+    if not roots:
+        return []
+    errors: list[str] = []
+    for pid in sorted(scope_ids):
+        entries = prov.get(pid)
+        if not isinstance(entries, dict):
+            continue
+        for q, info in entries.items():
+            via = str((info or {}).get("via", "")).strip()
+            if not via:
+                errors.append(f"{pid} Q{q}: provenance via is empty")
+                continue
+            prefix, _, tail = via.partition(":")
+            name: str | None = None
+            if prefix == "aron0525_repo" and tail.endswith(".json"):
+                name = Path(tail).name
+            elif prefix in _PROVENANCE_FILE_PREFIXES and tail.endswith(".txt"):
+                name = Path(tail).name
+            if name is None:
+                continue
+            if not any((root / name).is_file() for root in roots):
+                errors.append(f"{pid} Q{q}: provenance via source missing: {via}")
+    return errors
 
 
 def run_validation(args: argparse.Namespace) -> int:
@@ -679,6 +806,45 @@ def run_validation(args: argparse.Namespace) -> int:
         if rel not in indexed_paths:
             index_errors.append(f"Unindexed paper text: {rel}")
 
+    result_ids = {r.paper_id for r in results}
+    duplicate_ids = {
+        pid
+        for pid, entry in by_id.items()
+        if pid in result_ids and str(entry.get("duplicate_of") or "").strip()
+    }
+    for pid in sorted(duplicate_ids):
+        target = str(by_id[pid].get("duplicate_of") or "").strip()
+        if target == pid:
+            index_errors.append(f"{pid}: duplicate_of references itself")
+        elif target not in by_id:
+            index_errors.append(f"{pid}: duplicate_of target missing: {target}")
+        elif target in duplicate_ids:
+            index_errors.append(
+                f"{pid}: duplicate_of target is also a duplicate: {target}"
+            )
+
+    fp_groups: dict[str, list[str]] = {}
+    for res in results:
+        secs = sections_by_id.get(res.paper_id)
+        if secs is not None:
+            fp_groups.setdefault(_objective_fingerprint(secs), []).append(res.paper_id)
+    res_by_id = {r.paper_id: r for r in results}
+    for ids in fp_groups.values():
+        if len(ids) < 2:
+            continue
+        for pid in ids:
+            if pid in duplicate_ids:
+                continue
+            peers = sorted(p for p in ids if p != pid)
+            res_by_id[pid].warnings.append(
+                f"Objective sections identical to {peers} "
+                "(possible duplicate; mark duplicate_of)"
+            )
+
+    if level == "cet6":
+        prov_scope = {r.paper_id for r in results if r.paper_id not in duplicate_ids}
+        index_errors.extend(_validate_provenance(papers_dir, "cet6", prov_scope))
+
     run_profile = EXAM_PROFILES.get(level)
     if run_profile is None:
         zip_limit = max(p.max_zip_bytes for p in EXAM_PROFILES.values())
@@ -704,7 +870,7 @@ def run_validation(args: argparse.Namespace) -> int:
     if zip_bytes >= zip_limit:
         index_errors.append(f"Compressed size {zip_bytes} >= {zip_limit} bytes")
 
-    report = render_report(results, zip_bytes, index_errors, zip_limit)
+    report = render_report(results, zip_bytes, index_errors, zip_limit, duplicate_ids)
     check_only = bool(getattr(args, "check", False))
     # Level-specific runs must never overwrite another level's report: a CET-6
     # run used to clobber the tracked CET-4 papers/proofread_report.md.
@@ -715,23 +881,29 @@ def run_validation(args: argparse.Namespace) -> int:
     if not check_only:
         atomic_write_text(report_path, report)
 
-    total_errors = len(index_errors) + sum(len(r.errors) for r in results)
-    passed = sum(1 for r in results if not r.errors)
+    countable = [r for r in results if r.paper_id not in duplicate_ids]
+    total_errors = len(index_errors) + sum(len(r.errors) for r in countable)
+    passed = sum(1 for r in countable if not r.errors)
     report_note = (
         f"Report: {report_path}"
         if not check_only
         else "Report write skipped (--check)"
     )
+    dup_note = (
+        f" ({len(duplicate_ids)} duplicate paper(s) excluded)"
+        if duplicate_ids
+        else ""
+    )
     print(
-        f"Validated {len(results)} papers: {passed} passed, {len(results) - passed} with errors, "
-        f"zip={zip_bytes:,} bytes. {report_note}"
+        f"Validated {len(results)} papers{dup_note}: {passed} passed, "
+        f"{len(countable) - passed} with errors, zip={zip_bytes:,} bytes. {report_note}"
     )
     if (getattr(args, "print_errors", False) or args.strict) and total_errors > 0:
-        _print_failure_digest(results, index_errors)
+        _print_failure_digest(countable, index_errors)
     known_failures = getattr(args, "known_failures", None)
     if args.strict and total_errors > 0:
         if known_failures:
-            return _compare_known_failures(known_failures, results, index_errors)
+            return _compare_known_failures(known_failures, countable, index_errors)
         return 1
     if known_failures and total_errors == 0:
         print("No strict failures; known-failure baseline is fully satisfied.")
