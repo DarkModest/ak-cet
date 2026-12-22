@@ -9,7 +9,7 @@ source_mode: ocr
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 14
-answer_source: drhm_repo+exam_db+koolearn+quiz_js
+answer_source: drhm_repo+exam_db+koolearn+quiz_js+guojiya_web:https://www.guojiya.cn/exam/cet6_2023_06_2/answers
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay that begins with the sentence “When faced with differing opinions , we should try to reach agreement through friendly discussion and reasonable argument.” You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words.
@@ -306,4 +306,5 @@ D) They may become counterproductive in the long run.
 53: B
 54: D
 55: C
+
 
