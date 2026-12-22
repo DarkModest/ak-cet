@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 33
-answer_source: missing
+answer_source: guojiya_web:https://www.guojiya.cn/exam/cet6_2018_12_2/answers
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay on how to balance job responsibilities and personal interests. You should write at least 150 words but no more than 200 words.
@@ -257,9 +257,63 @@ D) Collaboration will not replace competition.
 中国越来越重视公共图书馆，并鼓励人们充分加以利用。新近公布的统计数字表明，中国的公共图书馆数量在逐年增长。许多图书馆通过翻新和扩建，为读者创造了更为安静、舒适的环境。大型公共图书馆不仅提供种类繁多的参考资料，而且定期举办讲座、展览等活动。近年来，也出现了许多数字图书馆，从而节省了存放图书所需的空间。一些图书馆还推出了自助服务系统，使读者借书还书更加方便，进一步满足了读者的需求。
 
 === KEYS:Listening ===
-
+1: C
+2: A
+3: B
+4: A
+5: D
+6: B
+7: D
+8: C
+9: B
+10: A
+11: C
+12: D
+13: B
+14: D
+15: C
+16: A
+17: B
+18: A
+19: C
+20: C
+21: D
+22: A
+23: B
+24: D
+25: C
 
 === KEYS:Reading ===
+26: F
+27: C
+28: A
+29: E
+30: M
+31: K
+32: O
+33: N
+34: H
+35: L
+36: K
+37: I
+38: E
+39: M
+40: G
+41: O
+42: C
+43: L
+44: F
+45: D
+46: C
+47: A
+48: B
+49: D
+50: A
+51: B
+52: C
+53: D
+54: A
+55: C
 
 === TRANSCRIPT ===
 Listening Comprehension
