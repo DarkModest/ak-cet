@@ -34,7 +34,7 @@ D) He can't play musical instrument while singing.
 A) Go to a bar and drink for hours.
 B) Go to an isolated place to sing blues.
 C) Go to see a performance in a concert hall.
-D) Go to work and wrap himself up in music. Conversation Two
+D) Go to work and wrap himself up in music.
 5.
 A) How he became an announcer.
 B) How he writes news stories.
@@ -71,7 +71,7 @@ D) Everyone has a right to an education appropriate to his potential.
 A) He likes students with high motivation.
 B) He enjoys teaching intelligent students.
 C) He tailors his teaching to students' needs.
-D) He treats all his students in a fair manner. Passage Two
+D) He treats all his students in a fair manner.
 12.
 A) It is mostly imported from the Middle East.
 B) It is a sure indicator of its economic activity.
@@ -148,21 +148,21 @@ D) The increasingly rapid pace of life makes people under greater pressure.
 === READING:Cloze ===
 According to a report from the Harvard School of Public Health, many everyday products, including some bug sprays and cleaning fluids, could lead to an increased risk of brain and behavioral disorders in children. The developing brain, the report says, is particularly [26] to the toxic effects of certain chemicals these products may contain, and the damage they cause can be [27] . The official policy, however, is still evolving. Health and environmental [28] have long urged US government agencies to [29] the use of some of the 11 chemicals the report cites and called for more studies on their long-term effects. In 2001, for example, the Environmental Protection Agency [30] the type and amount of lead that could be present in paint and soil in homes and child-care [31] , after concerns were raised about lead poisoning. The agency is now [32] the toxic effects of some of the chemicals in the latest report. But the threshold for regulation is high. Because children's brain and behavioral disorders, like hyperactivity and lower grades, can also be linked to social and genetic factors? It's tough to pin them on exposure to specific chemicals with solid [33] evidence, which is what the EPA requires. Even the Harvard study did not prove a direct [34] but noted strong associations between exposure and risk of behavioral issues. Nonetheless, it's smart to [35] caution. While it may be impossible to prevent kids from drinking tap water that may contain trace amounts of chemicals, keeping kids away from lawns recently sprayed with chemicals and freshly dry-cleaned clothes can't hurt.
 === READING:ClozeBank ===
-A) restricted
-B) simulating
-C) statistical
-D) tighten
-E) vulnerable
-F) vehicles
-G) advocates
-H) compact
-I) correlation
-J) exercise
-K) facilities
-L) interaction
-M) investigating
-N) overwhelmed
-O) particles
+A) advocates
+B) compact
+C) correlation
+D) exercise
+E) facilities
+F) interaction
+G) investigating
+H) overwhelmed
+I) particles
+J) permanent
+K) restricted
+L) simulating
+M) statistical
+N) tighten
+O) vulnerable
 === READING:Match:Passages ===
 A) Politicians are fond of promising rapid energy transitions. Whether it is a transition from imported to domestic oil or from coal-powered electricity production to natural-gas power plants, politicians love to talk big. Unfortunately for them (and often the taxpayers), our energy systems are a bit like an aircraft carrier: they are unbelievably expensive, they are built to last for a very long time, they have a huge amount of inertia (meaning it takes a lot of energy to set them moving), and they have a lot of momentum once they are set in motion. No matter how hard you try, you can't turn something that large on a dime (10美分硬币), or even a few thousand dimes.
 B) In physics, moving objects have two characteristics relevant to understanding the dynamics of energy systems: inertia and momentum. Inertia is the resistance of objects to efforts to change their state of motion. If you try to push a boulder（大圆石）, it pushes you back. Once you have started the boulder rolling, it develops momentum, which is defined by its mass and velocity. Momentum is said to be "conserved," that is, once you build it up, it has to go somewhere. So a heavy object, like a football player moving at a high speed, has a lot of momentum—that is, once he is moving, it is hard to change his state of motion. If you want to change his course, you have only a few choices: you can stop him, transferring (possibly painfully) some of his kinetic energy（动能）to your own body, or you can approach alongside and slowly apply pressure to gradually alter his course.
@@ -275,6 +275,7 @@ D) It will take a long time to change the current trend in higher education.
 24: A
 25: B
 === KEYS:Reading ===
+26: O
 27: J
 28: A
 29: N

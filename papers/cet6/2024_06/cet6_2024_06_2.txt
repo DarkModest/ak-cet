@@ -12,7 +12,7 @@ bili_page: 10
 answer_source: exam_db+quiz_js+repo_pdf
 
 === WRITING ===
-For this part,you are allowed 30 minutes to write an essay that begins with the sentence"Nowadays more and more college students have come to realize social practice and academic learning are equally important. "You can make comments,cite examples or use your personal experiences to develop your essay.You should write at least 150 words but no more than 200 words. You should copy the sentence given in quotes at the beginning of your essay. Part II Listening Comprehension (30 minutes)
+For this part,you are allowed 30 minutes to write an essay that begins with the sentence"Nowadays more and more college students have come to realize social practice and academic learning are equally important. "You can make comments,cite examples or use your personal experiences to develop your essay.You should write at least 150 words but no more than 200 words. You should copy the sentence given in quotes at the beginning of your essay.
 === LISTENING:Section A ===
 1.
 A) Read numerous comments users put online.

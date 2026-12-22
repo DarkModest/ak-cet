@@ -295,7 +295,7 @@
     "bili_bvid": "BV1Ffz3Y6EMJ",
     "audio_file": "papers/cet6/audio/2016_06/cet6_2016_06_3.mp3",
     "audio_duration_s": 1597.8,
-    "answer_source": "eol_web+koolearn_legacy+aron0525_repo",
+    "answer_source": "ocr_answer_book:2016.06_3+shared_listening:2016_06_2",
     "has_listening_keys": true,
     "has_reading_keys": true,
     "has_ref_writing": false,

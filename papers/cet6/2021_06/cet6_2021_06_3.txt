@@ -13,7 +13,7 @@ answer_source: exam_db+koolearn+quiz_js
 shared: inherited_listening_from:2021_06_2
 
 === WRITING ===
-For this part, you are allowed 30 minutes to write an essay based on the chart below . You should start your essay with a brief description of the chart and comment on China's achievements in poverty alleviation . You should write at least 150 words but no more than 200 words . Rural population in poverty poverty headcount ratio (Million people) (% ofrural population) 100 .---———————————-. 12 15 50 25 Sources: China's National Bureau of Statistics, China's State Council Leading Group Office of Poverty Alleviation and Development Part ][ Listening Comprehension (30 minutes) 说明：由于2021年6月的六级考试全国共考了2套听力，本套真题听力与前两套内容完全一样，只是顺序 不一样，因此在本套真题中不再重复出现。 Part ][ Reading Comprehension (40 minutes)
+For this part, you are allowed 30 minutes to write an essay based on the chart below . You should start your essay with a brief description of the chart and comment on China's achievements in poverty alleviation . You should write at least 150 words but no more than 200 words . Rural population in poverty poverty headcount ratio (Million people) (% ofrural population) 100 .---———————————-. 12 15 50 25 Sources: China's National Bureau of Statistics, China's State Council Leading Group Office of Poverty Alleviation and Development
 === LISTENING:Section A ===
 1.
 A) Weird.

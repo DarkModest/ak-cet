@@ -135,7 +135,7 @@
   "listening_opts_complete": 25,
   "cloze_bank": 15,
   "cloze_blanks": 10,
-  "match_statements": 8,
+  "match_statements": 10,
   "match_passages": 12,
   "careful_questions": 10,
   "translation": true,
@@ -151,15 +151,14 @@
   "audio_actual_dur": 1635.4,
   "audio_size": 18256164,
   "flags": [
-   "match_statements=8/10",
    "keys_listening=25/25",
-   "keys_reading=29/30"
+   "keys_reading=30/30"
   ],
   "listening_keys_count": 25,
-  "reading_keys_count": 29,
+  "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
-  "keys_state": "partial",
+  "keys_state": "full",
   "has_ref_writing": false,
   "has_ref_translation": false,
   "path": "cet6/2015_12/cet6_2015_12_1.txt"
@@ -346,7 +345,7 @@
   "careful_questions": 10,
   "translation": true,
   "answers": true,
-  "answer_source": "eol_web+koolearn_legacy+aron0525_repo",
+  "answer_source": "ocr_answer_book:2016.06_3+shared_listening:2016_06_2",
   "transcript": false,
   "source_mode": "docx",
   "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -581,7 +580,7 @@
   "writing": true,
   "listening_count": 25,
   "listening_nums_ok": true,
-  "listening_opts_complete": 24,
+  "listening_opts_complete": 25,
   "cloze_bank": 15,
   "cloze_blanks": 10,
   "match_statements": 10,
@@ -600,7 +599,6 @@
   "audio_actual_dur": 1653.4,
   "audio_size": 12564312,
   "flags": [
-   "listening_opts_complete=24/25",
    "inherited_listening_from:2017_06_2"
   ],
   "listening_keys_count": 0,
@@ -2441,7 +2439,7 @@
   "careful_questions": 10,
   "translation": true,
   "answers": true,
-  "answer_source": "drhm_repo+exam_db+quiz_js",
+  "answer_source": "drhm_repo+exam_db+quiz_js+aron2025-06_01(verified)",
   "transcript": false,
   "source_mode": "ocr",
   "audio_bvid": "BV1Ffz3Y6EMJ",
@@ -2453,8 +2451,7 @@
   "audio_size": 15707042,
   "flags": [
    "keys_listening=25/25",
-   "keys_reading=30/30",
-   "inherited_listening_from:2025_06_2"
+   "keys_reading=30/30"
   ],
   "listening_keys_count": 25,
   "reading_keys_count": 30,
