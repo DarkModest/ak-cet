@@ -104,13 +104,12 @@
     "has_ref_translation": false,
     "path": "cet6/2015_12/cet6_2015_12_1.txt",
     "warnings": [
-      "match_statements=8/10",
       "keys_listening=25/25",
-      "keys_reading=29/30"
+      "keys_reading=30/30"
     ],
     "listening_keys_count": 25,
-    "reading_keys_count": 29,
-    "keys_state": "partial"
+    "reading_keys_count": 30,
+    "keys_state": "full"
   },
   {
     "id": "cet6_2015_12_2",
@@ -581,7 +580,6 @@
     "has_ref_translation": false,
     "path": "cet6/2017_06/cet6_2017_06_3.txt",
     "warnings": [
-      "listening_opts_complete=24/25",
       "inherited_listening_from:2017_06_2"
     ],
     "listening_keys_count": 0,
@@ -2859,8 +2857,7 @@
     "path": "cet6/2025_06/cet6_2025_06_1.txt",
     "warnings": [
       "keys_listening=25/25",
-      "keys_reading=30/30",
-      "inherited_listening_from:2025_06_2"
+      "keys_reading=30/30"
     ],
     "listening_keys_count": 25,
     "reading_keys_count": 30,
