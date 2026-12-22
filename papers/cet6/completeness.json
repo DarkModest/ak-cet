@@ -70,10 +70,10 @@
   "audio_size": 16157678,
   "flags": [
    "keys_listening=24/25",
-   "keys_reading=28/30"
+   "keys_reading=30/30"
   ],
   "listening_keys_count": 24,
-  "reading_keys_count": 28,
+  "reading_keys_count": 30,
   "has_listening_keys": true,
   "has_reading_keys": true,
   "keys_state": "partial",

@@ -9,141 +9,141 @@ source_mode: ocr
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 5
-answer_source: drhm_repo+exam_db+quiz_js
-shared: inherited_listening_from:2025_06_2
+answer_source: drhm_repo+exam_db+quiz_js+aron2025-06_01(verified)
 
 === WRITING ===
 Directions: For this part, you are allowed 30 minutes to write an essay that begins with the sentence "As requirements for job applications are getting increasingly higher, college students ought to be better prepared for their future career." You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words. You should copy the sentence given in quotes at the beginning of your essay.
 === LISTENING:Section A ===
 1.
-A) They have to make a choice by the end of the day.
-B) Both candidates are very keen on getting the job.
-C) They hold different views on the procedure.
-D) Both candidates are quite competitive.
+A) Met the computer technician.
+B) Told the man about her trouble.
+C) Called the man’s company.
+D) Visited Alpha Maintenance.
 2.
-A) Both Rachel and Peter came across as respectful and professional.
-B) Rachel scored moderately higher grades than Peter at school.
-C) Both Rachel and Peter excelled in their academic pursuit.
-D) Peter appeared slightly stronger than Rachel physically.
+A) Consulted someone in charge.
+B) Came as soon as possible.
+C) Informed the central office at once.
+D) Designated an engineer to the case.
 3.
-A) His use of body language.
-B) His accumulation of experience.
-C) His unusual state of mind.
-D) His knowledge about the company.
+A) Frustration.
+B) Intimidation.
+C) Desperation.
+D) Indignation.
 4.
-A) Compare the candidates side by side again.
-B) Ask the board to cast the deciding vote.
-C) Find a way to break the tie next time.
-D) Let John make the final decision.
+A) Whether the contents have been backed up.
+B) Whether they can find help somewhere else.
+C) Whether all data stored on the hard drive has got lost.
+D) Whether they need to wipe the system directories clean.
 5.
-A) The private label "L'Orange". .
-B) The woman's latest collection.
-C) This season's new fashion.
-D) The head designer's role.
+A) It’s boring.
+B) It’s challenging.
+C) It’s a beautiful thing.
+D) It’s unlike most jobs.
 6.
-A) Something reflecting the social norms.
-B) Something meeting public expectations.
-C) Something slightly absurd.
-D) Something a bit ambiguous.
+A) Arbitrating between disagreeing solicitors.
+B) Preventing disputes from escalating.
+C) Buying and selling property.
+D) Mediating land disputes.
 7.
-A) Merge styles often at opposite ends of the fashion spectrum.
-B) Learn from the designs of the Asian rural mountain villagers.
-C) Make velvet capes look both majestic and masculine.
-D) Draw intricate patterns onto a traditional power suit.
+A) Courts are intended for fixing major legal disputes.
+B) Courts are getting too bureaucratic to function.
+C) Courts can be frustrating and expensive.
+D) Courts can be frightening and arbitrary.
 8.
-A) Obtaining the woman's signature. -
-B) Seeing the woman's new creations.
-C) Incorporating indigenous aspects into his work.
-D) Sharing more ideas with the woman next time.
+A) The ability to make arguments in a unique way.
+B) The skill of preventing conflicts between parties concerned.
+C) The skill of foreseeing any potential stakes in their work.
+D) Then mark the corresponding letter on Answer Sheet 1 with a single line
+through the centre.
 
 === LISTENING:Section B ===
 9.
-A) They could readily recognize their owner simply by looking.
-B) They could understand the implications of human commands.
-C) They could be domesticated to act as our companions.
-D) They could follow pointing gestures without training.
+A) They looked into the relationship between one’s prior knowledge and creativity.
+B) They offered novel ways to help older adults to keep their memories from aging.
+C) They proposed an explanation for old people’s difficulty in retrieving memories.
+D) They advanced a new model concerning human information storage and retrieval.
 10.
-A) Cultivating them to be intelligent creatures.
-B) Training them to behave like domesticated dogs.
-C) Understanding how humans impact their behavior.
-D) Taking measures to reduce their numbers.
+A) Young adults rely on memory while older adults keep notes as a reminder.
+B) Older adults often retrieve irrelevant memories along with what they want.
+C) Young adults accumulate knowledge much more quickly than older adults.
+D) Older adults generally perform cognitive tasks much slower than young adults.
 11.
-A) Tame them through repeated training.
-B) Treat them with sensitivity and respect.
-C) Make them responsive to our commands.
-D) Watch their behavior and try to improve it. -
+A) They show preserved, and sometimes enhanced, creativity.
+B) They frequently suffer from disorderly crowded memories.
+C) They can rely on their accumulated wisdom in an emergency.
+D) They may well be served by forgetting their prior knowledge.
 12.
-A) The temperature inside it varies from place to place.
-B) Proper placement facilitates access to food products.
-C) Its different shelves are designed for different purposes.
-D) The space in an average fridge changes from top to bottom.
+A) They are actually proud of the goods and services they produce.
+B) They are worried about being alienated from the outside world.
+C) They are rarely in control of many things related to their work.
+D) They are longing to share the profits made from their work.
 13.
-A) To slow the rising of temperature in it.
-B) To provide a big box of evenly cold air.
-C) To prevent germs from growing quickly.
-D) To keep the food cold as long as possible.
+A) The steady decrease in productivity.
+B) The adverse effect on physical health.
+C) The feeling of being time-poor.
+D) The rising economic inequality.
 14.
-A) On the top shelf.
-B) In the middle section.
-C) On the inside of its doors.
-D) At the back of its bottom shelf.
+A) It alters the structure of work.
+B) It puts jobs and wages at risk.
+C) It liberates people from tedious and laborious work.
+D) It creates new work opportunities in the IT industry.
 15.
-A) They will be extra-chilly.
-B) They will be hard to defrost. Growing feebleness. It contributes to psychology. By counting on advanced modern technology. They don't focus on teaching techniques. It's a way of transformation. Use time and resources in.a wise way. The reason for stagnation. Believe they have achieved their life goals. We have to adapt to the ever-changing goal. Measuring always against the gap rather than the gain.
-C) On the inside of its doors. D) .At the back of its bottom shelf. _ They will be contaminated. _ Hip fracture. It outcompetes lots of academics' research. By making full use of her expertise. They attach little importance to recipes. ' It's too demanding for them. Cultivate a habit of self-discipline. The basis for self-improvement. Use a key tool for setting ambitious goals. _ There are various misconceptions about goal setting. Measuring where we've come from instead of measuring against the goal.
-D) They will be ruined. Fatal infections. It wins recognition outside of Birmingham. By combining multiple perspectives. They hire very few distinguished chefs. It's a way of life to them. Learn from philosophers earnestly. The justification for self-confidence. Stop imagining further progress in life. There are always problems with the goal originally set. A proper conception of what we fail to notice in trying to achieve our goals.
+A) Finding meaning in work.
+B) Prioritizing life over work.
+C) Improving relationships in the community.
+D) Then mark the corresponding letter on Answer Sheet 1 with a single line through the centre.
 
 === LISTENING:Section C ===
 16.
-A) Chronic depression. ~;
-B) Growing feebleness.
-C) Hip fracture.
-D) Fatal infections.
+A) Affect our attitude to novel tasks.
+B) Distinguish us in the social world.
+C) Outweigh IQ in importance.
+D) Impact academic achievements.
 17.
-A) It feels real and relevant.
-B) It contributes to psychology.
-C) It outcompetes lots of academics' research.
-D) It wins recognition outside of Birmingham.
+A) By pressing a hidden button.
+B) By pushing a big button on top.
+C) By pressing two buttons at the same time.
+D) By helping the babies push the right button.
 18.
-A) By bringing together experts old and young.
-B) By counting on advanced modern technology.
-C) By making full use of her expertise.
-D) By combining multiple perspectives.
+A) Perform difficult tasks successfully just by observing how adults acted.
+B) Make generalizable inferences about persistence from a few examples.
+C) Adapt themselves to different social contexts.
+D) Work hard to interact with experimenters.
 19.
-A) They don't teach basic: organization.
-B) They don't focus on teaching techniques.
-C) They attach little importance to recipes. '
-D) They hire very few distinguished chefs.
+A) Offering advice on overcoming habitual lateness.
+B) Exemplifying various recreational opportunities.
+C) Scrutinizing individuals’ defining traits.
+D) Suggesting ways for setting priorities.
 20.
-A) It's unique to celebrity chefs.
-B) It's a way of transformation.
-C) It's too demanding for them.
-D) It's a way of life to them.
+A) Make the breakfast simpler.
+B) Take the alarms seriously.
+C) Ready yourself in the early dawn.
+D) Get prepared the night before.
 21.
-A) Respect others so as to be respected.
-B) Use time and resources in.a wise way.
-C) Cultivate a habit of self-discipline.
-D) Learn from philosophers earnestly.
+A) Finish the prior task 30 minutes earlier.
+B) Keep ourselves from hitting a bump.
+C) Leave time in between activities.
+D) Try to avoid possible hold-ups.
 22.
-A) The motive for hard work.
-B) The reason for stagnation.
-C) The basis for self-improvement.
-D) The justification for self-confidence.
+A) Their lifestyles vary.
+B) Their traits vary.
+C) They have different customs.
+D) They have different feels.
 23.
-A) Feel confidence, happiness and satisfaction.
-B) Believe they have achieved their life goals.
-C) Use a key tool for setting ambitious goals. _
-D) Stop imagining further progress in life.
+A) They are not as willing to help strangers.
+B) They are not as patient with one another.
+C) They violate traffic rules more frequently.
+D) They become more easily irritated in public.
 24.
-A) We feel we are always falling behind others.
-B) We have to adapt to the ever-changing goal.
-C) There are various misconceptions about goal setting.
-D) There are always problems with the goal originally set.
+A) It was practiced by Boston’s founding fathers.
+B) It is not deemed exotic by Proper Bostonians.
+C) It was adopted by Boston’s upper class.
+D) It is not part of Boston’s local culture.
 25.
-A) A noticeable change in the number of goals to achieve.
-B) Measuring always against the gap rather than the gain.
-C) Measuring where we've come from instead of measuring against the goal.
-D) A proper conception of what we fail to notice in trying to achieve our goals.
+A) Stick to its own way of showing courtesy to strangers.
+B) Follow the examples set by Paris and New York City.
+C) Learn from the world’s major cities in promoting tourism.
+D) Take pride in its history and adhere to its cultural tradition.
 
 === READING:Cloze ===
 In her second year, Charlene Duong learned of the use of poisonous, synthetic pesticides on her college campus. Shocked but not surprised, she knew she had to do something. Along with a couple of classmates, Charlene did a quick web search and discovered a small but growing movement led by the organization, Herbicide-Free Campus (HFC), to rid college campuses of artificial herbicides( K# #1). They were [26] | Like many, Charlene experiences climate anxiety — a [27] fear of a climate catastrophe — and was, at the time, looking for an [28] . When she discovered the HFC movement, she said she felt she “had found a specific area to focus on that still fit into the larger picture of fighting for a healthier, safer, cleaner [29] for all.” Toxic herbicide use in university land care is not unique. Most institutions of higher education rely on synthetic pesticides and fertilizers to achieve [30] goals. Having a “beautiful” campus means green and perfectly maintained lawns along with flower beds and paved sidewalks. But these [31] managed campuses can come at a cost; increased cancer risk, [32] waterways, poisoned 6:4 wildlife and lifeless soil. Pesticide use. on college campuses also contributes to our global climate crisis. .The use of chemicals to get rid of insects or unwanted plant life can increase indirect [33], as they can include petroleum-based ingredients. Pesticide use also decreases the life in soil, [34] the ability of soils to absorb carbon or retain water and thus reducing campuses’ ability to recover quickly from climate-related extreme weather events like droughts and floods. Instead of using toxic chemicals, students working with HFC help out with.[35] the campus grounds. “This work reminds me to be in the present moment as I play my role in reducing herbicide use ” and keeping my campus safe and healthy,” says Charlene.
@@ -272,31 +272,31 @@ D) They encourage these workers to realize their aspirations.
 天宫空间站 (Tiangong Space Station) 是中国首个太空实验室 ,拥有 110 多立方米使用空间 ,可驻留三名宇航员 ,在距地球表面 400-450 公里的轨道上运行 。 天富空间站已实施 180 多个科学研究与应用项目 ,涉及空间生命科学太空医学 .空间材料科学等领域 。 天宫空间站的研究成果在我国得到了广泛应用 ,产生了显著的经济效益 。 例如 ,太空育种创造的直接经济效益高达数千亿元 。 这不仅标志中国在航天技术上取得了巨大进步 ,也表明中国为全球的太空研究和应用做出了重大贡献 。未得到监考教师指令前 ,不得翻阅该试题册 !sentence “With the increasing application of AI technology, there is a growingconcern that it may negatively impact human creativity.” You can makecomments, cite examples or use your personal experiences to develop your essay. Youshould write at least 150 words but no more than 200 words.You should copy the sentence given in quotes at the beginning of your essay.
 
 === KEYS:Listening ===
-1: D
+1: C
 2: B
-3: A
-4: D
-5: B
-6: C
-7: A
-8: B
-9: D
-10: C
-11: B
-12: A
+3: D
+4: A
+5: A
+6: D
+7: C
+8: D
+9: C
+10: B
+11: A
+12: C
 13: C
-14: A
-15: D
-16: C
+14: B
+15: B
+16: D
 17: A
-18: D
+18: B
 19: A
 20: D
-21: B
-22: C
-23: D
-24: B
-25: C
+21: C
+22: D
+23: A
+24: D
+25: B
 
 === KEYS:Reading ===
 26: J

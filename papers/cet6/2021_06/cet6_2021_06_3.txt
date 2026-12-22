@@ -271,7 +271,7 @@ D) It may do harm as well as good .
 20: A
 21: D
 22: A
-23: C
+23: B
 24: C
 25: A
 

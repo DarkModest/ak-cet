@@ -253,7 +253,7 @@ D) It totally ignores students' initiative in the learning process.
 4: D
 5: A
 6: B
-7: B
+7: D
 8: C
 9: C
 10: D
@@ -268,10 +268,11 @@ D) It totally ignores students' initiative in the learning process.
 19: D
 20: D
 21: C
-22: D
+22: B
 23: B
 24: D
 25: A
+
 === KEYS:Reading ===
 26: N
 27: I

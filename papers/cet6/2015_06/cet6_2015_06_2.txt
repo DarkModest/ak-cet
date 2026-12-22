@@ -158,7 +158,7 @@ G) constrained
 H) contains
 I) explore
 J) influence
-K) potentialsneakingstickingunderminesviolentassessconstrainedcontainsexploreinfluenceinteractinginterpretationmagnifiedmirrorsphilosophypotentialsneakingstickingunderminesviolentassessconstrainedcontainsexploreinfluenceinteractinginterpretationmagnifiedmirrorsphilosophy
+K) interacting
 L) interpretation
 M) magnified
 N) mirrors
@@ -276,14 +276,16 @@ D) Look beyond the few supposedly thrilling options.
 24: A
 25: D
 === KEYS:Reading ===
-26: J
-28: B
-29: D
-30: L
-31: K
-33: F
-34: A
-35: N
+26: O
+27: N
+28: G
+29: I
+30: B
+31: A
+32: E
+33: K
+34: F
+35: D
 36: C
 37: A
 38: E
