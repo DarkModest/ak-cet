@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 38
-answer_source: guojiya_web:https://www.guojiya.cn/exam/cet6_2017_12_2/answers+guojiya_web:https://www.guojiya.cn/exam/cet6_2017_12_3/answers
+answer_source: guojiya_web:https://www.guojiya.cn/exam/cet6_2017_12_2/answers+guojiya_web:https://www.guojiya.cn/exam/cet6_2017_12_3/answers+model_inference:gemini-4-neon+verified_by:gemini-helium
 shared: inherited_listening_from:2017_12_2
 
 === WRITING ===
@@ -295,8 +295,12 @@ D) Avoid appearing busy when we are not.
 33: B
 34: K
 35: F
+36: E
+37: M
 38: C
 39: H
+40: B
+41: J
 42: G
 43: P
 44: I
@@ -309,3 +313,5 @@ D) Avoid appearing busy when we are not.
 51: B
 52: C
 53: A
+54: D
+55: C

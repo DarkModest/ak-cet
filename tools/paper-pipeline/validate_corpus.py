@@ -174,6 +174,24 @@ def source_families(answer_source: str) -> list[str]:
     return families
 
 
+def answer_source_allowed_error(answer_source: str) -> str | None:
+    """Reject a model-inference source that was not independently verified.
+
+    Model inference (``model_inference:<model>``) is an accepted single-source
+    family for the CET-6 answer keys, but only when a second model independently
+    verified the answer. That verification must be recorded inline in the same
+    source string as ``verified_by:gemini-helium`` so the provenance cannot be
+    dropped without failing validation.
+    """
+    families = source_families(answer_source)
+    if "model_inference" in families and "verified_by:gemini-helium" not in answer_source:
+        return (
+            "answer_source uses model_inference without "
+            "verified_by:gemini-helium"
+        )
+    return None
+
+
 def _option_pollution_hits(text: str) -> list[str]:
     """Return pollution labels found in an MC option body (A-D).
 
@@ -492,6 +510,12 @@ def validate_paper_file(
 
     if l_mode not in ("standard", "none"):
         res.errors.append(f"Invalid listening_mode: {l_mode!r}")
+
+    if res.level == "cet6":
+        asrc = meta.get("answer_source", "")
+        fam_error = answer_source_allowed_error(asrc)
+        if fam_error:
+            res.errors.append(fam_error)
 
     if shared_reading:
         if shared_reading not in all_index_by_id:

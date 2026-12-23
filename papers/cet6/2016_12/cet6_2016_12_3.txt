@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Zu411x7k4
 bili_page: 43
-answer_source: guojiya_web:https://www.guojiya.cn/exam/cet6_2016_12_2/answers
+answer_source: guojiya_web:https://www.guojiya.cn/exam/cet6_2016_12_2/answers+model_inference:gemini-4-neon+verified_by:gemini-helium
 shared: inherited_listening_from:2016_12_2
 
 === WRITING ===
@@ -272,6 +272,7 @@ D) The prestige of the university influences employers' recruitment decisions.
 12: C
 13: A
 14: B
+15: C
 16: A
 17: C
 18: D
@@ -297,6 +298,7 @@ D) The prestige of the university influences employers' recruitment decisions.
 36: J
 37: C
 38: E
+39: G
 40: D
 41: I
 42: B

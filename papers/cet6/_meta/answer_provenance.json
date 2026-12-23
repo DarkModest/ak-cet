@@ -530,6 +530,18 @@
    "source": "repo_pdf",
    "via": "ocr_answer_book:2015.06_2"
   },
+  "4": {
+   "answer": "D",
+   "evidence": "There are other people in the business now as specialists, but only as mail order outlets.",
+   "families": [
+    "model_inference"
+   ],
+   "material_sha256": "f02123131011c17c52be53a15d0fde6933137193164827bcbe7af91789ee59f5",
+   "section": "Listening",
+   "source": "model_inference",
+   "verified_by": "gemini-helium",
+   "via": "model_inference:gemini-4-neon"
+  },
   "40": {
    "families": [],
    "section": "Reading",
@@ -3238,6 +3250,18 @@
    "source": "guojiya_web",
    "via": "guojiya_web:https://www.guojiya.cn/exam/cet6_2016_12_2/answers"
   },
+  "15": {
+   "answer": "C",
+   "evidence": "In other words, it appears that their minds give out before their bodies do.",
+   "families": [
+    "model_inference"
+   ],
+   "material_sha256": "a0546f7a4a54d330028f95238645a35c676283aefec32d001f53e490473e1d60",
+   "section": "Listening",
+   "source": "model_inference",
+   "verified_by": "gemini-helium",
+   "via": "model_inference:gemini-4-neon"
+  },
   "16": {
    "evidence": "evidence/guojiya_cet6_2016_12_2_answers.log",
    "evidence_json": "evidence/guojiya_cet6_2016_12_2_questions.json",
@@ -3948,6 +3972,19 @@
    "source": "guojiya_web",
    "via": "guojiya_web:https://www.guojiya.cn/exam/cet6_2016_12_2/answers"
   },
+  "15": {
+   "answer": "C",
+   "evidence": "In other words, it appears that their minds give out before their bodies do.",
+   "families": [
+    "model_inference"
+   ],
+   "material_sha256": "04ff8a5de3e93cafc9831ec72b8282201366a199b91a2ce19a107446bb538a8b",
+   "section": "Listening",
+   "shared_listening_from": "cet6_2016_12_2",
+   "source": "model_inference",
+   "verified_by": "gemini-helium",
+   "via": "model_inference:gemini-4-neon"
+  },
   "16": {
    "evidence": "evidence/guojiya_cet6_2016_12_2_answers.log",
    "evidence_json": "evidence/guojiya_cet6_2016_12_2_questions.json",
@@ -4284,6 +4321,18 @@
    "section": "Reading",
    "source": "guojiya_web",
    "via": "guojiya_web:https://www.guojiya.cn/exam/cet6_2016_12_2/answers"
+  },
+  "39": {
+   "answer": "G",
+   "evidence": "And while assessments vary widely, geologists estimate that Antarctica holds at least 36 billion barrels of oil and natural gas.",
+   "families": [
+    "model_inference"
+   ],
+   "material_sha256": "ac8c033c0bee67193f69e415e98badce2e43c5e9a1d7d62b8893c93ebc02775c",
+   "section": "Reading",
+   "source": "model_inference",
+   "verified_by": "gemini-helium",
+   "via": "model_inference:gemini-4-neon"
   },
   "4": {
    "evidence": "evidence/guojiya_cet6_2016_12_2_answers.log",
@@ -7032,6 +7081,30 @@
    "source": "guojiya_web",
    "via": "guojiya_web:https://www.guojiya.cn/exam/cet6_2017_12_3/answers"
   },
+  "36": {
+   "answer": "E",
+   "evidence": "They have our data, and their businesses depend on the global public's collective belief that they will do everything they can to protect that data.",
+   "families": [
+    "model_inference"
+   ],
+   "material_sha256": "6ea709f9d9fc80be2c176e6bce41c251d25d875c02f8dcf0db3b10d4812cac79",
+   "section": "Reading",
+   "source": "model_inference",
+   "verified_by": "gemini-helium",
+   "via": "model_inference:gemini-4-neon"
+  },
+  "37": {
+   "answer": "M",
+   "evidence": "Once aimed with a method for gaining access to iPhones, the government could ask to use it proactively (先发制人地), before a suspected terrorist attack—leaving Apple in a bind as to whether to comply or risk an attack and suffer a public-relations nightmare.",
+   "families": [
+    "model_inference"
+   ],
+   "material_sha256": "2d3b6085dc072f6fa3a1dc942953a6b50b9ffbb36258c7800fce3b4f7a4a7eb2",
+   "section": "Reading",
+   "source": "model_inference",
+   "verified_by": "gemini-helium",
+   "via": "model_inference:gemini-4-neon"
+  },
   "38": {
    "evidence": "evidence/guojiya_cet6_2017_12_3_answers.log",
    "evidence_json": "evidence/guojiya_cet6_2017_12_3_questions.json",
@@ -7071,6 +7144,30 @@
    "shared_listening_from": "cet6_2017_12_2",
    "source": "guojiya_web",
    "via": "guojiya_web:https://www.guojiya.cn/exam/cet6_2017_12_2/answers"
+  },
+  "40": {
+   "answer": "B",
+   "evidence": "After revelations by the former National Security Agency contractor Edward J. Snowden in 2013 that the government both cozied up to (讨好) certain tech companies and hacked into others to gain access to private data on an enormous scale, tech giants began to recognize the United States government as a hostile actor.",
+   "families": [
+    "model_inference"
+   ],
+   "material_sha256": "916b650b346d711ccc6f318a46215446b6fe890f3cc851b4f40282e141cc6943",
+   "section": "Reading",
+   "source": "model_inference",
+   "verified_by": "gemini-helium",
+   "via": "model_inference:gemini-4-neon"
+  },
+  "41": {
+   "answer": "J",
+   "evidence": "And to get at the contents of a single iPhone, the government says it needs a court order and Apple's help to write new code; in earlier versions of the iPhone, ones that were created before Apple found religion on (热衷于) privacy, the FBI might have been able to break into the device by itself.",
+   "families": [
+    "model_inference"
+   ],
+   "material_sha256": "64bd422dc25a294aa5aad997c9876f4a1749e6d521c02d742597cb64bc57f290",
+   "section": "Reading",
+   "source": "model_inference",
+   "verified_by": "gemini-helium",
+   "via": "model_inference:gemini-4-neon"
   },
   "42": {
    "evidence": "evidence/guojiya_cet6_2017_12_3_answers.log",
@@ -7241,6 +7338,30 @@
    "section": "Reading",
    "source": "guojiya_web",
    "via": "guojiya_web:https://www.guojiya.cn/exam/cet6_2017_12_3/answers"
+  },
+  "54": {
+   "answer": "D",
+   "evidence": "We think that the shift from leisure-as-status to busyness-as-status may be linked to the development of knowledge-intensive economics.",
+   "families": [
+    "model_inference"
+   ],
+   "material_sha256": "d628898fc5fce1aa83d5ea4282bab716cb49c4cbb03b1b9dc456429c76746436",
+   "section": "Reading",
+   "source": "model_inference",
+   "verified_by": "gemini-helium",
+   "via": "model_inference:gemini-4-neon"
+  },
+  "55": {
+   "answer": "C",
+   "evidence": "Even if you feel tempted to sacrifice your own vacation days for fake busyness, though, at least consider leaving your weekends unscheduled.",
+   "families": [
+    "model_inference"
+   ],
+   "material_sha256": "d0e71a091c805d1fa4f2183a58639589e1007ac5fccf429db258152142ef270e",
+   "section": "Reading",
+   "source": "model_inference",
+   "verified_by": "gemini-helium",
+   "via": "model_inference:gemini-4-neon"
   },
   "6": {
    "evidence": "evidence/guojiya_cet6_2017_12_2_answers.log",
@@ -7991,6 +8112,19 @@
    "shared_listening_from": "cet6_2018_06_2",
    "source": "guojiya_web",
    "via": "guojiya_web:https://www.guojiya.cn/exam/cet6_2018_06_2/answers"
+  },
+  "11": {
+   "answer": "A",
+   "evidence": "Great civilizations and intensive settlements are hardly associated with the Amazon, yet this 4,000-mile-long South American river carries about 20 percent of the world's fresh water-more than the Mississippi, Nile, and Yangtze combined.",
+   "families": [
+    "model_inference"
+   ],
+   "material_sha256": "8f029d2c6059904b920c380b8a651bffa8e0e1ab336196e02e8d5480a2006743",
+   "section": "Listening",
+   "shared_listening_from": "cet6_2018_06_2",
+   "source": "model_inference",
+   "verified_by": "gemini-helium",
+   "via": "model_inference:gemini-4-neon"
   },
   "12": {
    "evidence": "evidence/guojiya_cet6_2018_06_2_answers.log",
@@ -12314,6 +12448,18 @@
    "section": "Listening",
    "source": "guojiya_web",
    "via": "guojiya_web:https://www.guojiya.cn/exam/cet6_2023_06_2/answers"
+  },
+  "42": {
+   "answer": "I",
+   "evidence": "She tells them, “Aim high, but get comfortable with good enough. ”",
+   "families": [
+    "model_inference"
+   ],
+   "material_sha256": "b9ff871d21fc6035663205e6f1fe4e4f1bc45e26709da8b3bed6d28734736c30",
+   "section": "Reading",
+   "source": "model_inference",
+   "verified_by": "gemini-helium",
+   "via": "model_inference:gemini-4-neon"
   },
   "5": {
    "evidence": "evidence/guojiya_cet6_2023_06_2_answers.log",

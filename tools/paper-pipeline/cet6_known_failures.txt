@@ -3,9 +3,4 @@
 # and prune ids whose papers now pass. One paper id per line; '#' starts a comment.
 # NOTE: cet6_2020_09_3 and cet6_2022_06_3 are marked duplicate_of in the index and
 # are excluded from strict counting; they are intentionally absent here.
-cet6_2015_06_2
-cet6_2016_12_2
 cet6_2016_12_3
-cet6_2017_12_3
-cet6_2018_06_3
-cet6_2023_06_2

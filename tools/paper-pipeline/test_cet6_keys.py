@@ -82,9 +82,18 @@ class Cet6KeysTests(unittest.TestCase):
                     family = families[0] if families else ""
                     self.assertIn(
                         family,
-                        ("repo_pdf", "aron0525_repo", "guojiya_web"),
+                        ("repo_pdf", "aron0525_repo", "guojiya_web", "model_inference"),
                         entry["id"],
                     )
+                    if family == "model_inference":
+                        # Model inference is accepted only when a second model
+                        # independently verified it; the verifier must be
+                        # recorded inline in the source string.
+                        self.assertIn(
+                            "verified_by:gemini-helium",
+                            entry["answer_source"],
+                            entry["id"],
+                        )
                     if family == "guojiya_web":
                         urls = [
                             p.split(":", 1)[1]

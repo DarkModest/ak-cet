@@ -1,0 +1,19 @@
+{
+  "paper_id": "cet6_2016_12_2",
+  "question": 15,
+  "section": "Listening",
+  "answer": "C",
+  "material_sha256": "a0546f7a4a54d330028f95238645a35c676283aefec32d001f53e490473e1d60",
+  "neon": {
+    "answer": "C",
+    "evidence": "In other words, it appears that their minds give out before their bodies do.",
+    "confidence": "high"
+  },
+  "helium": {
+    "independent_answer": "C",
+    "evidence": "In other words, it appears that their minds give out before their bodies do.",
+    "reason": "The passage states that centenarians physically fit enough to live past 100 ultimately succumb to diseases affecting the mind and cognitive function such as Alzheimer's, summarizing that their minds give out before their bodies do, which matches option C ('fall' being an apparent OCR variant of 'fail')."
+  },
+  "agreed": true,
+  "material": "# Material: cet6_2016_12_2 Q15 (Listening, Section B Passage; shared listening with 2016_12_2)\nSource: OCR transcript F:/AI/akcet-b1b2b4b5-work/ocr/2016.12_2.txt lines 976-1040 (answer annotations and page markers stripped)\nQuestion 15: What is characteristic of people who live up to 100 years and beyond?\n15.\nA) They care more about their physical health.\nB) Their quality of life deteriorates rapidly.\nC) Their minds fall before their bodies do.\nD) They cherish their life more than ever.\n\n## Transcript\nIn recent years, the death rate among American centenarianspeople who have lived to age 100 or older- has decreased, dropping 14 percent for women and 20 percent for men from 2008 to 2014. The leading causes of death in this age group are also changing. In 2000， the top five causes of death for centenarians were heart disease, stroke, flu, cancer and Alzheimer's disease. But by 2014, the death rate from Alzheimer's disease for this age group had more than doubled-increasing from 3.8 percent to 8.5 percent-making the progressive brain disease the second leading cause of death for centenarians. One reason for the rise in deaths from Alzheimer's disease in this group may be that developing this condition remains possible even after people beat the odds of dying from other diseases such as cancer. People physically fit enough to survive over 1o0 years ultimately give in to diseases such as Alzheimer's which affects the mind and cognitive function. In other words, it appears that their minds give out before their bodies do. On the other hand, the death rate from flu dropped from 7.4 percent in 2000 to 4.1 percent in 2014. That pushed flu from the third leading cause of death to the fifth. Overall, the total number of centenarians is going up. In 2014, there were 72, 197 centenarians, compared to 50,281 in 2000. But because this population is getting larger, the number of deaths in this group is also increasing—18,434 centenarians died in 2000, whereas 25,914 died in 2014.\n"
+}
