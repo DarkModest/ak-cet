@@ -3,7 +3,7 @@
   "diagram_type": "tree",
   "meta": {
     "title": "AK CET feature map",
-    "subtitle": "Repository-backed capability breakdown at commit 90e8272: Flutter app (CET-4 & CET-6), pure-Dart exam core, corpus pipeline, animations, verification and release.",
+    "subtitle": "Repository-backed capability breakdown at commit 2978d19: Flutter app (CET-4 & CET-6), pure-Dart exam core, corpus pipeline, animations, verification and release.",
     "locale": "en",
     "quality_profile": "showcase",
     "output": "docs/architecture/ak-cet-feature-map.html",
@@ -11,7 +11,7 @@
       "url": "https://github.com/darkmodest/ak-cet4",
       "provider": "github",
       "link_mode": "web",
-      "revision": "90e82729efed1ab99f26190216d880b2e1f8d1d0"
+      "revision": "2978d19b933a25f8e88c8016b4b3db480b5c2e90"
     }
   },
   "layout": {
@@ -21,7 +21,7 @@
     {
       "id": "ak_cet",
       "label": "AK CET",
-      "sublabel": "Cross-platform CET-4 & CET-6 mock exam app (v1.0.4) + pure-Dart core",
+      "sublabel": "Cross-platform CET-4 & CET-6 mock exam app (v1.0.5) + pure-Dart core",
       "sources": [
         {
           "path": "README.md",
@@ -518,7 +518,7 @@
       "id": "corpus_tests",
       "label": "Pipeline tests",
       "parent": "corpus",
-      "sublabel": "111 unit tests across validator, sync, CET-6 keys and paths",
+      "sublabel": "115 unit tests across validator, sync, CET-6 keys and paths",
       "sources": [
         {
           "path": "tools/paper-pipeline/test_validate_corpus.py",
@@ -639,7 +639,7 @@
       "items": [
         "verify-ak-cet drives the real AkCetApp through a headless Flutter test and snapshots an isolated schema v7 SQLite database",
         "verify-exam-engine model-checks ExamReducer with TLA+/TLC and runs the Dart engine suite",
-        "111 Python pipeline tests, CET-4 and CET-6 known-failure strict validators, asset sync check and CI workflows cover data and builds"
+        "115 Python pipeline tests, CET-4 and CET-6 known-failure strict validators, asset sync check and CI workflows cover data and builds"
       ]
     }
   ]

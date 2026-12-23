@@ -5,15 +5,15 @@
   "status": "pass",
   "type": "tree",
   "quality": "showcase",
-  "startedAt": "2026-12-22T05:41:13.787Z",
+  "startedAt": "2026-12-23T03:13:37.897Z",
   "specification": {
-    "path": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.tree.json",
-    "sha256": "1c1fc54cf93df5bab615f8c6f2ee4e1241e5645639ac40b0f925bbddd9a95aec",
-    "bytes": 18993
+    "path": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.tree.json",
+    "sha256": "7813754b44c76bbec47efc399dccedb0d4258623b00b287e10838514dfa71b92",
+    "bytes": 18347
   },
   "artifact": {
-    "path": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.html",
-    "sha256": "6ae3b599ccc40c59e0f15cf90393a3e55e53c90fdd7214ae47f38e3f256fe0d3",
+    "path": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.html",
+    "sha256": "b88b5fe2eccb7983ff1c1cbf8d210447a508358b95f2a110117168e8057d7dc6",
     "bytes": 1027027
   },
   "stages": {
@@ -27,12 +27,12 @@
         "F:\\git-repo\\.archify-skill\\archify\\bin\\archify.mjs",
         "deliver",
         "tree",
-        "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.tree.json",
-        "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.html",
+        "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.tree.json",
+        "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.html",
         "--quality",
         "showcase",
         "--repo-root",
-        "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys",
+        "F:\\git-repo\\ak-cet4",
         "--json"
       ],
       "receipt": {
@@ -40,8 +40,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "1c1fc54cf93df5bab615f8c6f2ee4e1241e5645639ac40b0f925bbddd9a95aec",
-          "bytes": 18993
+          "sha256": "7813754b44c76bbec47efc399dccedb0d4258623b00b287e10838514dfa71b92",
+          "bytes": 18347
         },
         "validation": {
           "checksPassed": 9,
@@ -56,34 +56,34 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 537,
+      "durationMs": 661,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "F:\\git-repo\\.archify-skill\\archify\\bin\\archify.mjs",
         "deliver",
         "tree",
-        "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.tree.json",
-        "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.html",
+        "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.tree.json",
+        "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.html",
         "--quality",
         "showcase",
         "--repo-root",
-        "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys",
+        "F:\\git-repo\\ak-cet4",
         "--json"
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "92a31136-5dff-4796-8e81-99e5f2f57a2e",
+        "receiptId": "92dbf087-0808-43c9-ac2f-f0e078ae74b8",
         "ok": true,
         "command": "deliver",
         "type": "tree",
-        "input": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.tree.json",
-        "output": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.html",
+        "input": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.tree.json",
+        "output": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.html",
         "specification": {
-          "sha256": "1c1fc54cf93df5bab615f8c6f2ee4e1241e5645639ac40b0f925bbddd9a95aec",
-          "bytes": 18993
+          "sha256": "7813754b44c76bbec47efc399dccedb0d4258623b00b287e10838514dfa71b92",
+          "bytes": 18347
         },
         "artifact": {
-          "sha256": "6ae3b599ccc40c59e0f15cf90393a3e55e53c90fdd7214ae47f38e3f256fe0d3",
+          "sha256": "b88b5fe2eccb7983ff1c1cbf8d210447a508358b95f2a110117168e8057d7dc6",
           "bytes": 1027027
         },
         "validation": {
@@ -97,7 +97,7 @@
         "evidence": {
           "verified": true,
           "repository": "https://github.com/darkmodest/ak-cet4",
-          "revision": "90e82729efed1ab99f26190216d880b2e1f8d1d0",
+          "revision": "2978d19b933a25f8e88c8016b4b3db480b5c2e90",
           "references": 55
         },
         "updateNotice": {
@@ -121,19 +121,19 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 192,
+      "durationMs": 208,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "F:\\git-repo\\.archify-skill\\archify\\bin\\archify.mjs",
         "check",
-        "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.html",
+        "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.html",
         "--require-provenance"
       ],
       "receipt": {
         "ok": true,
-        "file": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.html",
+        "file": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.html",
         "artifact": {
-          "sha256": "6ae3b599ccc40c59e0f15cf90393a3e55e53c90fdd7214ae47f38e3f256fe0d3",
+          "sha256": "b88b5fe2eccb7983ff1c1cbf8d210447a508358b95f2a110117168e8057d7dc6",
           "bytes": 1027027
         },
         "checks": [
@@ -256,18 +256,18 @@
           "issues": []
         },
         "provenance": "current",
-        "deliveryReceiptId": "92a31136-5dff-4796-8e81-99e5f2f57a2e"
+        "deliveryReceiptId": "92dbf087-0808-43c9-ac2f-f0e078ae74b8"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 1751,
+      "durationMs": 2015,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "F:\\git-repo\\.archify-skill\\archify\\bin\\archify.mjs",
         "browser-check",
-        "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.html",
+        "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.html",
         "--json",
         "--require-provenance"
       ],
@@ -280,10 +280,10 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "92a31136-5dff-4796-8e81-99e5f2f57a2e",
+        "deliveryReceiptId": "92dbf087-0808-43c9-ac2f-f0e078ae74b8",
         "artifact": {
-          "path": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.html",
-          "sha256": "6ae3b599ccc40c59e0f15cf90393a3e55e53c90fdd7214ae47f38e3f256fe0d3",
+          "path": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.html",
+          "sha256": "b88b5fe2eccb7983ff1c1cbf8d210447a508358b95f2a110117168e8057d7dc6",
           "bytes": 1027027
         },
         "state": {
@@ -329,7 +329,7 @@
               "minimumProjectedNodeTextPx": 7.264965652600589,
               "minimumProjectedNonEdgeTextPx": 7.264965652600589,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
+              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.5) + pure-Dart core",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -379,7 +379,7 @@
               "minimumProjectedNodeTextPx": 8.12855740922473,
               "minimumProjectedNonEdgeTextPx": 8.12855740922473,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
+              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.5) + pure-Dart core",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -429,7 +429,7 @@
               "minimumProjectedNodeTextPx": 9.855740922473013,
               "minimumProjectedNonEdgeTextPx": 9.855740922473013,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
+              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.5) + pure-Dart core",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -479,7 +479,7 @@
               "minimumProjectedNodeTextPx": 10.001472031403337,
               "minimumProjectedNonEdgeTextPx": 10.001472031403337,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
+              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.5) + pure-Dart core",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -582,7 +582,7 @@
               "minimumProjectedNodeTextPx": 7.264965652600589,
               "minimumProjectedNonEdgeTextPx": 7.264965652600589,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
+              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.5) + pure-Dart core",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -632,7 +632,7 @@
               "minimumProjectedNodeTextPx": 8.12855740922473,
               "minimumProjectedNonEdgeTextPx": 8.12855740922473,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
+              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.5) + pure-Dart core",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -682,7 +682,7 @@
               "minimumProjectedNodeTextPx": 9.855740922473013,
               "minimumProjectedNonEdgeTextPx": 9.855740922473013,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
+              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.5) + pure-Dart core",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -732,7 +732,7 @@
               "minimumProjectedNodeTextPx": 10.001472031403337,
               "minimumProjectedNonEdgeTextPx": 10.001472031403337,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
+              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.5) + pure-Dart core",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -787,7 +787,7 @@
               "minimumProjectedNodeTextPx": 7.264965652600589,
               "minimumProjectedNonEdgeTextPx": 7.264965652600589,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
+              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.5) + pure-Dart core",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -837,7 +837,7 @@
               "minimumProjectedNodeTextPx": 8.12855740922473,
               "minimumProjectedNonEdgeTextPx": 8.12855740922473,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
+              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.5) + pure-Dart core",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -887,7 +887,7 @@
               "minimumProjectedNodeTextPx": 9.855740922473013,
               "minimumProjectedNonEdgeTextPx": 9.855740922473013,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
+              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.5) + pure-Dart core",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -937,7 +937,7 @@
               "minimumProjectedNodeTextPx": 10.001472031403337,
               "minimumProjectedNonEdgeTextPx": 10.001472031403337,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.4) + pure-Dart core",
+              "minimumProjectedNodeText": "Cross-platform CET-4 &CET-6 mock exam app(v1.0.5) + pure-Dart core",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -977,18 +977,18 @@
   },
   "diagnostics": [],
   "evidence": {
-    "receipt": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.finalize.json",
-    "summaryReceipt": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.finalize-summary.json",
-    "browserCheckReceipt": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.browser-check.json"
+    "receipt": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.finalize.json",
+    "summaryReceipt": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.finalize-summary.json",
+    "browserCheckReceipt": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.browser-check.json"
   },
   "visualReview": "not-requested",
   "repositoryReferences": {
     "status": "verified",
-    "revision": "90e82729efed1ab99f26190216d880b2e1f8d1d0",
+    "revision": "2978d19b933a25f8e88c8016b4b3db480b5c2e90",
     "count": 55
   },
-  "finishedAt": "2026-12-22T05:41:16.679Z",
-  "durationMs": 2891,
+  "finishedAt": "2026-12-23T03:13:41.243Z",
+  "durationMs": 3345,
   "update": {
     "status": "update_available",
     "installedVersion": "3.3.4",
@@ -996,10 +996,10 @@
     "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.4.0",
     "severity": "normal",
     "summary": "Ships offline Direct Edit, four hand-drawn presets, Direction 1 icons, .pptx/.excalidraw export, Big-3 layout upgrades, and Kotlin/TS fixes.",
-    "checkedAt": "2026-12-21T14:12:42.764Z",
+    "checkedAt": "2026-12-23T03:13:25.526Z",
     "source": "cache",
     "noticeRequired": true,
-    "noticeText": "Archify update: 3.3.4 → 3.4.0. A previous check at 2026-12-21T14:12:42.764Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.4.0. Would you like me to update Archify?",
+    "noticeText": "Archify update: 3.3.4 → 3.4.0. A previous check at 2026-12-23T03:13:25.526Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.4.0. Would you like me to update Archify?",
     "eventKey": "archify@sha256:559015d0ad1e863ad381d6fe42c0b7362a966a5d3ac41b161681603213dfa799"
   }
 }

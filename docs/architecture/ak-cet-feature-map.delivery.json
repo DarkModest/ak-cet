@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "92a31136-5dff-4796-8e81-99e5f2f57a2e",
+  "receiptId": "92dbf087-0808-43c9-ac2f-f0e078ae74b8",
   "status": "current",
   "command": "deliver",
   "type": "tree",
-  "input": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.tree.json",
-  "output": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.html",
+  "input": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.tree.json",
+  "output": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.html",
   "specification": {
-    "sha256": "1c1fc54cf93df5bab615f8c6f2ee4e1241e5645639ac40b0f925bbddd9a95aec",
-    "bytes": 18993
+    "sha256": "7813754b44c76bbec47efc399dccedb0d4258623b00b287e10838514dfa71b92",
+    "bytes": 18347
   },
   "artifact": {
-    "sha256": "6ae3b599ccc40c59e0f15cf90393a3e55e53c90fdd7214ae47f38e3f256fe0d3",
+    "sha256": "b88b5fe2eccb7983ff1c1cbf8d210447a508358b95f2a110117168e8057d7dc6",
     "bytes": 1027027
   }
 }
