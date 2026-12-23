@@ -111,6 +111,27 @@ void main() {
         );
       }
 
+      // Which questions model inference actually wrote, per paper. A reserved
+      // record with `written: false` (the disputed 2016_12_3 Q44) is excluded
+      // so it does not demand provenance for an answer it never supplied.
+      final Map<String, Set<String>> miWritten = <String, Set<String>>{};
+      final Directory miDir =
+          Directory('${papersDir.path}/cet6/_meta/model_inference');
+      if (miDir.existsSync()) {
+        for (final FileSystemEntity e in miDir.listSync()) {
+          if (e is! File || !e.path.endsWith('.json')) {
+            continue;
+          }
+          final Map<String, dynamic> rec =
+              jsonDecode(e.readAsStringSync()) as Map<String, dynamic>;
+          if (rec['written'] == false) {
+            continue;
+          }
+          final String pid = rec['paper_id'] as String;
+          (miWritten[pid] ??= <String>{}).add(rec['question'].toString());
+        }
+      }
+
       for (final PaperSummary entry in cet6Entries) {
         if (!entry.hasListeningKeys || !entry.hasReadingKeys) {
           continue;
@@ -119,10 +140,78 @@ void main() {
             .split('+')
             .where((String s) => s.isNotEmpty)
             .toList(growable: false);
+        final Set<String> tokens = parts.map((String s) => s.trim()).toSet();
         final Set<String> families = parts
             .map((String s) => s.split(':').first.trim())
             .where((String s) => s.isNotEmpty)
             .toSet();
+
+        final ExamPaper paper = PaperCorpusParser.parsePaper(
+          File('${papersDir.path}/${entry.path}').readAsStringSync(),
+        );
+        final Set<String> written = <String>{
+          ...paper.listeningKeys.keys
+              .map((QuestionNum q) => q.value.toString()),
+          ...paper.readingKeys.keys.map((QuestionNum q) => q.value.toString()),
+        };
+        final Map<String, dynamic> provForPaper =
+            (provenance[entry.id.value] as Map<String, dynamic>?) ??
+                <String, dynamic>{};
+        final Set<String> covered = provForPaper.keys.toSet();
+        final List<String> missing = written.difference(covered).toList()
+          ..sort();
+
+        // A model_inference family is allowed at ANY family count, but it must
+        // always carry the inline helium verifier (as its own '+' token) and a
+        // per-question provenance entry for every question model inference
+        // actually wrote.
+        if (families.contains('model_inference')) {
+          expect(
+            tokens.contains('verified_by:gemini-helium'),
+            isTrue,
+            reason: '${entry.id.value}: model_inference missing '
+                'verified_by:gemini-helium',
+          );
+          final Set<String> miKeys = miWritten[entry.id.value] ?? <String>{};
+          expect(
+            miKeys,
+            isNotEmpty,
+            reason: '${entry.id.value}: answer_source claims model_inference '
+                'but no model_inference record exists',
+          );
+          final List<String> miSorted = miKeys.toList()..sort();
+          for (final String q in miSorted) {
+            expect(
+              written.contains(q),
+              isTrue,
+              reason: '${entry.id.value}: model_inference Q$q is not a '
+                  'written key',
+            );
+            expect(
+              covered.contains(q),
+              isTrue,
+              reason: '${entry.id.value}: model_inference Q$q lacks '
+                  'provenance',
+            );
+            final Map<String, dynamic> pe =
+                (provForPaper[q] as Map).cast<String, dynamic>();
+            expect(
+              pe['verified_by'],
+              'gemini-helium',
+              reason: '${entry.id.value}: model_inference Q$q not '
+                  'helium-verified',
+            );
+            final List<dynamic> peFamilies =
+                (pe['families'] as List<dynamic>?) ?? <dynamic>[];
+            expect(
+              peFamilies.contains('model_inference'),
+              isTrue,
+              reason: '${entry.id.value}: provenance Q$q is not a '
+                  'model_inference family',
+            );
+          }
+        }
+
         if (families.length >= 2) {
           continue;
         }
@@ -130,7 +219,8 @@ void main() {
         final String family = families.first;
         final bool auditedSingleSource = family == 'repo_pdf' ||
             family == 'aron0525_repo' ||
-            family == 'guojiya_web';
+            family == 'guojiya_web' ||
+            family == 'model_inference';
         expect(auditedSingleSource, isTrue, reason: entry.id.value);
         if (family == 'guojiya_web') {
           final Iterable<String> urls = parts
@@ -143,20 +233,6 @@ void main() {
           );
         }
 
-        final ExamPaper paper = PaperCorpusParser.parsePaper(
-          File('${papersDir.path}/${entry.path}').readAsStringSync(),
-        );
-        final Set<String> written = <String>{
-          ...paper.listeningKeys.keys
-              .map((QuestionNum q) => q.value.toString()),
-          ...paper.readingKeys.keys.map((QuestionNum q) => q.value.toString()),
-        };
-        final Set<String> covered = <String>{
-          ...((provenance[entry.id.value] as Map<String, dynamic>?)?.keys ??
-              const <String>[]),
-        };
-        final List<String> missing = written.difference(covered).toList()
-          ..sort();
         expect(
           missing,
           isEmpty,

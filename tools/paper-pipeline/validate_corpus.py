@@ -181,10 +181,13 @@ def answer_source_allowed_error(answer_source: str) -> str | None:
     family for the CET-6 answer keys, but only when a second model independently
     verified the answer. That verification must be recorded inline in the same
     source string as ``verified_by:gemini-helium`` so the provenance cannot be
-    dropped without failing validation.
+    dropped without failing validation. The verifier tag must be its own
+    ``+``-delimited token; a substring embedded inside another token (for
+    example ``note:verified_by:gemini-helium``) does not count.
     """
     families = source_families(answer_source)
-    if "model_inference" in families and "verified_by:gemini-helium" not in answer_source:
+    tokens = {part.strip() for part in answer_source.split("+")}
+    if "model_inference" in families and "verified_by:gemini-helium" not in tokens:
         return (
             "answer_source uses model_inference without "
             "verified_by:gemini-helium"
