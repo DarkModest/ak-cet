@@ -1,6 +1,6 @@
 # AK CET
 
-**AK CET** 是一款免费的跨平台大学英语四、六级（CET-4 / CET-6）模拟考试与刷题应用（当前版本 `v1.0.4`），支持 Windows、macOS、Linux、Android、iOS 和 iPadOS。
+**AK CET** 是一款免费的跨平台大学英语四、六级（CET-4 / CET-6）模拟考试与刷题应用（当前版本 `v1.0.5`），支持 Windows、macOS、Linux、Android、iOS 和 iPadOS。
 
 打开即可离线刷题，内置 **138 套真题**、全真计时、听力音频、断点续考、错题本、中英文界面、深色模式以及 AI 作文/翻译批改辅助。
 

@@ -458,7 +458,7 @@ In recent years, China has made remarkable progress in scientific and technologi
 
 ---
 
-> 以上数据由 CET-6 全真模拟考试平台 (v1.0.4 · prompt v2) 自动生成。请你根据 SYSTEM INSTRUCTION 中的要求，为学生输出一份完整的成绩分析报告。
+> 以上数据由 CET-6 全真模拟考试平台 (v1.0.5 · prompt v2) 自动生成。请你根据 SYSTEM INSTRUCTION 中的要求，为学生输出一份完整的成绩分析报告。
 
 ## 评分契约
 

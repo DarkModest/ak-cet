@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Zu411x7k4
 bili_page: 50
-answer_source: repo_pdf
+answer_source: repo_pdf+model_inference:gemini-4-neon+verified_by:gemini-helium
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write an essay commenting on Albert Einstein's remark "I have no special talents. I am only passionately curious."You can give an example or two to illustrate your point of view. You should write at least 150 words but no more than 200 words.
@@ -254,6 +254,7 @@ D) Look beyond the few supposedly thrilling options.
 1: B
 2: D
 3: C
+4: D
 5: D
 6: C
 7: D

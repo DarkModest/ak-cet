@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 43
-answer_source: guojiya_web:https://www.guojiya.cn/exam/cet6_2016_12_2/answers+guojiya_web:https://www.guojiya.cn/exam/cet6_2016_12_3/answers
+answer_source: guojiya_web:https://www.guojiya.cn/exam/cet6_2016_12_2/answers+guojiya_web:https://www.guojiya.cn/exam/cet6_2016_12_3/answers+model_inference:gemini-4-neon+verified_by:gemini-helium
 
 === WRITING ===
 For this part, you are allowed 30 minutes to write a short essay on innovation. Your essay should include the importance of innovation and measures to be taken to encourage innovation. You are required to write at least 150 words but no more than 200 words.
@@ -268,6 +268,7 @@ D) Racial terms are still useful in certain fields of study.
 12: C
 13: A
 14: B
+15: C
 16: A
 17: C
 18: D

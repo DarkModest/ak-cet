@@ -9,7 +9,7 @@ source_mode: docx
 listening_mode: standard
 bili_bvid: BV1Ffz3Y6EMJ
 bili_page: 35
-answer_source: guojiya_web:https://www.guojiya.cn/exam/cet6_2018_06_2/answers+guojiya_web:https://www.guojiya.cn/exam/cet6_2018_06_3/answers
+answer_source: guojiya_web:https://www.guojiya.cn/exam/cet6_2018_06_2/answers+guojiya_web:https://www.guojiya.cn/exam/cet6_2018_06_3/answers+model_inference:gemini-4-neon+verified_by:gemini-helium
 shared: inherited_listening_from:2018_06_2
 
 === WRITING ===
@@ -266,6 +266,7 @@ D) It will more often than not end in regret.
 8: B
 9: C
 10: B
+11: A
 12: B
 13: C
 14: D

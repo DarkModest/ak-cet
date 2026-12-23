@@ -1214,5 +1214,35 @@ class ValidatorEnhancementTests(unittest.TestCase):
         return _read_report(root)
 
 
+class ModelInferenceSourceTests(unittest.TestCase):
+    """model_inference sources must carry inline helium verification."""
+
+    def test_model_inference_requires_helium_verification(self) -> None:
+        self.assertIsNotNone(
+            validate_corpus.answer_source_allowed_error(
+                "repo_pdf+model_inference:gemini-4-neon"
+            )
+        )
+
+    def test_model_inference_with_helium_verification_is_allowed(self) -> None:
+        self.assertIsNone(
+            validate_corpus.answer_source_allowed_error(
+                "repo_pdf+model_inference:gemini-4-neon+verified_by:gemini-helium"
+            )
+        )
+        self.assertIsNone(
+            validate_corpus.answer_source_allowed_error("repo_pdf+exam_db")
+        )
+
+    def test_model_inference_rejects_substring_verifier_token(self) -> None:
+        # A verifier-looking substring hidden inside another token must not
+        # satisfy the check, e.g. "+note:verified_by:gemini-helium".
+        self.assertIsNotNone(
+            validate_corpus.answer_source_allowed_error(
+                "repo_pdf+model_inference:gemini-4-neon+note:verified_by:gemini-helium"
+            )
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

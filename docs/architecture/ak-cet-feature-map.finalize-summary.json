@@ -6,13 +6,13 @@
   "type": "tree",
   "quality": "showcase",
   "specification": {
-    "path": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.tree.json",
-    "sha256": "1c1fc54cf93df5bab615f8c6f2ee4e1241e5645639ac40b0f925bbddd9a95aec",
-    "bytes": 18993
+    "path": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.tree.json",
+    "sha256": "7813754b44c76bbec47efc399dccedb0d4258623b00b287e10838514dfa71b92",
+    "bytes": 18347
   },
   "artifact": {
-    "path": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.html",
-    "sha256": "6ae3b599ccc40c59e0f15cf90393a3e55e53c90fdd7214ae47f38e3f256fe0d3",
+    "path": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.html",
+    "sha256": "b88b5fe2eccb7983ff1c1cbf8d210447a508358b95f2a110117168e8057d7dc6",
     "bytes": 1027027
   },
   "gates": {
@@ -28,13 +28,13 @@
     "truncated": false
   },
   "evidence": {
-    "receipt": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.finalize.json",
-    "summaryReceipt": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.finalize-summary.json",
-    "browserCheckReceipt": "F:\\git-repo\\ak-cet4.worktrees\\feat\\cet6-guojiya-keys\\docs\\architecture\\ak-cet-feature-map.browser-check.json"
+    "receipt": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.finalize.json",
+    "summaryReceipt": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.finalize-summary.json",
+    "browserCheckReceipt": "F:\\git-repo\\ak-cet4\\docs\\architecture\\ak-cet-feature-map.browser-check.json"
   },
   "repositoryReferences": {
     "status": "verified",
-    "revision": "90e82729efed1ab99f26190216d880b2e1f8d1d0",
+    "revision": "2978d19b933a25f8e88c8016b4b3db480b5c2e90",
     "count": 55
   },
   "update": {
@@ -44,14 +44,14 @@
     "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.4.0",
     "severity": "normal",
     "summary": "Ships offline Direct Edit, four hand-drawn presets, Direction 1 icons, .pptx/.excalidraw export, Big-3 layout upgrades, and Kotlin/TS fixes.",
-    "checkedAt": "2026-12-21T14:12:42.764Z",
+    "checkedAt": "2026-12-23T03:13:25.526Z",
     "source": "cache",
     "noticeRequired": true,
-    "noticeText": "Archify update: 3.3.4 → 3.4.0. A previous check at 2026-12-21T14:12:42.764Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.4.0. Would you like me to update Archify?",
+    "noticeText": "Archify update: 3.3.4 → 3.4.0. A previous check at 2026-12-23T03:13:25.526Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.4.0. Would you like me to update Archify?",
     "eventKey": "archify@sha256:559015d0ad1e863ad381d6fe42c0b7362a966a5d3ac41b161681603213dfa799"
   },
   "visualReview": "not-requested",
-  "durationMs": 2891,
+  "durationMs": 3345,
   "browserCheck": {
     "requested": true,
     "ran": true
