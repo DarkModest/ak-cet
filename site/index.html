@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AK CET · 打开即考，断网也能刷完十年真题</title>
+<meta name="description" content="AK CET 是免费、开源的大学英语四/六级真题模考桌面应用。138 套真题内置、严格模考自动推进、听力离线可听、交卷即出 710 分，写作与翻译交给 AI 批改。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AK CET · 打开即考，断网也能刷完十年真题">
+<meta property="og:description" content="免费、开源的 CET-4 / CET-6 真题模考桌面应用：138 套真题、严格模考、离线听力、710 分制自动算分、AI 写作翻译批改。">
+<meta property="og:image" content="assets/library.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  :root{
+    --ink:#0B1220;
+    --indigo:#1E40E0;
+    --indigo-deep:#1A34B8;
+    --paper:#F4F6FA;
+    --card:#FFFFFF;
+    --success:#15803D;
+    --success-bg:#DCFCE7;
+    --muted:#43506A;
+    --subtle:#525E75;
+    --dark-bg:#060A13;
+    --dark-panel:#0E1626;
+    --dark-text:#E9EEFB;
+    --dark-muted:#B4C0D8;
+    --dark-check:#4ADE80;
+    --line:rgba(11,18,32,.09);
+    --line-strong:rgba(11,18,32,.16);
+    --line-dark:rgba(120,150,220,.18);
+    --shadow-card:0 1px 2px rgba(11,18,32,.04),0 10px 30px -16px rgba(26,52,184,.18);
+    --shadow-float:0 2px 6px rgba(11,18,32,.06),0 40px 80px -30px rgba(26,52,184,.35);
+    --r-shot:16px; --r-card:14px; --r-btn:10px; --r-chip:7px;
+    --maxw:1200px;
+    --font-sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --font-mono:ui-monospace,"SFMono-Regular",Consolas,"Roboto Mono",monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;font-family:var(--font-sans);background:var(--paper);color:var(--ink);
+    font-size:16px;line-height:1.65;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3,h4,p,figure{margin:0;}
+  ul{margin:0;padding:0;list-style:none;}
+  b,strong,.num,.g-numwall b,.ring-label b,.ev .num{font-variant-numeric:tabular-nums;}
+  .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(20px,4.5vw,48px);}
+
+  :focus-visible{outline:3px solid var(--indigo);outline-offset:3px;border-radius:6px;}
+  .dark :focus-visible{outline-color:#8AA4FF;}
+  .skip-link{position:absolute;left:-9999px;top:12px;z-index:200;background:#fff;color:var(--indigo);
+    padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px;box-shadow:var(--shadow-card);font-weight:700;font-size:14px;border:2px solid var(--indigo);}
+  .skip-link:focus{left:16px;}
+
+  /* ---------- buttons (>= 44px targets) ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:12px 22px;border-radius:var(--r-btn);
+    font-weight:600;font-size:15px;line-height:1.2;border:1px solid transparent;cursor:pointer;
+    transition:transform .14s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease,color .2s ease;}
+  .btn svg{width:17px;height:17px;flex:none;}
+  .btn-primary{background:var(--indigo);color:#fff;box-shadow:0 10px 22px -10px rgba(30,64,224,.65);}
+  .btn-primary:hover{background:var(--indigo-deep);transform:translateY(-1px);box-shadow:0 14px 28px -10px rgba(30,64,224,.72);}
+  .btn-secondary{background:#fff;color:var(--ink);border-color:var(--line-strong);box-shadow:var(--shadow-card);}
+  .btn-secondary:hover{transform:translateY(-1px);border-color:rgba(30,64,224,.45);color:var(--indigo);}
+  .btn-text{background:transparent;color:var(--indigo);padding-inline:10px;font-weight:600;}
+  .btn-text svg{color:currentColor;}
+  .btn-text:hover{color:var(--indigo-deep);text-decoration:underline;text-underline-offset:4px;}
+  .btn-sm{padding:10px 16px;font-size:14px;min-height:44px;}
+
+  /* ---------- header ---------- */
+  .site-header{position:sticky;top:0;z-index:60;background:rgba(244,246,250,.85);
+    -webkit-backdrop-filter:saturate(1.3) blur(12px);backdrop-filter:saturate(1.3) blur(12px);
+    border-bottom:1px solid transparent;transition:border-color .2s ease,background .2s ease;}
+  .site-header.is-scrolled{border-bottom-color:var(--line);background:rgba(248,250,253,.96);}
+  .nav{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px;}
+  .brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:800;letter-spacing:-.01em;font-size:17px;flex:none;}
+  .brand svg{width:26px;height:26px;flex:none;}
+  .brand .v{font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--muted);border:1px solid var(--line-strong);background:#fff;border-radius:6px;padding:1px 6px;margin-left:2px;}
+  .nav-links{display:flex;gap:2px;align-items:center;}
+  .nav-links a{display:inline-flex;align-items:center;min-height:44px;font-size:14.5px;font-weight:500;color:var(--muted);padding:8px 13px;border-radius:8px;transition:color .15s,background .15s;}
+  .nav-links a:hover{color:var(--indigo);background:rgba(30,64,224,.06);}
+  .nav-actions{display:flex;align-items:center;gap:10px;flex:none;}
+
+  .mobile-nav{display:none;position:relative;}
+  .mobile-nav summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:44px;min-width:44px;padding:0 13px;
+    border:1px solid var(--line-strong);border-radius:10px;background:#fff;font-weight:600;font-size:14px;color:var(--ink);}
+  .mobile-nav summary::-webkit-details-marker{display:none;}
+  .mobile-nav summary svg{width:17px;height:17px;}
+  .mobile-nav-list{position:absolute;right:0;top:calc(100% + 8px);min-width:184px;background:#fff;border:1px solid var(--line);
+    border-radius:12px;box-shadow:var(--shadow-float);padding:6px;z-index:80;}
+  .mobile-nav-list a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;font-size:14.5px;font-weight:500;color:var(--ink);}
+  .mobile-nav-list a:hover{background:rgba(30,64,224,.07);color:var(--indigo);}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;padding-top:clamp(36px,4.6vw,68px);padding-bottom:clamp(44px,5vw,72px);}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(75% 55% at 12% -6%, rgba(30,64,224,.10), transparent 62%),
+      radial-gradient(60% 50% at 96% 8%, rgba(30,64,224,.07), transparent 60%);}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(30,64,224,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(30,64,224,.045) 1px,transparent 1px);
+    background-size:34px 34px;
+    -webkit-mask-image:radial-gradient(72% 62% at 30% 10%,#000,transparent 74%);
+    mask-image:radial-gradient(72% 62% at 30% 10%,#000,transparent 74%);}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6.4fr);gap:clamp(28px,3.6vw,52px);align-items:center;}
+  .hero-copy{min-width:0;}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+  .tag{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink);
+    padding:6px 11px;border-radius:7px;background:#fff;border:1px solid var(--line);}
+  .tag .dot{width:7px;height:7px;border-radius:50%;background:var(--success);flex:none;}
+  h1.hero-title{font-size:clamp(32px,3.3vw,48px);line-height:1.18;letter-spacing:-.026em;font-weight:800;margin-bottom:20px;text-wrap:balance;}
+  .hero-lead{font-size:clamp(16.5px,1.3vw,19px);line-height:1.65;color:var(--muted);margin-bottom:28px;font-weight:450;max-width:34em;}
+  .hero-lead b{color:var(--ink);font-weight:700;}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-bottom:20px;}
+  .hero-note{font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:10px;flex-wrap:wrap;line-height:1.5;}
+  .hero-note .sep{width:1px;height:12px;background:var(--line-strong);flex:none;}
+
+  .hero-figure{position:relative;z-index:1;min-width:0;margin:0;}
+  .hero-figure::before{content:"";position:absolute;left:5%;right:5%;top:-6%;height:70%;z-index:0;pointer-events:none;
+    background:radial-gradient(60% 100% at 50% 0,rgba(30,64,224,.24),transparent 72%);filter:blur(36px);}
+  .window{position:relative;z-index:1;border-radius:var(--r-shot);overflow:hidden;background:#fff;
+    border:1px solid rgba(30,64,224,.16);box-shadow:var(--shadow-float);
+    transform:perspective(1800px) rotateY(-3deg) rotateX(2deg);transform-origin:50% 50%;}
+  .window-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:#FAFBFE;}
+  .window-bar i{width:9px;height:9px;border-radius:50%;background:#D5DBE8;}
+  .window-bar span{margin-left:8px;font-size:11.5px;color:var(--muted);font-family:var(--font-mono);}
+  .window img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;}
+  .hero-caption{position:relative;z-index:1;margin-top:12px;font-size:12.5px;color:var(--muted);text-align:right;}
+
+  /* ---------- generic section ---------- */
+  .section{padding-block:clamp(64px,7.5vw,112px);}
+  .section-head{margin-bottom:clamp(28px,3.5vw,44px);max-width:780px;}
+  .h2{font-size:clamp(27px,3.1vw,40px);line-height:1.2;letter-spacing:-.022em;font-weight:800;margin-bottom:14px;text-wrap:balance;}
+  .h3{font-size:clamp(19px,1.6vw,22px);line-height:1.3;font-weight:700;}
+  .section-lead{font-size:clamp(16px,1.35vw,19px);line-height:1.65;color:var(--muted);max-width:46em;}
+
+  /* ---------- compare ---------- */
+  .compare{border-bottom:1px solid var(--line);}
+  .compare-head,.compare-row{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1.35fr);gap:clamp(16px,3vw,40px);}
+  .compare-head{padding:0 0 14px;color:var(--muted);font-size:13px;font-weight:700;border-bottom:1px solid var(--line-strong);}
+  .compare-head span:last-child{color:var(--indigo);}
+  .compare-row{padding:20px 0;border-bottom:1px solid var(--line);align-items:start;font-size:15.5px;}
+  .compare-row:last-child{border-bottom:none;}
+  .c-scene{font-weight:700;color:var(--ink);}
+  .c-old{color:var(--muted);position:relative;padding-left:24px;}
+  .c-old::before{content:"✗";position:absolute;left:0;top:0;color:var(--subtle);font-weight:700;font-size:14px;}
+  .c-ak{color:var(--ink);font-weight:600;position:relative;padding-left:24px;}
+  .c-ak::before{content:"✓";position:absolute;left:0;top:0;color:var(--success);font-weight:800;font-size:14px;}
+  .c-label{display:none;}
+
+  /* ---------- capabilities (bordered feature rows, not equal cards) ---------- */
+  .cap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,72px);}
+  .cap{padding:26px 0 28px;border-top:1px solid var(--line-strong);display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;}
+  .cap:nth-child(-n+2){border-top-width:2px;border-top-color:rgba(11,18,32,.22);}
+  .cap-icon{width:42px;height:42px;border-radius:11px;background:rgba(30,64,224,.08);color:var(--indigo);
+    display:grid;place-items:center;flex:none;}
+  .cap-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+  .cap h3{font-size:19px;font-weight:700;margin-bottom:7px;letter-spacing:-.01em;}
+  .cap p{font-size:15px;color:var(--muted);line-height:1.65;}
+
+  /* ---------- score (light white card) ---------- */
+  .score-section{background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.55) 30%,rgba(255,255,255,0));}
+  .score-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(28px,5vw,72px);align-items:center;}
+  .score-list{margin-top:24px;display:grid;gap:14px;}
+  .score-list li{position:relative;padding-left:26px;color:var(--ink);font-size:15.5px;line-height:1.6;}
+  .score-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--success);font-weight:800;}
+  .score-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:clamp(22px,3vw,34px);box-shadow:var(--shadow-card);min-width:0;}
+  .score-card-head{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:20px;}
+  .score-card-head .badge{font-size:12px;font-weight:600;color:var(--success);background:var(--success-bg);border-radius:6px;padding:4px 10px;}
+  .ring{position:relative;display:flex;justify-content:center;margin-bottom:22px;}
+  .ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .ring-label b{font-size:40px;font-weight:800;line-height:1;color:var(--ink);letter-spacing:-.02em;}
+  .ring-label span{font-size:14px;color:var(--muted);margin-top:6px;font-family:var(--font-mono);}
+  .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px;}
+  .kpis div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 12px;}
+  .kpis span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;}
+  .kpis b{font-size:17px;color:var(--ink);}
+  .bars{display:grid;gap:12px;}
+  .bar{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;gap:12px;font-size:13.5px;}
+  .bar>span{color:var(--muted);}
+  .bar>i{height:8px;border-radius:5px;background:rgba(30,64,224,.12);position:relative;overflow:hidden;display:block;}
+  .bar>i::after{content:"";position:absolute;inset:0;width:var(--w,60%);border-radius:5px;background:var(--indigo);}
+  .bar b{color:var(--ink);font-size:13px;text-align:right;}
+  .score-note{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+  .score-note .sample{color:var(--indigo);font-weight:700;}
+
+  /* ---------- story (sticky narrative) ---------- */
+  .story{padding-block:clamp(64px,7.5vw,112px);}
+  .story-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,76px);align-items:start;}
+  .story-steps{min-width:0;}
+  .step{display:flex;flex-direction:column;justify-content:center;min-height:52vh;padding-block:44px;scroll-margin-top:88px;}
+  .step:first-child{padding-top:16px;}
+  .step:last-child{padding-bottom:16px;}
+  .step-index{display:flex;align-items:center;gap:12px;font-size:13.5px;font-weight:800;color:var(--subtle);
+    letter-spacing:.04em;font-variant-numeric:tabular-nums;margin-bottom:16px;transition:color .3s ease;}
+  .step-index .bar{width:26px;height:2px;border-radius:2px;background:currentColor;opacity:.6;transition:width .3s ease,opacity .3s ease;}
+  .step.is-current .step-index{color:var(--indigo);}
+  .step.is-current .step-index .bar{width:44px;opacity:1;}
+  .step h3{font-size:clamp(22px,2.2vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-bottom:14px;}
+  .step p{font-size:15.5px;color:var(--muted);line-height:1.72;max-width:36ch;}
+  .step .step-figure{display:none;margin:0;}
+  .step-figure img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;}
+  .step-figure figcaption{font-size:12.5px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#fff;}
+  .story-media{position:sticky;top:96px;align-self:start;min-width:0;}
+  .story-media::before{content:"";position:absolute;inset:6% 6% auto;height:70%;z-index:0;pointer-events:none;
+    background:radial-gradient(60% 100% at 50% 0,rgba(30,64,224,.18),transparent 72%);filter:blur(32px);}
+  .media-frame{position:relative;z-index:1;aspect-ratio:8/5;border-radius:var(--r-shot);overflow:hidden;
+    border:1px solid var(--line);box-shadow:var(--shadow-float);background:#0B1220;}
+  .media-frame .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.01);
+    transition:opacity .42s ease,transform .6s ease;}
+  .media-frame .shot.is-active{opacity:1;transform:scale(1);}
+
+  /* ---------- scale (numeral wall + spec) ---------- */
+  .g-numwall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:6px 0 36px;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);}
+  .g-numwall>div{padding:22px 12px 24px;text-align:center;border-right:1px solid var(--line);min-width:0;}
+  .g-numwall>div:last-child{border-right:none;}
+  .g-numwall b{display:block;font-family:var(--font-mono);font-size:clamp(2.5rem,5.4vw,4.5rem);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--indigo);}
+  .g-numwall span{display:block;margin-top:12px;font-size:14px;color:var(--muted);font-weight:600;}
+  .scale-rows{border-top:1px solid var(--line);}
+  .scale-row{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px 28px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline;}
+  .scale-level{font-family:var(--font-mono);font-size:21px;font-weight:800;letter-spacing:-.01em;grid-row:span 2;}
+  .scale-range{font-size:16px;color:var(--ink);font-weight:600;line-height:1.55;}
+  .scale-ans{font-size:14.5px;color:var(--muted);line-height:1.6;}
+  .scale-ans b{color:var(--success);font-weight:600;}
+  .scale-note{margin-top:20px;font-size:14px;color:var(--muted);line-height:1.75;max-width:70em;}
+
+  /* ---------- fact marquee ---------- */
+  .g-marquee{background:var(--indigo);color:#fff;overflow:hidden;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);}
+  .g-marquee:focus-visible{outline-offset:-4px;outline-color:#fff;}
+  .g-marquee-track{display:flex;width:max-content;animation:g-marquee 32s linear infinite;padding:13px 0;}
+  .g-marquee:hover .g-marquee-track,.g-marquee:focus .g-marquee-track,.g-marquee:focus-within .g-marquee-track{animation-play-state:paused;}
+  .g-marquee-grp{display:flex;align-items:center;flex:none;}
+  .g-marquee-grp span{font-size:14px;font-weight:600;padding:0 24px;white-space:nowrap;}
+  .g-marquee-grp i{color:#C7D4FF;font-style:normal;font-size:11px;}
+  @keyframes g-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- dark trust (single dark band) ---------- */
+  .dark{background:var(--dark-bg);color:var(--dark-text);position:relative;overflow:hidden;}
+  .dark::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(120,150,220,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(120,150,220,.05) 1px,transparent 1px);
+    background-size:40px 40px;
+    -webkit-mask-image:radial-gradient(80% 80% at 20% 0,#000,transparent 80%);
+    mask-image:radial-gradient(80% 80% at 20% 0,#000,transparent 80%);}
+  .dark .wrap{position:relative;z-index:1;}
+  .dark .h2{color:#fff;}
+  .dark .section-lead{color:var(--dark-muted);}
+  .evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,28px);}
+  .ev{background:var(--dark-panel);border:1px solid var(--line-dark);border-radius:var(--r-card);
+    box-shadow:inset 0 1px 0 rgba(233,238,251,.05),0 20px 40px -24px rgba(0,0,0,.7);padding:26px 24px;min-width:0;}
+  .ev .num{display:flex;align-items:center;gap:10px;font-size:clamp(27px,2.7vw,36px);font-weight:800;
+    letter-spacing:-.02em;color:#fff;line-height:1.1;font-family:var(--font-mono);flex-wrap:wrap;}
+  .ev .num .check{color:var(--dark-check);flex:none;display:inline-flex;}
+  .ev .num .check svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+  .ev h3{font-size:15px;color:var(--dark-text);margin-top:16px;font-weight:700;}
+  .ev p{color:var(--dark-muted);font-size:14.5px;line-height:1.7;margin-top:6px;}
+
+  /* ---------- download ---------- */
+  .dl-panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,3.6vw,44px);box-shadow:var(--shadow-card);}
+  .dl-group-label{font-size:14px;font-weight:700;color:var(--ink);margin:26px 0 4px;}
+  .dl-group-desc{font-size:14.5px;color:var(--muted);margin-bottom:14px;line-height:1.6;}
+  .platforms{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 8px;}
+  .plat{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line-strong);
+    border-radius:var(--r-chip);font-size:14px;font-weight:600;background:var(--paper);color:var(--ink);line-height:1.4;}
+  .plat .dot{width:7px;height:7px;border-radius:50%;background:var(--success);flex:none;}
+  .plat.primary{border-color:rgba(30,64,224,.4);background:rgba(30,64,224,.06);color:var(--indigo);}
+  .plat.primary .dot{background:var(--indigo);}
+  .plat small{font-weight:500;color:var(--muted);font-size:12.5px;}
+  .plat.primary small{color:var(--indigo);}
+  .dl-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px;}
+  .dl-note{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);line-height:1.75;max-width:60em;}
+  .dl-note b{color:var(--ink);font-weight:700;font-family:var(--font-mono);}
+
+  /* ---------- faq ---------- */
+  .faq-list{max-width:880px;}
+  details.faq{border-top:1px solid var(--line-strong);}
+  details.faq:last-child{border-bottom:1px solid var(--line-strong);}
+  details.faq summary{list-style:none;cursor:pointer;padding:16px 0;min-height:56px;display:flex;justify-content:space-between;
+    align-items:center;gap:18px;font-size:17px;font-weight:600;transition:color .15s;}
+  details.faq summary::-webkit-details-marker{display:none;}
+  details.faq summary:hover{color:var(--indigo);}
+  .faq-plus{position:relative;width:20px;height:20px;flex:none;color:var(--indigo);transition:transform .25s ease;}
+  .faq-plus::before,.faq-plus::after{content:"";position:absolute;background:currentColor;border-radius:2px;}
+  .faq-plus::before{left:1px;top:9px;width:18px;height:2px;}
+  .faq-plus::after{left:9px;top:1px;width:2px;height:18px;}
+  details[open] .faq-plus{transform:rotate(45deg);}
+  .faq-body{padding:0 0 24px;color:var(--muted);font-size:15.5px;line-height:1.75;max-width:70ch;}
+
+  /* ---------- footer ---------- */
+  .site-footer{border-top:1px solid var(--line);background:#fff;padding-block:40px;}
+  .footer-grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:start;}
+  .footer-brand{max-width:480px;}
+  .footer-brand .brand{margin-bottom:12px;}
+  .footer-brand p{font-size:14px;color:var(--muted);line-height:1.7;}
+  .footer-links{display:flex;gap:clamp(24px,4vw,56px);flex-wrap:wrap;}
+  .footer-col h2{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px;}
+  .footer-col a{display:inline-flex;align-items:center;min-height:44px;font-size:14.5px;color:var(--ink);transition:color .15s;}
+  .footer-col a:hover{color:var(--indigo);text-decoration:underline;text-underline-offset:4px;}
+  .legal{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.8;}
+
+  /* ---------- entrance animation: never hides content (background-tab safe) ---------- */
+  @media (prefers-reduced-motion:no-preference){
+    @keyframes rise{from{transform:translateY(8px);}to{transform:translateY(0);}}
+    .anim{animation:rise .6s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--d,0s);}
+  }
+
+  section[id]{scroll-margin-top:76px;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1100px){
+    .hero-grid{grid-template-columns:1fr;}
+    .window{max-width:880px;margin-inline:auto;transform:none;}
+    .hero-lead{max-width:44em;}
+    .story-grid{grid-template-columns:1fr;}
+    .story-media{display:none;}
+    .step{min-height:0;padding-block:12px;}
+    .step .step-figure{display:block;margin-top:18px;border-radius:var(--r-shot);overflow:hidden;
+      border:1px solid var(--line);box-shadow:var(--shadow-card);background:#fff;}
+    .step + .step{margin-top:36px;padding-top:34px;border-top:1px solid var(--line);}
+    .step p{max-width:62ch;}
+  }
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .mobile-nav{display:block;}
+    .score-grid{grid-template-columns:1fr;}
+    .evidence{grid-template-columns:1fr;}
+  }
+  @media (max-width:720px){
+    body{font-size:15.5px;}
+    .compare-head{display:none;}
+    .compare-row{grid-template-columns:1fr;gap:10px;padding:18px 0;}
+    .c-scene{font-size:16px;font-weight:700;margin-bottom:2px;}
+    .c-old,.c-ak{font-size:14.5px;}
+    .c-label{display:inline;font-size:12px;color:var(--muted);font-weight:600;margin-right:6px;}
+    .cap-grid{grid-template-columns:1fr;}
+    .cap:nth-child(2){border-top-width:1px;border-top-color:var(--line-strong);}
+    .cap:nth-child(3){border-top-width:2px;border-top-color:rgba(11,18,32,.22);}
+  }
+  @media (max-width:640px){
+    .g-numwall{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .g-numwall>div:nth-child(2){border-right:none;}
+    .g-numwall>div:nth-child(1),.g-numwall>div:nth-child(2){border-bottom:1px solid var(--line);}
+    .scale-row{grid-template-columns:1fr;gap:6px;}
+    .scale-level{grid-row:auto;}
+  }
+  @media (max-width:480px){
+    h1.hero-title{font-size:34px;}
+    .cta-row .btn-primary,.cta-row .btn-secondary{width:100%;}
+    .kpis{grid-template-columns:1fr 1fr;}
+    .kpis div:last-child{grid-column:span 2;}
+  }
+  @media (max-width:390px){
+    .wrap{padding-inline:18px;}
+    .brand .v{display:none;}
+  }
+
+  /* ---------- reduced motion ---------- */
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation:none!important;transition:none!important;}
+    .window{transform:none;}
+    .g-marquee-track{transform:none!important;}
+    .story-grid{grid-template-columns:1fr;}
+    .story-media{display:none;}
+    .step{min-height:0;padding-block:12px;}
+    .step .step-figure{display:block;margin-top:18px;border-radius:var(--r-shot);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-card);background:#fff;}
+    .step + .step{margin-top:36px;padding-top:34px;border-top:1px solid var(--line);}
+    .step p{max-width:62ch;}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="AK CET 首页">
+        <svg viewBox="0 0 26 26" aria-hidden="true">
+          <rect width="26" height="26" rx="7" fill="#1E40E0"/>
+          <path d="M7 8.6c1.9-1.1 4.1-1.1 6 .4 1.9-1.5 4.1-1.5 6-.4v8.1c-1.9-1.1-4.1-1.1-6 .4-1.9-1.5-4.1-1.5-6-.4z" fill="#fff"/>
+          <path d="M13 9v8.1" stroke="#1E40E0" stroke-width="1.2"/>
+        </svg>
+        <span>AK CET</span>
+        <span class="v" title="源码版本 v1.0.5（GitHub Releases 最新为 v1.0.1）">v1.0.5</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">功能</a>
+        <a href="#story">界面</a>
+        <a href="#trust">可信</a>
+        <a href="#download">下载</a>
+        <a href="#faq">常见问题</a>
+      </div>
+      <div class="nav-actions">
+        <details class="mobile-nav">
+          <summary aria-label="打开导航菜单">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <span>菜单</span>
+          </summary>
+          <div class="mobile-nav-list">
+            <a href="#features">功能</a>
+            <a href="#story">界面</a>
+            <a href="#trust">可信</a>
+            <a href="#download">下载</a>
+            <a href="#faq">常见问题</a>
+          </div>
+        </details>
+        <a class="btn btn-primary btn-sm" href="https://github.com/DarkModest/ak-cet4/releases" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v9m0 0 3.5-3.5M12 13 8.5 9.5"/><path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg>
+          下载
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="hero-tags anim" style="--d:.02s">
+        <span class="tag"><span class="dot" aria-hidden="true"></span>免费开源</span>
+        <span class="tag">离线可用</span>
+        <span class="tag">Windows 主力桌面端</span>
+        <span class="tag">macOS / Linux / Android</span>
+      </div>
+      <h1 class="hero-title anim" id="hero-title" style="--d:.1s">打开即考，断网也能刷完十年真题。</h1>
+      <p class="hero-lead anim" style="--d:.18s">AK CET 是免费、开源的大学英语四 / 六级真题模考桌面应用。<b>138 套真题</b>内置、严格模考自动推进、听力离线可听、交卷即出 710 分，写作与翻译交给 AI 批改。</p>
+      <div class="cta-row anim" style="--d:.26s">
+        <a class="btn btn-primary" href="https://github.com/DarkModest/ak-cet4/releases" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v9m0 0 3.5-3.5M12 13 8.5 9.5"/><path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg>
+          下载安装包
+        </a>
+        <a class="btn btn-secondary" href="https://darkmodest.github.io/ak-cet4/ak-cet4.html" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.5 2.5 3.8 5.7 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.7-3.8-9S9.5 5.5 12 3z"/></svg>
+          免安装网页版
+        </a>
+        <a class="btn btn-text" href="https://github.com/DarkModest/ak-cet4" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.3 9.3 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0 0 22 12.2C22 6.6 17.5 2 12 2z" fill="currentColor"/></svg>
+          在 GitHub 上查看
+        </a>
+      </div>
+      <p class="hero-note anim" style="--d:.34s">
+        <span>无需注册</span><span class="sep" aria-hidden="true"></span><span>无广告</span><span class="sep" aria-hidden="true"></span><span>数据保存在本地并自动续考</span><span class="sep" aria-hidden="true"></span><span>断网也能刷题</span>
+      </p>
+    </div>
+    <figure class="hero-figure anim" style="--d:.42s">
+      <div class="window">
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>AK CET · 试卷库</span></div>
+        <img src="assets/library.png" width="2160" height="1350"
+             alt="AK CET 试卷库界面：顶部可切换 CET-4 / CET-6，按年份、月份、套卷选题，提供 Start Strict Mock 严格模考与练习构建器"
+             loading="eager" decoding="async">
+      </div>
+      <figcaption class="hero-caption">真实界面 · 试卷库（CET-4 / CET-6 选题）</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= FACT MARQUEE ================= -->
+<section class="g-marquee" aria-label="AK CET 关键事实（聚焦或悬停可暂停滚动）" tabindex="0">
+  <div class="g-marquee-track">
+    <div class="g-marquee-grp">
+      <span>138 套真题</span><i aria-hidden="true">✦</i><span>CET-4 70 套</span><i aria-hidden="true">✦</i><span>CET-6 68 套</span><i aria-hidden="true">✦</i><span>2015 – 2026</span><i aria-hidden="true">✦</i><span>离线听力</span><i aria-hidden="true">✦</i><span>710 分制</span><i aria-hidden="true">✦</i><span>MIT 开源</span><i aria-hidden="true">✦</i><span>472 项自动测试</span><i aria-hidden="true">✦</i>
+    </div>
+    <div class="g-marquee-grp" aria-hidden="true">
+      <span>138 套真题</span><i>✦</i><span>CET-4 70 套</span><i>✦</i><span>CET-6 68 套</span><i>✦</i><span>2015 – 2026</span><i>✦</i><span>离线听力</span><i>✦</i><span>710 分制</span><i>✦</i><span>MIT 开源</span><i>✦</i><span>472 项自动测试</span><i>✦</i>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ③ COMPARE ================= -->
+<section class="section" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" id="why-title">备考时真正浪费时间的，往往不是刷题本身。</h2>
+      <p class="section-lead">把找卷、听听力、掐时间、改作文、留记录这五件事放在一起对照，就能看出顺手的工具省下了多少精力。</p>
+    </div>
+    <div class="compare">
+      <div class="compare-head" aria-hidden="true">
+        <span>环节</span><span>常见做法</span><span>AK CET</span>
+      </div>
+      <div class="compare-row">
+        <div class="c-scene">找真题</div>
+        <div class="c-old"><span class="c-label">常见做法</span>四处搜集、年份不全</div>
+        <div class="c-ak"><span class="c-label">AK CET</span>138 套内置，按年份/月份/套卷直接开考</div>
+      </div>
+      <div class="compare-row">
+        <div class="c-scene">听力</div>
+        <div class="c-old"><span class="c-label">常见做法</span>在线加载、卡顿断网</div>
+        <div class="c-ak"><span class="c-label">AK CET</span>一键预下载离线播放，0.8–1.5× 倍速，加载失败还能用本地音频兜底</div>
+      </div>
+      <div class="compare-row">
+        <div class="c-scene">模考节奏</div>
+        <div class="c-old"><span class="c-label">常见做法</span>自己掐表、模块切换全手动</div>
+        <div class="c-ak"><span class="c-label">AK CET</span>写作 30′→听力 25/30′→阅读+翻译 70′ 分阶段，按真实考场自动推进</div>
+      </div>
+      <div class="compare-row">
+        <div class="c-scene">写作翻译</div>
+        <div class="c-old"><span class="c-label">常见做法</span>写完没人改、只有范文</div>
+        <div class="c-ak"><span class="c-label">AK CET</span>复制提示词交给任意大模型，粘贴回来即更新总分与分项评语</div>
+      </div>
+      <div class="compare-row">
+        <div class="c-scene">数据留存</div>
+        <div class="c-old"><span class="c-label">常见做法</span>换了设备、历史记不清</div>
+        <div class="c-ak"><span class="c-label">AK CET</span>本地 SQLite 自动保存，重开可「继续 / 丢弃」断点续考</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ④ CAPABILITIES ================= -->
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" id="features-title">一套应用，覆盖从开考到复盘的全部环节。</h2>
+      <p class="section-lead">不只是刷题的堆叠，而是把「做一套真题」这件事拆到每一步都顺手。</p>
+    </div>
+    <div class="cap-grid">
+      <div class="cap">
+        <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.6c2-1 5-1 8 1 3-2 6-2 8-1v11c-2-1-5-1-8 1-3-2-6-2-8-1z"/><path d="M12 6.6v11"/></svg></span>
+        <div><h3>138 套真题</h3><p>CET-4 / CET-6 双级别，2015–2026，24 考次/级。</p></div>
+      </div>
+      <div class="cap">
+        <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="12" width="4" height="7" rx="1.5"/><rect x="17" y="12" width="4" height="7" rx="1.5"/></svg></span>
+        <div><h3>离线听力</h3><p>预下载 · 本地文件兜底 · 0.8–1.5× 倍速。</p></div>
+      </div>
+      <div class="cap">
+        <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 13V9.2M12 5.5V3.6M9 3.6h6"/></svg></span>
+        <div><h3>严格模考</h3><p>分阶段自动推进，写作 30′、听力 25/30′、阅读+翻译 70′。</p></div>
+      </div>
+      <div class="cap">
+        <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2l1.7 4.6 4.6 1.7-4.6 1.7L12 15.8l-1.7-4.6L5.7 9.5l4.6-1.7z"/><path d="M18 14.5l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></svg></span>
+        <div><h3>AI 写作/翻译批改</h3><p>粘贴大模型回复即解析并应用，更新总分与分项评语。</p></div>
+      </div>
+      <div class="cap">
+        <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h9.5a1.5 1.5 0 0 1 1.5 1.5V20H8.5A1.5 1.5 0 0 1 7 18.5z"/><path d="M7 4a1.5 1.5 0 0 0-1.5 1.5V20H7"/><path d="M10.5 8.5h5M10.5 12h5"/></svg></span>
+        <div><h3>错题本与作答记录</h3><p>疑难标记、即时显示答案、一键导出 .md。</p></div>
+      </div>
+      <div class="cap">
+        <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="9.5" rx="1.4"/><path d="M3 18h9"/><rect x="16.6" y="10" width="4.4" height="9" rx="1.2"/></svg></span>
+        <div><h3>双语 · 双主题 · 跨平台</h3><p>中/英、深/浅、字号缩放；Windows、macOS、Linux、Android 提供安装包，iOS / iPadOS 提供源码工程，另有免安装网页版。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ⑤ SCORE (light white card) ================= -->
+<section class="section score-section" id="grading" aria-labelledby="grading-title">
+  <div class="wrap score-grid">
+    <div>
+      <h2 class="h2" id="grading-title">交卷即出分，写作翻译交给 AI。</h2>
+      <p class="section-lead">听力与阅读交卷后立即按 710 分制算分；写作、翻译复制提示词交给任意大模型，粘贴回来点「解析并应用」，自动更新总分、分项评语与进度条，并可一键导出 .md 复盘。</p>
+      <ul class="score-list">
+        <li>客观题即时算分，四科分项一目了然</li>
+        <li>AI 只批写作与翻译，不做粗糙机评，带四 / 六级级别一致性校验</li>
+        <li>成绩、错题与作答历史保存在本地 SQLite，无需登录</li>
+      </ul>
+    </div>
+    <div class="score-card">
+      <div class="score-card-head"><span>成绩分析</span><span class="badge">示例</span></div>
+      <div class="ring" role="img" aria-label="总分示例：569 分（满分 710 分）">
+        <svg viewBox="0 0 120 120" width="132" height="132" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(30,64,224,.12)" stroke-width="10"/>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#1E40E0" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="64.87" transform="rotate(-90 60 60)"/>
+        </svg>
+        <div class="ring-label" aria-hidden="true"><b>569</b><span>/ 710</span></div>
+      </div>
+      <div class="kpis">
+        <div><span>客观题命中</span><b class="num">45/55</b></div>
+        <div><span>正确率</span><b class="num">82%</b></div>
+        <div><span>用时</span><b class="num">75:00</b></div>
+      </div>
+      <div class="bars" aria-label="四模块得分示例">
+        <div class="bar"><span>写作</span><i role="progressbar" aria-label="写作 85 分" aria-valuenow="85" aria-valuemin="0" aria-valuemax="106.5" style="--w:80%"></i><b class="num">85</b></div>
+        <div class="bar"><span>听力</span><i role="progressbar" aria-label="听力 199 分" aria-valuenow="199" aria-valuemin="0" aria-valuemax="248.5" style="--w:80%"></i><b class="num">199</b></div>
+        <div class="bar"><span>阅读</span><i role="progressbar" aria-label="阅读 207 分" aria-valuenow="207" aria-valuemin="0" aria-valuemax="248.5" style="--w:83%"></i><b class="num">207</b></div>
+        <div class="bar"><span>翻译</span><i role="progressbar" aria-label="翻译 78 分" aria-valuenow="78" aria-valuemin="0" aria-valuemax="106.5" style="--w:73%"></i><b class="num">78</b></div>
+      </div>
+      <div class="score-note"><span>数据取自真实成绩页，仅示意</span><span class="sample">示例数据</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ⑥ STORY (sticky screenshots) ================= -->
+<section class="story" id="story" aria-labelledby="story-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" id="story-title">一次考试的样子，用四张真实截图讲完。</h2>
+      <p class="section-lead">选卷、设定、作答、交卷——向下滚动，跟着一次完整的模考走一遍。（以下均为真实界面截图。）</p>
+    </div>
+
+    <div class="story-grid">
+      <div class="story-steps">
+        <article class="step is-current" data-index="0" aria-current="step">
+          <div class="step-index"><span class="bar" aria-hidden="true"></span>01 / 选卷</div>
+          <h3>从 138 套真题里，挑一套开考。</h3>
+          <p>双级别切换，CET-4 24 考次 70 套、CET-6 68 套；按年份/月份/套卷定位；「严格模考」一键开考或进「练习构建器」只练某模块。</p>
+          <figure class="step-figure">
+            <img src="assets/library.png" width="2160" height="1350" loading="lazy" decoding="async" alt="AK CET 试卷库界面：CET-4 / CET-6 双级别切换、按年份/月份/套卷选题、Start Strict Mock 严格模考与练习构建器">
+            <figcaption>试卷库：按级别、年份、月份、套卷选题，一键严格模考。</figcaption>
+          </figure>
+        </article>
+
+        <article class="step" data-index="1">
+          <div class="step-index"><span class="bar" aria-hidden="true"></span>02 / 设定</div>
+          <h3>把界面调成你考场的舒适区。</h3>
+          <p>中/英双语、浅/深主题、75%–200% 字号缩放、默认听力倍速；尊重系统「减少动态效果」。</p>
+          <figure class="step-figure">
+            <img src="assets/settings-zh.png" width="2160" height="1350" loading="lazy" decoding="async" alt="AK CET 中文设置界面：界面语言、深色模式、字体缩放、即时显示答案、默认听力倍速选项">
+            <figcaption>设置：双语、深浅主题、字号缩放与听力倍速。</figcaption>
+          </figure>
+        </article>
+
+        <article class="step" data-index="2">
+          <div class="step-index"><span class="bar" aria-hidden="true"></span>03 / 作答</div>
+          <h3>考场级的阅读交互，只为专注一件事。</h3>
+          <p>70:00 倒计时；选词填空分屏词库、点击取词、疑难标记；长篇匹配高亮、选项划除；A–D/方向键/Ctrl 快捷键。</p>
+          <figure class="step-figure">
+            <img src="assets/exam-reading-dark.png" width="2160" height="1350" loading="lazy" decoding="async" alt="AK CET 深色模式阅读作答界面：顶部 70:00 倒计时、选词填空分屏词库、疑难标记与底部答题卡">
+            <figcaption>作答：倒计时、分屏词库、疑难标记与底部答题卡。</figcaption>
+          </figure>
+        </article>
+
+        <article class="step" data-index="3">
+          <div class="step-index"><span class="bar" aria-hidden="true"></span>04 / 交卷</div>
+          <h3>即时出分，写作翻译交给 AI。</h3>
+          <p>听阅立刻 710 制出分；写作翻译复制提示词交任意大模型，粘回「解析并应用」更新总分评语；一键导出 .md 复盘。</p>
+          <figure class="step-figure">
+            <img src="assets/results.png" width="2160" height="1350" loading="lazy" decoding="async" alt="AK CET 成绩分析页：总分 569/710、四科分项得分、AI 批改提示词复制与结果粘贴解析区域">
+            <figcaption>交卷：710 分制出分、四科分项与 AI 批改。</figcaption>
+          </figure>
+        </article>
+      </div>
+
+      <div class="story-media" aria-label="当前步骤对应的真实界面">
+        <div class="media-frame">
+          <img class="shot is-active" data-shot="0" src="assets/library.png" width="2160" height="1350" loading="lazy" decoding="async" alt="AK CET 试卷库界面：CET-4 / CET-6 双级别切换、按年份/月份/套卷选题、Start Strict Mock 严格模考与练习构建器">
+          <img class="shot" data-shot="1" src="assets/settings-zh.png" width="2160" height="1350" loading="lazy" decoding="async" alt="AK CET 中文设置界面：界面语言、深色模式、字体缩放、即时显示答案、默认听力倍速选项" aria-hidden="true">
+          <img class="shot" data-shot="2" src="assets/exam-reading-dark.png" width="2160" height="1350" loading="lazy" decoding="async" alt="AK CET 深色模式阅读作答界面：顶部 70:00 倒计时、选词填空分屏词库、疑难标记与底部答题卡" aria-hidden="true">
+          <img class="shot" data-shot="3" src="assets/results.png" width="2160" height="1350" loading="lazy" decoding="async" alt="AK CET 成绩分析页：总分 569/710、四科分项得分、AI 批改提示词复制与结果粘贴解析区域" aria-hidden="true">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ⑦ SCALE ================= -->
+<section class="section" id="scale" aria-labelledby="scale-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" id="scale-title">十年真题，收在一台桌面里。</h2>
+      <p class="section-lead">考试范围覆盖 2015 年至 2026 年。CET-4 与 CET-6 均为 24 个考次，逐套校验后入库。</p>
+    </div>
+    <div class="g-numwall" role="list" aria-label="题库规模：138 套真题、CET-4 70 套、CET-6 68 套、每级 24 考次">
+      <div role="listitem"><b>138</b><span>套真题</span></div>
+      <div role="listitem"><b>70</b><span>CET-4 套数</span></div>
+      <div role="listitem"><b>68</b><span>CET-6 套数</span></div>
+      <div role="listitem"><b>24</b><span>每级考次</span></div>
+    </div>
+    <div class="scale-rows">
+      <div class="scale-row">
+        <div class="scale-level">CET-4</div>
+        <div class="scale-range">70 套 · 2016.06 – 2026.06 · 24 个考次</div>
+        <div class="scale-ans"><b>客观题答案已内置</b>（69/70 含听力、64/70 含阅读）</div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-level">CET-6</div>
+        <div class="scale-range">68 套 · 2015.06 – 2026.06 · 24 个考次</div>
+        <div class="scale-ans">67 套完整 + 1 套仅缺 1 题（2016.12 卷三 25+29）</div>
+      </div>
+    </div>
+    <p class="scale-note">注：CET-4 中 1 套（2016.06 卷三）无听力、6 套复用同考次阅读卷，写作参考 22 套、翻译参考 20 套；CET-6 有 22 套与同考次另一套共用听力音频；CET-6 写作 / 翻译无标准答案，交由 AI 批改辅助。</p>
+  </div>
+</section>
+
+<!-- ================= ⑧ TRUST (the single dark band) ================= -->
+<section class="section dark" id="trust" aria-labelledby="trust-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" id="trust-title">可信，来自工程而不是口号。</h2>
+      <p class="section-lead">四 / 六级真题的准确性经不起含糊。题库有校验管线、核心状态机有形式化验证，测试全部跑通才发布。</p>
+    </div>
+    <div class="evidence">
+      <div class="ev">
+        <div class="num"><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>472&nbsp;项</div>
+        <h3>自动化测试全部通过</h3>
+        <p>Python 题库 115 + Dart 引擎 215 + Flutter 客户端 142。</p>
+      </div>
+      <div class="ev">
+        <div class="num"><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>1,925,128</div>
+        <h3>个状态经 TLA+ / TLC 遍历</h3>
+        <p>8 项核心不变量全部成立、零违例（280,788 独立状态，深度 16）。</p>
+      </div>
+      <div class="ev">
+        <div class="num"><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>MIT 开源</div>
+        <h3>代码以 MIT 开源可审计</h3>
+        <p>139 份内置资产一致性检查通过，CET-4 题库 70 / 70 套零错误。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ⑨ DOWNLOAD ================= -->
+<section class="section" id="download" aria-labelledby="download-title">
+  <div class="wrap">
+    <div class="dl-panel">
+      <h2 class="h2" id="download-title">今天就开始，把下一次考试准备好。</h2>
+      <p class="section-lead">从 GitHub Releases 下载对应平台的官方安装包，或直接用免安装网页版先试一套。</p>
+
+      <p class="dl-group-label">官方安装包（GitHub Releases）</p>
+      <div class="platforms" aria-label="官方安装包支持的平台">
+        <span class="plat primary"><span class="dot" aria-hidden="true"></span>Windows <small>主力桌面端</small></span>
+        <span class="plat"><span class="dot" aria-hidden="true"></span>macOS</span>
+        <span class="plat"><span class="dot" aria-hidden="true"></span>Linux</span>
+        <span class="plat"><span class="dot" aria-hidden="true"></span>Android <small>APK</small></span>
+      </div>
+
+      <p class="dl-group-label">源码工程与网页版</p>
+      <p class="dl-group-desc">iOS / iPadOS 可自行构建源码工程，暂不提供 App Store / TestFlight 安装包；另有免安装单文件网页版，打开浏览器即可使用。</p>
+      <div class="platforms" aria-label="源码工程平台">
+        <span class="plat"><span class="dot" aria-hidden="true"></span>iOS / iPadOS <small>源码工程</small></span>
+        <span class="plat"><span class="dot" aria-hidden="true"></span>免安装网页版</span>
+      </div>
+
+      <div class="dl-actions">
+        <a class="btn btn-primary" href="https://github.com/DarkModest/ak-cet4/releases" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v9m0 0 3.5-3.5M12 13 8.5 9.5"/><path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg>
+          下载安装包
+        </a>
+        <a class="btn btn-secondary" href="https://darkmodest.github.io/ak-cet4/ak-cet4.html" target="_blank" rel="noopener">
+          免安装网页版
+        </a>
+        <a class="btn btn-text" href="https://github.com/DarkModest/ak-cet4" target="_blank" rel="noopener">查看 GitHub 仓库</a>
+      </div>
+
+      <p class="dl-note"><b>发布状态说明</b>：当前 GitHub Releases 最新正式安装包为 <b>v1.0.1</b>；<b>v1.0.5</b> 已在 main 分支，安装包待发布（顶栏与页脚标注的 v1.0.5 / 构建 1.0.5+6 为源码版本）。不提供 App Store / Google Play 等应用商店下载链接。内置真题版权归原出版方所有，仅供个人学习备考。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ⑩ FAQ ================= -->
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" id="faq-title">常见问题。</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq">
+        <summary>真的能离线用吗？<span class="faq-plus" aria-hidden="true"></span></summary>
+        <div class="faq-body">能。题库与听力音频可缓存本地，断网也能完整刷题；听力支持预下载与本地文件兜底。</div>
+      </details>
+      <details class="faq">
+        <summary>听力加载失败怎么办？<span class="faq-plus" aria-hidden="true"></span></summary>
+        <div class="faq-body">可直接加载本地音频，支持 .mp3 / .m4a / .aac / .wav / .ogg / .flac 等格式。</div>
+      </details>
+      <details class="faq">
+        <summary>六级有些套卷没有客观题答案？<span class="faq-plus" aria-hidden="true"></span></summary>
+        <div class="faq-body">CET-6 共 68 套，67 套为完整客观题答案、1 套（2016.12 卷三）仅缺 1 题；交卷后可自行补填标准答案并立即重算。写作与翻译不设标准答案，交由 AI 批改辅助。</div>
+      </details>
+      <details class="faq">
+        <summary>为什么写作翻译要我自己把 AI 回复粘回来？<span class="faq-plus" aria-hidden="true"></span></summary>
+        <div class="faq-body">不做粗糙机器估分。复制提示词发给常用大模型，粘回成绩页点「解析并应用」，自动更新总分/分项评语/进度条，带四·六级级别一致性校验，可导出 .md。</div>
+      </details>
+      <details class="faq">
+        <summary>支持哪些平台？<span class="faq-plus" aria-hidden="true"></span></summary>
+        <div class="faq-body">Windows 为主力桌面端，另提供 macOS、Linux、Android 官方安装包；iOS / iPadOS 提供源码工程，可自行构建，暂不提供 App Store / TestFlight 安装包。另有免安装单文件网页版。</div>
+      </details>
+      <details class="faq">
+        <summary>收费吗？内置真题版权怎么算？<span class="faq-plus" aria-hidden="true"></span></summary>
+        <div class="faq-body">完全免费，代码 MIT 开源。内置真题版权归原出版方，仅供个人学习备考。</div>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= ⑪ FOOTER ================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="AK CET 回到顶部">
+          <svg viewBox="0 0 26 26" aria-hidden="true">
+            <rect width="26" height="26" rx="7" fill="#1E40E0"/>
+            <path d="M7 8.6c1.9-1.1 4.1-1.1 6 .4 1.9-1.5 4.1-1.5 6-.4v8.1c-1.9-1.1-4.1-1.1-6 .4-1.9-1.5-4.1-1.5-6-.4z" fill="#fff"/>
+            <path d="M13 9v8.1" stroke="#1E40E0" stroke-width="1.2"/>
+          </svg>
+          <span>AK CET</span>
+        </a>
+        <p>AK CET · v1.0.5 · 构建 1.0.5+6（main 源码版本）<br>代码 MIT（DarkModest/ak-cet4）｜真题版权归原出版方，仅供个人学习备考（非官方）。</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h2>相关链接</h2>
+          <a href="https://github.com/DarkModest/ak-cet4" target="_blank" rel="noopener">GitHub 仓库</a>
+          <a href="https://github.com/DarkModest/ak-cet4/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://darkmodest.github.io/ak-cet4/ak-cet4.html" target="_blank" rel="noopener">免安装网页版</a>
+        </div>
+      </div>
+    </div>
+    <p class="legal">当前 GitHub Releases 最新为 v1.0.1，v1.0.5 安装包待发布。代码以 MIT 协议开源；内置真题版权归原出版方所有，仅供个人学习备考（非官方）。</p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    "use strict";
+    var header = document.querySelector(".site-header");
+    var onHeader = function(){
+      header.classList.toggle("is-scrolled", window.scrollY > 8);
+    };
+    window.addEventListener("scroll", onHeader, { passive: true });
+    onHeader();
+
+    var steps = Array.prototype.slice.call(document.querySelectorAll(".step[data-index]"));
+    var shots = Array.prototype.slice.call(document.querySelectorAll(".media-frame .shot"));
+    var stickyMq = window.matchMedia("(min-width: 1101px)");
+    var reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var current = 0;
+
+    function setActive(i){
+      current = i;
+      shots.forEach(function(s, k){
+        s.classList.toggle("is-active", k === i);
+        if (k === i) { s.removeAttribute("aria-hidden"); }
+        else { s.setAttribute("aria-hidden", "true"); }
+      });
+      steps.forEach(function(s, k){
+        s.classList.toggle("is-current", k === i);
+        if (k === i) { s.setAttribute("aria-current", "step"); }
+        else { s.removeAttribute("aria-current"); }
+      });
+    }
+
+    function isStacked(){
+      return reduceMq.matches || !stickyMq.matches;
+    }
+
+    var ticking = false;
+    function pick(){
+      ticking = false;
+      if (isStacked()) { return; }
+      var mid = window.innerHeight * 0.45;
+      var best = current, bestDist = Infinity;
+      steps.forEach(function(s, i){
+        var r = s.getBoundingClientRect();
+        var d = Math.abs((r.top + r.height / 2) - mid);
+        if (d < bestDist){ bestDist = d; best = i; }
+      });
+      if (best !== current) { setActive(best); }
+    }
+    function onScroll(){
+      if (!ticking){ ticking = true; window.requestAnimationFrame(pick); }
+    }
+    function onModeChange(){
+      setActive(isStacked() ? 0 : current);
+      if (isStacked()) {
+        // In stacked mode all figures are visible; mark first step current for orientation.
+        steps.forEach(function(s, k){
+          s.classList.toggle("is-current", k === 0);
+          if (k === 0) { s.setAttribute("aria-current", "step"); }
+          else { s.removeAttribute("aria-current"); }
+        });
+        shots.forEach(function(s, k){ s.classList.toggle("is-active", k === 0); s.removeAttribute("aria-hidden"); });
+      }
+      pick();
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    if (stickyMq.addEventListener) {
+      stickyMq.addEventListener("change", onModeChange);
+      reduceMq.addEventListener("change", onModeChange);
+    } else if (stickyMq.addListener) {
+      stickyMq.addListener(onModeChange);
+      reduceMq.addListener(onModeChange);
+    }
+    setActive(0);
+    pick();
+
+    // Close mobile anchor menu after choosing an anchor.
+    var mob = document.querySelector(".mobile-nav");
+    if (mob){
+      Array.prototype.forEach.call(mob.querySelectorAll(".mobile-nav-list a"), function(a){
+        a.addEventListener("click", function(){ mob.removeAttribute("open"); });
+      });
+      document.addEventListener("click", function(e){
+        if (mob.hasAttribute("open") && !mob.contains(e.target)) { mob.removeAttribute("open"); }
+      });
+    }
+  })();
+</script>
+</body>
+</html>
