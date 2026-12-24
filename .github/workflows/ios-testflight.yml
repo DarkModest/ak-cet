@@ -16,6 +16,7 @@
 
 name: iOS TestFlight Release
 
+# Manual dispatch only: automatic `v*` tag runs are disabled until Apple signing secrets are configured.
 on:
   workflow_dispatch:
     inputs:
@@ -24,9 +25,6 @@ on:
         required: false
         type: boolean
         default: true
-  push:
-    tags:
-      - "v*"
 
 permissions:
   contents: read
