@@ -736,20 +736,18 @@ def _objective_fingerprint(sections: dict[str, str]) -> str:
 
 
 def _provenance_source_roots() -> list[Path]:
-    """Existing source roots used to resolve provenance ``via`` filenames."""
+    """Existing source roots used to resolve provenance ``via`` filenames.
+
+    Roots are supplied through the ``CET_SOURCE_ROOTS`` environment variable
+    (``os.pathsep``-separated). Machine-specific absolute paths must not be
+    hardcoded; a checkout without the raw source corpus leaves this empty and
+    the existence check is skipped (see ``_validate_provenance``).
+    """
     candidates: list[Path] = []
     env = os.environ.get("CET_SOURCE_ROOTS", "")
     for part in env.split(os.pathsep):
         if part.strip():
             candidates.append(Path(part))
-    candidates.extend(
-        [
-            Path("F:/AI/akcet-b1b2b4b5-work/ocr"),
-            Path("F:/AI/akcet-b1b2b4b5-work/txt"),
-            Path("F:/AI/cet6-clean2"),
-            Path("F:/AI/cet6-sources-2/aron/answers"),
-        ]
-    )
     roots: list[Path] = []
     seen: set[str] = set()
     for cand in candidates:

@@ -1043,6 +1043,9 @@ class ValidatorEnhancementTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self._single(root)
+            # Mount a source root that exists but does not contain the named file,
+            # so the existence check runs on every platform (CI has no F: mounts).
+            self._prov_root("unrelated.txt")
             prov_dir = root / "cet6" / "_meta"
             prov_dir.mkdir(parents=True, exist_ok=True)
             (prov_dir / "answer_provenance.json").write_text(
@@ -1062,6 +1065,9 @@ class ValidatorEnhancementTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self._single(root)
+            # Mount a source root that contains the named file so the check passes
+            # without relying on machine-specific absolute paths.
+            self._prov_root("2017-12_01.json")
             prov_dir = root / "cet6" / "_meta"
             prov_dir.mkdir(parents=True, exist_ok=True)
             (prov_dir / "answer_provenance.json").write_text(
